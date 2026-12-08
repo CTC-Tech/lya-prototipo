@@ -1,4 +1,5 @@
 <title>Lya Protótipo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap">
@@ -178,7 +179,7 @@ textarea.input{min-height:96px;resize:vertical;line-height:1.55}
 .cnt{font:500 11px var(--f-mono);background:var(--surface-2);color:var(--muted);padding:1px 6px;border-radius:999px}
 
 /* tables */
-.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.tw{position:relative;overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
 table.t{border-collapse:collapse;width:100%;min-width:720px;font-size:13px}
 .t th,.t td{padding:11px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
 .t thead th{font-size:11.5px;font-weight:600;color:var(--muted);background:var(--surface-2);white-space:nowrap}
@@ -334,7 +335,7 @@ body:not(.nav-open):not(.nav-peek) .brand{justify-content:center;padding:0}
 .pfoot{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-top:14px}
 
 /* atendimento na mesma tela */
-.consult2{display:grid;gap:12px}
+.consult2{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
 .chead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
 .chead .sp{flex:1}
 .pt2{display:flex;align-items:center;gap:10px}
@@ -964,7 +965,7 @@ button.ev:hover{opacity:1;color:var(--navy);text-decoration:underline}
 .chk-nx .nx-l{color:var(--danger)!important}.chk-nx .c{border-color:var(--danger)!important}
 .chk-nx.ok{background:var(--ok-tint)!important;border-color:color-mix(in srgb,var(--ok) 30%,transparent)!important}.chk-nx.ok .nx-l{color:var(--ok)!important}
 .chk-dt{color:var(--ok)}
-@media (min-width:981px){body.r-atendimento .chead,body.r-relatorio .chead{flex-wrap:nowrap}.chead .ptwrap{min-width:0}.chead .pt2 small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}.chead .btn{flex:none}}
+@media (min-width:1181px){body.r-atendimento .chead,body.r-relatorio .chead{flex-wrap:nowrap}.chead .ptwrap{min-width:0}.chead .pt2 small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}.chead .btn{flex:none}}
 @media (max-width:1500px){.dev-n{display:none}}
 /* check-list sem ordem: lista única que rola dentro do card; texto até 2 linhas */
 .sagrid.rt .chk3{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;gap:2px;padding-right:2px}
@@ -1009,7 +1010,7 @@ button.ev:hover{opacity:1;color:var(--navy);text-decoration:underline}
 .prk .chip{height:20px;padding:0 7px;border-radius:6px;font-size:11px;display:inline-flex;align-items:center}
 .pp{gap:2px!important}.pp-h{padding-bottom:4px}
 /* chat fixo no painel lateral; sugestões numa faixa de pílulas */
-.cbody{grid-template-columns:minmax(0,1fr) 340px}
+@media (min-width:1001px){.cbody{grid-template-columns:minmax(0,1fr) 340px}}
 .cbody.nopanel{grid-template-columns:minmax(0,1fr)}
 .cside .chs{height:calc(100vh - 230px)}
 .sgbar{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;overflow:hidden;padding:2px 2px 0}
@@ -1385,7 +1386,19 @@ body.r-atendimento,body.r-relatorio{overflow-x:clip}
 .fx-res{list-style:none;margin:0;padding:0;display:grid;gap:10px}.fx-res li{display:flex;gap:8px;align-items:flex-start}
 @media(max-width:1100px){.fx-grid{grid-template-columns:1fr}.fx-pal,.fx-side{border:0;padding:12px 0}}
 .ag-ty.teal{background:var(--teal-tint);color:var(--teal-ink)}
-.tb-sum{margin:0 0 8px}.rn-ta{width:100%;min-height:84px;resize:vertical;font:inherit}.rn-pts{margin:8px 0 14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.rn-t .rn-in{height:30px;padding:3px 8px;font-size:13px;width:100%}.rn-t td:nth-child(2) .rn-in[data-rn^="vit"]{width:110px}.rn-vit{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center}.rn-vi{display:inline-flex;align-items:center;gap:6px}.rn-vl{font-size:12.5px;font-weight:600;color:var(--muted)}.rn-vu{font-size:12px;color:var(--muted)}.rn-sl{color:var(--muted)}.rn-vi .rn-in{width:54px;height:28px;padding:2px 6px;text-align:center;font-size:13px}.rn-in.bad{border-color:var(--warn);box-shadow:0 0 0 2px var(--warn-tint,rgba(200,120,0,.15))}.rn-yn{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.rn-yn b{font-size:13.5px;min-width:30px}.rn-yn .rn-in.input{width:min(320px,100%);flex:0 1 320px;height:30px}.rn-sel.input{width:auto;min-width:180px}table.t.rn-t{table-layout:fixed;width:100%;min-width:0}.rn-t th,.rn-t td{padding:6px 8px}.rn-t th:last-child:not(:first-child){width:34px}.rn-sel{width:auto;min-width:200px}.rn-sn{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.rn-sn .rn-in{width:min(340px,100%);height:32px}.rn-ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}.rn-ul li{display:flex;gap:8px;align-items:center}.rn-ul .rn-in{height:32px;flex:1}.rn-ban{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-left:3px solid var(--warn);padding:6px 0 6px 12px;margin:0 0 14px}.rn-ban>span:first-of-type{flex:1;min-width:220px}.rn-ed{margin-left:6px;vertical-align:middle}.tb-warn{color:var(--warn)}.tb-chips .chip{gap:6px}.tb-chips .chip small{opacity:.8}
+.tb-sum{margin:0 0 8px}.rn{margin:0 0 16px}.rn-h{font-size:12.5px;font-weight:600;color:var(--muted);margin:0 0 4px}.rn-ed{font-weight:400;font-size:11.5px;color:var(--muted);margin-left:6px}.rn-ed::before{content:"· "}
+.rn-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px}.rn-row .rn-h{margin:0;flex:0 0 110px}.rn-row .rn-ed{display:block;margin:0}.rn-row .rn-ed::before{content:""}.rn-row .rn-c{flex:1 1 220px}
+.rn-in{font:inherit;font-size:14px;color:var(--ink);background:transparent;border:1px solid transparent;border-bottom-color:var(--line);border-radius:0;padding:4px 2px;min-width:0;width:100%;outline:0}.rn-in:hover{border-color:var(--line)}.rn-in:focus{border-color:var(--btn);border-radius:6px;background:var(--surface)}.rn-in:disabled{opacity:.7}
+.rn-ta{min-height:70px;resize:vertical;line-height:1.55;padding:6px 2px}.rn-pts{margin:6px 0 0}
+.rn-vit{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}.rn-vi{display:inline-flex;align-items:center;gap:6px}.rn-vl{font-size:12.5px;font-weight:600;color:var(--muted)}.rn-vu{font-size:12px;color:var(--muted)}.rn-sl{color:var(--muted)}.rn-vi .rn-in{width:46px;text-align:center;font-size:13.5px}.rn-in.bad{border-bottom-color:var(--warn);color:var(--warn)}
+.rn-med{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr) minmax(0,1.2fr) 22px;gap:14px;align-items:center;margin:0 0 4px}
+.rn-sel{width:auto;min-width:150px}.rn-yn{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.rn-rd{display:inline-flex;align-items:center;gap:6px;font-size:14px;cursor:pointer}.rn-yn .rn-in{width:min(300px,100%);flex:0 1 300px}
+.rn-ul{list-style:none;margin:0;padding:0}.rn-ul li{display:flex;gap:10px;align-items:center;margin:0 0 4px}
+.rn-add{display:inline-flex;align-items:center;gap:4px;background:none;border:0;color:var(--btn);font:500 13px var(--f-sans);padding:4px 0;cursor:pointer}.rn-add:hover{text-decoration:underline}
+.rn-ban{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-left:3px solid var(--warn);padding:6px 0 6px 12px;margin:0 0 14px}.rn-ban>span:first-of-type{flex:1;min-width:220px}
+/* Relatório sem bolinhas: coluna única; só o aviso (item para conferir) ganha uma barra à esquerda. */
+.ns{grid-template-columns:minmax(0,1fr);gap:0}.ns>.nd{display:none}.ns.warn{border-left:3px solid var(--warn);padding-left:10px}
+.tb-warn{color:var(--warn)}.tb-chips .chip{gap:6px}.tb-chips .chip small{opacity:.8}
 .tb-revs{display:grid;gap:4px;margin-top:8px}.tb-rv{display:flex;gap:8px;align-items:center;flex-wrap:wrap;color:var(--warn)}.tb-rv .small{display:flex;gap:6px;align-items:center}
 .tb-t .ln-x{display:inline-grid;vertical-align:middle;margin-left:4px}.tb-t{margin-top:2px}.tb-rev td{background:var(--warn-tint)}.tb-act{margin-top:10px}
 .tb-pick{margin-top:10px;padding:12px 0;border-top:1px solid var(--line);display:grid;gap:8px;max-width:520px;justify-items:start}.tb-pick .search{width:100%}
@@ -1397,7 +1410,7 @@ body.r-atendimento,body.r-relatorio{overflow-x:clip}
 .us-ch{display:flex;gap:10px;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--line)}.us-ch b{font-size:14px}.us-av{width:34px;height:34px;border-radius:10px;background:var(--navy-tint);color:var(--navy);display:grid;place-items:center;flex:none}
 .us-cl{display:grid;gap:6px;font-size:12.5px;color:var(--muted)}.us-cl>span{display:flex;gap:7px;align-items:center;min-height:18px}.us-cl svg{color:var(--navy)}
 .us-st{display:inline-flex;gap:6px;align-items:center;font-size:12.5px}.us-st.ok{color:var(--ok)}.us-st.off{color:var(--danger)}.us-st.wait{color:var(--warn)}
-.uw{display:grid;grid-template-columns:minmax(250px,300px) minmax(0,1fr);gap:16px;align-items:start}@media(max-width:900px){.uw{grid-template-columns:1fr}}
+.uw{display:grid;grid-template-columns:minmax(250px,300px) minmax(0,1fr);gap:16px;align-items:start}@media(max-width:900px){.uw{grid-template-columns:minmax(0,1fr)}}
 .us-side{padding:0;overflow:hidden}.us-top{display:grid;justify-items:center;gap:8px;padding:22px 16px 16px;background:var(--hero);border-bottom:1px solid var(--line)}.us-top b{font-size:15px;text-align:center}.us-big{width:64px;height:64px;border-radius:50%;background:var(--btn);color:var(--on-btn);font:600 24px var(--f-sans);display:grid;place-items:center}
 .us-sum{display:grid;gap:0}.us-r{display:flex;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line);align-items:center}.us-r small{display:block;font-size:10.5px;letter-spacing:.06em;color:var(--muted)}.us-r b{font-size:13px;font-weight:500;word-break:break-all}.us-ri{width:30px;height:30px;border-radius:8px;background:var(--navy-tint);color:var(--navy);display:grid;place-items:center;flex:none}
 .us-steps{list-style:none;margin:0;padding:16px;display:flex;justify-content:space-between;gap:6px}.us-steps li{display:grid;justify-items:center;gap:4px;font-size:9.5px;letter-spacing:.04em;color:var(--muted);text-align:center;flex:1}.us-steps i{width:24px;height:24px;border-radius:50%;background:var(--surface-2);display:grid;place-items:center;font:600 11px var(--f-sans);font-style:normal}.us-steps li.on i{background:var(--btn);color:var(--on-btn)}.us-steps li.ok i{background:var(--ok-tint);color:var(--ok)}.us-steps li.on{color:var(--ink);font-weight:600}
@@ -1469,7 +1482,7 @@ body.flat .filters .input:focus{background:var(--surface-2);box-shadow:0 0 0 3px
 .uw-l b{display:inline-block;font-size:14px;font-weight:600}.uw-l small{display:block;margin-top:3px;color:var(--muted);font-size:12.5px;line-height:1.45}
 .uw-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;align-content:start}.uw-g .sp2,.uw-g3{grid-column:1/-1}.uw-g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 20px}
 .uw-wrap .pe-foot{position:sticky;bottom:0;background:var(--bg);margin:0;padding:14px 0;z-index:5}body.flat .uw-wrap .pe-foot{background:var(--bg)}
-@media(max-width:860px){.uw-s{grid-template-columns:1fr;gap:14px}.uw-g,.uw-g3{grid-template-columns:1fr}}
+@media(max-width:860px){.uw-s{grid-template-columns:minmax(0,1fr);gap:14px}.uw-g,.uw-g3{grid-template-columns:1fr}}
 body.flat .us-side{border-top:0;padding-top:0}body.flat .us-top{background:transparent;border-bottom:1px solid var(--line)}
 body.flat .us-main{border-top:0}body.flat .us-tabs{background:transparent;padding:0}
 body.flat .us-sh,body.flat .us-det summary{background:transparent;border-top:0;border-bottom:1px solid var(--line);color:var(--ink);padding-left:0;padding-right:0}
@@ -1478,7 +1491,7 @@ body.flat .pgrp{border:0;border-top:1px solid var(--line);border-radius:0;backgr
 body.flat .us-warn{border:0;border-left:3px solid var(--warn);border-radius:0}
 body.flat .src{border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;padding-left:0;padding-right:0}
 body.flat .lane2,body.flat .sa,body.flat .se-acc{border:0;border-top:1px solid var(--line);border-radius:0;background:transparent}
-.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.sr-only{position:absolute!important;top:0;left:0;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .sp-l{display:grid;gap:10px}.sp-card{display:flex;gap:14px;align-items:flex-start;padding:16px 18px}.sp-b{flex:1;min-width:0;display:grid;gap:6px}.sp-h{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.sp-k{display:flex;gap:12px;align-items:center;text-align:left;cursor:pointer}.sp-k .v{display:block;font-size:26px;font-weight:600;font-variant-numeric:tabular-nums}.sp-k .l{display:block;font-size:13px}.sp-k.on{outline:2px solid var(--navy);outline-offset:-2px}.sp-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--warn);margin-right:6px}
 .sp-dz{display:grid;gap:4px;justify-items:center;text-align:center;padding:18px;border:1.5px dashed var(--line);border-radius:12px;cursor:pointer;color:var(--muted)}.sp-dz:hover,.sp-dz.over{border-color:var(--navy);background:var(--navy-tint)}.sp-fl{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}.sp-fl li{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:6px 10px;border:1px solid var(--line);border-radius:10px;font-size:13px}.sp-fe{margin:8px 0 0;padding-left:18px;color:var(--danger);font-size:12.5px}
 .sp-th{display:grid;gap:10px;margin:14px 0}.sp-m{max-width:88%;padding:10px 12px;border-radius:12px;background:var(--surface-2)}.sp-m.me{margin-left:auto;background:var(--navy-tint)}.sp-m p{margin:2px 0 0;white-space:pre-wrap}.us-kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.mon-f{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;padding:4px}.mon-c{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}.chip.line.on{background:var(--navy-tint);color:var(--navy);border-color:var(--navy)}
@@ -1565,8 +1578,10 @@ body.flat .lane2,body.flat .sa,body.flat .se-acc{border:0;border-top:1px solid v
 .ed-tag{font:500 10.5px var(--f-sans);text-transform:uppercase;letter-spacing:.04em;padding:1px 7px;border-radius:999px;background:var(--warn-tint);color:var(--warn)}
 .ns-ta{width:100%;min-height:80px;resize:vertical;font:inherit;line-height:1.55}
 .nbar.resumed{background:var(--teal-tint)}
-body.r-atendimento .cleft .cmain,body.r-relatorio .cleft .cmain{max-height:calc(100vh - var(--cm-top,170px) - 14px);overflow-y:auto}
-body.r-atendimento #c-side .side-card.chs,body.r-relatorio #c-side .side-card.chs{max-height:calc(100vh - var(--cs-top,143px) - 14px);min-height:0;overflow:hidden}
+body.r-atendimento .cleft .cmain,body.r-relatorio .cleft .cmain{position:relative;max-height:calc(100vh - var(--cm-top,170px) - 14px);max-height:calc(100dvh - var(--cm-top,170px) - 14px);overflow-y:auto}
+/* Atendimento e relatório ocupam exatamente a altura da janela: sem folga embaixo, a página não ganha rolagem à toa. */
+body.r-atendimento .content,body.r-relatorio .content{padding-bottom:0}
+body.r-atendimento #c-side .side-card.chs,body.r-relatorio #c-side .side-card.chs{max-height:calc(100vh - var(--cs-top,143px) - 14px);max-height:calc(100dvh - var(--cs-top,143px) - 14px);min-height:0;overflow:hidden}
 body.r-atendimento #c-side .chs .ch-body,body.r-relatorio #c-side .chs .ch-body{min-height:0;overflow-y:auto}
 .ns-eda{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
 /* etapa 7: envio ao prontuário */
@@ -1844,6 +1859,52 @@ tr.click:focus-visible{outline:2px solid var(--teal);outline-offset:-2px;backgro
 .hp-ctx{display:grid;gap:8px;text-align:left;margin:14px 0 4px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
 .hp-ctx h3{font-size:13.5px;display:flex;gap:8px;align-items:center}.hp-ctx ul{margin:0;padding-left:18px;display:grid;gap:4px;font-size:13px}.hp-ctx .chips button{cursor:pointer}
 .hp-kb{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:13px;margin:6px 0}.hp-kb kbd{font:600 11.5px var(--f-mono,monospace);padding:2px 7px;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;background:var(--surface-2);white-space:nowrap}
+/* adaptação de tela: tablet e celular */
+@media (max-width:1000px){
+ .cbody .cside{position:static;top:auto}
+ .cside .chs,#c-side .side-card.chs{height:auto;min-height:420px;max-height:none}
+ .chead{flex-wrap:wrap}
+ body.r-atendimento .cleft .cmain,body.r-relatorio .cleft .cmain{max-height:none;overflow:visible}
+ .nbar{flex-wrap:wrap;row-gap:8px}
+ .chead .pill,.chead .chip{white-space:normal;max-width:100%;height:auto;min-height:28px;line-height:1.3}
+}
+.jr-tip,.sgpop,.notif-p,.umenu{max-width:calc(100vw - 16px)}
+@media (pointer:coarse),(max-width:760px){
+ .iconbtn{width:40px;height:40px}
+ .btn{min-height:40px}.btn.sm{min-height:36px}
+ .input,select.input,textarea.input{min-height:42px;font-size:16px}
+ .lg-eye{width:40px;height:40px}
+}
+/* integração ao prontuário: escolha, resultado e dados enviados */
+.int-opts{display:grid;gap:8px;margin:6px 0 4px}
+.int-o{display:grid;grid-template-columns:18px minmax(0,1fr);gap:10px;align-items:start;width:100%;text-align:left;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-size:13.5px;cursor:pointer}
+.int-o b{font-weight:600}.int-o small{display:block;margin-top:3px;color:var(--muted);font-size:12.5px;line-height:1.45}
+.int-o:hover{border-color:var(--btn)}.int-o.on{border-color:var(--btn);background:var(--navy-tint)}
+.int-r{width:16px;height:16px;border-radius:50%;border:2px solid var(--line);margin-top:2px;box-sizing:border-box}
+.int-o.on .int-r{border-color:var(--btn);box-shadow:inset 0 0 0 3px var(--surface);background:var(--btn)}
+.int-dlg{width:min(560px,calc(100vw - 32px))}.int-dlg.wide{width:min(720px,calc(100vw - 32px))}
+.int-h{display:flex;align-items:center;gap:12px;margin-bottom:12px}.int-h h3{margin:0}
+.int-hi{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--navy-tint);color:var(--navy);flex:none}
+.ir-hd{margin:6px 0 0;text-transform:uppercase;letter-spacing:.04em;font-size:11px}
+.ir-g{margin:12px 0 2px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.ir-l{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.ir-l li{display:flex;align-items:center;gap:10px;padding:8px 2px;border-bottom:1px solid var(--line);font-size:13.5px}
+.ir-s{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;flex:none;color:var(--btn)}
+.ir-s.ok{background:var(--ok-tint);color:var(--ok)}.ir-s.no{background:var(--danger-tint);color:var(--danger)}
+.ir-t{margin-left:auto;font-size:12px;color:var(--muted)}
+.int-dlg .int-msg{margin:14px 0 0}
+.ij-bar{display:flex;align-items:center;justify-content:space-between;margin:2px 0 6px}
+pre.int-json{max-height:min(52vh,420px);overflow:auto}
+/* ditado no relatório */
+.dict{display:flex;align-items:flex-start;gap:12px;margin:12px 16px 0;padding:12px 14px;border-radius:14px;background:var(--navy-tint);font-size:13px}
+.dict>svg,.dict>.spin{flex:none;margin-top:2px}.dict.done>svg{color:var(--ok)}.dict.done{background:var(--ok-tint)}
+.dict-b{flex:1;min-width:0;display:grid;gap:4px}.dict-b b{font-size:13.5px}
+.dict-a{display:flex;gap:6px;flex:none;flex-wrap:wrap;justify-content:flex-end}
+.dict-tx{margin:2px 0 0;font-size:13.5px;line-height:1.55;color:var(--ink)}
+.dict-dot{width:10px;height:10px;border-radius:50%;background:var(--danger);margin-top:5px;flex:none;animation:recp 1s ease-in-out infinite}
+.dict-t{width:100%;border-collapse:collapse;margin:6px 0;font-size:13px}.dict-t th{text-align:left;font-size:11.5px;font-weight:600;color:var(--muted);padding:4px 8px 4px 0;border-bottom:1px solid var(--line)}.dict-t td{padding:7px 8px 7px 0;border-bottom:1px solid var(--line);vertical-align:top}.dict-t td:first-child{white-space:nowrap;color:var(--muted)}
+@media (max-width:760px){.dict{flex-wrap:wrap}.dict-a{width:100%;justify-content:flex-start}.dict-t td:first-child{white-space:normal}}
+.int-msg.warn{background:var(--warn-tint);color:var(--ink)}.int-msg.warn>svg{color:var(--warn)}
 </style>
 
 <button class="skip" type="button" data-act="skip">Pular para o conteúdo</button>
@@ -2204,7 +2265,7 @@ function cHead(){
   const c=S.c;let ctl="";
   if(c.phase==="live")ctl=`${c.tele?teleChip():`<span class="dev" title="Jabra Speak">${ic("mic","i s")}<span class="dev-n">Jabra Speak</span><span class="sig" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span>`}${langBtn("head")}${c.paused?`<span class="chip warn">${ic("pause","i s")}Pausado</span>`:`<span class="wave" aria-hidden="true">${"<i></i>".repeat(5)}</span>`}<span class="timer ${c.paused?"muted":""}" id="c-timer">${mmss(c.t)}</span><button class="btn ${c.paused?"live":"g"}" data-act="c-pause">${c.paused?ic("play","i s")+"Continuar":ic("pause","i s")+"Pausar"}</button><button class="btn p" data-act="c-fin" title="Gera o relatório com o que foi ouvido até agora. O atendimento continua aberto.">${ic("doc","i s")}Gerar relatório</button><button class="btn g" data-act="c-enc">Encerrar atendimento</button>`;
   else if(c.phase==="gen")ctl=`<span class="pill navy"><span class="spin"></span>${C_GEN[Math.min(c.gen,4)]}</span>`;
-  else if(c.phase==="rev"){const pend=C_REV.filter(r=>!c.res[r[0]]).length;ctl=c.send==="sending"?`<span class="pill navy"><span class="spin"></span>${isB2C()?"Assinando o relatório…":"Assinando e enviando ao sistema do hospital…"}</span>`:c.send==="fail"?`<span class="chip danger">${ic("alert","i s")}Falha no envio</span><button class="btn p" data-act="c-send">${ic("hist","i s")}Tentar de novo</button>`:c.closed?`<span class="chip line">${ic("lock","i s")}Atendimento encerrado · ${mmss(c.t)}</span>${can("at_criar")?`<button class="btn p" data-act="c-send" title="${pend?"Há pendências para resolver antes":"Assina com seu certificado e envia ao prontuário"}">${ic(isB2C()?"check":"link","i s")}${isB2C()?"Assinar e finalizar":"Assinar e enviar ao prontuário"}${pend?` <span class="cnt">${pend}</span>`:""}</button>`:""}`:`<span class="chip line">Relatório gerado · ${mmss(c.t)}</span>${can("at_criar")?`<button class="btn g" data-act="c-resume">${ic("mic","i s")}Retomar atendimento</button><button class="btn p" data-act="c-enc">Encerrar atendimento</button>`:""}`}
+  else if(c.phase==="rev"){const pend=C_REV.filter(r=>!c.res[r[0]]).length;ctl=c.send==="sending"?`<span class="pill navy"><span class="spin"></span>${isB2C()?"Assinando o relatório…":"Assinando e enviando ao sistema do hospital…"}</span>`:c.send==="fail"?`<span class="chip danger">${ic("alert","i s")}Falha no envio</span><button class="btn p" data-act="c-send">${ic("hist","i s")}Tentar de novo</button>`:c.closed?`<span class="chip line">${ic("lock","i s")}Atendimento encerrado · ${mmss(c.t)}</span>${can("at_criar")?`<button class="btn p" data-act="c-send" title="${pend?"Há pendências para resolver antes":"Assina com seu certificado e envia ao prontuário"}">${ic(isB2C()?"check":"link","i s")}${isB2C()?"Assinar e finalizar":c.intDone?"Integrar de novo":"Assinar e enviar ao prontuário"}${pend?` <span class="cnt">${pend}</span>`:""}</button>`:""}`:`<span class="chip line">Relatório gerado · ${mmss(c.t)}</span>${can("at_criar")?`<button class="btn g" data-act="c-resume">${ic("mic","i s")}Retomar atendimento</button><button class="btn p" data-act="c-enc">Encerrar atendimento</button>`:""}`}
   else if(c.hist)ctl=`<span class="chip line">${ic("lock","i s")}Encerrado em ${c.hist.when.split(" ")[0]} às ${c.hist.end} · somente leitura</span><span class="chip ok">${ic("check","i s")}Enviado ao prontuário</span>`;
   else ctl=`<span class="chip ok">${ic("check","i s")}${isB2C()?"Assinado às 09:47":"Integrado ao prontuário às 09:47"}</span>${isB2C()?`<button class="btn g">${ic("down","i s")}Baixar PDF</button><button class="btn g" data-act="toast" data-msg="Enviado ao paciente por WhatsApp">Enviar ao paciente</button><button class="btn p" data-act="c-next">Novo atendimento</button>`:`<button class="btn g" data-go="inicio">Voltar ao início</button><button class="btn p" data-act="c-next">Próximo da fila: Luiza Campos</button>`}`;
   return `<div class="ptwrap"><button class="pt2 ptbtn" data-act="c-pt" aria-expanded="${!!c.pop}" aria-haspopup="dialog"><span class="avatar">${PT.ini}</span><span style="text-align:left"><b>${PT.nome}</b> ${ic("chev","i s chev-d")}<small>${capd()?PT.idade:"Idade a confirmar"} · ${isB2C()?"Particular":"Unimed"} · ${c.tele?"Telemedicina":"Presencial"} · ${c.ag||S.prep.as||PT.asst}</small></span></button>${c.pop?ptPop():""}</div>${isB2C()&&capd()&&!c.ptok&&c.phase!=="sent"?`<button class="chip warn" style="cursor:pointer;border:0" data-act="c-pt">${ic("alert","i s")}Confirmar dados</button>`:""}<span class="sp"></span>${ctl}${c.hist?`<button class="btn g" data-go="${S.histFrom||"historico"}">${ic("chevl","i s")}${S.histFrom==="pacientes"?"Pacientes":S.histFrom==="paciente"?"Ficha do paciente":"Histórico"}</button>`:""}<span class="chead-u">${userTools()}</span>`;
@@ -2228,6 +2289,7 @@ function cTabs(){
 
 function intMsgHtml(c){return c.send==="fail"?`<div class="int-msg fail">${ic("alert","i s")}<div><b>Não foi possível integrar ao prontuário</b><span>O sistema do hospital não respondeu a tempo. Nada foi perdido: o relatório está salvo e assinado na Lya. A Lya tenta de novo sozinha a cada 5 minutos, por 1 hora, e avisa o resultado.</span></div><button class="btn p sm" data-act="c-send">${ic("hist","i s")}Tentar de novo</button><button class="btn q sm" data-act="int-detail">Ver detalhes</button></div>`
    :c.phase==="sent"&&!isB2C()?`<div class="int-msg ok">${ic("check","i s")}<div><b>Integrado ao prontuário do Hospital Aurora · 09:47</b><span>${c.cir?"Descrição cirúrgica, OPME codificado, Prescrição":"Relatório, Prescrição"}${(c.docs||[]).length?` e ${c.docs.length} ${c.docs.length>1?"documentos":"documento"}`:""} enviados e assinados por ${S.c.hist?S.c.hist.who:"Dra. Helena Duarte"} · comprovante ${c.intId||"INT-2026-104582"}. Mudanças a partir de agora entram como adendo.</span></div><button class="btn q sm" data-act="int-detail">Ver comprovante</button></div>`
+   :c.intDone&&c.phase!=="sent"&&!isB2C()?(c.dirty?`<div class="int-msg warn">${ic("alert","i s")}<div><b>Há alterações depois da última integração</b><span>O prontuário ainda está com a versão das ${(c.intRes&&c.intRes.at)||intClock(c.integN||1)}. Integre de novo para enviar o que mudou.</span></div><button class="btn p sm" data-act="rep-int">${ic("link","i s")}Integrar de novo</button></div>`:`<div class="int-msg ok">${ic("check","i s")}<div><b>Integrado ao prontuário do Hospital Aurora · ${(c.intRes&&c.intRes.at)||intClock(c.integN||1)}${c.integN>1?" · envio "+c.integN:""}</b><span>O atendimento continua aberto. Se complementar algo, integre de novo. Comprovante ${c.intId}.</span></div><button class="btn q sm" data-act="int-detail">Ver comprovante</button></div>`)
    :c.phase==="sent"&&isB2C()?`<div class="int-msg ok">${ic("check","i s")}<div><b>Relatório assinado · 09:47</b><span>PDF pronto para baixar ou enviar ao paciente. Mudanças a partir de agora entram como adendo.</span></div></div>`:""}
 /* Avaliação do relatório: 5 estrelas ao fim do relatório. 4 ou 5 envia na hora; 3 ou menos pergunta o motivo.
    Guardada por atendimento (S.rt[chave]) e alimenta o CSAT em Relatórios. */
@@ -2268,11 +2330,11 @@ function noteHtml(){
   const pendN=C_REV.filter(r=>!c.res[r[0]]).length,sent=c.phase==="sent";
   const genBox=c.phase==="gen"?`<div class="genbox"><b>${ic("spark","i s")}${c.regen?"Gerando de novo":"Gerando o relatório"}<span class="sp"></span><button class="btn q sm" data-act="gen-cancel">Cancelar</button></b><span class="small muted">Leva alguns segundos. Você pode olhar as outras abas enquanto isso.</span><ul class="gen">${C_GEN.map((g,i)=>`<li class="${i<c.gen?"ok":i===c.gen?"now":""}">${i<c.gen?ic("check","i s"):i===c.gen?'<span class="spin"></span>':'<span class="dotp"></span>'}${g}</li>`).join("")}</ul></div>`:"";
   const rgMax=USE_PLANS[usePlan()].regen,rgN=c.regen||0;
-  const acts=c.phase==="gen"?"":`${c.phase==="rev"&&!c.closed?`<button class="btn g sm" data-act="regen" ${rgN>=rgMax?`disabled title="Limite de ${rgMax} ${rgMax>1?"regenerações":"regeneração"} por relatório"`:`title="Refaz o relatório com tudo o que foi ouvido"`}>${ic("hist","i s")}Regenerar <span class="muted">${rgN}/${rgMax}</span></button>`:""}<button class="iconbtn ${S.repDict?"rec":""}" data-act="rep-dict" aria-label="Ditar no relatório" title="Ditar no relatório">${ic("mic","i s")}</button><button class="iconbtn" data-act="toast" data-msg="Relatório copiado" aria-label="Copiar" title="Copiar">${ic("copy","i s")}</button><button class="iconbtn" data-act="rep-print" aria-label="Imprimir" title="Imprimir">${ic("file","i s")}</button>${isB2C()?"":`<button class="btn p sm" data-act="rep-int" ${sent?"disabled":""} title="${pendN?"Resolva as pendências antes de integrar":"Envia o relatório ao prontuário"}">${ic("link","i s")}${sent?"Integrado":"Integrar ao prontuário"}</button>`}`;
+  const acts=c.phase==="gen"?"":`${c.phase==="rev"&&!c.closed?`<button class="btn g sm" data-act="regen" ${rgN>=rgMax?`disabled title="Limite de ${rgMax} ${rgMax>1?"regenerações":"regeneração"} por relatório"`:`title="Refaz o relatório com tudo o que foi ouvido"`}>${ic("hist","i s")}Regenerar <span class="muted">${rgN}/${rgMax}</span></button>`:""}<button class="iconbtn ${S.repDict?"rec":""}" data-act="rep-dict" aria-label="Ditar no relatório" title="Ditar um complemento: só o que você ditar entra no relatório" ${sent?"disabled":""}>${ic("mic","i s")}</button><button class="iconbtn" data-act="toast" data-msg="Relatório copiado" aria-label="Copiar" title="Copiar">${ic("copy","i s")}</button><button class="iconbtn" data-act="rep-print" aria-label="Imprimir" title="Imprimir">${ic("file","i s")}</button>${isB2C()?"":`<button class="btn p sm" data-act="rep-int" ${sent?"disabled":""} title="${pendN?"Resolva as pendências antes de integrar":"Envia o relatório ao prontuário"}">${ic("link","i s")}${sent?"Integrado":c.intDone?"Integrar de novo":"Integrar ao prontuário"}</button>`}`;
   const resumed=c.phase==="live"&&c.repOk&&c.regenAt!=null;
   const intMsg=intMsgHtml(c);
 
-  return intMsg+`<div class="nbar ${resumed?"resumed":""}"><span class="small muted nst">${resumed?`<span class="ldot"></span><b>Atendimento retomado.</b> O que for dito agora entra quando você gerar de novo.`:status}</span><span class="sp"></span>${resumed?`<button class="btn p sm" data-act="c-fin">${ic("doc","i s")}Gerar de novo</button>`:acts}</div>${genBox}${pfHtml()}<div class="note">${repBlocks(secs)}</div>${rateHtml()}`;
+  return intMsg+`<div class="nbar ${resumed?"resumed":""}"><span class="small muted nst">${resumed?`<span class="ldot"></span><b>Atendimento retomado.</b> O que for dito agora entra quando você gerar de novo.`:status}</span><span class="sp"></span>${resumed?`<button class="btn p sm" data-act="c-fin">${ic("doc","i s")}Gerar de novo</button>`:acts}</div>${genBox}${dictPanel(c)}${pfHtml()}<div class="note">${repBlocks(secs)}</div>${rateHtml()}`;
 }
 function mfRows(){const c=S.c;if(!c.mf)c.mf=(CS.meds||[]).map(m=>({de:m[0],para:m[1],conf:m[2],st:"corr"}));return c.mf}
 function mfHtml(){
@@ -2523,23 +2585,24 @@ const rnRg=d=>String(d[3]).replace(".",",")+"–"+String(d[4]).replace(".",",");
 const rnBad=(d,v)=>{const x=rnNum(v);return String(v).trim()!==""&&(isNaN(x)||x<d[3]||x>d[4])};
 function rnOf(c){if(!c.rn){const k=Object.keys(CASES).find(x=>CASES[x]===CS);c.rn=JSON.parse(JSON.stringify(RN_CASO[k]||RN_CASO.rcu));c.rn.chg={};delete c.rn.pts}return c.rn}
 function rnOut(){const c=S.c,r=rnOf(c),ed=c.phase!=="gen"&&c.phase!=="sent",dis=ed?"":" disabled";
- const sec=(k,t,h)=>`<div class="ns done rn" data-rn-sec="${k}"><span class="nd" aria-hidden="true"></span><div><h4>${t}${r.chg[k]?` <span class="chip line rn-ed">Editado por você</span>`:""}</h4>${h}</div></div>`;
+ const sec=(k,t,h,row)=>`<div class="rn${row?" rn-row":""}" data-rn-sec="${k}"><h4 class="rn-h">${t}${r.chg[k]?` <span class="rn-ed">Editado por você</span>`:""}</h4><div class="rn-c">${h}</div></div>`;
  const x=(a,i,l)=>ed?`<button class="ln-x" style="width:20px;height:20px" data-act="${a}" data-val="${i}" aria-label="${l}">${ic("x","i s")}</button>`:"";
- const add=(a,l)=>ed?`<div class="tb-act"><button class="btn g sm" data-act="${a}">${ic("plus","i s")}${l}</button></div>`:"";
- const vi=(l,ds,u)=>`<span class="rn-vi"><span class="rn-vl">${l}</span>${ds.map(d=>`<input class="input mono rn-in${rnBad(d,r.vit[d[0]])?" bad":""}" data-rn="vit.${d[0]}" value="${cxEsc(r.vit[d[0]])}" inputmode="decimal" placeholder="—" title="${d[1]} · esperado ${rnRg(d)}" aria-label="${d[1]}"${dis}>`).join('<span class="rn-sl">/</span>')}<span class="rn-vu">${u}</span></span>`;
+ const add=(a,l)=>ed?`<button class="rn-add" data-act="${a}">${ic("plus","i s")}${l}</button>`:"";
+ const vi=(l,ds,u)=>`<span class="rn-vi"><span class="rn-vl">${l}</span>${ds.map(d=>`<input class="rn-in mono${rnBad(d,r.vit[d[0]])?" bad":""}" data-rn="vit.${d[0]}" value="${cxEsc(r.vit[d[0]])}" inputmode="decimal" placeholder="—" title="${d[1]} · esperado ${rnRg(d)}" aria-label="${d[1]}"${dis}>`).join('<span class="rn-sl">/</span>')}<span class="rn-vu">${u}</span></span>`;
  const D=k=>RN_VIT.find(z=>z[0]===k);
- const mrow=(m,i)=>`<tr><td><input class="input rn-in" data-rn="med.${i}.n" value="${cxEsc(tx(m.n))}" aria-label="Medicamento ${i+1}"${dis}></td><td><input class="input rn-in" data-rn="med.${i}.d" value="${cxEsc(tx(m.d))}" aria-label="Dose ${i+1}"${dis}></td><td><input class="input rn-in" data-rn="med.${i}.f" value="${cxEsc(tx(m.f))}" aria-label="Frequência ${i+1}"${dis}></td>${ed?`<td>${x("rn-rmm",i,"Tirar medicamento "+(i+1))}</td>`:""}</tr>`;
- return sec("resumo","Resumo da evolução",`<textarea class="input rn-ta" data-rn="resumo" rows="4" aria-label="Resumo da evolução"${dis}>${cxEsc(tx(r.resumo))}</textarea><p class="small muted rn-pts">A Lya cobriu: ${RN_PTS.map(p=>`<span class="chip navy">${ic("check","i s")}${p}</span>`).join(" ")}</p>`)
+ const mrow=(m,i)=>`<div class="rn-med"><input class="rn-in" data-rn="med.${i}.n" value="${cxEsc(tx(m.n))}" placeholder="Medicamento" aria-label="Medicamento ${i+1}"${dis}><input class="rn-in" data-rn="med.${i}.d" value="${cxEsc(tx(m.d))}" placeholder="Dose" aria-label="Dose ${i+1}"${dis}><input class="rn-in" data-rn="med.${i}.f" value="${cxEsc(tx(m.f))}" placeholder="Frequência" aria-label="Frequência ${i+1}"${dis}>${x("rn-rmm",i,"Tirar medicamento "+(i+1))}</div>`;
+ const yn=(o,l)=>`<label class="rn-rd"><input type="radio" name="rn-tab" data-act="rn-tab" data-val="${o}"${(r.tab.s?"s":"n")===o?" checked":""}${dis}>${l}</label>`;
+ return sec("resumo","Resumo da evolução",`<textarea class="rn-in rn-ta" data-rn="resumo" rows="3" aria-label="Resumo da evolução"${dis}>${cxEsc(tx(r.resumo))}</textarea><p class="small muted rn-pts">A Lya cobriu: ${RN_PTS.map(p=>`<span>${p}</span>`).join('<span aria-hidden="true"> · </span>')}</p>`)
  +sec("vit","Sinais vitais",`<div class="rn-vit">${vi("PA",[D("pas"),D("pad")],"mmHg")}${vi("FC",[D("fc")],"bpm")}${vi("SpO₂",[D("sat")],"%")}${vi("Peso",[D("peso")],"kg")}${vi("Altura",[D("alt")],"m")}<span class="rn-vi"><span class="rn-vl">IMC</span><b class="mono" id="rn-imc">${rnImc(r)}</b><span class="rn-vu">kg/m² · calculado</span></span></div>`)
- +sec("med","Medicamentos em uso",`<div class="tw"><table class="t rn-t"><thead><tr><th>Medicamento</th><th>Dose</th><th>Frequência</th>${ed?`<th style="width:34px"><span class="sr-only">Ações</span></th>`:""}</tr></thead><tbody>${r.med.length?r.med.map(mrow).join(""):`<tr><td colspan="4" class="small muted">Nenhum medicamento citado.</td></tr>`}</tbody></table></div>${add("rn-addm","Adicionar medicamento")}`)
- +sec("geral","Estado geral",`<select class="input rn-sel" data-rn="geral" aria-label="Estado geral"${dis}><option value="">Não informado</option>${RN_GERAL.map(o=>`<option value="${o}"${r.geral===o?" selected":""}>${o}</option>`).join("")}</select>`)
- +sec("tab","Tabagismo",`<div class="rn-yn">${sw(r.tab.s,"rn-tab",`data-val="${r.tab.s?"n":"s"}"`,!ed)}<b>${r.tab.s?"Sim":"Não"}</b>${r.tab.s?`<input class="input rn-in" data-rn="tab.d" value="${cxEsc(tx(r.tab.d))}" placeholder="Carga e tempo de abstinência" aria-label="Carga e tempo de abstinência"${dis}>`:""}</div>`)
- +sec("ori","Orientações",`<ul class="rn-ul">${r.ori.map((o,i)=>`<li><input class="input rn-in" data-rn="ori.${i}" value="${cxEsc(tx(o))}" aria-label="Orientação ${i+1}"${dis}>${x("rn-rmo",i,"Tirar orientação "+(i+1))}</li>`).join("")}</ul>${add("rn-addo","Adicionar item")}`)}
+ +sec("med","Medicamentos em uso",`${r.med.length?r.med.map(mrow).join(""):`<p class="small muted" style="margin:0">Nenhum medicamento citado.</p>`}${add("rn-addm","Adicionar medicamento")}`)
+ +sec("geral","Estado geral",`<select class="rn-in rn-sel" data-rn="geral" aria-label="Estado geral"${dis}><option value="">Não informado</option>${RN_GERAL.map(o=>`<option value="${o}"${r.geral===o?" selected":""}>${o}</option>`).join("")}</select>`,1)
+ +sec("tab","Tabagismo",`<span class="rn-yn">${yn("s","Sim")}${yn("n","Não")}${r.tab.s?`<input class="rn-in" data-rn="tab.d" value="${cxEsc(tx(r.tab.d))}" placeholder="Carga e tempo de abstinência" aria-label="Carga e tempo de abstinência"${dis}>`:""}</span>`,1)
+ +sec("ori","Orientações",`<ul class="rn-ul">${r.ori.map((o,i)=>`<li><input class="rn-in" data-rn="ori.${i}" value="${cxEsc(tx(o))}" aria-label="Orientação ${i+1}"${dis}>${x("rn-rmo",i,"Tirar orientação "+(i+1))}</li>`).join("")}</ul>${add("rn-addo","Adicionar item")}`)}
 function rnIn(e){const el=e.target,k=el.dataset&&el.dataset.rn;if(!k||!S.c)return;const r=rnOf(S.c),p=k.split("."),v=el.value;let sc=p[0];
  if(p[0]==="resumo")r.resumo=v;else if(p[0]==="geral")r.geral=v;
  else if(p[0]==="vit"){r.vit[p[1]]=v;sc="vit";const d=RN_VIT.find(z=>z[0]===p[1]),im=document.getElementById("rn-imc");el.classList.toggle("bad",rnBad(d,v));if(im)im.textContent=rnImc(r)}
  else if(p[0]==="med"){r.med[+p[1]][p[2]]=v;sc="med"}else if(p[0]==="ori"){r.ori[+p[1]]=v;sc="ori"}else if(p[0]==="tab"){r.tab.d=v;sc="tab"}
- if(!r.chg[sc]){r.chg[sc]=1;const s=el.closest("[data-rn-sec]"),h=s&&s.querySelector("h4");if(h)h.insertAdjacentHTML("beforeend",' <span class="chip line rn-ed">Editado por você</span>')}}
+ if(S.c&&S.c.intDone)S.c.dirty=true;if(!r.chg[sc]){r.chg[sc]=1;const s=el.closest("[data-rn-sec]"),h=s&&s.querySelector(".rn-h");if(h)h.insertAdjacentHTML("beforeend",' <span class="rn-ed">Editado por você</span>')}}
 document.addEventListener("input",rnIn);document.addEventListener("change",rnIn);
 /* Itens sem vínculo com as Tabelas clínicas: só valem onde o agente tem o Pedido de exames e CID. Avisam no topo e travam o Integrar. */
 const tbAct=()=>!!S.c&&agcOf(S.c.ag||S.prep.as).rep.some(x=>x[0]==="Pedido de exames e CID"||x[0]==="Pedido de exames"||x[0]==="Diagnósticos (CID-10)");
@@ -5349,6 +5412,7 @@ function renderOverlay(){
   "codigoAviso": null
 }</pre><p class="hint">Este acesso foi registrado na auditoria.</p>`:lockBox("int_payload","Conteúdo do payload restrito. Perfis com acesso: Integração TI.")}</div></div>`}
   if(S.drawer==="encerrar"&&S.c)h+=encDlg();
+  if(S.drawer==="intchoice"&&S.c)h+=intChoiceDlg();if(S.drawer==="intres"&&S.c)h+=intResDlg();if(S.drawer==="intjson"&&S.c)h+=intJsonDlg();
   if(S.drawer==="tele")h+=teleDlg();
   if(S.drawer==="gdlg")h+=gDlg();
   if(S.drawer==="dlgx")h+=dlgX();
@@ -5647,7 +5711,7 @@ case"pd-notif":S.notifRead=v==="1";render();break;
    case"regen-go":S.drawer=null;renderOverlay();S.c.regen=(S.c.regen||0)+1;cLog("Relatório regenerado ("+S.c.regen+")");runGen();break;
    case"sec-edit":S.c.editSec=v;refreshConsult(["main"]);setTimeout(()=>{const t=document.getElementById("ns-ta");if(t){t.focus();t.style.height=t.scrollHeight+"px"}},40);break;
    case"sec-x":S.c.editSec=null;refreshConsult(["main"]);break;
-   case"sec-save":{const t=document.getElementById("ns-ta");S.c.edits=S.c.edits||{};S.c.edits[v]=t?t.value:"";S.c.editSec=null;cLog("Seção editada: "+v);jrSt().ck.ed=1;if(pfOn()&&!(S.c.pfSugDone))S.c.pfSug=v;refreshConsult(["main"]);toast("Seção salva. A versão da IA fica no histórico.");break}
+   case"sec-save":{const t=document.getElementById("ns-ta");if(S.c.intDone)S.c.dirty=true;S.c.edits=S.c.edits||{};S.c.edits[v]=t?t.value:"";S.c.editSec=null;cLog("Seção editada: "+v);jrSt().ck.ed=1;if(pfOn()&&!(S.c.pfSugDone))S.c.pfSug=v;refreshConsult(["main"]);toast("Seção salva. A versão da IA fica no histórico.");break}
    case"c-proto-no":{const p=CS.protos.find(x=>x.k===v);S.c.pNo=S.c.pNo||{};S.c.pNo[v]=p.lvl[1];cLog("Protocolo dispensado (Agora não): "+p.t+" · "+p.lvl[1]);S.c.pOpen=null;sideFit();refreshConsult(["main"]);toast("Ok. O alerta volta se o risco mudar.");break}
    case"c-proto-undo":{const p=CS.protos.find(x=>x.k===v);if(S.c.pOk)delete S.c.pOk[v];cLog("Conduta retirada do relatório: "+p.t);sideFit();refreshConsult(["main"]);toast("Conduta retirada do relatório");break}
    case"c-proto-ok":{const pp=CS.protos.find(p=>p.k===v);S.c.pOk=S.c.pOk||{};const re=!!S.c.pOk[v];S.c.pOk[v]={lvl:pp.lvl[1],at:S.c.t};if(S.c.pNo)delete S.c.pNo[v];cLog((re?"Conduta reconfirmada: ":"Conduta do protocolo assumida: ")+pp.t+" · "+pp.lvl[1]+" · v"+pp.ver);}S.c.pOpen=null;sideFit();refreshConsult(["main"]);toast("Conduta assumida. Vai para Avaliação e plano no relatório.");break;
@@ -5723,11 +5787,16 @@ case"pd-notif":S.notifRead=v==="1";render();break;
    case"c-fin":{const heard=C_LINES.filter(l=>l[0]<=S.c.t).length;if(S.c.phase==="live"&&heard<3){S.drawer=heard?"few":"none";renderOverlay();break}runGen();break}
    case"few-go":S.drawer=null;renderOverlay();runGen();break;
    case"c-enc":S.drawer="encerrar";renderOverlay();break;
+   case"int-mode":S.intMode=v;renderOverlay();break;
+   case"int-go":{const c=S.c;S.drawer=null;if(S.intMode==="close"){c.paused=false;c.closed=true;c.pop=false;cLog("Atendimento encerrado · dados fechados");refreshConsult(["head","tabs","main","side"]);toast("Atendimento encerrado. Logs de controle registrados na Auditoria.");setTimeout(()=>runInt(c),300)}else runInt(c);break}
+   case"int-json":S.drawer="intjson";renderOverlay();break;
+   case"int-back":S.drawer="intres";renderOverlay();break;
+   case"int-copy":{try{navigator.clipboard.writeText(intPayload(S.c))}catch(e){}toast("Dados copiados");break}
    case"c-enc-ok":{S.drawer=null;const c=S.c;c.paused=false;c.closed=true;c.pop=false;cLog("Atendimento encerrado · dados fechados");renderOverlay();if(c.phase==="live")runGen();else{refreshConsult(["head","tabs","main","side"]);if(c.sendAfter){c.sendAfter=false;setTimeout(doSend,300)}}toast("Atendimento encerrado. Logs de controle registrados na Auditoria.");break}
    case"c-panel":S.c.panel=!S.c.panel;render();break;
    case"c-res":S.sgOpen=null;if(S.drawer!=="pend")S.drawer=S.drawer;renderOverlay();if(v==="cpf"){S.c.pop=true;refreshConsult(["head"]);window.scrollTo(0,0);break}S.c.res[v]=true;refreshConsult(["head","main","side"]);toast("Aplicado no relatório e na receita");break;
    case"c-send":doSend();break;
-   case"int-detail":S.drawer=S.c&&S.c.phase==="sent"?"comprov":"payload";renderOverlay();break;
+   case"int-detail":S.drawer=S.c&&S.c.intRes?"intres":S.c&&S.c.phase==="sent"?"comprov":"payload";renderOverlay();break;
    case"pd-int":S.intFail=v==="1";render();break;
    case"c-resume":if(S.c.closed)break;S.c.phase="live";cLog("Atendimento retomado");refreshConsult(["head","tabs","main","side"]);break;
    case"c-dis":S.sgOpen=null;renderOverlay();S.c.ins[v]=true;refreshConsult(["side"]);if(a.dataset.why==="na")toast("Anotado. A Lya vai mostrar menos avisos como este.");break;
@@ -5786,7 +5855,12 @@ case"pd-notif":S.notifRead=v==="1";render();break;
    case"gdlg":S.gd=v;if(a.dataset.kb!==undefined)S.kbSel=+a.dataset.kb;S.gdErr=false;S.drawer="gdlg";renderOverlay();setTimeout(()=>{const f=document.getElementById("gd-0");if(f)f.focus()},40);break;
    case"gdlg-ok":{const g=GD[S.gd];const gv=(document.getElementById("gd-0")||{}).value;const inp=document.getElementById("gd-0");if(inp&&inp.tagName==="INPUT"&&!inp.value.trim()){S.gdErr=true;renderOverlay();const n=document.getElementById("gd-0");if(n)n.focus();break}S.gdErr=false;S.drawer=null;renderOverlay();if(g.fx==="pubsa"){sePublish();break}if(g.fx==="dup"){const x=SAS.find(y=>y.n===gv)||SAS[0];S.sa=saFrom(x);S.sa.name="Cópia de "+x.n;S.sa.skipEst=true;S.sa.vis="Rascunho";S.sa.created="agora";S.sa.updated="agora";S.saStep=1;toast(g.m);go("smartapp");break}if(g.fx==="uwdisc"){S.uw=null}if(g.fx==="deldoc"){if(S.kbSel!=null)kbInit().splice(S.kbSel,1);S.kbSel=null}if(g.fx==="delag"){const n=S.agEd;[ASS,ASSX].forEach(L=>{const k=L.findIndex(x=>x[0]===n);if(k>=0)L.splice(k,1)});if(S.agc)delete S.agc[n]}if(g.fx==="pro"){S.b2cPlan="pro";S.useExtra={}}toast(g.m);if(g.go)go(g.go);else render();break}
    case"chat-load":{const k=+v;S.chatConv=k;const C=[["Mesalazina x corticoide na RCU?","<p>Na reagudização leve a moderada, otimize a mesalazina antes de corticoide; corticoide sistêmico entra se não houver resposta em 2 a 4 semanas ou se a atividade for grave {ecco,dii}.</p>",["ecco","dii"]],["Qual a margem para lesão pigmentada suspeita?","<p>Depende do Breslow: até 1 mm, 1 cm; de 1 a 2 mm, 1 a 2 cm; acima de 2 mm, 2 cm {sbd}.</p>",["sbd"]],["Gerar atestado para academia","<p>Criei um rascunho de atestado de aptidão para atividade física {modelo}. Revise antes de assinar.</p>",["modelo"]]][k];S.chatMsgs=[{q:C[0],a:C[1],src:C[2],ttl:""}];S.cite=null;render();break}
-   case"rep-dict":{if(S.repDict){S.repDict=false;refreshConsult(["main"]);break}S.repDict=true;refreshConsult(["main"]);toast("Ditando no relatório… fale normalmente");setTimeout(()=>{if(!S.repDict||!S.c)return;S.repDict=false;S.c.edits=S.c.edits||{};const t="Avaliação e plano";S.c.edits[t]=(S.c.edits[t]||"")+(S.c.edits[t]?" ":"")+"Retorno em 14 dias com resultado da coprocultura.";cLog("Texto ditado em "+t);refreshConsult(["main"]);toast("Ditado incluído em Avaliação e plano")},1800);break}
+   case"rep-dict":{const c=S.c;if(!c)break;if(c.phase!=="rev"){toast("O ditado fica disponível com o relatório pronto e ainda editável");break}if(c.dict&&c.dict.st==="rec"){c.dict=null;S.repDict=false;refreshConsult(["main"]);break}if(c.dict){break}dictStart(c);break}
+   case"dict-stop":{const c=S.c;if(!c||!c.dict)break;c.dict.st="proc";S.repDict=false;refreshConsult(["main"]);setTimeout(()=>{if(!S.c||S.c!==c||!c.dict)return;c.dict.st="rev";refreshConsult(["main"])},1100);break}
+   case"dict-x":{const c=S.c;if(c){c.dict=null;S.repDict=false;refreshConsult(["main"])}break}
+   case"dict-apply":dictApply(S.c);break
+   case"dict-undo":dictUndo(S.c);break
+   case"dict-ok":{S.c.dictLast=null;refreshConsult(["main"]);break}
    case"lg-cred":{const e=(document.getElementById("lg-e")||{}).value||"",pw=(document.getElementById("lg-p")||{}).value||"";if(!/.+@.+\..+/.test(e)){S.login.err="Digite um e-mail válido.";render();break}if(!pw){S.login.err="Digite a senha.";render();break}
     S.lgTry=S.lgTry||{};const k=e.toLowerCase();if((S.lgTry[k]||0)>=5){S.login={step:"blocked",e};render();break}
     if(pw==="errada"){S.lgTry[k]=(S.lgTry[k]||0)+1;if(S.lgTry[k]>=5){S.login={step:"blocked",e};render();break}S.login={step:"cred",e,err:"E-mail ou senha incorretos. Confira os dados e tente de novo. Você tem mais "+(5-S.lgTry[k])+" tentativa"+(5-S.lgTry[k]>1?"s":"")+" antes do bloqueio de 15 minutos."};render();setTimeout(()=>{const x=document.getElementById("lg-p");if(x){x.focus();x.select()}},40);break}
@@ -5992,10 +6066,74 @@ function logCard(){
 const pendList=()=>{const c=S.c;return [...C_REV.filter(r=>!c.res[r[0]]).map(r=>({t:r[1],d:r[2],a:`<button class="btn t sm" data-act="c-res" data-val="${r[0]}">${r[3]}</button>`})),...(tbN()?[{t:"Itens sem vínculo com as Tabelas clínicas",d:"Vincule os itens em amarelo a uma linha da tabela antes de integrar.",a:`<button class="btn t sm" data-act="tb-goto" data-val="${tbOf(c).ex.some(x=>!x.cod)?"ex":"cid"}">Revisar</button>`}]:[]),...protoVis().filter(p=>pState(p)==="rev").map(p=>({t:"Reconfirmar conduta: "+p.t.replace("Risco de","protocolo de"),d:"Os critérios mudaram depois que você assumiu a conduta.",a:`<button class="btn t sm" data-act="c-proto" data-val="${p.k}">Abrir</button>`}))]};
 function doSend(){const c=S.c;if(!c)return;const pl=pendList();
  if(pl.length){S.drawer="pend";renderOverlay();return}
- if(!c.closed){c.sendAfter=true;S.drawer="encerrar";renderOverlay();return}
- c.send="sending";cLog(isB2C()?"Assinatura do relatório iniciada":"Assinatura e envio ao prontuário iniciados");refreshConsult(["head","main"]);
- setTimeout(()=>{if(!S.c||S.c!==c)return;if(S.intFail&&!isB2C()&&!c.failedOnce){c.failedOnce=true;c.send="fail";cLog("Falha no envio ao prontuário: tempo esgotado (sistema do hospital)");refreshConsult(["head","main","side"]);toast("Não foi possível integrar. O relatório está salvo na Lya.");return}
-  c.send=null;c.phase="sent";c.intId="INT-2026-104582";cLog(isB2C()?"Relatório assinado":"Relatório integrado ao prontuário · "+c.intId);refreshConsult(["head","tabs","main","side"]);toast(isB2C()?"Relatório assinado":"Integrado ao prontuário do Hospital Aurora")},1600)}
+ if(c.send==="fail"){runInt(c);return}
+ if(!c.closed){
+  if(!isB2C()&&c.phase==="rev"){S.intMode="only";S.drawer="intchoice";renderOverlay();return}
+  c.sendAfter=true;S.drawer="encerrar";renderOverlay();return}
+ runInt(c)}
+/* Integração: o médico pode só integrar (atendimento segue aberto, dá para complementar e integrar de novo) ou encerrar e integrar.
+   Mostra cada item enviado, o resultado e os dados enviados (JSON). Nada se perde numa falha: o relatório fica salvo na Lya. */
+const intClock=n=>{const m=9*60+47+(n-1)*11;return String(Math.floor(m/60)).padStart(2,"0")+"h"+String(m%60).padStart(2,"0")+"min"};
+function intItems(c){const it=agcOf(c.ag||S.prep.as).rep;const rel=c.cir?["Descrição cirúrgica","OPME codificado"]:(it.length?it.map(x=>x[0]):["Relatório clínico"]);const doc=["Prescrição (Memed)",...(c.docs||[]).map(docName)];return [["Relatório",rel],["Documentos e prescrição",doc]]}
+function runInt(c){const n=(c.integN||0)+1;c.send="sending";c.intRes={st:"sending",n};S.drawer="intres";cLog(isB2C()?"Assinatura do relatório iniciada":"Integração ao prontuário iniciada (envio "+n+")");refreshConsult(["head","main"]);renderOverlay();
+ setTimeout(()=>{if(!S.c||S.c!==c)return;
+  if(S.intFail&&!isB2C()&&!c.failedOnce){c.failedOnce=true;c.send="fail";c.intRes={st:"fail",n};cLog("Falha no envio ao prontuário: tempo esgotado (sistema do hospital)");refreshConsult(["head","main","side"]);if(S.drawer==="intres")renderOverlay();else toast("Não foi possível integrar. O relatório está salvo na Lya.");return}
+  c.send=null;c.integN=n;c.intDone=true;c.dirty=false;c.intId="INT-2026-"+(104582+(n-1)*7);c.intRes={st:"ok",n,at:intClock(n)};
+  if(c.closed)c.phase="sent";
+  cLog(isB2C()?"Relatório assinado":"Relatório integrado ao prontuário · "+c.intId);refreshConsult(["head","tabs","main","side"]);
+  if(S.drawer==="intres")renderOverlay();else toast(isB2C()?"Relatório assinado":"Integrado ao prontuário do Hospital Aurora")},1600)}
+function intChoiceDlg(){const m=S.intMode||"only";const o=(k,t,d)=>`<button type="button" class="int-o ${m===k?"on":""}" role="radio" aria-checked="${m===k}" data-act="int-mode" data-val="${k}"><span class="int-r" aria-hidden="true"></span><span><b>${t}</b><small>${d}</small></span></button>`;
+ return `<div class="scrim" data-act="close"></div><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="ic-t"><h3 id="ic-t">Integrar ao prontuário</h3>
+  <p class="muted">Integrar e encerrar são ações diferentes. O que fazer com o atendimento?</p>
+  <div class="int-opts" role="radiogroup" aria-label="O que fazer com o atendimento">${o("only","Só integrar","O atendimento continua aberto. Você pode voltar, complementar e integrar de novo.")}${o("close","Encerrar o atendimento e integrar","O atendimento é encerrado e o relatório fica somente leitura. Não dá para alterar depois.")}</div>
+  <div class="dlg-a"><button class="btn g" data-act="close">Cancelar</button><button class="btn p" data-act="int-go">${ic(m==="close"?"lock":"link","i s")}${m==="close"?"Encerrar e integrar":"Integrar"}</button></div></div>`}
+function intResDlg(){const c=S.c,r=c.intRes||{st:"ok",n:1,at:intClock(1)};const st=r.st;
+ const ico=st==="sending"?`<span class="ir-s"><span class="spin"></span></span>`:st==="fail"?`<span class="ir-s no">${ic("x","i s")}</span>`:`<span class="ir-s ok">${ic("check","i s")}</span>`;
+ const lbl=st==="sending"?"Enviando…":st==="fail"?"Não enviado":"Enviado";
+ const list=intItems(c).map(g=>`<div class="ir-g">${g[0]}</div><ul class="ir-l">${g[1].map(x=>`<li>${ico}<span>${x}</span><span class="ir-t">${lbl}</span></li>`).join("")}</ul>`).join("");
+ const msg=st==="sending"?`<div class="int-msg"><span class="spin"></span><div><b>Enviando ao prontuário…</b><span>Não feche a tela. Isso leva alguns segundos.</span></div></div>`
+  :st==="fail"?`<div class="int-msg fail" role="alert">${ic("alert","i s")}<div><b>Falha ao entregar a integração.</b><span>O sistema do hospital não respondeu a tempo. Nada foi perdido: o relatório está salvo na Lya. A Lya tenta de novo sozinha a cada 5 minutos, por 1 hora, e avisa o resultado.</span><span class="mono small muted">504 · tempo esgotado · conector “Dados do atendimento”</span></div></div>`
+  :`<div class="int-msg ok" role="status">${ic("check","i s")}<div><b>Dados integrados com sucesso!</b><span>As informações do atendimento foram integradas ao sistema do hospital.</span><span class="small muted">Confirmado em 26/10/2026 · ${r.at} · comprovante ${c.intId} · assinado por ${S.c.hist?S.c.hist.who:"Dra. Helena Duarte"}</span>${c.closed?"":`<span>O atendimento continua aberto. Se complementar algo, integre de novo.</span>`}</div></div>`;
+ const act=st==="sending"?"":st==="fail"?`<button class="btn q" data-act="int-json">${ic("eye","i s")}Ver dados enviados</button><button class="btn p" data-act="c-send">${ic("hist","i s")}Tentar novamente</button>`:`<button class="btn q" data-act="int-json">${ic("eye","i s")}Ver dados enviados</button><button class="btn p" data-act="close">Fechar</button>`;
+ return `<div class="scrim" ${st==="sending"?"":'data-act="close"'}></div><div class="dlg int-dlg" role="dialog" aria-modal="true" aria-labelledby="ir-t"><div class="int-h"><span class="int-hi">${ic("link","i s")}</span><div><h3 id="ir-t">Integração</h3><span class="small muted">Envio de dados do atendimento${r.n>1?" · envio "+r.n:""}</span></div></div>
+  <div class="small muted ir-hd">Dados enviados</div>${list}${msg}<div class="dlg-a">${act}</div></div>`}
+function intPayload(c){const r=c.intRes||{n:1};return JSON.stringify({comprovante:c.intId||"INT-2026-104582",envio:r.n||1,destino:"Prontuário do Hospital Aurora",enviado_em:"2026-10-26T"+(r.at||intClock(1)).replace("h",":").replace("min","")+":00-03:00",atendimento:{encerrado:!!c.closed,duracao_segundos:Math.floor(c.t||0)},profissional:{nome:S.c.hist?S.c.hist.who:"Dra. Helena Duarte",conselho:"CRM 123456/SP"},paciente:{nome:PT.nome,documento:"***.***.***-73"},relatorio:intItems(c)[0][1].map(x=>({secao:x,status:r.st==="fail"?"nao_enviado":"enviado"})),documentos:intItems(c)[1][1].map(x=>({nome:x,status:r.st==="fail"?"nao_enviado":"enviado"})),resposta_do_hospital:r.st==="fail"?{codigo:504,mensagem:"tempo esgotado"}:{codigo:201,mensagem:"recebido e salvo"},integridade:"sha256 9f3a…c71e"},null,2)}
+function intJsonDlg(){const c=S.c;return `<div class="scrim" data-act="close"></div><div class="dlg int-dlg wide" role="dialog" aria-modal="true" aria-labelledby="ij-t"><div class="int-h"><span class="int-hi">${ic("file","i s")}</span><div><h3 id="ij-t">Dados enviados</h3><span class="small muted">Dados transmitidos ao sistema do hospital. CPF mascarado.</span></div></div>
+  <div class="ij-bar"><span class="mono small muted">JSON</span><button class="btn g sm" data-act="int-copy">${ic("copy","i s")}Copiar</button></div><pre class="code int-json" tabindex="0">${cxEsc(intPayload(c))}</pre>
+  <div class="dlg-a"><button class="btn g" data-act="int-back">Voltar</button><button class="btn p" data-act="close">Fechar</button></div></div>`}
+/* Ditado no relatório (microfone): complemento, não reprocessamento.
+   A Lya processa só o que foi ditado, mostra o que vai mudar e só aplica com a confirmação do médico.
+   Não refaz o relatório inteiro, não gasta regeneração e mantém as edições. Só nasce pendência no que o ditado tocou.
+   Depois de integrar, uma alteração pede nova integração. "Regenerar" continua sendo o reprocessamento completo. */
+const DICT_CASO={
+ rcu:{say:"Aumentar a mesalazina para quatro vírgula oito gramas por dia. Pedir calprotectina fecal. Retorno em quatorze dias com o resultado da coprocultura.",
+  ch:[["Avaliação e plano","Acrescenta: “Retorno em 14 dias com resultado da coprocultura.”","txt"],["Evolução estruturada · Medicamentos","Mesalazina: 2,4 g/dia (suspensa) → 4,8 g/dia","med"],["Pedido de exames","Acrescenta: Calprotectina fecal","ex","Calprotectina fecal"]]},
+ derm:{say:"Os pontos saem em dez dias. Se o anatomopatológico vier positivo, ampliar a margem. Pedir dermatoscopia digital.",
+  ch:[["Avaliação e plano","Acrescenta: “Ampliar a margem se o anatomopatológico for positivo.”","txt"],["Evolução estruturada · Orientações","Retirar os pontos em 7 dias → em 10 dias","ori"],["Pedido de exames","Acrescenta: Dermatoscopia digital","ex","Dermatoscopia digital"]]},
+ card:{say:"Manter o AAS todos os dias. Pedir ecocardiograma transtorácico. Retorno em trinta dias com o resultado.",
+  ch:[["Avaliação e plano","Acrescenta: “Retorno em 30 dias com o resultado do ecocardiograma.”","txt"],["Evolução estruturada · Orientações","Acrescenta: Manter o AAS todos os dias","ori+"],["Pedido de exames","Acrescenta: Ecocardiograma transtorácico","ex","Ecocardiograma transtorácico"]]}};
+const dictKey=()=>Object.keys(CASES).find(x=>CASES[x]===CS)||"rcu";
+const dictCase=()=>DICT_CASO[dictKey()]||DICT_CASO.card;
+function dictPanel(c){const d=c.dict;
+ if(d&&d.st==="rec")return `<div class="dict rec" role="status"><span class="dict-dot" aria-hidden="true"></span><div class="dict-b"><b>Ouvindo o ditado…</b><span class="small muted">Fale o que quer acrescentar ou corrigir. Só o que você ditar entra; o resto do relatório não muda.</span><p class="dict-tx" id="dict-tx" aria-live="polite">…</p></div><div class="dict-a"><button class="btn p sm" data-act="dict-stop">Parar e aplicar</button><button class="btn q sm" data-act="dict-x">Cancelar</button></div></div>`;
+ if(d&&d.st==="proc")return `<div class="dict" role="status"><span class="spin"></span><div class="dict-b"><b>Aplicando ao relatório…</b><span class="small muted">A Lya está encaixando o que você ditou nas seções certas.</span></div></div>`;
+ if(d&&d.st==="rev"){const ch=dictCase().ch;return `<div class="dict rev"><div class="dict-b"><b>Revisar o ditado</b><p class="dict-tx">“${dictCase().say}”</p>
+  <table class="dict-t"><thead><tr><th>Onde entra</th><th>O que muda</th></tr></thead><tbody>${ch.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}${x[2]==="ex"?` <span class="chip warn">Sem vínculo na Tabela clínica</span>`:""}</td></tr>`).join("")}</tbody></table>
+  <span class="small muted">Só estas seções mudam. O relatório não é refeito e não conta no limite de regenerações. Para refazer tudo, use Regenerar.</span></div><div class="dict-a"><button class="btn p sm" data-act="dict-apply">${ic("check","i s")}Aplicar ao relatório</button><button class="btn q sm" data-act="dict-x">Descartar</button></div></div>`}
+ if(c.dictLast){const L=c.dictLast;return `<div class="dict done" role="status">${ic("check","i s")}<div class="dict-b"><b>Ditado aplicado em ${L.n} ${L.n>1?"seções":"seção"}.</b><span class="small muted">${L.pend?`${L.pend} ${L.pend>1?"pendências novas":"pendência nova"}: item sem vínculo na Tabela clínica. `:""}As seções alteradas ficam marcadas como editadas por você.</span></div><div class="dict-a"><button class="btn q sm" data-act="dict-undo">Desfazer</button><button class="iconbtn sm" data-act="dict-ok" aria-label="Fechar aviso">${ic("x","i s")}</button></div></div>`}
+ return ""}
+function dictApply(c){const k=dictCase(),r=rnOf(c),tb=tbOf(c);c.dictSnap=JSON.stringify({edits:c.edits||{},rn:c.rn,tb:c.tb});let pend=0;
+ k.ch.forEach(x=>{
+  if(x[2]==="txt"){c.edits=c.edits||{};const tt="Avaliação e plano",add=x[1].replace(/^Acrescenta: “|”$/g,"");c.edits[tt]=(c.edits[tt]||"")+(c.edits[tt]?" ":"")+add}
+  else if(x[2]==="med"&&r.med[0]){r.med[0].d="4,8 g/dia";r.med[0].f="Dose aumentada";r.chg.med=1}
+  else if(x[2]==="ori"){const i=r.ori.findIndex(o=>/pontos/.test(o));if(i>=0)r.ori[i]="Retirar os pontos em 10 dias";r.chg.ori=1}
+  else if(x[2]==="ori+"){r.ori.push("Manter o AAS todos os dias");r.chg.ori=1}
+  else if(x[2]==="ex"){tb.ex.push({cod:null,nome:x[3],src:"u"});pend++}});
+ c.dict=null;S.repDict=false;c.dictLast={n:k.ch.length,pend};if(c.intDone)c.dirty=true;
+ cLog("Ditado aplicado em "+k.ch.length+" seções");refreshConsult(["head","main","side"]);toast("Ditado aplicado em "+k.ch.length+" seções"+(pend?`. ${pend} pendência nova.`:""))}
+function dictUndo(c){if(c.dictSnap){const o=JSON.parse(c.dictSnap);c.edits=o.edits;c.rn=o.rn;c.tb=o.tb}c.dictLast=null;c.dictSnap=null;cLog("Ditado desfeito");refreshConsult(["head","main","side"]);toast("Ditado desfeito")}
+function dictStart(c){c.dictLast=null;c.dict={st:"rec"};S.repDict=true;refreshConsult(["main"]);
+ const w=dictCase().say.split(" "),n=w.length,steps=[0.34,0.68,1];steps.forEach((f,i)=>setTimeout(()=>{if(!S.c||S.c!==c||!c.dict||c.dict.st!=="rec")return;const el=document.getElementById("dict-tx");if(el)el.textContent="“"+w.slice(0,Math.ceil(n*f)).join(" ")+(i<2?"…":"”")},700+i*1200)) }
 /* Diálogos simulados para criar, agir em massa, exportar e excluir: campos de exemplo, confirmação e registro na auditoria */
 const GD={"pubprompt":{t:"Publicar este Prompt para a equipe?",d:"Quem tem acesso aos agentes que usam este Prompt passa a ver o resultado nos atendimentos.",ok:"Publicar",fx:"pubsa",l:[]},"dupprompt":{t:"Duplicar um Prompt",d:"A cópia leva nome e ícone, instrução, formato de saída e entradas. Fica como rascunho até você publicar.",f:[["Prompt de origem","sel",SAS.map(x=>x.n)]],ok:"Duplicar",m:"Cópia criada como rascunho",fx:"dup"},"totp":{t:"Trocar o app autenticador",d:"Abra o Google Authenticator ou o Microsoft Authenticator no celular, leia o QR code e digite o código de 6 dígitos que aparecer. O app anterior deixa de funcionar.",f:[["Código do app","","000000"]],ok:"Confirmar",m:"App autenticador atualizado"},
  convidar:{t:"Convidar usuário",f:[["E-mail","in","nome@hospitalaurora.com.br"],["Profissão","sel",PROFS.map(x=>x[0])],["Perfil","sel",["Médico","Enfermeiro","Gestor","Qualidade"]],["Grupo","sel",["Clínica Médica","Pronto-socorro","Centro cirúrgico"]]],ok:"Enviar convite",m:"Convite enviado. No primeiro acesso a pessoa completa o registro no conselho e configura o app autenticador."},

@@ -1,30 +1,87 @@
 # Lya · Protótipo do redesign
 
-Protótipo navegável da Lya Health (visões B2B hospitalar e B2C) e o guia que orienta o redesign.
+Protótipo navegável da Lya Health (visões B2B hospitalar e B2C) e os guias que orientam o redesign. **É só front:** o back-end não muda. O protótipo é a especificação do front e a base para o dev construir.
 
-## Guia de orientação: Lya ao vivo
+## Por onde começar
 
-**[`lya-ao-vivo.html`](lya-ao-vivo.html) é o documento de referência do projeto.** Antes de mudar o produto ou o protótipo, consulte-o: ele reúne o benchmark com os concorrentes, as decisões já tomadas (com o motivo de cada uma), o design system, os fluxos e as métricas. Toda decisão nova entra primeiro nele.
+1. Abra **`prototipo-lya.html`** no navegador (um único arquivo, sem instalar nada nem subir servidor).
+2. Leia **`lya-ao-vivo.html`**, o guia de referência: decisões já tomadas (com o motivo), fluxos tela a tela, design system e o que o back precisa entregar. Toda decisão nova entra primeiro nele.
+3. Para a jornada de primeiro uso, abra o protótipo com `?jornada=1` e leia `jornada-inicial-lya.html`.
 
 | Arquivo | O que é |
 |---|---|
-| `lya-ao-vivo.html` | **Guia de orientação (Lya ao vivo):** benchmark, decisões do protótipo, design system e métricas. |
-| `prototipo-lya.html` | Protótipo completo, em um único HTML, que materializa as decisões do guia. Abra direto no navegador. |
-| `jornada-inicial-lya.html` | **Jornada inicial do cliente:** 8 etapas, textos das dicas, vídeos, métricas e decisões D01 a D06. As dicas já estão desenhadas no protótipo (abra com `?jornada=1`). |
-| `assets/` | Logos da Lya usados pelo protótipo. |
+| `prototipo-lya.html` | Protótipo completo em um único HTML (CSS, JS e dados de exemplo juntos). |
+| `lya-ao-vivo.html` | **Guia de orientação:** benchmark, decisões, fluxos por tela, design system, métricas. |
+| `jornada-inicial-lya.html` | Jornada inicial do cliente: 8 etapas, textos das dicas, vídeos e decisões D01 a D06. |
+| `assets/` | Logos usados pelo protótipo. |
 
-## Como abrir
+## Como o protótipo funciona
 
-Baixe a pasta e abra `lya-ao-vivo.html` (guia) ou `prototipo-lya.html` (protótipo) no navegador. Não precisa de instalação nem de servidor.
-
-No canto inferior esquerdo, o botão **Protótipo** troca o perfil ("Ver como"), a velocidade da simulação e a paleta de cores. Esses controles não fazem parte do produto.
+- **Controles do protótipo:** o botão "Protótipo" (canto inferior esquerdo) troca o perfil ("Ver como"), a paleta, a velocidade da simulação e liga cenários de teste (por exemplo "Falha no 1º envio" da integração). Esses controles não fazem parte do produto.
+- **Idiomas:** `?ui=en` ou `?ui=es` muda a interface. Texto novo sem tradução aparece em português.
+- **Estado e telas:** o estado fica em `S`; cada tela é uma função em `V[rota]`; `go("rota")` navega e `render()` redesenha. Ações de clique vão por `data-act` e `data-val`, tratadas em um único `switch`.
+- **Dados de exemplo ficam em constantes** para serem trocados pela saída real do back: `CASES` (atendimentos), `RN_CASO` (relatório estruturado), `TB_CASO` (Tabelas clínicas), `DICT_CASO` (ditado), `AGC0` (agentes).
+- **Atendimento de exemplo:** Paulo Mendes (Clínica Médica). Há também casos de Dermatologia e Cardiologia.
 
 ## Principais decisões
 
 - Iniciar atendimento na Home, com agente, modalidade, exames e microfone.
 - Atendimento em uma tela só: Em tempo real, Dados Clínicos, Transcrição, Calculadoras, Minhas notas, Relatório, Prescrição e documentos.
-- Telemedicina com a aba da videochamada compartilhada (áudio do médico e do paciente).
-- Porta única "Lya" com dois modos: Fale com a Lya (clínico) e Ajuda (chatbot com abertura de chamados).
+- Telemedicina com a aba da videochamada compartilhada.
+- Porta única "Lya" com dois modos: Fale com a Lya (clínico) e Ajuda (chatbot com chamados).
 - Novos nomes: Assistentes → Agentes, Smart Apps → Prompts.
 - Editor de Prompt com todos os tipos de campo (incluindo Narrativa guiada e Item repetido), com o aviso de como cada um aparece no relatório.
-- Relatório estruturado (Prompt de exemplo "Evolução estruturada"): narrativa, sinais vitais em linha compacta com IMC calculado, medicamentos em tabela editável, lista de seleção, Sim / Não e lista. Itens sem vínculo com as Tabelas clínicas avisam no topo e travam o Integrar. Só front: o back-end não muda, e os dados de exemplo ficam em constantes (`RN_CASO`, `TB_CASO`) para serem trocados pela saída real.
+- Paridade funcional: toda função da Lya atual (HML) existe no protótipo, com o mesmo nome e front mais claro.
+
+### Relatório estruturado
+Prompt de exemplo "Evolução estruturada": narrativa, sinais vitais em linha compacta com IMC calculado, medicamentos em linhas editáveis, lista de seleção, Sim / Não e lista. Itens sem vínculo com as Tabelas clínicas avisam no topo e travam o Integrar. Seção editada ganha o selo "Editado por você".
+
+### Integrar e encerrar são ações diferentes
+Ao integrar com o atendimento aberto, a Lya pergunta:
+- **Só integrar:** o atendimento continua aberto. O médico pode voltar, complementar e integrar de novo (o botão vira "Integrar de novo").
+- **Encerrar o atendimento e integrar:** o atendimento é encerrado e o relatório fica somente leitura.
+
+Depois do envio abre o quadro **Integração**, com cada item enviado (✓ Enviado / ✗ Não enviado), o resultado (sucesso ou falha com "Tentar novamente") e **Ver dados enviados** (JSON, com Copiar e CPF mascarado). Qualquer alteração depois de integrar mostra "Há alterações depois da última integração".
+
+### Ditado no relatório (microfone)
+**Proposta a validar com o dev:** o microfone é um complemento, não um reprocessamento. Ditar → revisar ("Onde entra · O que muda") → Aplicar ou Descartar → Desfazer. Só o que foi ditado muda; só nasce pendência no que foi tocado; não conta no limite de regenerações. O reprocessamento completo continua sendo o **Regenerar**.
+
+## O que o back precisa dar (resumo)
+
+- Saída estruturada por tipo de campo: `type`, `required_points`, `item`, `repeat` (e os demais dez tipos descritos no guia).
+- Integração: status por item (relatório, documentos, prescrição), comprovante, resposta do hospital e o JSON enviado.
+- Ditado: receber o trecho ditado e devolver só o que muda, por seção, para o front mostrar a revisão.
+- Tabelas clínicas: vínculo por item (código) com a origem (Lya ou médico).
+
+## Resolução e adaptação de tela
+
+Navegador, não aplicativo. Validado de 1920 px a 360 px de largura, em 42 telas, sem rolagem lateral (varredura em 8 tamanhos, mais celular em paisagem).
+
+| Grupo | Tamanhos úteis |
+|---|---|
+| Monitor / notebook | 1920×950, 1536×730, 1440×780, 1366×630, 1280×650 |
+| Tablet | 1024×700 (paisagem), 820×1000 e 768×950 (retrato) |
+| Celular | 430×880, 390×780, 360×740 e 844×390 (paisagem) |
+
+Regras para quem constrói:
+1. Largura mínima suportada: 360 px. Pontos de quebra: 1181, 1001, 1000, 860 e 760 px.
+2. Grades empilhadas usam `minmax(0,1fr)`, nunca `1fr`, para o conteúdo não alargar a coluna.
+3. Altura de tela cheia com `100dvh` (e `100vh` de reserva).
+4. Texto só para leitor de tela (`.sr-only`) precisa de posição própria, senão estica a rolagem da página.
+5. Toque: alvo mínimo de 40 px e campos com fonte de 16 px (evita o zoom do iOS).
+6. Painéis flutuantes sempre com `max-width` ligado à janela.
+7. Atendimento e Relatório: abaixo de 1001 px o painel lateral desce para baixo do conteúdo e a página rola normalmente; a partir de 1001 px a tela é dividida em duas colunas, cada uma rolando por dentro.
+
+Ainda não validado: aparelho real (iPhone, Android, iPad), toque nos editores de Agente e de Fluxo.
+
+## Pendências e perguntas em aberto
+
+- Existe adendo na Lya de hoje depois de encerrar e integrar? O protótipo ainda mostra "Mudanças entram como adendo" nesse caso.
+- Ditado: reprocessa só o trecho ou o relatório inteiro? Conta como regeneração? Vale depois de encerrar, antes de integrar?
+- Criação de Smart App (Prompt): próxima tela a revisar.
+- Teste em aparelho real.
+
+## Regras do repositório
+
+- Aqui só entra o que o dev usa: protótipo, guias e jornada. Material de marca, marketing, análises e dados de cliente não entram.
+- Não versionar senhas, chaves, dados de paciente nem gravações com voz de paciente.

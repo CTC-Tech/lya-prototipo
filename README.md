@@ -26,3 +26,5 @@ No canto inferior esquerdo, o botão **Protótipo** troca o perfil ("Ver como"),
 - Telemedicina com a aba da videochamada compartilhada (áudio do médico e do paciente).
 - Porta única "Lya" com dois modos: Fale com a Lya (clínico) e Ajuda (chatbot com abertura de chamados).
 - Novos nomes: Assistentes → Agentes, Smart Apps → Prompts.
+- Editor de Prompt com todos os tipos de campo (incluindo Narrativa guiada e Item repetido), com o aviso de como cada um aparece no relatório.
+- Relatório estruturado (Prompt de exemplo "Evolução estruturada"): narrativa, sinais vitais em linha compacta com IMC calculado, medicamentos em tabela editável, lista de seleção, Sim / Não e lista. Itens sem vínculo com as Tabelas clínicas avisam no topo e travam o Integrar. Só front: o back-end não muda, e os dados de exemplo ficam em constantes (`RN_CASO`, `TB_CASO`) para serem trocados pela saída real.

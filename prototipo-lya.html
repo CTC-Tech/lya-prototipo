@@ -508,6 +508,7 @@ ul.dcl{list-style:none;padding:0;margin:0;display:grid;gap:10px}
 .tb-pv{border-top:1px solid var(--line);padding-top:10px;display:grid;gap:8px}.tb-pl{margin:0;padding-left:18px;display:grid;gap:4px}
 .se-rules>.field+.field{margin-top:14px}.jr-layer{position:fixed;inset:0;z-index:55;pointer-events:none}.jr-layer .dlg,.jr-layer .scrim{pointer-events:auto}.jr-layer .scrim{z-index:59}
 .jr-tip{position:fixed;width:300px;pointer-events:auto;background:var(--surface);color:var(--ink);border:1px solid var(--btn);border-radius:10px;box-shadow:0 8px 28px rgba(10,20,50,.2);padding:12px 14px;display:grid;gap:6px}
+.jr-x{position:absolute;top:6px;right:6px;width:26px;height:26px;border:0;background:transparent;color:var(--muted);cursor:pointer;display:grid;place-items:center;border-radius:6px}.jr-x:hover{background:var(--line);color:var(--ink)}.jr-x .i{width:14px;height:14px}.hp-tut{width:100%;justify-content:center;gap:8px}
 .jr-n{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--btn)}.jr-tip b{font-size:14px}.jr-tip p{margin:0;font-size:13px;color:var(--muted);line-height:1.45}
 .jr-b{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:4px}
 .jr-ar{position:absolute;width:12px;height:12px;background:var(--surface);border:1px solid var(--btn);transform:rotate(45deg)}.jr-tip[data-pos="bottom"] .jr-ar{top:-7px;border-right:0;border-bottom:0}.jr-tip[data-pos="top"] .jr-ar{bottom:-7px;border-left:0;border-top:0}
@@ -516,7 +517,7 @@ ul.dcl{list-style:none;padding:0;margin:0;display:grid;gap:10px}
 .jr-w{display:grid;gap:10px;padding:20px 0 22px;margin-bottom:18px;border-bottom:1px solid var(--line)}.jr-w h2{font-size:22px;margin:0}.jr-w p{margin:0;max-width:640px}.jr-a{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}.jr-s{opacity:.8;font-weight:400;margin-left:4px}
 .jr-c{display:grid;gap:8px;padding:12px 0 14px;margin-bottom:14px;border-bottom:1px solid var(--line)}.jr-ch{display:flex;align-items:center;gap:10px}.jr-ol{list-style:none;margin:0;padding:0;display:flex;gap:6px 22px;flex-wrap:wrap}.jr-ol li{display:flex;gap:6px;align-items:center;font-size:13px}.jr-ol .ok span:last-child{color:var(--muted);text-decoration:line-through}
 .jr-ok{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--line);display:inline-grid;place-items:center;flex:none}.jr-ol .ok .jr-ok{background:var(--btn);border-color:var(--btn);color:#fff}.jr-ok .i{width:10px;height:10px}
-.jr-vid{width:min(760px,calc(100vw - 32px))}.jr-vid table{width:100%}
+.dlg.jr-vid{width:min(640px,calc(100vw - 32px))}.jr-vph{aspect-ratio:16/9;border-radius:10px;background:#0f1b3d;color:#fff;display:grid;place-items:center;text-align:center;margin:12px 0 0}.jr-vph>div{display:grid;gap:8px;justify-items:center}.jr-vph .i{width:44px;height:44px;opacity:.9}.jr-vph b{font-size:15px}.jr-vph span{font-size:13px;opacity:.75}.jr-vid table{width:100%}.jr-vid td:first-child,.jr-vid th:first-child{white-space:nowrap}
 .fixd{text-decoration:underline dotted var(--teal-ink);text-decoration-thickness:2px;text-underline-offset:3px;cursor:help}
 .ns-empty{display:grid;gap:4px;padding-top:6px;border-top:1px dashed var(--line)}
 .ns-empty .btn{justify-self:start;padding-left:0}
@@ -1384,7 +1385,7 @@ body.r-atendimento,body.r-relatorio{overflow-x:clip}
 .fx-res{list-style:none;margin:0;padding:0;display:grid;gap:10px}.fx-res li{display:flex;gap:8px;align-items:flex-start}
 @media(max-width:1100px){.fx-grid{grid-template-columns:1fr}.fx-pal,.fx-side{border:0;padding:12px 0}}
 .ag-ty.teal{background:var(--teal-tint);color:var(--teal-ink)}
-.tb-sum{margin:0 0 8px}.tb-warn{color:var(--warn)}.tb-chips .chip{gap:6px}.tb-chips .chip small{opacity:.8}
+.tb-sum{margin:0 0 8px}.rn-ta{width:100%;min-height:84px;resize:vertical;font:inherit}.rn-pts{margin:8px 0 14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.rn-t .rn-in{height:30px;padding:3px 8px;font-size:13px;width:100%}.rn-t td:nth-child(2) .rn-in[data-rn^="vit"]{width:110px}.rn-vit{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center}.rn-vi{display:inline-flex;align-items:center;gap:6px}.rn-vl{font-size:12.5px;font-weight:600;color:var(--muted)}.rn-vu{font-size:12px;color:var(--muted)}.rn-sl{color:var(--muted)}.rn-vi .rn-in{width:54px;height:28px;padding:2px 6px;text-align:center;font-size:13px}.rn-in.bad{border-color:var(--warn);box-shadow:0 0 0 2px var(--warn-tint,rgba(200,120,0,.15))}.rn-yn{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.rn-yn b{font-size:13.5px;min-width:30px}.rn-yn .rn-in.input{width:min(320px,100%);flex:0 1 320px;height:30px}.rn-sel.input{width:auto;min-width:180px}table.t.rn-t{table-layout:fixed;width:100%;min-width:0}.rn-t th,.rn-t td{padding:6px 8px}.rn-t th:last-child:not(:first-child){width:34px}.rn-sel{width:auto;min-width:200px}.rn-sn{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.rn-sn .rn-in{width:min(340px,100%);height:32px}.rn-ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}.rn-ul li{display:flex;gap:8px;align-items:center}.rn-ul .rn-in{height:32px;flex:1}.rn-ban{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-left:3px solid var(--warn);padding:6px 0 6px 12px;margin:0 0 14px}.rn-ban>span:first-of-type{flex:1;min-width:220px}.rn-ed{margin-left:6px;vertical-align:middle}.tb-warn{color:var(--warn)}.tb-chips .chip{gap:6px}.tb-chips .chip small{opacity:.8}
 .tb-revs{display:grid;gap:4px;margin-top:8px}.tb-rv{display:flex;gap:8px;align-items:center;flex-wrap:wrap;color:var(--warn)}.tb-rv .small{display:flex;gap:6px;align-items:center}
 .tb-t .ln-x{display:inline-grid;vertical-align:middle;margin-left:4px}.tb-t{margin-top:2px}.tb-rev td{background:var(--warn-tint)}.tb-act{margin-top:10px}
 .tb-pick{margin-top:10px;padding:12px 0;border-top:1px solid var(--line);display:grid;gap:8px;max-width:520px;justify-items:start}.tb-pick .search{width:100%}
@@ -1683,7 +1684,7 @@ select:focus-visible,select.sel-open{outline:none;border-color:var(--btn);box-sh
 .se-acc-t .se-dot{position:static;flex:none}
 .se-acc-b{display:grid;gap:12px;padding:4px 14px 14px;border-top:1px solid var(--line)}
 .se-tychips{display:flex;flex-wrap:wrap;gap:6px}.se-tc{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 11px;font:500 12.5px var(--f-sans);color:var(--ink);cursor:pointer}.se-tc.on{border-color:var(--btn);background:var(--navy-tint);color:var(--navy)}
-.se-behseg{flex-wrap:wrap}
+.se-behseg{flex-wrap:wrap}.se-vg{display:grid;gap:4px;margin-top:8px}.se-vg:first-of-type{margin-top:0}
 .se-right{position:sticky;top:12px;display:grid;gap:10px;align-content:start}
 .se-cols{display:grid;grid-template-columns:230px minmax(0,1fr) 340px;gap:14px;align-items:start}.se-cols.nol{grid-template-columns:minmax(0,1fr) 340px}
 .se-left{display:grid;gap:6px;align-content:start;position:sticky;top:12px}
@@ -2491,9 +2492,60 @@ function opmeHtml(t){const c=S.c;opmeSync(t);const sel=Object.keys(c.opme).filte
    fica em amarelo, para o médico ligar a um item da tabela ou descartar. O médico também adiciona, troca e tira itens. */
 const TB_CFG={ex:{t:"Pedido de exames",nome:"exame",add:"Adicionar exame",tab:"Exames",vis:"chips",src:()=>TC_EX.filter(x=>x.ativo).map(x=>({cod:x.cod,nome:x.nome,sub:String(x.cod)}))},
  cid:{t:"Diagnósticos (CID-10)",nome:"diagnóstico",add:"Adicionar diagnóstico",tab:"CIDs",vis:"tabela",src:()=>TC_CID.flatMap(c=>[{cod:c.cod,nome:c.desc,sub:"Categoria"}].concat(c.sub.map(s=>({cod:s.cod,nome:s.desc,sub:"Subcategoria"}))))}};
+/* Itens sugeridos pela Lya por caso do protótipo. O que não existe nas Tabelas clínicas fica em amarelo, para vincular. */
+const TB_CASO={card:{ex:["Eletrocardiograma","Troponina","Hemograma completo","Glicemia de jejum","Perfil de risco cardíaco"],cid:["Angina pectoris não especificada","Hipertensão essencial (primária)","Dor precordial atípica"]},
+ rcu:{ex:["Hemograma completo","PCR ultrassensível","Coprocultura","Calprotectina fecal"],cid:["Retocolite ulcerativa em atividade (K51.9)"]},
+ derm:{ex:["Exame anatomopatológico da lesão cutânea (biópsia excisional)"],cid:["Lesão melanocítica a esclarecer (D48.5)"]}};
 function tbOf(c){if(!c.tb){const f=(arr,k)=>arr.map(n=>{const r=TB_CFG[k].src().find(x=>x.nome===n);return r?{cod:r.cod,nome:r.nome,src:"lya"}:{cod:null,nome:n,src:"lya"}});
-  c.tb={ex:f(["Eletrocardiograma","Troponina","Hemograma completo","Glicemia de jejum","Perfil de risco cardíaco"],"ex"),cid:f(["Angina pectoris não especificada","Hipertensão essencial (primária)","Dor precordial atípica"],"cid")}}return c.tb}
+  const k=Object.keys(CASES).find(x=>CASES[x]===CS),z=TB_CASO[k]||TB_CASO.card;c.tb={ex:f(z.ex,"ex"),cid:f(z.cid,"cid")}}return c.tb}
 const tbPend=()=>{const c=S.c;if(!c)return 0;const t=tbOf(c);return t.ex.filter(x=>!x.cod).length+t.cid.filter(x=>!x.cod).length};
+/* Relatório estruturado (exemplo). O Prompt "Evolução estruturada" mostra os formatos do relatório novo: Narrativa guiada,
+   Parâmetro / Valor, Item repetido (tabela editável), Lista de seleção, Sim / Não e Lista. Os dados abaixo são só de exemplo;
+   no back-end vêm da saída do Prompt. O médico edita tudo; o que ele muda ganha o selo "Editado por você". */
+const RN_NOME="Evolução estruturada";
+const RN_GERAL=["Bom","Regular","Ruim"];
+const RN_VIT=[["pas","PA sistólica","mmHg",60,260],["pad","PA diastólica","mmHg",30,160],["fc","Frequência cardíaca","bpm",30,220],["sat","Saturação de O₂","%",50,100],["peso","Peso","kg",1,400],["alt","Altura","m",0.4,2.5]];
+const RN_PTS=["Queixa ou motivo do retorno","Evolução desde a última consulta","Conduta mantida ou alterada"];
+/* Exemplo por caso do protótipo. Campo vazio = a Lya não encontrou no atendimento (aparece como "Não informado"). */
+const RN_CASO={
+ rcu:{resumo:"Retorno por piora do hábito intestinal após suspender a mesalazina há 2 semanas, por falta de receita: 6 a 7 evacuações por dia, com sangue e muco, sem febre. Retomada a mesalazina em dose maior; pedidas coprocultura e pesquisa de toxina de C. difficile. Retorno em 14 dias.",
+  vit:{pas:"110",pad:"70",fc:"92",sat:"",peso:"",alt:"1,74"},
+  med:[{n:"Mesalazina",d:"2,4 g/dia",f:"Suspensa há 2 semanas"}],
+  geral:"Regular",tab:{s:false,d:""},
+  ori:["Tomar a mesalazina todos os dias, mesmo se melhorar","Beber bastante líquido","Procurar atendimento se houver febre, muito sangue nas fezes ou dor forte"]},
+ derm:{resumo:"Lesão pigmentada de cerca de 2 cm no braço, escura e de superfície granulosa, com pai com câncer de pele. Feita a exérese, com envio para anatomopatológico; sutura com dois pontos e curativo.",
+  vit:{pas:"",pad:"",fc:"",sat:"",peso:"55",alt:"1,70"},
+  med:[],geral:"Bom",tab:{s:false,d:""},
+  ori:["Trocar o curativo todo dia depois do banho","Retirar os pontos em 7 dias"]}};
+const rnNum=v=>parseFloat(String(v).replace(",","."));
+const rnImc=r=>{const p=rnNum(r.vit.peso),a=rnNum(r.vit.alt);return p>0&&a>0?(p/(a*a)).toFixed(1).replace(".",","):"—"};
+const rnRg=d=>String(d[3]).replace(".",",")+"–"+String(d[4]).replace(".",",");
+const rnBad=(d,v)=>{const x=rnNum(v);return String(v).trim()!==""&&(isNaN(x)||x<d[3]||x>d[4])};
+function rnOf(c){if(!c.rn){const k=Object.keys(CASES).find(x=>CASES[x]===CS);c.rn=JSON.parse(JSON.stringify(RN_CASO[k]||RN_CASO.rcu));c.rn.chg={};delete c.rn.pts}return c.rn}
+function rnOut(){const c=S.c,r=rnOf(c),ed=c.phase!=="gen"&&c.phase!=="sent",dis=ed?"":" disabled";
+ const sec=(k,t,h)=>`<div class="ns done rn" data-rn-sec="${k}"><span class="nd" aria-hidden="true"></span><div><h4>${t}${r.chg[k]?` <span class="chip line rn-ed">Editado por você</span>`:""}</h4>${h}</div></div>`;
+ const x=(a,i,l)=>ed?`<button class="ln-x" style="width:20px;height:20px" data-act="${a}" data-val="${i}" aria-label="${l}">${ic("x","i s")}</button>`:"";
+ const add=(a,l)=>ed?`<div class="tb-act"><button class="btn g sm" data-act="${a}">${ic("plus","i s")}${l}</button></div>`:"";
+ const vi=(l,ds,u)=>`<span class="rn-vi"><span class="rn-vl">${l}</span>${ds.map(d=>`<input class="input mono rn-in${rnBad(d,r.vit[d[0]])?" bad":""}" data-rn="vit.${d[0]}" value="${cxEsc(r.vit[d[0]])}" inputmode="decimal" placeholder="—" title="${d[1]} · esperado ${rnRg(d)}" aria-label="${d[1]}"${dis}>`).join('<span class="rn-sl">/</span>')}<span class="rn-vu">${u}</span></span>`;
+ const D=k=>RN_VIT.find(z=>z[0]===k);
+ const mrow=(m,i)=>`<tr><td><input class="input rn-in" data-rn="med.${i}.n" value="${cxEsc(tx(m.n))}" aria-label="Medicamento ${i+1}"${dis}></td><td><input class="input rn-in" data-rn="med.${i}.d" value="${cxEsc(tx(m.d))}" aria-label="Dose ${i+1}"${dis}></td><td><input class="input rn-in" data-rn="med.${i}.f" value="${cxEsc(tx(m.f))}" aria-label="Frequência ${i+1}"${dis}></td>${ed?`<td>${x("rn-rmm",i,"Tirar medicamento "+(i+1))}</td>`:""}</tr>`;
+ return sec("resumo","Resumo da evolução",`<textarea class="input rn-ta" data-rn="resumo" rows="4" aria-label="Resumo da evolução"${dis}>${cxEsc(tx(r.resumo))}</textarea><p class="small muted rn-pts">A Lya cobriu: ${RN_PTS.map(p=>`<span class="chip navy">${ic("check","i s")}${p}</span>`).join(" ")}</p>`)
+ +sec("vit","Sinais vitais",`<div class="rn-vit">${vi("PA",[D("pas"),D("pad")],"mmHg")}${vi("FC",[D("fc")],"bpm")}${vi("SpO₂",[D("sat")],"%")}${vi("Peso",[D("peso")],"kg")}${vi("Altura",[D("alt")],"m")}<span class="rn-vi"><span class="rn-vl">IMC</span><b class="mono" id="rn-imc">${rnImc(r)}</b><span class="rn-vu">kg/m² · calculado</span></span></div>`)
+ +sec("med","Medicamentos em uso",`<div class="tw"><table class="t rn-t"><thead><tr><th>Medicamento</th><th>Dose</th><th>Frequência</th>${ed?`<th style="width:34px"><span class="sr-only">Ações</span></th>`:""}</tr></thead><tbody>${r.med.length?r.med.map(mrow).join(""):`<tr><td colspan="4" class="small muted">Nenhum medicamento citado.</td></tr>`}</tbody></table></div>${add("rn-addm","Adicionar medicamento")}`)
+ +sec("geral","Estado geral",`<select class="input rn-sel" data-rn="geral" aria-label="Estado geral"${dis}><option value="">Não informado</option>${RN_GERAL.map(o=>`<option value="${o}"${r.geral===o?" selected":""}>${o}</option>`).join("")}</select>`)
+ +sec("tab","Tabagismo",`<div class="rn-yn">${sw(r.tab.s,"rn-tab",`data-val="${r.tab.s?"n":"s"}"`,!ed)}<b>${r.tab.s?"Sim":"Não"}</b>${r.tab.s?`<input class="input rn-in" data-rn="tab.d" value="${cxEsc(tx(r.tab.d))}" placeholder="Carga e tempo de abstinência" aria-label="Carga e tempo de abstinência"${dis}>`:""}</div>`)
+ +sec("ori","Orientações",`<ul class="rn-ul">${r.ori.map((o,i)=>`<li><input class="input rn-in" data-rn="ori.${i}" value="${cxEsc(tx(o))}" aria-label="Orientação ${i+1}"${dis}>${x("rn-rmo",i,"Tirar orientação "+(i+1))}</li>`).join("")}</ul>${add("rn-addo","Adicionar item")}`)}
+function rnIn(e){const el=e.target,k=el.dataset&&el.dataset.rn;if(!k||!S.c)return;const r=rnOf(S.c),p=k.split("."),v=el.value;let sc=p[0];
+ if(p[0]==="resumo")r.resumo=v;else if(p[0]==="geral")r.geral=v;
+ else if(p[0]==="vit"){r.vit[p[1]]=v;sc="vit";const d=RN_VIT.find(z=>z[0]===p[1]),im=document.getElementById("rn-imc");el.classList.toggle("bad",rnBad(d,v));if(im)im.textContent=rnImc(r)}
+ else if(p[0]==="med"){r.med[+p[1]][p[2]]=v;sc="med"}else if(p[0]==="ori"){r.ori[+p[1]]=v;sc="ori"}else if(p[0]==="tab"){r.tab.d=v;sc="tab"}
+ if(!r.chg[sc]){r.chg[sc]=1;const s=el.closest("[data-rn-sec]"),h=s&&s.querySelector("h4");if(h)h.insertAdjacentHTML("beforeend",' <span class="chip line rn-ed">Editado por você</span>')}}
+document.addEventListener("input",rnIn);document.addEventListener("change",rnIn);
+/* Itens sem vínculo com as Tabelas clínicas: só valem onde o agente tem o Pedido de exames e CID. Avisam no topo e travam o Integrar. */
+const tbAct=()=>!!S.c&&agcOf(S.c.ag||S.prep.as).rep.some(x=>x[0]==="Pedido de exames e CID"||x[0]==="Pedido de exames"||x[0]==="Diagnósticos (CID-10)");
+const tbN=()=>tbAct()?tbPend():0;
+function tbBan(){if(!S.c||S.c.phase==="gen")return"";const n=tbN();if(!n)return"";const t=tbOf(S.c),e=t.ex.filter(x=>!x.cod).length,d=t.cid.filter(x=>!x.cod).length;
+ return `<div class="rn-ban" role="alert">${ic("alert","i s")}<span>Itens sem vínculo com as Tabelas clínicas. Vincule todos antes de integrar.</span>${e?`<span class="chip warn">Exames <b>${e}</b></span>`:""}${d?`<span class="chip warn">CIDs <b>${d}</b></span>`:""}<button class="btn q sm" data-act="tb-goto" data-val="${e?"ex":"cid"}">Ir para o item</button></div>`}
 function tbPick(k,p){const used=new Set(tbOf(S.c)[k].map(x=>x.cod).filter(Boolean)),q=exNorm(p.q).trim(),L=TB_CFG[k].src().filter(r=>(!used.has(r.cod)||(p.i>=0&&(tbOf(S.c)[k][p.i]||{}).cod===r.cod))&&(!q||exNorm(r.cod+" "+r.nome).includes(q))).slice(0,8);
  return `<div class="tb-pick" role="dialog" aria-label="${p.i>=0?"Vincular":TB_CFG[k].add}"><b class="small">${p.i>=0?`Vincular “${cxEsc((tbOf(S.c)[k][p.i]||{}).nome||"")}” a um item da tabela ${TB_CFG[k].tab}`:`${TB_CFG[k].add} da tabela ${TB_CFG[k].tab}`}</b>
   <label class="search">${ic("search","i s")}<input id="tb-q" aria-label="Buscar na tabela" placeholder="Buscar por nome ou código" value="${cxEsc(p.q)}" autocomplete="off"></label>
@@ -2514,10 +2566,10 @@ function repBlocks(first){const c=S.c,items=agcOf(c.ag||S.prep.as).rep;if(!items
  const gen=c.phase==="gen",skel=`<div class="ns todo"><span class="nd" aria-hidden="true"></span><div><span class="skel"></span></div></div>`;
  const body=(n,t,k)=>k===0?first:gen?skel:t==="fluxo"?fxRep(n):t==="agente"&&n==="OPME codificado"?opmeSec(true):repOut(n);
  const nav=items.length>1?`<nav class="rep-nav" aria-label="Partes do relatório">${items.map((x,k)=>`<button data-act="rep-jump" data-val="${k}">${x[0]}</button>`).join("")}</nav>`:"";
- return nav+items.map((x,k)=>`<section class="rep-b" id="rep-b-${k}" data-rep-item="${x[0]}" data-rep-type="${x[1]}">${items.length>1?`<h3 class="rep-h">${x[0]}${x[1]==="fluxo"?` <span class="chip line">Fluxo</span>`:""}</h3>`:""}${body(x[0],x[1],k)}</section>`).join("")}
+ return tbBan()+nav+items.map((x,k)=>`<section class="rep-b" id="rep-b-${k}" data-rep-item="${x[0]}" data-rep-type="${x[1]}">${items.length>1?`<h3 class="rep-h">${x[0]}${x[1]==="fluxo"?` <span class="chip line">Fluxo</span>`:""}</h3>`:""}${body(x[0],x[1],k)}</section>`).join("")}
 function fxRep(n){const f=FLX.find(x=>x.nome===n);if(!f)return `<div class="ns todo"><span class="nd" aria-hidden="true"></span><div><p class="small muted">O fluxo “${cxEsc(n)}” não está mais publicado.</p></div></div>`;return f.nodes.filter(nd=>!f.edges.some(e=>e[0]===nd.id)).map(nd=>`<div class="fx-rep"><h4>${cxEsc(nd.n)}</h4>${repOut(nd.n)}</div>`).join("")}
 function repOut(n){const c=S.c,ns=(t,h)=>`<div class="ns done"><span class="nd" aria-hidden="true"></span><div>${t?`<h4>${t}</h4>`:""}${h}</div></div>`;
- if(n==="Pedido de exames")return tbSec("ex");if(n==="Diagnósticos (CID-10)")return tbSec("cid");
+ if(n===RN_NOME)return rnOut();if(n==="Pedido de exames")return tbSec("ex");if(n==="Diagnósticos (CID-10)")return tbSec("cid");
  if(n==="Conduta estratificada")return ns("Imediata",`<p>${CS.receita[1]}</p>`)+ns("Investigação",`<p>${CS.exames.join("; ")}.</p>`)+ns("Seguimento",`<p>${CS.sent}</p>`);
  if(n==="Exames complementares")return ns("",`<ol class="small" style="margin:0;padding-left:18px">${CS.exames.map(e=>`<li>${e}</li>`).join("")}</ol><p class="small muted" style="margin:6px 0 0">Indicação clínica: ${CS.exInd}</p>`);
  if(n==="Auditoria do conteúdo"){const pend=C_REV.filter(r=>!c.res[r[0]]),tbP=tbPend();const ok=c.cir?["Identificação e lateralidade","Procedimento principal e código","Equipe completa","OPME com quantidade"]:["Queixa e história","Alergias","Plano e retorno"];
@@ -2810,6 +2862,7 @@ const SAS=[
  {n:"Check-list cirúrgico",d:"Preparação e intraoperatório, marcados pela fala",m:"Tempo real",f:"Checklist",src:["Transcrição","Descrição cirúrgica"],used:3,st:"Publicado",v:"v2",i:"list",t:"prompt"},
  {n:"Sugestões de OPME",d:"Material disponível para a cirurgia; dita ou marca",m:"Tempo real",f:"Checklist",src:["Transcrição","Integração"],used:3,st:"Publicado",v:"v5",i:"scalpel",t:"agente",tool:"arq"},
  {n:"Relatório clínico",d:"Anamnese estruturada ao final",m:"Relatório",f:"Texto",src:["Transcrição","Minhas anotações","Integração"],used:11,st:"Publicado",v:"v21",i:"doc",t:"prompt",pad:true},
+ {n:"Evolução estruturada",d:"Evolução com narrativa, sinais vitais e medicamentos em tabela",m:"Relatório",f:"Texto",src:["Transcrição","Minhas anotações","Integração"],used:4,st:"Publicado",v:"v3",i:"doc",t:"prompt"},
  {n:"Descrição cirúrgica",d:"Relato operatório no modelo da instituição",m:"Relatório",f:"Texto",src:["Transcrição","Descrição cirúrgica","Minhas anotações"],used:3,st:"Publicado",v:"v7",i:"doc",t:"prompt"},
  {n:"OPME codificado",d:"Codifica o material usado com a base da instituição",m:"Relatório",f:"Texto",src:["Transcrição","Descrição cirúrgica"],used:3,st:"Publicado",v:"v3",i:"table",t:"agente",tool:"arq"},
  {n:"Auditoria do conteúdo",d:"Confere se o relatório tem o que precisa antes de enviar",m:"Relatório",f:"Texto",src:["Transcrição","Minhas anotações"],used:4,st:"Publicado",v:"v2",i:"shield",t:"prompt"},
@@ -2878,7 +2931,12 @@ function saPreview(s){
    Tudo o que o editor permite cabe na tela de atendimento: a prévia usa o mesmo cartão de Em tempo real (1 ou 2 colunas)
    ou a seção do relatório, e os limites abaixo avisam quando algo não cabe. */
 const SE_BEH={rel:["Texto em seções","📄","Seções curtas com título"],tab:["Tabela","📋","Linhas e colunas"],check:["Checklist","☑️","Itens marcados pela fala"],tag:["Tags","🏷️","Rótulos curtos, como alergias"],graf:["Gráfico","📈","Barras ou linha com poucos pontos"]};
-const SE_FT={texto:["Texto","","Paciente refere dor torácica há 3 dias."],lista:["Lista","","• Losartana 50 mg  • AAS 100 mg"],numero:["Número com unidade","","148 mmHg"],calc:["Cálculo","","IMC 27,1 kg/m²"],codigo:["Código clínico","","I10 · Hipertensão essencial"],tabela:["Lista com código","","Eletrocardiograma · Troponina"],opcoes:["Opções","","Moderada"],simnao:["Sim / Não","","Sim — losartana"]};
+const SE_FT={texto:["Texto","","Paciente refere dor torácica há 3 dias."],lista:["Lista","","• Losartana 50 mg  • AAS 100 mg"],numero:["Número com unidade","","148 mmHg"],calc:["Cálculo","","IMC 27,1 kg/m²"],codigo:["Código clínico","","I10 · Hipertensão essencial"],tabela:["Lista com código","","Eletrocardiograma · Troponina"],opcoes:["Opções","","Moderada"],simnao:["Sim / Não","","Sim — losartana"],narr:["Narrativa guiada","","Paciente estável, sem queixas novas; mantida a conduta."],rep:["Item repetido","","1. Placa 3,5 mm · 1 un.  2. Parafuso 3,5 mm · 6 un."]};
+const SE_REL={texto:"caixa de texto editável",lista:"marcadores editáveis, com “+ Adicionar item”",numero:"linha da tabela Parâmetro / Valor",calc:"linha da tabela Parâmetro / Valor, com o valor calculado",codigo:"campo com código; o que não for achado fica em amarelo, com “Vincular”",tabela:"itens com código e “Vincular”, na visualização escolhida abaixo",opcoes:"lista de seleção com as opções definidas",simnao:"Sim ou Não, com o detalhe ao lado",narr:"parágrafo único editável",rep:"tabela editável, com “+ Adicionar item” e remover por linha"};
+const SE_VGRP=[["Códigos clínicos",["CID-10"]],["Identificadores",["CPF","CNS","CNPJ"]],["Medidas e sinais vitais",["Pressão arterial","Faixa numérica","Unidade de medida","Escala de dor (0–10)","Escala de Glasgow","Apgar (0–10)"]],["Datas",["Data válida","Idade plausível"]]];
+function seRepPv(r){const c=r.sub&&r.sub.length?r.sub:["Item"],ex=[["Placa de titânio 3,5 mm","1 un."],["Parafuso cortical 3,5 mm","6 un."]],row=i=>c.map((_,j)=>j<2?ex[i][j]:"exemplo");
+ const body=(r.disp||"tabela")==="linha"?`<ol class="tb-pl">${[0,1].map(i=>`<li>${row(i).join(" · ")}</li>`).join("")}</ol>`:`<table class="t"><thead><tr><th>#</th>${c.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${[0,1].map(i=>`<tr><td class="mono">${i+1}</td>${row(i).map(v=>`<td>${v}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+ return `<div class="tb-pv"><span class="lbl">Prévia</span>${body}</div>`}
 const SE_MISS=[["herdar","Usar a regra do Prompt"],["omitir","Não mostrar o campo"],["ni","“Não informado.”"],["nega","“Nega.” se negado"],["manter","Manter o valor anterior"]];
 const SE_VALS=["Pressão arterial","CID-10","Faixa numérica","Unidade de medida","Escala de dor (0–10)","Escala de Glasgow","Apgar (0–10)","Data válida","Idade plausível","CPF","CNS","CNPJ"];
 /* limites do que cabe na tela de atendimento */
@@ -2903,6 +2961,7 @@ const SE_PRE={
  "Check-list cirúrgico":()=>({beh:"check",fit:"card2",fx:[seF("Lateralidade marcada","simnao","Se lateralidade foi confirmada em voz alta"),seF("Consentimento assinado","simnao","Se o termo de consentimento foi citado como assinado"),seF("Jejum confirmado","simnao","Se o jejum foi confirmado"),seF("Antibiótico profilático","simnao","Se o antibiótico profilático foi dado, com dose",{lbl:"antibiótico e dose"}),seF("Material e OPME conferidos","simnao","Se o material foi conferido antes do início"),seF("Início da cirurgia","simnao","Se o horário de início foi dito",{lbl:"horário"}),seF("Tempo de garrote","simnao","Se o tempo de garrote foi dito",{lbl:"tempo"}),seF("Contagem de compressas","simnao","Se a contagem de compressas foi conferida")]}),
  "Sugestões de OPME":()=>({beh:"tab",fit:"card2",ori:"h",fx:[seF("Código","codigo","Código do material na base da instituição",{cs:"Base OPME da instituição"}),seF("Material","texto","Material citado com verbo de uso (utilizamos, implantamos, fixamos)"),seF("Quantidade","numero","Quantidade usada",{u:"un."})]}),
  "Relatório clínico":()=>({beh:"rel",fx:[seF("Queixa principal","texto","Queixa principal em uma frase"),seF("História atual","texto","Evolução dos sintomas, com início e fatores de piora"),seF("Medicações e alergias","texto","Medicações em uso e alergias, com dose quando citada"),seF("Exame físico","texto","Achados do exame físico e sinais vitais"),seF("Hipóteses diagnósticas","codigo","Hipóteses com CID",{cs:"CID-10"}),seF("Avaliação e plano","texto","Conduta, exames pedidos e retorno")]}),
+ "Evolução estruturada":()=>({beh:"rel",fx:[seF("Resumo da evolução","narr","Resumo da evolução do paciente em texto corrido",{pts:RN_PTS.slice()}),...RN_VIT.map(v=>seF(v[1],"numero","Valor de "+v[1].toLowerCase()+" citado no atendimento",{u:v[2],min:v[3],max:v[4]})),seF("IMC","calc","Índice de massa corporal a partir do peso e da altura",{form:"peso / (altura × altura)",u:"kg/m²"}),seF("Medicamentos em uso","rep","Cada medicamento citado, com dose e frequência",{disp:"tabela",sub:["Medicamento","Dose","Frequência"]}),seF("Estado geral","opcoes","Estado geral do paciente, como o médico descreveu",{op:RN_GERAL.slice()}),seF("Tabagismo","simnao","Se o paciente fuma ou já fumou",{lbl:"carga e tempo de abstinência"}),seF("Orientações","lista","Orientações dadas ao paciente, uma por linha")]}),
  "Descrição cirúrgica":()=>({beh:"rel",fx:[seF("Identificação e lateralidade","texto","Paciente e lado operado"),seF("Diagnóstico pré-operatório","codigo","Diagnóstico que motivou a cirurgia",{cs:"CID-10"}),seF("Anestesia e antibiótico","texto","Tipo de anestesia e antibiótico com dose"),seF("Descrição do procedimento","texto","Passo a passo da cirurgia, na ordem dita: via de acesso, técnica, material implantado e controle final"),seF("Tempo de garrote","numero","Tempo de garrote em minutos",{u:"min"}),seF("Intercorrências","texto","Intercorrências ou sem intercorrências"),seF("Contagem e fechamento","texto","Contagem de compressas e fechamento por planos")]}),
  "OPME codificado":()=>({beh:"rel",fx:[seF("Materiais codificados","lista","Um item por linha: código oficial, nome do material, quantidade e se foi ditado ou marcado pelo médico",{cs:"Base OPME da instituição"})]}),
  "Auditoria do conteúdo":()=>({beh:"rel",fx:[seF("Conferência do conteúdo","texto","Confira se o relatório identifica paciente e lateralidade, procedimento principal com código, equipe completa e OPME com quantidade"),seF("Pendências","lista","Itens que faltam ou estão incompletos, um por linha")]}),
@@ -2936,10 +2995,10 @@ function seFitIssues(s){const L=SE_FIT[s.m==="Tempo real"?s.fit:"rel"],o=[],n=s.
  if(s.beh==="tag"&&s.fx.some(f=>f.ty==="texto"||f.ty==="narr"))o.push("Tags mostram rótulos curtos: campos de texto longo aparecem cortados.");
  return o}
 function seIssues(s){const o=[];if(!s.name)o.push("Dê um nome ao Prompt.");if(s.t==="agente"&&s.tool==="fn"&&!(s.fn&&s.fn.url))o.push("Informe o endpoint da função do agente.");if(s.t==="agente"&&s.tool==="web"&&!(s.doms||[]).length)o.push("Liste ao menos um domínio permitido.");
- if(s.t!=="chat"&&s.t!=="aviso"){if(!s.fx.length)o.push("Adicione ao menos um campo.");s.fx.forEach(f=>{if(!f.ins.trim())o.push(`${f.n}: sem instrução, a Lya vai adivinhar o conteúdo.`);if(f.ty==="calc"&&!(f.r.form||"").trim())o.push(`${f.n}: o cálculo precisa da fórmula.`);if(f.ty==="opcoes"&&!(f.r.op||[]).length)o.push(`${f.n}: defina as opções.`)})}
+ if(s.t!=="chat"&&s.t!=="aviso"){if(!s.fx.length)o.push("Adicione ao menos um campo.");s.fx.forEach(f=>{if(!f.ins.trim())o.push(`${f.n}: sem instrução, a Lya vai adivinhar o conteúdo.`);if(f.ty==="calc"&&!(f.r.form||"").trim())o.push(`${f.n}: o cálculo precisa da fórmula.`);if(f.ty==="opcoes"&&!(f.r.op||[]).length)o.push(`${f.n}: defina as opções.`);if(f.ty==="narr"&&!(f.r.pts||[]).length)o.push(`${f.n}: indique ao menos um ponto obrigatório.`);if(f.ty==="rep"&&!(f.r.sub||[]).length)o.push(`${f.n}: defina a estrutura de cada item.`)})}
  return o.concat(seFitIssues(s))}
-function seContract(s){return {archetype:{rel:"report",tab:"table",check:"checklist",tag:"tag",graf:"chart"}[s.beh],placement:s.m==="Tempo real"?{tela:"atendimento.em_tempo_real",largura:s.fit==="card1"?1:2}:s.m==="Relatório"?{tela:"atendimento.relatorio",secao:seKey(s.name)}:{tela:"documento"},...(s.beh==="tab"?{orientation:s.ori==="v"?"vertical":"horizontal"}:{}),...(s.beh==="graf"?{chart:s.gtype==="Linha"?"line":"bar",categories:s.cats||[]}:{}),...(s.al&&s.al.on?{alerta:{titulo:{campo:s.al.titF},conduta:{campo:s.al.conF||null},nivel:(s.al.lvlMode||"fixo")==="fixo"?{fixo:{c:"critico",w:"atencao",i:"informativo"}[s.al.lvl]}:{campo:s.al.lvlF,valores:["critico","atencao","informativo"]},exibir_quando:"titulo_preenchido"}}:{}),on_missing:s.miss,fields:s.fx.map(f=>({key:f.r.key||seKey(f.n),label:f.n,type:f.ty,...(f.r.u?{unit:f.r.u}:{}),...(f.r.min!=null&&f.r.min!==""?{min:+f.r.min}:{}),...(f.r.max!=null&&f.r.max!==""?{max:+f.r.max}:{}),...(f.r.op?{options:f.r.op}:{}),...(f.r.cs?{code_system:f.r.cs}:{}),...(f.ty==="tabela"?{source:{...(f.r.src==="livre"?{mode:"free",code_system:f.r.cs&&f.r.cs!=="Sem código"?f.r.cs:null}:{mode:"table",table:(f.r.tbl||"ex")==="ex"?"exams":"icd10",...((f.r.tbl||"ex")==="ex"?{filter:{lab:"laboratory",img:"non_laboratory"}[f.r.flt]||"all"}:{}),only_table_items:tbOn(f.r,"only"),on_not_found:f.r.nf==="descartar"?"discard":"review",llm_lookup:tbOn(f.r,"look")}),allow_add:tbOn(f.r,"add"),add_label:f.r.btn||null,display:{style:{chips:"chips",lista:"list",tabela:"table",texto:"text"}[f.r.vis||"chips"],show_code:tbOn(f.r,"cod"),show_origin:tbOn(f.r,"ori")}}}:{}),...(f.r.pts?{required_points:f.r.pts}:{}),...(f.r.sub?{item:f.r.sub}:{}),...(f.r.form?{formula:f.r.form}:{}),on_missing:f.miss,validations:f.val}))}}
-function seIntegr(s){const o={};s.fx.forEach((f,k)=>o[f.r.key||seKey(f.n)]=seVal(f,k));return s.beh==="tab"&&s.ori==="h"?{linhas:[o]}:o}
+function seContract(s){return {archetype:{rel:"report",tab:"table",check:"checklist",tag:"tag",graf:"chart"}[s.beh],placement:s.m==="Tempo real"?{tela:"atendimento.em_tempo_real",largura:s.fit==="card1"?1:2}:s.m==="Relatório"?{tela:"atendimento.relatorio",secao:seKey(s.name)}:{tela:"documento"},...(s.beh==="tab"?{orientation:s.ori==="v"?"vertical":"horizontal"}:{}),...(s.beh==="graf"?{chart:s.gtype==="Linha"?"line":"bar",categories:s.cats||[]}:{}),...(s.al&&s.al.on?{alerta:{titulo:{campo:s.al.titF},conduta:{campo:s.al.conF||null},nivel:(s.al.lvlMode||"fixo")==="fixo"?{fixo:{c:"critico",w:"atencao",i:"informativo"}[s.al.lvl]}:{campo:s.al.lvlF,valores:["critico","atencao","informativo"]},exibir_quando:"titulo_preenchido"}}:{}),on_missing:s.miss,...(s.unif?{integration:{output:"single_markdown"}}:{}),...(s.vname?{integration_variable:s.vname}:{}),fields:s.fx.map(f=>({key:f.r.key||seKey(f.n),label:f.n,type:f.ty,...(f.r.u?{unit:f.r.u}:{}),...(f.r.min!=null&&f.r.min!==""?{min:+f.r.min}:{}),...(f.r.max!=null&&f.r.max!==""?{max:+f.r.max}:{}),...(f.r.op?{options:f.r.op}:{}),...(f.r.cs?{code_system:f.r.cs}:{}),...(f.ty==="tabela"?{source:{...(f.r.src==="livre"?{mode:"free",code_system:f.r.cs&&f.r.cs!=="Sem código"?f.r.cs:null}:{mode:"table",table:(f.r.tbl||"ex")==="ex"?"exams":"icd10",...((f.r.tbl||"ex")==="ex"?{filter:{lab:"laboratory",img:"non_laboratory"}[f.r.flt]||"all"}:{}),only_table_items:tbOn(f.r,"only"),on_not_found:f.r.nf==="descartar"?"discard":"review",llm_lookup:tbOn(f.r,"look")}),allow_add:tbOn(f.r,"add"),add_label:f.r.btn||null,display:{style:{chips:"chips",lista:"list",tabela:"table",texto:"text"}[f.r.vis||"chips"],show_code:tbOn(f.r,"cod"),show_origin:tbOn(f.r,"ori")}}}:{}),...(f.ty==="rep"?{repeat:{display:f.r.disp==="linha"?"row":"table"}}:{}),...(f.ty==="narr"&&f.r.pts?{required_points:f.r.pts}:{}),...(f.ty==="rep"&&f.r.sub?{item:f.r.sub}:{}),...(f.r.form?{formula:f.r.form}:{}),on_missing:f.miss,validations:f.val}))}}
+function seIntegr(s){const o={};s.fx.forEach((f,k)=>o[f.r.key||seKey(f.n)]=seVal(f,k));if(s.unif)return {[s.vname||seKey(s.name)]:s.fx.map((f,k)=>"**"+f.n+"**: "+seVal(f,k)).join("\n\n")};return s.beh==="tab"&&s.ori==="h"?{[s.vname||"linhas"]:[o]}:o}
 const pre=o=>`<pre class="pay">${JSON.stringify(o,null,2).replace(/</g,"&lt;")}</pre>`;
 const TBD={add:1,only:1,look:1,cod:1,ori:1};
 const tbOn=(r,k)=>r[k]==null?!!TBD[k]:!!r[k];
@@ -2970,14 +3029,17 @@ function seFieldEd(s,f,i,ed){const r=f.r,dis=ed?"":"disabled";
    ${lv?"":row("only","Aceitar só itens da tabela",`Se desligado, o médico pode digitar um ${nm} fora do catálogo.`)+row("flag","Sinalizar o que não estiver na tabela","Itens sem correspondência aparecem em amarelo para o médico vincular. Se desligado, a Lya descarta o item.")+row("look","Permitir que a Lya consulte esta lista","A Lya pode buscar os códigos direto nesta tabela ao gerar o relatório, sem inventar.")}</div>
    <div class="field"><span class="lbl">Como aparece no relatório</span>${seg("vis",[["chips","Chips"],["lista","Lista"],["tabela","Tabela"],["texto","Texto corrido"]],r.vis||"chips")}${row("cod","Mostrar código","Exibe o código junto do nome.")}${row("ori","Mostrar origem","Indica se o item veio da Lya ou foi adicionado pelo médico.")}<span class="hint">Essas opções valem só para a exibição. A saída para a integração é sempre estruturada.</span></div>
    ${sePrevTb(r)}`})(),
+  narr:`<div class="field"><span class="lbl">Pontos obrigatórios</span><div class="chips">${(r.pts||[]).map((o,k)=>`<span class="chip navy">${o}<button class="ln-x" style="width:18px;height:18px" data-act="se-rm" data-k="pts" data-val="${k}" aria-label="Remover ${o}">${ic("x","i s")}</button></span>`).join("")}<input id="se-new-pts" class="input" style="width:190px;min-height:30px" placeholder="Novo ponto" ${dis}><button class="btn g sm" data-act="se-addr" data-k="pts">${ic("plus","i s")}Ponto</button></div><span class="hint">A Lya cobre cada ponto e escreve tudo num texto corrido, sem lista.</span></div><div class="tb-pv"><span class="lbl">Prévia</span><p style="margin:0">Paciente estável, sem queixas novas; mantida a conduta.</p></div>`,
+  rep:`<div class="field"><span class="lbl">Como aparece o item repetido</span><div class="seg" role="group">${[["tabela","Tabela"],["linha","Linha"]].map(([v,l])=>`<button class="${(r.disp||"tabela")===v?"on":""}" data-act="se-rset" data-k="disp" data-val="${v}" aria-pressed="${(r.disp||"tabela")===v}" ${dis}>${l}</button>`).join("")}</div></div><div class="field"><span class="lbl">Estrutura de cada item</span><div class="chips">${(r.sub||[]).map((o,k)=>`<span class="chip navy">${o}<button class="ln-x" style="width:18px;height:18px" data-act="se-rm" data-k="sub" data-val="${k}" aria-label="Remover ${o}">${ic("x","i s")}</button></span>`).join("")}<input id="se-new-sub" class="input" style="width:190px;min-height:30px" placeholder="Novo sub-item" ${dis}><button class="btn g sm" data-act="se-addr" data-k="sub">${ic("plus","i s")}Sub-item</button></div><span class="hint">A Lya repete a estrutura, numerando 1, 2, 3…, quantas vezes aparecerem no atendimento.</span></div>${seRepPv(r)}`,
   simnao:`<div class="field"><label for="se-lb">Detalhe quando Sim (opcional)</label><input id="se-lb" class="input" value="${r.lbl||""}" placeholder="ex.: medicamentos" data-sef="lbl" ${dis}></div>`}[f.ty]||"";
  const sug=seSugVal(f.n).filter(v=>!f.val.includes(v));
  return `<div class="grid g2" style="gap:10px;align-items:start"><div class="field"><label for="se-fn">Nome do campo</label><input id="se-fn" class="input" value="${f.n}" data-sef="n" ${dis}></div><div class="field"><label for="se-ty">Tipo</label><select id="se-ty" class="input" data-sef="ty" ${dis}>${Object.entries(SE_FT).map(([k,t])=>`<option value="${k}" ${f.ty===k?"selected":""}>${t[0]}</option>`).join("")}</select></div></div>
   <span class="hint" style="margin-top:-6px">Aparece no atendimento como: <b class="mono">${SE_FT[f.ty][2]}</b></span>
+  ${s.m==="Relatório"?`<span class="hint" style="margin-top:-6px">Aparece no relatório novo como: <b>${SE_REL[f.ty]}</b></span>`:""}
   ${rules?`<div class="se-rules">${rules}</div>`:""}
   <div class="field"><label for="se-ins">O que a Lya preenche aqui <span class="req">*</span></label><textarea id="se-ins" class="input" style="min-height:70px" placeholder="Em linguagem natural. Ex.: pressão arterial citada no atendimento." data-sef="ins" ${dis}>${f.ins}</textarea></div>
   <details class="se-more" data-semore ${S.seMore?"open":""}><summary>Quando não houver informação e conferências</summary><div class="grid g2" style="gap:10px;align-items:start;margin-top:8px"><div class="field"><label for="se-mis">Quando não houver informação</label><select id="se-mis" class="input" data-sef="miss" ${dis}>${SE_MISS.map(([k,l])=>`<option value="${k}" ${f.miss===k?"selected":""}>${k==="herdar"?`${l} (${(SE_MISS.find(x=>x[0]===s.miss)||SE_MISS[2])[1]})`:l}</option>`).join("")}</select></div>
-   <div class="field"><span class="lbl">Conferência automática</span><div class="chips">${f.val.map((v,k)=>`<span class="chip ok">${v}<button class="ln-x" style="width:18px;height:18px" data-act="se-valrm" data-val="${k}" aria-label="Tirar ${v}">${ic("x","i s")}</button></span>`).join("")}${sug.map(v=>`<button class="chip line" data-act="se-val" data-val="${v}">${ic("plus","i s")}${v}</button>`).join("")}</div></div></div></details>
+   <div class="field"><span class="lbl">Conferência automática</span>${SE_VGRP.map(([g,L])=>`<div class="se-vg"><small class="muted">${g}</small><div class="chips">${L.map(v=>{const k=f.val.indexOf(v);return k>=0?`<span class="chip ok">${v}<button class="ln-x" style="width:18px;height:18px" data-act="se-valrm" data-val="${k}" aria-label="Tirar ${v}">${ic("x","i s")}</button></span>`:`<button class="chip line" data-act="se-val" data-val="${v}">${ic("plus","i s")}${v}</button>`}).join("")}</div></div>`).join("")}</div></div></details>
   <div class="se-fh" style="justify-content:space-between"><small class="mono">chave de integração: ${r.key||seKey(f.n)}</small>${ed?`<span style="display:flex;gap:4px"><button class="btn q sm" data-act="se-dup">${ic("copy","i s")}Duplicar</button><button class="btn q sm" data-act="se-del">${ic("trash","i s")}Excluir campo</button></span>`:""}</div>`}
 function seTool(s,ed){const dis=ed?"":"disabled";s.fn=s.fn||{n:"",d:"",url:"",m:"POST",tok:""};s.doms=s.doms||["saude.gov.br","anvisa.gov.br"];
  const body=s.tool==="fn"?`<div class="grid g2" style="gap:8px"><div class="field"><label for="se-fnn">Nome da função</label><input id="se-fnn" class="input" value="${s.fn.n}" data-sefn="n" ${dis}></div><div class="field"><label for="se-fnu">Endpoint <span class="req">*</span></label><div style="display:flex;gap:6px"><div class="seg">${["POST","GET"].map(m=>`<button class="${s.fn.m===m?"on":""}" data-act="se-fnm" data-val="${m}">${m}</button>`).join("")}</div><input id="se-fnu" class="input" value="${s.fn.url}" placeholder="https://" data-sefn="url" ${dis}></div></div><div class="field"><label for="se-fnd">O que a função devolve</label><input id="se-fnd" class="input" value="${s.fn.d}" data-sefn="d" ${dis}></div><div class="field"><label for="se-fnt">Token de autenticação</label><input id="se-fnt" class="input" type="password" value="${s.fn.tok}" placeholder="guardado de forma segura" data-sefn="tok" ${dis}></div></div>`
@@ -3102,7 +3164,9 @@ V.smartapp=()=>{
     <div class="grid g2" style="gap:10px;align-items:end">
      ${s.beh==="tab"?`<div class="field"><span class="lbl">Orientação</span><div class="seg">${[["h","Uma coluna por campo"],["v","Ficha: rótulo → valor"]].map(([k,l])=>`<button class="${s.ori===k?"on":""}" data-act="se-ori" data-val="${k}">${l}</button>`).join("")}</div></div>`:""}
      ${s.beh==="graf"?`<div class="field"><span class="lbl">Modelo</span><div class="seg">${["Barras","Linha"].map(g=>`<button class="${s.gtype===g?"on":""}" data-act="se-gt" data-val="${g}">${g}</button>`).join("")}</div></div>`:""}
-     <div class="field"><label for="se-gmiss">Quando não houver informação</label><select id="se-gmiss" class="input" data-sa="miss" ${ed?"":"disabled"}>${SE_MISS.filter(x=>x[0]!=="herdar").map(([k,l])=>`<option value="${k}" ${s.miss===k?"selected":""}>${l}</option>`).join("")}</select></div></div>
+     <div class="field"><label for="se-gmiss">Quando não houver informação</label><select id="se-gmiss" class="input" data-sa="miss" ${ed?"":"disabled"}>${SE_MISS.filter(x=>x[0]!=="herdar").map(([k,l])=>`<option value="${k}" ${s.miss===k?"selected":""}>${l}</option>`).join("")}</select></div>
+     <div class="src"><div class="tx"><b>Unificar saída na integração</b><small>Envia como um único texto markdown.</small></div>${sw(s.unif,"se-unif","",!ed)}</div>
+     <div class="field"><label for="se-vn">Nome da variável na integração</label><input id="se-vn" class="input mono" data-sa="vname" value="${s.vname||""}" placeholder="${seKey(s.name||"prompt")}" ${ed?"":"disabled"}><span class="hint">Chave que embrulha o resultado de lista ou tabela no envio. Vazio usa o nome do Prompt.</span></div></div>
     ${s.beh==="graf"?`<div class="field"><span class="lbl">Categorias do eixo X</span><div class="chips">${(s.cats=s.cats||["Dia 1","Dia 2","Dia 3","Dia 4"]).map((c,k)=>`<span class="chip navy">${c}<button class="ln-x" style="width:18px;height:18px" data-act="se-catrm" data-val="${k}" aria-label="Remover ${c}">${ic("x","i s")}</button></span>`).join("")}<input id="se-new-cat" class="input" style="width:150px;min-height:30px" placeholder="Nova categoria"><button class="btn g sm" data-act="se-catadd">${ic("plus","i s")}Categoria</button></div></div>`:""}
     <span class="hint">${ic("shield","i s")} As regras de segurança da Lya (usar só o que foi dito, não inferir, ausência não é negação) entram sozinhas.</span></div>`;
    const acc=s.fx.map((x,i)=>{const open=i===s.sel;return `<div class="se-acc ${open?"open":""}"><div class="se-acc-h"><span class="ln-mv"><button data-act="se-mv" data-val="${i}:-1" ${i&&ed?"":"disabled"} aria-label="Subir">${ic("chev","i s")}</button><button data-act="se-mv" data-val="${i}:1" ${i<s.fx.length-1&&ed?"":"disabled"} aria-label="Descer">${ic("chev","i s")}</button></span><button class="se-acc-t" data-act="se-sel" data-val="${i}" aria-expanded="${open}"><b>${x.n||"Sem nome"}</b><small>${SE_FT[x.ty][0]}</small>${x.ins.trim()?"":`<i class="se-dot" title="Sem instrução"></i>`}<span class="se-ex mono">${seVal(x,i)}</span>${ic("chev","i s se-ch")}</button></div>${open?`<div class="se-acc-b">${seFieldEd(s,x,i,ed)}</div>`:""}</div>`}).join("");
@@ -3126,11 +3190,11 @@ V.assistentes=()=>{const o=tabs("asorig",[["Personalizados","Personalizados"],["
 const AGTYPE={prompt:["Prompt","navy"],agente:["Função agente","lil"],aviso:["Aviso fixo","warn"],fluxo:["Fluxo","teal"]};
 const AGLIM={rt:{prompt:6,aviso:4,agente:2,fluxo:1},rep:{prompt:3,agente:2,fluxo:1},doc:{prompt:2,fluxo:1}};const AGDEST={rt:"Tempo real",rep:"Relatório",doc:"Documento"};
 const AGLANE={rt:["Em tempo real","Durante o atendimento"],rep:["Relatório","Ao gerar o relatório"],doc:["Documentos","Gerados ao final"]};
-const AGCAT={prompt:["Alergias","Fatores de risco CV","Hipóteses diagnósticas","Sugestões de perguntas","Identificação do paciente","Check-list cirúrgico","Relatório clínico","Descrição cirúrgica","Conduta estratificada","Exames complementares","Auditoria do conteúdo","Atestado","Encaminhamento"],agente:["Sugestões de OPME","OPME codificado","Codificação de procedimentos"],aviso:["Fique atento!","Protocolo de cirurgia segura","Contato da TI"]};
+const AGCAT={prompt:["Alergias","Fatores de risco CV","Hipóteses diagnósticas","Sugestões de perguntas","Identificação do paciente","Check-list cirúrgico","Relatório clínico","Evolução estruturada","Descrição cirúrgica","Conduta estratificada","Exames complementares","Auditoria do conteúdo","Atestado","Encaminhamento"],agente:["Sugestões de OPME","OPME codificado","Codificação de procedimentos"],aviso:["Fique atento!","Protocolo de cirurgia segura","Contato da TI"]};
 /* Padrão do Fluxo cirúrgico em Em tempo real: só estes dois. Entram ao ligar o fluxo e podem ser reordenados. */
 const CIR_PAD=[["Check-list cirúrgico","prompt"],["Sugestões de OPME","agente"]];
 const AVISO_TXT={"Fique atento!":"Concluir o atendimento na Lya não finaliza o processo. Depois de gerar a documentação, abra no prontuário o documento “Descrição cirúrgica Lya” para salvar as informações. Problemas com a Lya: TI do hospital, ramal 1425.","Protocolo de cirurgia segura":"Confirme identificação, lateralidade e alergias com a equipe antes da incisão.","Contato da TI":"Plantão de TI 24 h: ramal 1425 ou 1426."};
-const AGC0={"Cardiologia":{flux:false,prev:true,chat:true,ex:true,dc:true,calc:true,memed:true,mevo:false,desc:"Agente de atendimento ambulatorial de cardiologia.",grp:["Cardiologia · 18","Centro de excelência · 6"],rt:[["Alergias","prompt"],["Fatores de risco CV","prompt"],["Hipóteses diagnósticas","prompt"],["Sugestões de perguntas","prompt"]],rep:[["Relatório clínico","prompt"],["Conduta estratificada","prompt"],["Pedido de exames e CID","fluxo"]],doc:[["Atestado","prompt"],["Encaminhamento","prompt"]]},
+const AGC0={"Cardiologia":{flux:false,prev:true,chat:true,ex:true,dc:true,calc:true,memed:true,mevo:false,desc:"Agente de atendimento ambulatorial de cardiologia.",grp:["Cardiologia · 18","Centro de excelência · 6"],rt:[["Alergias","prompt"],["Fatores de risco CV","prompt"],["Hipóteses diagnósticas","prompt"],["Sugestões de perguntas","prompt"]],rep:[["Relatório clínico","prompt"],["Evolução estruturada","prompt"],["Conduta estratificada","prompt"],["Pedido de exames e CID","fluxo"]],doc:[["Atestado","prompt"],["Encaminhamento","prompt"]]},
  "Ortopedia · Cirurgia":{flux:true,prev:true,chat:true,ex:true,dc:true,calc:true,memed:true,mevo:false,desc:"Descrição cirúrgica de ortopedia, com sugestão de OPME e check-lists do centro cirúrgico.",grp:["Centro cirúrgico · 12"],rt:[["Check-list cirúrgico","prompt"],["Sugestões de OPME","agente"],["Fique atento!","aviso"]],rep:[["Descrição cirúrgica","prompt"],["OPME codificado","agente"],["Auditoria do conteúdo","prompt"]],doc:[]}};
 function agcOf(n){S.agc=S.agc||JSON.parse(JSON.stringify(AGC0));n=n||"Clínica Médica";if(!S.agc[n]){const d=JSON.parse(JSON.stringify(AGC0["Cardiologia"]));d.desc=`Agente de ${n}.`;d.grp=["Padrão · 142"];S.agc[n]=d}return S.agc[n]}
 function agInsPop(k,a){const lim=AGLIM[k],types=(k==="rt"&&!can("sa_rt")&&S.contractRT===false)?["aviso"]:Object.keys(lim),cur=S.agInsT&&types.includes(S.agInsT)?S.agInsT:types[0];
@@ -4418,7 +4482,7 @@ function protoDock(){
    ${sec("cen",`Cenário · ${TITLES[S.route]||"esta tela"}`,cen,true)}
    ${sec("nav","Navegar",
      f("Ir para a tela",`<select data-pdgo aria-label="Ir para a tela">${PD_GO.filter(r=>(r!=="planos"||b2c)&&(!GUARD[r]||can(GUARD[r]))).map(r=>`<option value="${r}" ${r===S.route?"selected":""}>${TITLES[r]}</option>`).join("")}</select>`)
-     +`<button class="btn g sm" style="justify-self:start" data-act="go-login">${ic("user","i s")}Começar pelo login</button><button class="btn g sm" style="justify-self:start" data-act="sess-exp">${ic("lock","i s")}Simular sessão expirada</button>`,false)}
+     +`<button class="btn g sm" style="justify-self:start" data-act="go-login">${ic("user","i s")}Começar pelo login</button><button class="btn g sm" style="justify-self:start" data-act="jr-open">${ic("play","i s")}Simular o primeiro acesso</button><button class="btn g sm" style="justify-self:start" data-act="sess-exp">${ic("lock","i s")}Simular sessão expirada</button>`,false)}
    ${sec("cor",`Cores <span class="pd-cur"><span class="pal-sw">${[0,4,7].map(i=>`<i style="background:${P[2][i]}"></i>`).join("")}</span>${P[0]}</span>`,`<div class="pal-l">${Object.entries(PALS).map(([k,Q])=>`<button class="pal-o ${(S.pal||"lilas")===k?"on":""}" data-act="pal" data-val="${k}" aria-pressed="${(S.pal||"lilas")===k}"><span class="pal-sw">${[0,4,7].map(i=>`<i style="background:${Q[2][i]}"></i>`).join("")}</span><span class="pal-t"><b>${Q[0]}</b><small>${Q[1]}</small></span></button>`).join("")}</div>`,false)}
   </div>`:""}
    <button class="pd-btn" data-act="pdock" aria-expanded="${!!S.pdock}" title="Controles do protótipo">${ic("sliders","i s")}Protótipo · ${prof(S.role).name}</button></div>`;
@@ -4482,6 +4546,7 @@ const HELP_CTX={
  integracao:["Monitoramento de Integração","Registros das consultas entre o prontuário do hospital e a Lya, com indicadores do período.",["Escolha o método, o status e o período para filtrar.","Sem período escolhido, a lista mostra a atividade mais recente.","Status dos serviços e Gargalos / tempos abrem em janela."],["O que é erro cliente e erro servidor?"]],
  suporte:["Suporte","Seus chamados com o time da Lya, do envio à resolução.",["Abrir chamado: título, categoria e descrição; prints e vídeos são opcionais.","Clique nos números do topo ou nas abas para filtrar.","Em Ver detalhes você lê a conversa e responde."],["Em quanto tempo respondem?"]],
  cirurgia:["Cirurgia","Catálogos de procedimentos e de prestadores (cirurgiões e anestesistas) da organização.",["Use as abas para trocar entre Procedimentos e Prestadores.","Clique num item para editar; inativar tira da lista de escolha sem apagar.","Os códigos SIGTAP, SIA e SIH são opcionais."],["Para que servem os catálogos?"]],
+ governanca:["Mapa de acesso","Quem acessa cada tela e cada agente, em tabelas para consultar.",["Troque entre as três visões: telas por usuário, perfis × permissões e grupos × agentes.","Busque um usuário ou filtre por perfil e por tela.","Exporte em CSV o que está na tela."],["Como vejo quem acessa uma tela?"]],
  configuracoes:["Configurações","Dados da organização, configurações gerais e o cabeçalho dos documentos.",["Em Documento, a prévia mostra como o cabeçalho e o rodapé vão ficar.","“Restaurar Padrão Lya” desfaz as escolhas do documento.","Salvar só habilita depois de uma mudança."],["Para que serve a janela de atendimentos visíveis?"]],
 };
 const HELP_KEYS=[["Tab","Vai para o próximo campo ou botão"],["Shift + Tab","Volta para o anterior"],["Enter ou Espaço","Aciona o botão, o cartão ou a linha em foco"],["Esc","Fecha menu, painel ou janela e devolve o foco"],["← →","Anda entre abas, opções e estrelas"],["Ctrl + J","Abre o Fale com a Lya"],["/","No campo de pergunta, abre as perguntas prontas"]];
@@ -4505,7 +4570,7 @@ function helpAsk(q){if(!q||!q.trim())return;S.helpMsgs=S.helpMsgs||[];const r=he
 function helpBody(){
   const m=S.helpMsgs||[],tk=S.ticket;
   let body;
-  if(!m.length&&!tk)body=`<div class="hp-empty"><span class="hp-logo">${ic("help")}</span><h2>Como posso ajudar?</h2><p class="muted">Tiro dúvidas sobre como usar a Lya e abro chamados para o time de suporte.</p><span class="hp-safe">${ic("lock","i s")}Sem dados de pacientes aqui</span>${helpCtxCard()}
+  if(!m.length&&!tk)body=`<div class="hp-empty"><span class="hp-logo">${ic("help")}</span><h2>Como posso ajudar?</h2><p class="muted">Tiro dúvidas sobre como usar a Lya e abro chamados para o time de suporte.</p><span class="hp-safe">${ic("lock","i s")}Sem dados de pacientes aqui</span>${tutBtn()}${helpCtxCard()}
    <div class="hp-topics">${HELP_TOPICS.map(t=>`<button data-act="help-ask" data-val="${t[2]}">${ic(t[0],"i s")}<span>${t[1]}</span>${ic("chev","i s")}</button>`).join("")}<button data-act="help-ticket">${ic("plus","i s")}<span>Abrir chamado</span>${ic("chev","i s")}</button></div></div>`;
   else body=m.map((x,i)=>`<div class="ch-u"><p>${x.q}</p></div><div class="ch-a"><span class="ch-av hp">${ic("help","i s")}</span><div class="ch-at"><p>${x.a}</p>${x.doc?`<a class="hp-doc" href="https://produtos-ctc.gitbook.io/lya_health/" target="_blank" rel="noopener">${ic("doc","i s")}${x.doc}</a>`:""}
     ${x.clin?(isClinRoute()?`<button class="btn t sm" data-act="lya-to-clin" data-val="${i}">${ic("spark","i s")}Perguntar no Fale com a Lya</button>`:`<span class="small muted">Abra um atendimento ou a ficha do paciente para usar o Fale com a Lya.</span>`)
@@ -4842,7 +4907,7 @@ m(/^Seção “(.+)”$/,"Section “{1}”","Sección “{1}”");
 ["Você pode rever em Ajuda › Primeiros passos","You can see this again in Help › First steps","Puede volver a ver esto en Ayuda › Primeros pasos"],
 ["Tudo bem. Você pode rever em Ajuda › Primeiros passos","That is fine. You can see this again in Help › First steps","Está bien. Puede volver a ver esto en Ayuda › Primeros pasos"],
 ["Seu primeiro atendimento","Your first consultation","Su primera consulta"],
-["Vídeo de 90 segundos. Ainda será gravado; este é o roteiro.","90-second video. It is still to be recorded; this is the script.","Video de 90 segundos. Aún se grabará; este es el guion."],
+["Vídeo de 90 segundos.","90-second video.","Video de 90 segundos."],["Vídeo em breve","Video coming soon","Video próximamente"],["Enquanto isso, faça o atendimento de teste.","In the meantime, try the test consultation.","Mientras tanto, haga la consulta de prueba."],
 ["Tempo","Time","Tiempo"],
 ["O que aparece","What appears","Qué aparece"],
 ["Narração","Narration","Narración"],
@@ -4875,6 +4940,369 @@ I18N_RULES.push([/^Dica (\d+) de (\d+)$/,"Tip {1} of {2}","Consejo {1} de {2}"])
 ["Com documentos e prescrição prontos, encerre o atendimento. Confira doses e alergias antes: a Lya auxilia, a decisão é sua.","With documents and prescription ready, end the consultation. Check doses and allergies first: Lya assists, the decision is yours.","Con documentos y prescripción listos, cierre la consulta. Verifique antes dosis y alergias: Lya asiste, la decisión es suya."]
 ];R.forEach(r=>{I18N.en[r[0]]=r[1];I18N.es[r[0]]=r[2]});
 })();
+(function(){const R=[
+["Fale naturalmente","Speak naturally","Hable con naturalidad"],
+["Converse como em qualquer consulta. A Lya escuta e monta estes cartões em tempo real: alertas, hipóteses e check-list. Você decide o que usar.","Talk as in any consultation. Lya listens and builds these cards in real time: alerts, hypotheses and checklist. You decide what to use.","Converse como en cualquier consulta. Lya escucha y arma estas tarjetas en tiempo real: alertas, hipótesis y lista de verificación. Usted decide qué usar."],
+["Quer ver a transcrição?","Want to see the transcription?","¿Quiere ver la transcripción?"],
+["Se quiser conferir o que foi dito, abra a aba Transcrição. O que você escrever em Minhas notas também entra no relatório.","If you want to check what was said, open the Transcription tab. What you write in My notes also goes into the report.","Si desea revisar lo que se dijo, abra la pestaña Transcripción. Lo que escriba en Mis notas también entra en el informe."],
+["Atendimento: cartões em tempo real; abas Transcrição e Minhas notas","Consultation: real-time cards; Transcription and My notes tabs","Consulta: tarjetas en tiempo real; pestañas Transcripción y Mis notas"],
+["Fale naturalmente. A Lya monta os cartões em tempo real e você decide o que usar. Se quiser, veja a transcrição ao vivo. O que você anota também entra no relatório.","Speak naturally. Lya builds the cards in real time and you decide what to use. If you want, watch the live transcription. What you note also goes into the report.","Hable con naturalidad. Lya arma las tarjetas en tiempo real y usted decide qué usar. Si desea, vea la transcripción en vivo. Lo que anota también entra en el informe."]
+];R.forEach(r=>{I18N.en[r[0]]=r[1];I18N.es[r[0]]=r[2]});
+})();
+(function(){const R=[
+["Presencial ou telemedicina","In person or telemedicine","Presencial o telemedicina"],
+["Escolha como será o atendimento. Na telemedicina, compartilhe a aba da chamada, não o aplicativo, para a Lya ouvir você e o paciente.","Choose how the consultation will be. In telemedicine, share the call tab, not the app, so Lya can hear you and the patient.","Elija cómo será la consulta. En telemedicina, comparta la pestaña de la llamada, no la aplicación, para que Lya los escuche a usted y al paciente."],
+["Diga uma frase e veja a barra mexer. Se ela não mexer, troque o dispositivo aqui.","Say a sentence and watch the bar move. If it does not move, change the device here.","Diga una frase y vea moverse la barra. Si no se mueve, cambie el dispositivo aquí."]
+];R.forEach(r=>{I18N.en[r[0]]=r[1];I18N.es[r[0]]=r[2]});
+})();
+(function(){const R=[
+["Iniciar atendimento","Start consultation","Iniciar consulta"],
+["Escolha o paciente e o agente e comece. A Lya só ouve depois que você iniciar.","Choose the patient and the agent and get started. Lya only listens after you start.","Elija al paciente y el agente y comience. Lya solo escucha después de que usted inicie."],
+["Digite o nome na busca para achar o paciente.","Type the name in the search box to find the patient.","Escriba el nombre en la búsqueda para encontrar al paciente."],
+["O agente define o que aparece no atendimento; troque antes de iniciar.","The agent defines what appears in the consultation; switch it before starting.","El agente define lo que aparece en la consulta; cámbielo antes de iniciar."],
+["Telemedicina abre o compartilhamento da aba depois das etapas.","Telemedicine opens tab sharing after the steps.","Telemedicina abre el uso compartido de la pestaña después de los pasos."],
+["Como inicio um atendimento sem cadastro?","How do I start a consultation without a registration?","¿Cómo inicio una consulta sin registro?"],
+["Como troco o agente?","How do I switch the agent?","¿Cómo cambio el agente?"],
+["Preparar atendimento","Prepare consultation","Preparar consulta"],
+["Confirme paciente, agente, modalidade e idioma antes de começar.","Confirm the patient, agent, modality and language before starting.","Confirme paciente, agente, modalidad e idioma antes de comenzar."],
+["Anexos só aparecem se o agente permitir.","Attachments only appear if the agent allows them.","Los adjuntos solo aparecen si el agente lo permite."],
+["Com Fluxo cirúrgico, o atendimento passa por Atendimento, Procedimentos e Equipe.","With Surgical flow, the consultation goes through Consultation, Procedures and Team.","Con Flujo quirúrgico, la consulta pasa por Consulta, Procedimientos y Equipo."],
+["Dá para trocar o agente aqui.","You can switch the agent here.","Aquí se puede cambiar el agente."],
+["Como funciona o Fluxo cirúrgico?","How does the Surgical flow work?","¿Cómo funciona el Flujo quirúrgico?"],
+["Como anexo um exame?","How do I attach an exam?","¿Cómo adjunto un examen?"],
+["Atendimento","Consultation","Consulta"],
+["A Lya escuta, organiza em tempo real e monta o relatório que você revisa.","Lya listens, organizes in real time and builds the report for you to review.","Lya escucha, organiza en tiempo real y arma el informe que usted revisa."],
+["Clique na hora ao lado de uma informação para ver o trecho da fala.","Click the time next to an item to see the excerpt of what was said.","Haga clic en la hora junto a una información para ver el fragmento de lo dicho."],
+["As pílulas no topo são alertas e sugestões; clique para ver a conduta.","The pills at the top are alerts and suggestions; click to see the course of action.","Las píldoras de la parte superior son alertas y sugerencias; haga clic para ver la conducta."],
+["Ao gerar o relatório, revise as seções em amarelo e avalie o resultado.","When you generate the report, review the sections in yellow and rate the result.","Al generar el informe, revise las secciones en amarillo y evalúe el resultado."],
+["Como gero o relatório?","How do I generate the report?","¿Cómo genero el informe?"],
+["Como assumo uma conduta?","How do I adopt a course of action?","¿Cómo asumo una conducta?"],
+["Pacientes","Patients","Pacientes"],
+["Lista de pacientes do prontuário e dos cadastros feitos aqui.","List of patients from the medical record and those registered here.","Lista de pacientes de la historia clínica y de los registros hechos aquí."],
+["Busque por nome, setor ou ID externo.","Search by name, department or external ID.","Busque por nombre, sector o ID externo."],
+["“Atender” já abre o atendimento com o paciente escolhido.","“See patient” opens the consultation right away with the chosen patient.","“Atender” abre de inmediato la consulta con el paciente elegido."],
+["“Último atendimento” mostra como ficou ao encerrar.","“Last consultation” shows how it looked when it ended.","“Última consulta” muestra cómo quedó al cerrar."],
+["Como cadastro um paciente?","How do I register a patient?","¿Cómo registro a un paciente?"],
+["Como vejo o último atendimento?","How do I see the last consultation?","¿Cómo veo la última consulta?"],
+["Ficha do paciente","Patient file","Ficha del paciente"],
+["Dados do prontuário, resumo clínico e atendimentos anteriores.","Medical record data, clinical summary and previous consultations.","Datos de la historia clínica, resumen clínico y consultas anteriores."],
+["Campos do prontuário são só leitura; os manuais ficam marcados e auditados.","Medical record fields are read-only; manual ones are marked and audited.","Los campos de la historia clínica son de solo lectura; los manuales quedan marcados y auditados."],
+["Use “Iniciar atendimento” para atender este paciente.","Use “Start consultation” to see this patient.","Use “Iniciar consulta” para atender a este paciente."],
+["Os anexos aparecem em Exames.","Attachments appear under Exams.","Los adjuntos aparecen en Exámenes."],
+["Como edito um dado da ficha?","How do I edit a field in the patient file?","¿Cómo edito un dato de la ficha?"],
+["Histórico","History","Historial"],
+["Atendimentos como ficaram ao encerrar, com as versões da IA e a final.","Consultations as they were when ended, with the AI versions and the final one.","Consultas como quedaron al cerrar, con las versiones de la IA y la final."],
+["Use as abas para ver só o que precisa de revisão ou deu erro de envio.","Use the tabs to see only what needs review or had a sending error.","Use las pestañas para ver solo lo que requiere revisión o tuvo error de envío."],
+["A coluna Avaliação mostra a nota que o médico deu ao relatório.","The Rating column shows the score the physician gave the report.","La columna Evaluación muestra la nota que el médico dio al informe."],
+["Exportar registra o pedido na Auditoria.","Export logs the request in the Audit.","Exportar registra la solicitud en la Auditoría."],
+["Como reenvio um relatório com erro?","How do I resend a report with an error?","¿Cómo reenvío un informe con error?"],
+["Quem vê os atendimentos da organização?","Who can see the organization's consultations?","¿Quién ve las consultas de la organización?"],
+["Fale com a Lya","Talk to Lya","Hable con Lya"],
+["Perguntas clínicas com fontes, em conversa livre.","Clinical questions with sources, in free conversation.","Preguntas clínicas con fuentes, en conversación libre."],
+["Digite “/” para abrir perguntas prontas.","Type “/” to open ready-made questions.","Escriba “/” para abrir preguntas listas."],
+["Escolha o escopo: sobre o paciente ou geral.","Choose the scope: about the patient or general.","Elija el alcance: sobre el paciente o general."],
+["“Levar ao relatório” leva a resposta com as citações.","“Add to report” brings the answer with its citations.","“Llevar al informe” lleva la respuesta con las citas."],
+["Como a Lya cita as fontes?","How does Lya cite its sources?","¿Cómo cita Lya las fuentes?"],
+["Prompts","Prompts","Prompts"],
+["Funções de IA que rodam no atendimento. Cada agente escolhe quais usar.","AI functions that run during the consultation. Each agent chooses which ones to use.","Funciones de IA que se ejecutan en la consulta. Cada agente elige cuáles usar."],
+["Filtre por tipo e momento: Tempo real, Relatório ou Documento.","Filter by type and moment: Real time, Report or Document.","Filtre por tipo y momento: Tiempo real, Informe o Documento."],
+["“Novo Prompt” começa colando um texto e a Lya estrutura.","“New Prompt” starts by pasting a text and Lya structures it.","“Nuevo Prompt” comienza pegando un texto y Lya lo estructura."],
+["Prompts de tempo real e Função agente exigem permissão específica.","Real-time Prompts and Agent function require specific permission.","Los Prompts de tiempo real y la Función agente exigen un permiso específico."],
+["O que é uma Função agente?","What is an Agent function?","¿Qué es una Función agente?"],
+["Como publico um Prompt?","How do I publish a Prompt?","¿Cómo publico un Prompt?"],
+["Tabelas clínicas","Clinical tables","Tablas clínicas"],
+["Catálogos da organização usados nos pedidos e diagnósticos. Os Prompts com fonte dos itens só sugerem o que existe aqui.","Organization catalogs used in orders and diagnoses. Prompts with an item source only suggest what exists here.","Catálogos de la organización usados en solicitudes y diagnósticos. Los Prompts con fuente de los ítems solo sugieren lo que existe aquí."],
+["Exames: cadastre o nome, o código e se é laboratorial.","Exams: register the name, the code and whether it is a lab test.","Exámenes: registre el nombre, el código y si es de laboratorio."],
+["CIDs: catálogo nacional (DATASUS), somente consulta.","ICD codes: national catalog (DATASUS), view only.","CIE: catálogo nacional (DATASUS), solo consulta."],
+["Inative um exame em vez de excluir, para não quebrar os Prompts que o usam.","Deactivate an exam instead of deleting it, so you don't break the Prompts that use it.","Desactive un examen en lugar de eliminarlo, para no romper los Prompts que lo usan."],
+["O que é a fonte dos itens?","What is the item source?","¿Qué es la fuente de los ítems?"],
+["Por que um item fica em amarelo no relatório?","Why does an item turn yellow in the report?","¿Por qué un ítem queda en amarillo en el informe?"],
+["Fluxos","Flows","Flujos"],
+["Um fluxo liga Prompts e Funções agente em sequência: a saída de uma etapa vira a entrada da seguinte.","A flow connects Prompts and Agent functions in sequence: the output of one step becomes the input of the next.","Un flujo conecta Prompts y Funciones agente en secuencia: la salida de un paso se convierte en la entrada del siguiente."],
+["Crie o fluxo, valide a ordem e teste no Preview.","Create the flow, validate the order and test it in Preview.","Cree el flujo, valide el orden y pruébelo en Vista previa."],
+["Anexe o fluxo ao agente, na Estrutura do atendimento (Inserir → Fluxo).","Attach the flow to the agent, in the Consultation structure (Insert → Flow).","Adjunte el flujo al agente, en la Estructura de la consulta (Insertar → Flujo)."],
+["Só fluxos publicados aparecem para os agentes.","Only published flows appear to agents.","Solo los flujos publicados aparecen para los agentes."],
+["Quantos fluxos cabem em um agente?","How many flows fit in one agent?","¿Cuántos flujos caben en un agente?"],
+["O que acontece se eu excluir um fluxo?","What happens if I delete a flow?","¿Qué ocurre si elimino un flujo?"],
+["Editar fluxo","Edit flow","Editar flujo"],
+["Adicione etapas pela lista, clique numa etapa para ligar e configurar o que a IA recebe, valide e teste.","Add steps from the list, click a step to connect it and configure what the AI receives, then validate and test.","Agregue pasos desde la lista, haga clic en un paso para conectarlo y configurar lo que recibe la IA, valide y pruebe."],
+["A etapa sem entrada é o início e recebe a transcrição.","The step with no input is the start and receives the transcript.","El paso sin entrada es el inicio y recibe la transcripción."],
+["Uma etapa pode ramificar: cada ponta vira um resultado final.","A step can branch: each end becomes a final result.","Un paso puede ramificarse: cada extremo se convierte en un resultado final."],
+["O Preview roda com dados de teste e não salva nada.","Preview runs with test data and saves nothing.","La Vista previa se ejecuta con datos de prueba y no guarda nada."],
+["Por que não consigo ligar duas etapas?","Why can't I connect two steps?","¿Por qué no puedo conectar dos pasos?"],
+["Como publico o fluxo?","How do I publish the flow?","¿Cómo publico el flujo?"],
+["Novo Prompt","New Prompt","Nuevo Prompt"],
+["Escolha por onde começar; o editor abre em seguida.","Choose where to start; the editor opens next.","Elija por dónde comenzar; el editor se abre a continuación."],
+["“Descrever ou subir um documento” é o caminho mais rápido.","“Describe or upload a document” is the fastest way.","“Describir o subir un documento” es el camino más rápido."],
+["“Duplicar existente” parte de um Prompt pronto.","“Duplicate existing” starts from a ready-made Prompt.","“Duplicar existente” parte de un Prompt ya listo."],
+["Aviso fixo não usa IA.","A fixed notice does not use AI.","El aviso fijo no usa IA."],
+["Qual modelo escolho?","Which model should I choose?","¿Qué modelo elijo?"],
+["Editor de Prompt","Prompt editor","Editor de Prompt"],
+["Nome, instruções, campos de resposta e fontes, com prévia ao vivo.","Name, instructions, response fields and sources, with a live preview.","Nombre, instrucciones, campos de respuesta y fuentes, con vista previa en vivo."],
+["Teste com um texto de atendimento antes de publicar.","Test with a consultation text before publishing.","Pruebe con un texto de consulta antes de publicar."],
+["Publicar só libera sem pendências.","Publish is only enabled with no pending issues.","Publicar solo se habilita sin pendientes."],
+["Na Função agente, “Como aparece no atendimento” define se vira cartão ou alerta no topo.","In Agent function, “How it appears in the consultation” defines whether it becomes a card or an alert at the top.","En la Función agente, “Cómo aparece en la consulta” define si se convierte en tarjeta o en alerta en la parte superior."],
+["Como testo meu Prompt?","How do I test my Prompt?","¿Cómo pruebo mi Prompt?"],
+["Como faço um alerta no topo?","How do I create an alert at the top?","¿Cómo hago una alerta en la parte superior?"],
+["Agentes","Agents","Agentes"],
+["Cada agente monta o atendimento de uma equipe ou especialidade.","Each agent builds the consultation for a team or specialty.","Cada agente arma la consulta de un equipo o especialidad."],
+["Filtre por Prompt, grupo e ordenação.","Filter by Prompt, group and sorting.","Filtre por Prompt, grupo y orden."],
+["“Duplicar” e “Excluir” ficam dentro do agente.","“Duplicate” and “Delete” are inside the agent.","“Duplicar” y “Eliminar” están dentro del agente."],
+["Agentes padrão da Lya podem ser copiados e ajustados.","Lya default agents can be copied and adjusted.","Los agentes estándar de Lya pueden copiarse y ajustarse."],
+["Como crio um agente?","How do I create an agent?","¿Cómo creo un agente?"],
+["Agente","Agent","Agente"],
+["Identidade, estrutura do atendimento, recursos e integrações.","Identity, consultation structure, features and integrations.","Identidad, estructura de la consulta, recursos e integraciones."],
+["“Estrutura do atendimento” diz o que aparece em tempo real, no relatório e nos documentos.","“Consultation structure” says what appears in real time, in the report and in the documents.","“Estructura de la consulta” indica lo que aparece en tiempo real, en el informe y en los documentos."],
+["Desligar Anexos oculta o envio de arquivos na tela inicial, em Minhas notas e em Dados Clínicos.","Turning off Attachments hides file upload on the home screen, in My notes and in Clinical Data.","Desactivar Adjuntos oculta el envío de archivos en la pantalla de inicio, en Mis notas y en Datos clínicos."],
+["Memed e Mevo são conectadas no Lya admin; aqui só liga ou desliga.","Memed and Mevo are connected in the Lya admin; here you only turn them on or off.","Memed y Mevo se conectan en el Lya admin; aquí solo se activan o desactivan."],
+["Como ligo o Fluxo cirúrgico?","How do I turn on the Surgical flow?","¿Cómo activo el Flujo quirúrgico?"],
+["Quantos Prompts cabem em cada momento?","How many Prompts fit in each moment?","¿Cuántos Prompts caben en cada momento?"],
+["Calculadoras","Calculators","Calculadoras"],
+["Escolha quais calculadoras aparecem no atendimento e de onde a Lya preenche os dados.","Choose which calculators appear in the consultation and where Lya fills in the data from.","Elija qué calculadoras aparecen en la consulta y de dónde completa Lya los datos."],
+["Filtre por especialidade ou situação.","Filter by specialty or status.","Filtre por especialidad o estado."],
+["Cada calculadora define os agentes em que aparece.","Each calculator defines the agents it appears in.","Cada calculadora define los agentes en los que aparece."],
+["O resultado entra na seção do relatório que você escolher.","The result goes into the report section you choose.","El resultado entra en la sección del informe que usted elija."],
+["Como ativo uma calculadora?","How do I activate a calculator?","¿Cómo activo una calculadora?"],
+["Base de conhecimento","Knowledge base","Base de conocimiento"],
+["Protocolos e documentos que a Lya consulta no chat e nos Prompts.","Protocols and documents that Lya consults in the chat and in Prompts.","Protocolos y documentos que Lya consulta en el chat y en los Prompts."],
+["“Enviar documento” coloca na fila de indexação.","“Upload document” puts it in the indexing queue.","“Enviar documento” lo coloca en la cola de indexación."],
+["Reindexar refaz a leitura; Excluir tira o documento das respostas.","Reindex redoes the reading; Delete removes the document from the answers.","Reindexar rehace la lectura; Eliminar quita el documento de las respuestas."],
+["Cada resposta cita a página do documento.","Each answer cites the document page.","Cada respuesta cita la página del documento."],
+["Quanto tempo leva para indexar?","How long does indexing take?","¿Cuánto tarda la indexación?"],
+["Usuários","Users","Usuarios"],
+["Quem usa a Lya na organização. Selecione um usuário para editar.","Who uses Lya in the organization. Select a user to edit.","Quién usa Lya en la organización. Seleccione un usuario para editar."],
+["Busque pelo nome e filtre por status, profissão e ordem.","Search by name and filter by status, profession and order.","Busque por nombre y filtre por estado, profesión y orden."],
+["Troque entre cartões e lista no canto direito.","Switch between cards and list in the right corner.","Cambie entre tarjetas y lista en la esquina derecha."],
+["“Adicionar novo usuário” abre o cadastro em 3 etapas.","“Add new user” opens the registration in 3 steps.","“Agregar nuevo usuario” abre el registro en 3 pasos."],
+["Como adiciono um usuário?","How do I add a user?","¿Cómo agrego un usuario?"],
+["Como desativo um usuário?","How do I deactivate a user?","¿Cómo desactivo un usuario?"],
+["Adicionar novo usuário","Add new user","Agregar nuevo usuario"],
+["Três etapas: dados pessoais, informação profissional, grupo e perfil.","Three steps: personal data, professional information, group and profile.","Tres pasos: datos personales, información profesional, grupo y perfil."],
+["Os campos com * são obrigatórios; o que faltar aparece em vermelho.","Fields marked with * are required; anything missing appears in red.","Los campos con * son obligatorios; lo que falte aparece en rojo."],
+["O grupo e o perfil já vêm com o padrão da organização.","The group and profile come with the organization's default.","El grupo y el perfil ya vienen con el estándar de la organización."],
+["Cancelar com dados preenchidos pede confirmação.","Canceling with filled-in data asks for confirmation.","Cancelar con datos completados pide confirmación."],
+["Como escolho o grupo e o perfil?","How do I choose the group and profile?","¿Cómo elijo el grupo y el perfil?"],
+["Editar usuário","Edit user","Editar usuario"],
+["Mesmos dados do cadastro, em três abas, mais o agente padrão.","Same data as the registration, in three tabs, plus the default agent.","Los mismos datos del registro, en tres pestañas, más el agente predeterminado."],
+["“Atualizar” só habilita depois de alguma mudança.","“Update” is only enabled after a change.","“Actualizar” solo se habilita después de algún cambio."],
+["Para desativar, mude o Status para Inativo na aba Informação Profissional.","To deactivate, change the Status to Inactive in the Professional Information tab.","Para desactivar, cambie el Estado a Inactivo en la pestaña Información profesional."],
+["O agente padrão abre selecionado ao iniciar um atendimento.","The default agent opens selected when starting a consultation.","El agente predeterminado aparece seleccionado al iniciar una consulta."],
+["Perfis e Permissões","Profiles and Permissions","Perfiles y permisos"],
+["Cada usuário tem um perfil, que diz o que ele pode fazer.","Each user has a profile, which defines what they can do.","Cada usuario tiene un perfil, que define lo que puede hacer."],
+["Busque pelo nome e ordene pela data ou pelo nome.","Search by name and sort by date or name.","Busque por nombre y ordene por fecha o nombre."],
+["O aviso “sem perfil” leva ao Revisar, onde dá para vincular na hora.","The “no profile” notice takes you to Review, where you can link right away.","El aviso “sin perfil” lleva a Revisar, donde se puede vincular en el momento."],
+["Compare perfis lado a lado em Comparar perfis.","Compare profiles side by side in Compare profiles.","Compare perfiles lado a lado en Comparar perfiles."],
+["Como crio um perfil?","How do I create a profile?","¿Cómo creo un perfil?"],
+["Edição de perfil","Profile editing","Edición de perfil"],
+["Ligue ou desligue as permissões, por aba e por seção, e escolha quem usa o perfil.","Turn permissions on or off, by tab and by section, and choose who uses the profile.","Active o desactive los permisos, por pestaña y por sección, y elija quién usa el perfil."],
+["Use a busca para achar uma permissão.","Use the search to find a permission.","Use la búsqueda para encontrar un permiso."],
+["Ao salvar, a Lya mostra o que mudou e quantos usuários são afetados.","When you save, Lya shows what changed and how many users are affected.","Al guardar, Lya muestra lo que cambió y cuántos usuarios se ven afectados."],
+["Quem sair do perfil fica sem perfil até ser vinculado a outro.","Anyone removed from the profile has no profile until linked to another.","Quien salga del perfil queda sin perfil hasta ser vinculado a otro."],
+["O que é uma permissão sensível?","What is a sensitive permission?","¿Qué es un permiso sensible?"],
+["Novo perfil","New profile","Nuevo perfil"],
+["Dê um nome, ligue as permissões e, se quiser, vincule usuários.","Give it a name, turn on the permissions and, if you want, link users.","Asigne un nombre, active los permisos y, si lo desea, vincule usuarios."],
+["“Copiar permissões de…” começa de um perfil parecido.","“Copy permissions from…” starts from a similar profile.","“Copiar permisos de…” parte de un perfil similar."],
+["Sem “Listar”, a pessoa não chega à tela: a Lya avisa.","Without “List”, the person can't reach the screen: Lya warns you.","Sin “Listar”, la persona no llega a la pantalla: Lya avisa."],
+["Dá para vincular os usuários depois.","You can link the users later.","Se pueden vincular los usuarios después."],
+["Como copio um perfil?","How do I copy a profile?","¿Cómo copio un perfil?"],
+["Grupos","Groups","Grupos"],
+["Grupos reúnem equipes e somam instruções da especialidade aos Prompts.","Groups bring teams together and add specialty instructions to Prompts.","Los grupos reúnen equipos y suman instrucciones de la especialidad a los Prompts."],
+["Grupo Global vem da Lya: só os membros mudam.","A Global group comes from Lya: only the members change.","El Grupo Global viene de Lya: solo cambian los miembros."],
+["O aviso “sem grupo” leva ao Revisar.","The “no group” notice takes you to Review.","El aviso “sin grupo” lleva a Revisar."],
+["Excluir só está nos grupos que não são globais.","Delete is only available on groups that are not global.","Eliminar solo está en los grupos que no son globales."],
+["Como crio um grupo?","How do I create a group?","¿Cómo creo un grupo?"],
+["Editar grupo","Edit group","Editar grupo"],
+["Nome, usuários e o Prompt do grupo.","Name, users and the group Prompt.","Nombre, usuarios y el Prompt del grupo."],
+["O Prompt do grupo vale para todos os Prompts usados pela equipe.","The group Prompt applies to all Prompts used by the team.","El Prompt del grupo vale para todos los Prompts usados por el equipo."],
+["Em grupo Global o nome fica travado.","In a Global group the name is locked.","En un grupo Global el nombre queda bloqueado."],
+["Ao excluir, os membros ficam sem grupo.","When you delete, the members are left without a group.","Al eliminar, los miembros quedan sin grupo."],
+["O que é o Prompt do grupo?","What is the group Prompt?","¿Qué es el Prompt del grupo?"],
+["Novo grupo","New group","Nuevo grupo"],
+["Dê um nome, escolha os usuários e escreva o Prompt do grupo.","Give it a name, choose the users and write the group Prompt.","Asigne un nombre, elija los usuarios y escriba el Prompt del grupo."],
+["Os nomes não podem repetir.","Names cannot be repeated.","Los nombres no pueden repetirse."],
+["O Prompt do grupo é opcional.","The group Prompt is optional.","El Prompt del grupo es opcional."],
+["Auditoria","Audit","Auditoría"],
+["Histórico de quem alterou o quê e quando: Prompts, Agentes, grupos, perfis e usuários.","History of who changed what and when: Prompts, Agents, groups, profiles and users.","Historial de quién cambió qué y cuándo: Prompts, Agentes, grupos, perfiles y usuarios."],
+["Busque pelo nome do item ou de quem alterou.","Search by the item name or by who changed it.","Busque por el nombre del ítem o de quien lo modificó."],
+["Filtre por tipo (Prompt, Agente, Grupo…) e por ação (Criação, Alteração, Exclusão).","Filter by type (Prompt, Agent, Group…) and by action (Creation, Change, Deletion).","Filtre por tipo (Prompt, Agente, Grupo…) y por acción (Creación, Modificación, Eliminación)."],
+["A seta da linha mostra cada campo, com o valor antes e depois.","The row arrow shows each field, with the value before and after.","La flecha de la fila muestra cada campo, con el valor antes y después."],
+["O que fica registrado?","What gets recorded?","¿Qué queda registrado?"],
+["Relatórios","Reports","Informes"],
+["Indicadores e métricas da organização, do uso à satisfação dos médicos.","Organization indicators and metrics, from usage to physician satisfaction.","Indicadores y métricas de la organización, desde el uso hasta la satisfacción de los médicos."],
+["Use o filtro de data ou os períodos prontos.","Use the date filter or the ready-made periods.","Use el filtro de fecha o los períodos predefinidos."],
+["Clique no título de uma coluna para ordenar a tabela.","Click a column title to sort the table.","Haga clic en el título de una columna para ordenar la tabla."],
+["CPF e telefone aparecem mascarados.","CPF and phone numbers appear masked.","El CPF y el teléfono aparecen enmascarados."],
+["Como o CSAT é calculado?","How is CSAT calculated?","¿Cómo se calcula el CSAT?"],
+["Monitoramento de Integração","Integration Monitoring","Monitoreo de integración"],
+["Registros das consultas entre o prontuário do hospital e a Lya, com indicadores do período.","Records of the requests between the hospital's medical record system and Lya, with indicators for the period.","Registros de las solicitudes entre la historia clínica del hospital y Lya, con indicadores del período."],
+["Escolha o método, o status e o período para filtrar.","Choose the method, status and period to filter.","Elija el método, el estado y el período para filtrar."],
+["Sem período escolhido, a lista mostra a atividade mais recente.","With no period chosen, the list shows the most recent activity.","Sin período elegido, la lista muestra la actividad más reciente."],
+["Status dos serviços e Gargalos / tempos abrem em janela.","Service status and Bottlenecks / times open in a window.","Estado de los servicios y Cuellos de botella / tiempos se abren en una ventana."],
+["O que é erro cliente e erro servidor?","What are client errors and server errors?","¿Qué es un error de cliente y un error de servidor?"],
+["Suporte","Support","Soporte"],
+["Seus chamados com o time da Lya, do envio à resolução.","Your tickets with the Lya team, from submission to resolution.","Sus tickets con el equipo de Lya, desde el envío hasta la resolución."],
+["Abrir chamado: título, categoria e descrição; prints e vídeos são opcionais.","Open a ticket: title, category and description; screenshots and videos are optional.","Abrir ticket: título, categoría y descripción; capturas y videos son opcionales."],
+["Clique nos números do topo ou nas abas para filtrar.","Click the numbers at the top or the tabs to filter.","Haga clic en los números de la parte superior o en las pestañas para filtrar."],
+["Em Ver detalhes você lê a conversa e responde.","In View details you read the conversation and reply.","En Ver detalles usted lee la conversación y responde."],
+["Em quanto tempo respondem?","How quickly do they reply?","¿En cuánto tiempo responden?"],
+["Cirurgia","Surgery","Cirugía"],
+["Catálogos de procedimentos e de prestadores (cirurgiões e anestesistas) da organização.","The organization's catalogs of procedures and providers (surgeons and anesthesiologists).","Catálogos de procedimientos y de prestadores (cirujanos y anestesiólogos) de la organización."],
+["Use as abas para trocar entre Procedimentos e Prestadores.","Use the tabs to switch between Procedures and Providers.","Use las pestañas para cambiar entre Procedimientos y Prestadores."],
+["Clique num item para editar; inativar tira da lista de escolha sem apagar.","Click an item to edit it; deactivating removes it from the selection list without deleting.","Haga clic en un ítem para editar; inactivar lo quita de la lista de selección sin borrar."],
+["Os códigos SIGTAP, SIA e SIH são opcionais.","The SIGTAP, SIA and SIH codes are optional.","Los códigos SIGTAP, SIA y SIH son opcionales."],
+["Para que servem os catálogos?","What are the catalogs for?","¿Para qué sirven los catálogos?"],
+["Mapa de acesso","Access map","Mapa de acceso"],
+["Quem acessa cada tela e cada agente, em tabelas para consultar.","Who accesses each screen and each agent, in tables for reference.","Quién accede a cada pantalla y a cada agente, en tablas para consultar."],
+["Troque entre as três visões: telas por usuário, perfis × permissões e grupos × agentes.","Switch between the three views: screens by user, profiles × permissions and groups × agents.","Cambie entre las tres vistas: pantallas por usuario, perfiles × permisos y grupos × agentes."],
+["Busque um usuário ou filtre por perfil e por tela.","Search for a user or filter by profile and screen.","Busque un usuario o filtre por perfil y por pantalla."],
+["Exporte em CSV o que está na tela.","Export to CSV what is on the screen.","Exporte a CSV lo que está en pantalla."],
+["Como vejo quem acessa uma tela?","How do I see who accesses a screen?","¿Cómo veo quién accede a una pantalla?"],
+["Configurações","Settings","Configuración"],
+["Dados da organização, configurações gerais e o cabeçalho dos documentos.","Organization data, general settings and the document header.","Datos de la organización, configuración general y el encabezado de los documentos."],
+["Em Documento, a prévia mostra como o cabeçalho e o rodapé vão ficar.","In Document, the preview shows how the header and footer will look.","En Documento, la vista previa muestra cómo quedarán el encabezado y el pie de página."],
+["“Restaurar Padrão Lya” desfaz as escolhas do documento.","“Restore Lya default” undoes the document choices.","“Restaurar estándar Lya” deshace las elecciones del documento."],
+["Salvar só habilita depois de uma mudança.","Save is only enabled after a change.","Guardar solo se habilita después de un cambio."],
+["Para que serve a janela de atendimentos visíveis?","What is the visible consultations window for?","¿Para qué sirve la ventana de consultas visibles?"],
+["Busca","Search","Búsqueda"],
+["Atender","See patient","Atender"],
+["Último atendimento","Last consultation","Última consulta"],
+["Abas de revisão","Review tabs","Pestañas de revisión"],
+["Avaliação","Rating","Evaluación"],
+["Exportar","Export","Exportar"],
+["Pergunte à Lya","Ask Lya","Pregunte a Lya"],
+["Perguntas gerais","General questions","Preguntas generales"],
+["Aqui a conversa é geral, sem dados de paciente. Para perguntar sobre um paciente, abra o atendimento ou a ficha dele.","Here the conversation is general, with no patient data. To ask about a patient, open the consultation or the patient file.","Aquí la conversación es general, sin datos de pacientes. Para preguntar sobre un paciente, abra la consulta o su ficha."],
+["Experimente","Try it","Pruebe"],
+["Experimente um exemplo para ver como a Lya responde, sempre com as fontes.","Try an example to see how Lya answers, always with sources.","Pruebe un ejemplo para ver cómo responde Lya, siempre con las fuentes."],
+["Filtros","Filters","Filtros"],
+["Função agente","Agent function","Función agente"],
+["Novo exame","New exam","Nuevo examen"],
+["CIDs","ICD codes","CIE"],
+["Inativar em vez de excluir","Deactivate instead of deleting","Desactivar en lugar de eliminar"],
+["Novo fluxo","New flow","Nuevo flujo"],
+["Fluxos publicados","Published flows","Flujos publicados"],
+["Duplicar e excluir","Duplicate and delete","Duplicar y eliminar"],
+["Padrão da Lya","Lya default","Estándar de Lya"],
+["Cada calculadora","Each calculator","Cada calculadora"],
+["Enviar documento","Upload document","Enviar documento"],
+["Reindexar e excluir","Reindex and delete","Reindexar y eliminar"],
+["Prestadores","Providers","Prestadores"],
+["Editar e inativar","Edit and deactivate","Editar e inactivar"],
+["Códigos","Codes","Códigos"],
+["Busca e filtros","Search and filters","Búsqueda y filtros"],
+["Novo usuário","New user","Nuevo usuario"],
+["Sem perfil","No profile","Sin perfil"],
+["Comparar perfis","Compare profiles","Comparar perfiles"],
+["Grupo Global","Global Group","Grupo Global"],
+["Sem grupo","No group","Sin grupo"],
+["Três visões","Three views","Tres vistas"],
+["Exportar CSV","Export CSV","Exportar CSV"],
+["Antes e depois","Before and after","Antes y después"],
+["Período","Period","Período"],
+["Ordenar","Sort","Ordenar"],
+["Status dos serviços","Service status","Estado de los servicios"],
+["Abrir chamado","Open ticket","Abrir ticket"],
+["Filtrar","Filter","Filtrar"],
+["Documento","Document","Documento"],
+["Tutorial desta tela","Tutorial for this screen","Tutorial de esta pantalla"],
+["Mostra item por item, sem alterar nada.","Shows it item by item, without changing anything.","Muestra elemento por elemento, sin modificar nada."],
+["Fechar tutorial","Close tutorial","Cerrar tutorial"],
+["Anterior","Previous","Anterior"],
+["Concluir","Finish","Finalizar"],
+["Simular o primeiro acesso","Simulate first access","Simular el primer acceso"]
+];R.forEach(r=>{if(!(r[0] in I18N.en)){I18N.en[r[0]]=r[1];I18N.es[r[0]]=r[2]}});
+})();
+(function(){const R=[
+["Descrever ou subir","Describe or upload","Describir o subir"],
+["Duplicar existente","Duplicate existing","Duplicar existente"],
+["Comece por aqui","Start here","Empiece aquí"],
+["Tipo do Prompt","Prompt type","Tipo de Prompt"],
+["Publicar","Publish","Publicar"],
+["Cole um texto ou descreva o que você quer. A Lya estrutura o Prompt para você.","Paste a text or describe what you want. Lya structures the Prompt for you.","Pegue un texto o describa lo que quiere. Lya estructura el Prompt por usted."],
+["Identidade e acesso","Identity and access","Identidad y acceso"],
+["Estrutura do atendimento","Consultation structure","Estructura de la consulta"],
+["Dê um nome ao agente, diga quando usar e escolha os grupos com acesso.","Name the agent, say when to use it and choose the groups with access.","Dé un nombre al agente, indique cuándo usarlo y elija los grupos con acceso."],
+["Duplicar","Duplicate","Duplicar"],
+["Duplique para criar um agente parecido sem mexer neste.","Duplicate to create a similar agent without changing this one.","Duplique para crear un agente parecido sin tocar este."],
+["Salvar","Save","Guardar"],
+["As mudanças só valem depois de Salvar.","Changes only take effect after you Save.","Los cambios solo valen después de Guardar."],
+["Nome e destino","Name and destination","Nombre y destino"],
+["Dê um nome ao fluxo e escolha onde ele roda: em tempo real ou no relatório.","Name the flow and choose where it runs: in real time or in the report.","Dé un nombre al flujo y elija dónde corre: en tiempo real o en el informe."],
+["Adicionar etapas","Add steps","Agregar etapas"],
+["Adicione etapas pela lista: Prompts ou Funções agente.","Add steps from the list: Prompts or Agent functions.","Agregue etapas desde la lista: Prompts o Funciones agente."],
+["Validar","Validate","Validar"],
+["Valide a ordem das etapas antes de publicar.","Validate the order of the steps before publishing.","Valide el orden de las etapas antes de publicar."],
+["Preview","Preview","Vista previa"],
+["Rascunho ou publicado","Draft or published","Borrador o publicado"],
+["Só fluxos publicados aparecem para os agentes.","Only published flows appear to agents.","Solo los flujos publicados aparecen para los agentes."],
+["Buscar permissão","Search permission","Buscar permiso"],
+["Quatro abas","Four tabs","Cuatro pestañas"],
+["As permissões ficam em quatro abas: Clínico, IA, Gestão e Sistema.","Permissions are in four tabs: Clinical, AI, Management and System.","Los permisos están en cuatro pestañas: Clínico, IA, Gestión y Sistema."],
+["Nível de acesso","Access level","Nivel de acceso"],
+["Em cada permissão, escolha o nível: Sem acesso, Consulta, Edição ou Total, quando disponíveis.","For each permission, choose the level: No access, View, Edit or Full, when available.","En cada permiso, elija el nivel: Sin acceso, Consulta, Edición o Total, cuando estén disponibles."],
+["Usuários do perfil","Profile users","Usuarios del perfil"],
+["Copiar de outro perfil","Copy from another profile","Copiar de otro perfil"],
+["Vincular usuários","Link users","Vincular usuarios"],
+["Nome do grupo","Group name","Nombre del grupo"],
+["Usuários do grupo","Group users","Usuarios del grupo"],
+["Escolha quem faz parte do grupo.","Choose who is part of the group.","Elija quién forma parte del grupo."],
+["Escolha quem faz parte do grupo. Dá para fazer isso depois.","Choose who is part of the group. You can do this later.","Elija quién forma parte del grupo. Puede hacerlo después."],
+["Prompt do grupo","Group Prompt","Prompt del grupo"],
+["Campos obrigatórios","Required fields","Campos obligatorios"],
+["Informação profissional","Professional information","Información profesional"],
+["Escolha a profissão, a especialidade e o registro no conselho.","Choose the profession, the specialty and the registration with the council.","Elija la profesión, la especialidad y el registro en el consejo."],
+["Cancelar","Cancel","Cancelar"],
+["Atualizar","Update","Actualizar"]
+];R.forEach(r=>{if(!(r[0] in I18N.en)){I18N.en[r[0]]=r[1];I18N.es[r[0]]=r[2]}});
+})();
+(function(){const R=[
+["Narrativa guiada","Guided narrative","Narrativa guiada"],
+["Item repetido","Repeated item","Elemento repetido"],
+["Pontos obrigatórios","Required points","Puntos obligatorios"],
+["Novo ponto","New point","Nuevo punto"],
+["Ponto","Point","Punto"],
+["A Lya cobre cada ponto e escreve tudo num texto corrido, sem lista.","Lya covers each point and writes everything as continuous text, not a list.","Lya cubre cada punto y escribe todo en un texto corrido, sin lista."],
+["Paciente estável, sem queixas novas; mantida a conduta.","Stable patient, no new complaints; plan maintained.","Paciente estable, sin quejas nuevas; se mantiene la conducta."],
+["Como aparece o item repetido","How the repeated item appears","Cómo aparece el elemento repetido"],
+["Linha","Row","Línea"],
+["Estrutura de cada item","Structure of each item","Estructura de cada elemento"],
+["Novo sub-item","New sub-item","Nuevo subelemento"],
+["Sub-item","Sub-item","Subelemento"],
+["A Lya repete a estrutura, numerando 1, 2, 3…, quantas vezes aparecerem no atendimento.","Lya repeats the structure, numbering 1, 2, 3…, as many times as they appear in the consultation.","Lya repite la estructura, numerando 1, 2, 3…, tantas veces como aparezcan en la consulta."],
+["Placa de titânio 3,5 mm","Titanium plate 3.5 mm","Placa de titanio 3,5 mm"],
+["Parafuso cortical 3,5 mm","Cortical screw 3.5 mm","Tornillo cortical 3,5 mm"],
+["Aparece no relatório novo como:","Appears in the new report as:","Aparece en el informe nuevo como:"],
+["caixa de texto editável","editable text box","cuadro de texto editable"],
+["marcadores editáveis, com “+ Adicionar item”","editable bullets, with “+ Add item”","viñetas editables, con “+ Agregar elemento”"],
+["linha da tabela Parâmetro / Valor","row of the Parameter / Value table","fila de la tabla Parámetro / Valor"],
+["linha da tabela Parâmetro / Valor, com o valor calculado","row of the Parameter / Value table, with the calculated value","fila de la tabla Parámetro / Valor, con el valor calculado"],
+["campo com código; o que não for achado fica em amarelo, com “Vincular”","coded field; anything not found is shown in yellow, with “Link”","campo con código; lo que no se encuentre queda en amarillo, con “Vincular”"],
+["itens com código e “Vincular”, na visualização escolhida abaixo","coded items with “Link”, in the display chosen below","elementos con código y “Vincular”, en la visualización elegida abajo"],
+["lista de seleção com as opções definidas","selection list with the defined options","lista de selección con las opciones definidas"],
+["Sim ou Não, com o detalhe ao lado","Yes or No, with the detail beside it","Sí o No, con el detalle al lado"],
+["parágrafo único editável","single editable paragraph","párrafo único editable"],
+["tabela editável, com “+ Adicionar item” e remover por linha","editable table, with “+ Add item” and remove per row","tabla editable, con “+ Agregar elemento” y quitar por fila"],
+["Unificar saída na integração","Unify output in the integration","Unificar salida en la integración"],
+["Envia como um único texto markdown.","Sends it as a single markdown text.","Lo envía como un único texto markdown."],
+["Nome da variável na integração","Variable name in the integration","Nombre de la variable en la integración"],
+["Chave que embrulha o resultado de lista ou tabela no envio. Vazio usa o nome do Prompt.","Key that wraps the list or table result when sending. Empty uses the Prompt name.","Clave que envuelve el resultado de lista o tabla en el envío. Vacío usa el nombre del Prompt."],
+["Códigos clínicos","Clinical codes","Códigos clínicos"],
+["Identificadores","Identifiers","Identificadores"],
+["Medidas e sinais vitais","Measurements and vital signs","Medidas y signos vitales"],
+["Datas","Dates","Fechas"]
+];R.forEach(r=>{if(!(r[0] in I18N.en)){I18N.en[r[0]]=r[1];I18N.es[r[0]]=r[2]}});
+})();
+(function(){const R=[
+["Quantidade","Quantity","Cantidad"],
+["Estado geral","General condition","Estado general"],
+["1. Placa 3,5 mm · 1 un. 2. Parafuso 3,5 mm · 6 un.","1. Plate 3.5 mm · 1 unit. 2. Screw 3.5 mm · 6 units.","1. Placa 3,5 mm · 1 un. 2. Tornillo 3,5 mm · 6 un."],
+["1. Placa 3,5 mm · 1 un.  2. Parafuso 3,5 mm · 6 un.","1. Plate 3.5 mm · 1 unit.  2. Screw 3.5 mm · 6 units.","1. Placa 3,5 mm · 1 un.  2. Tornillo 3,5 mm · 6 un."]
+];R.forEach(r=>{if(!(r[0] in I18N.en)){I18N.en[r[0]]=r[1];I18N.es[r[0]]=r[2]}});
+})();
+(function(){const R=[["Resumo da evolução", "Evolution summary", "Resumen de la evolución"], ["A Lya cobriu:", "Lya covered:", "Lya cubrió:"], ["Queixa ou motivo do retorno", "Complaint or reason for return", "Queja o motivo del retorno"], ["Evolução desde a última consulta", "Progress since the last visit", "Evolución desde la última consulta"], ["Conduta mantida ou alterada", "Plan kept or changed", "Conducta mantenida o cambiada"], ["Sinais vitais", "Vital signs", "Signos vitales"], ["Parâmetro", "Parameter", "Parámetro"], ["Valor", "Value", "Valor"], ["Unidade", "Unit", "Unidad"], ["PA sistólica", "Systolic BP", "PA sistólica"], ["PA diastólica", "Diastolic BP", "PA diastólica"], ["Frequência cardíaca", "Heart rate", "Frecuencia cardíaca"], ["Saturação de O₂", "O₂ saturation", "Saturación de O₂"], ["Peso", "Weight", "Peso"], ["Altura", "Height", "Altura"], ["IMC", "BMI", "IMC"], ["Calculado", "Calculated", "Calculado"], ["fora do esperado", "out of range", "fuera de lo esperado"], ["Medicamentos em uso", "Medications in use", "Medicamentos en uso"], ["Medicamento", "Medication", "Medicamento"], ["Dose", "Dose", "Dosis"], ["Frequência", "Frequency", "Frecuencia"], ["Adicionar medicamento", "Add medication", "Agregar medicamento"], ["Nenhum medicamento citado.", "No medication mentioned.", "Ningún medicamento citado."], ["Classe funcional (NYHA)", "Functional class (NYHA)", "Clase funcional (NYHA)"], ["Não informada", "Not reported", "No informada"], ["Classe I", "Class I", "Clase I"], ["Classe II", "Class II", "Clase II"], ["Classe III", "Class III", "Clase III"], ["Classe IV", "Class IV", "Clase IV"], ["Tabagismo", "Smoking", "Tabaquismo"], ["Carga e tempo de abstinência", "Pack-years and time since quitting", "Carga y tiempo de abstinencia"], ["Orientações", "Instructions", "Orientaciones"], ["Adicionar item", "Add item", "Agregar ítem"], ["Editado por você", "Edited by you", "Editado por usted"], ["Itens sem vínculo com as Tabelas clínicas. Vincule todos antes de integrar.", "Items not linked to the Clinical tables. Link all of them before integrating.", "Ítems sin vínculo con las Tablas clínicas. Vincule todos antes de integrar."], ["Itens sem vínculo com as Tabelas clínicas", "Items not linked to the Clinical tables", "Ítems sin vínculo con las Tablas clínicas"], ["Vincule os itens em amarelo a uma linha da tabela antes de integrar.", "Link the yellow items to a table row before integrating.", "Vincule los ítems en amarillo a una fila de la tabla antes de integrar."], ["Ir para o item", "Go to item", "Ir al ítem"], ["Revisar", "Review", "Revisar"], ["Exames", "Exams", "Exámenes"], ["CIDs", "ICDs", "CIE"], ["Paciente retorna para acompanhamento, estável, sem dor torácica nem dispneia novas desde a última consulta. Mantida a conduta e combinado retorno em 30 dias com exames.", "Patient returns for follow-up, stable, with no new chest pain or dyspnea since the last visit. Plan kept; return in 30 days with exams agreed.", "Paciente regresa para seguimiento, estable, sin dolor torácico ni disnea nuevos desde la última consulta. Conducta mantenida y retorno en 30 días con exámenes."], ["Losartana", "Losartan", "Losartán"], ["Atorvastatina", "Atorvastatin", "Atorvastatina"], ["À noite", "At night", "Por la noche"], ["Manter as medicações", "Keep the medications", "Mantener las medicaciones"], ["Retorno em 30 dias com exames", "Return in 30 days with exams", "Retorno en 30 días con exámenes"], ["Procurar o pronto-socorro se houver dor torácica", "Go to the emergency room if chest pain occurs", "Acudir a urgencias si hay dolor torácico"], ["Evolução estruturada", "Structured progress note", "Evolución estructurada"], ["Evolução com narrativa, sinais vitais e medicamentos em tabela", "Progress note with narrative, vital signs and a medication table", "Evolución con narrativa, signos vitales y tabla de medicamentos"], ["10 maços-ano; parou há 2 anos", "10 pack-years; quit 2 years ago", "10 paquetes-año; dejó hace 2 años"]];R.forEach(r=>{if(!(r[0] in I18N.en)){I18N.en[r[0]]=r[1];I18N.es[r[0]]=r[2]}});
+})();
+(function(){const R=[["Não informado", "Not reported", "No informado"], ["Bom", "Good", "Bueno"], ["Regular", "Fair", "Regular"], ["Ruim", "Poor", "Malo"], ["Retorno por piora do hábito intestinal após suspender a mesalazina há 2 semanas, por falta de receita: 6 a 7 evacuações por dia, com sangue e muco, sem febre. Retomada a mesalazina em dose maior; pedidas coprocultura e pesquisa de toxina de C. difficile. Retorno em 14 dias.", "Return visit for worsening bowel habit after stopping mesalazine 2 weeks ago for lack of a prescription: 6 to 7 bowel movements a day, with blood and mucus, no fever. Mesalazine resumed at a higher dose; stool culture and C. difficile toxin test ordered. Return in 14 days.", "Retorno por empeoramiento del hábito intestinal tras suspender la mesalazina hace 2 semanas, por falta de receta: 6 a 7 evacuaciones al día, con sangre y moco, sin fiebre. Se retoma la mesalazina en dosis mayor; se piden coprocultivo y toxina de C. difficile. Retorno en 14 días."], ["Mesalazina", "Mesalazine", "Mesalazina"], ["2,4 g/dia", "2.4 g/day", "2,4 g/día"], ["Suspensa há 2 semanas", "Stopped 2 weeks ago", "Suspendida hace 2 semanas"], ["Tomar a mesalazina todos os dias, mesmo se melhorar", "Take mesalazine every day, even if you improve", "Tomar la mesalazina todos los días, aunque mejore"], ["Beber bastante líquido", "Drink plenty of fluids", "Beber abundante líquido"], ["Procurar atendimento se houver febre, muito sangue nas fezes ou dor forte", "Seek care if there is fever, a lot of blood in the stool or severe pain", "Buscar atención si hay fiebre, mucha sangre en las heces o dolor fuerte"], ["Lesão pigmentada de cerca de 2 cm no braço, escura e de superfície granulosa, com pai com câncer de pele. Feita a exérese, com envio para anatomopatológico; sutura com dois pontos e curativo.", "Pigmented lesion of about 2 cm on the arm, dark and with a granular surface; father had skin cancer. Excision done and sent for pathology; two stitches and a dressing.", "Lesión pigmentada de unos 2 cm en el brazo, oscura y de superficie granulosa; el padre tuvo cáncer de piel. Se hizo la exéresis, con envío a anatomía patológica; sutura con dos puntos y curativo."], ["Trocar o curativo todo dia depois do banho", "Change the dressing every day after bathing", "Cambiar el curativo todos los días después del baño"], ["Retirar os pontos em 7 dias", "Remove the stitches in 7 days", "Retirar los puntos en 7 días"], ["Estado geral do paciente, como o médico descreveu", "Patient's general condition, as the doctor described it", "Estado general del paciente, como lo describió el médico"]];R.forEach(r=>{if(!(r[0] in I18N.en)){I18N.en[r[0]]=r[1];I18N.es[r[0]]=r[2]}})})();
+(function(){const R=[["PA", "BP", "PA"], ["FC", "HR", "FC"], ["SpO₂", "SpO₂", "SpO₂"], ["kg/m² · calculado", "kg/m² · calculated", "kg/m² · calculado"]];R.forEach(r=>{if(!(r[0] in I18N.en)){I18N.en[r[0]]=r[1];I18N.es[r[0]]=r[2]}})})();
 const I18N_NUM=/\d+(?:[.,]\d+)?/g,I18N_MISS=new Set();const I18N_DONE=new WeakMap(),I18N_DA=new WeakMap();
 function tx(str){const lg=S.ui||"pt";if(lg==="pt"||!str||typeof str!=="string")return str;const m=str.match(/^(\s*)([\s\S]*?)(\s*)$/),core=m[2].replace(/\s+/g," ");if(!core)return str;const D=I18N[lg];
  let t=D[core];if(t!=null)return m[1]+t+m[3];
@@ -4942,7 +5370,7 @@ function renderOverlay(){
   if(S.drawer==="comprov"&&S.c){const c=S.c;h+=`<div class="scrim" data-act="close"></div><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="cp-t"><h3 id="cp-t">Comprovante de integração</h3><div class="cpv">${[["Comprovante",c.intId||"INT-2026-104582"],["Destino","Prontuário do Hospital Aurora · evolução do atendimento 0098231"],["Paciente",PT.nome],["Enviado em","26/10/2026 às 09:47"],["Assinado por","Dra. Helena Duarte · CRM 123456/SP · certificado digital do CFM"],["Documentos",[...(c.cir?["Descrição cirúrgica","OPME codificado"]:["Relatório"]),"Prescrição (Memed)",...(c.docs||[]).map(docName)].join(", ")],["Resposta do hospital","201 · recebido e salvo"],["Integridade","hash SHA-256 9f3a…c71e registrado na Auditoria"]].map(r=>`<span class="small muted">${r[0]}</span><span class="small">${r[1]}</span>`).join("")}</div><div class="dlg-a"><button class="btn g" data-act="toast" data-msg="Comprovante copiado">${ic("copy","i s")}Copiar</button><button class="btn p" data-act="close">Fechar</button></div></div>`}
   if(S.drawer==="pend"&&S.c){const pl=pendList();h+=`<div class="scrim" data-act="close"></div><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="pd-t"><h3 id="pd-t">${pl.length?`Antes de enviar, ${pl.length>1?`resolva ${pl.length} pendências`:"resolva 1 pendência"}`:"Tudo certo para enviar"}</h3>${pl.length?`<ul class="pend-l">${pl.map(x=>`<li><span><b>${x.t}</b><small>${x.d}</small></span>${x.a}</li>`).join("")}</ul><p class="small muted" style="margin:0">O relatório só vai ao prontuário sem pendências, para não enviar dose, alergia ou conduta sem conferência.</p>`:`<p class="small muted" style="margin:0">Todas as pendências foram resolvidas.</p>`}<div class="dlg-a"><button class="btn q" data-act="close">${pl.length?"Voltar ao relatório":"Fechar"}</button>${pl.length?"":`<button class="btn p" data-act="c-send">${ic("link","i s")}Continuar o envio</button>`}</div></div>`}
   if(S.drawer==="regen"&&S.c){const mx=USE_PLANS[usePlan()].regen,n=(S.c.regen||0)+1,ne=Object.keys(S.c.edits||{}).length;h+=`<div class="scrim" data-act="close"></div><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="rg-t"><h3 id="rg-t">Gerar o relatório de novo?</h3><p class="small muted" style="margin:0">A Lya refaz o relatório com tudo o que foi ouvido até agora (${mmss(S.c.t)}). ${ne?`Suas edições em ${ne} ${ne>1?"seções":"seção"} são mantidas.`:"Não há edições suas para perder."} Condutas assumidas e calculadoras continuam.</p><p class="small" style="margin:0">Esta será a regeneração <b>${n} de ${mx}</b> do seu plano para este relatório.</p><div class="dlg-a"><button class="btn q" data-act="close">Cancelar</button><button class="btn p" data-act="regen-go">${ic("hist","i s")}Gerar de novo</button></div></div>`}
-  if(S.drawer==="jrvideo")h+=`<div class="scrim" data-act="close"></div><div class="dlg jr-vid" role="dialog" aria-modal="true" aria-labelledby="jv-t"><h3 id="jv-t">Seu primeiro atendimento</h3><p class="small muted" style="margin:0">Vídeo de 90 segundos. Ainda será gravado; este é o roteiro.</p><table class="t"><thead><tr><th>Tempo</th><th>O que aparece</th><th>Narração</th></tr></thead><tbody>${JR_VID.map(r=>`<tr><td class="mono small">${r[0]}</td><td class="small">${r[1]}</td><td class="small">${r[2]}</td></tr>`).join("")}</tbody></table><div class="dlg-a"><button class="btn p" data-act="close">Fechar</button></div></div>`;
+  if(S.drawer==="jrvideo")h+=`<div class="scrim" data-act="close"></div><div class="dlg jr-vid" role="dialog" aria-modal="true" aria-labelledby="jv-t"><h3 id="jv-t">Seu primeiro atendimento</h3><p class="small muted" style="margin:0">Vídeo de 90 segundos.</p><div class="jr-vph" role="img" aria-label="Espaço do vídeo Seu primeiro atendimento"><div>${ic("play","i")}<b>Vídeo em breve</b><span>Enquanto isso, faça o atendimento de teste.</span></div></div><div class="dlg-a"><button class="btn p" data-act="close">Fechar</button></div></div>`;
   if(S.drawer==="useat")h+=`<div class="scrim" data-act="close"></div><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="ua-t"><h3 id="ua-t">Não é possível iniciar um novo atendimento</h3>${useWall("at")}<p class="small muted" style="margin:0">Atendimentos já feitos continuam disponíveis no Histórico. Um atendimento em andamento nunca é interrompido pelo limite.</p><div class="dlg-a"><button class="btn q" data-act="close">Fechar</button></div></div>`;
   if((S.drawer==="few"||S.drawer==="none")&&S.c){const n=C_LINES.filter(l=>l[0]<=S.c.t).length;h+=`<div class="scrim" data-act="close"></div><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="few-t"><h3 id="few-t">${S.drawer==="none"?"A Lya ainda não ouviu a conversa":"Ainda há pouco para o relatório"}</h3>
    <p class="small muted" style="margin:0">${S.drawer==="none"?"Não há nenhuma fala transcrita até agora. Converse com o paciente e gere o relatório depois; se o microfone estiver com problema, confira o sinal no cabeçalho.":`A Lya ouviu ${n} ${n>1?"trechos":"trecho"} (${mmss(S.c.t)}). Um relatório agora sai incompleto, com seções vazias para você preencher.`}</p>
@@ -5232,6 +5660,12 @@ case"pd-notif":S.notifRead=v==="1";render();break;
    case"ficha-save":S.fichaEdit=false;render();toast("Ficha atualizada. Alterações registradas na auditoria.");break;
    case"rep-print":toast("Abrindo a impressão do relatório");setTimeout(()=>{try{window.print()}catch(_){}},300);break;
    case"rep-int":doSend();break;
+   case"rn-addm":{const r=rnOf(S.c);r.med.push({n:"",d:"",f:""});r.chg.med=1;refreshConsult(["main"]);const l=document.querySelectorAll('[data-rn$=".n"]');if(l.length)l[l.length-1].focus();break}
+   case"rn-rmm":{const r=rnOf(S.c);r.med.splice(+v,1);r.chg.med=1;refreshConsult(["main"]);break}
+   case"rn-addo":{const r=rnOf(S.c);r.ori.push("");r.chg.ori=1;refreshConsult(["main"]);const l=document.querySelectorAll('[data-rn^="ori."]');if(l.length)l[l.length-1].focus();break}
+   case"rn-rmo":{const r=rnOf(S.c);r.ori.splice(+v,1);r.chg.ori=1;refreshConsult(["main"]);break}
+   case"rn-tab":{const r=rnOf(S.c);r.tab.s=v==="s";r.chg.tab=1;refreshConsult(["main"]);break}
+   case"tb-goto":{S.drawer=null;renderOverlay();const el=document.querySelector('[data-tb="'+v+'"]');if(el)el.scrollIntoView({behavior:"smooth",block:"center"});break}
    case"c-stab":S.c.sideTab=v;refreshConsult(["side"]);break;
    case"calc-open":S.c.pOpen=null;S.logOpen=false;S.calcOpen=v;S.calcV=null;calcRefresh();break;
    case"calc-x":S.calcOpen=null;calcRefresh();break;
@@ -5269,6 +5703,10 @@ case"pd-notif":S.notifRead=v==="1";render();break;
   case"jr-fin":{jrSt().flow=null;if(S.c&&S.c.teste)S.c=null;go("inicio");toast("Pronto. Agora é com um paciente de verdade.");break}
   case"jr-fin-stay":jrSt().flow=null;jrPlace();break;
   case"jr-open":jrOpen();break;
+  case"tut-start":tutStart();break;
+  case"tut-next":{const T=S.tut;if(!T)break;if(T.i>=T.st.length-1){S.tut=null;tutPlace()}else{T.i++;tutPlace()}break}
+  case"tut-prev":{const T=S.tut;if(T&&T.i>0){T.i--;T.sc=null;tutPlace()}break}
+  case"tut-end":S.tut=null;tutPlace();break;
   case"mf-open":S.c.mfo=!S.c.mfo;S.c.mfe=null;refreshConsult(["main"]);break;
   case"mf-edit":S.c.mfo=true;S.c.mfe=+v;refreshConsult(["main"]);setTimeout(()=>{const i=document.getElementById(+v===-1?"mf-de":"mf-pa");if(i)i.focus()},30);break;
   case"mf-cancel":S.c.mfe=null;refreshConsult(["main"]);break;
@@ -5368,7 +5806,7 @@ case"pd-notif":S.notifRead=v==="1";render();break;
    case"lg-sup":{const L=S.login;S.login={step:"su1p",n:L.n,e:L.e};render();break}
    case"lg-su2":{const c=((document.getElementById("su-c")||{}).value||"").replace(/\D/g,""),L=S.login;if(c.length!==6||c==="000000"){S.login=Object.assign({},L,{err:c.length!==6?"Digite os 6 dígitos do código.":"Código inválido ou expirado. Peça um novo código."});render();setTimeout(()=>{const x=document.getElementById("su-c");if(x)x.focus()},40);break}S.login={step:"su3",n:L.n,e:L.e};render();break}
    case"lg-su1b":S.login={step:"su1p",n:S.login.n,e:S.login.e};render();break;
-   case"lg-su3":{suSave();const L=S.login,num=((document.getElementById("su-num")||{}).value||"").trim();if(!(L.n||"").trim()){S.login.err="Informe seu nome completo.";render();break}if(!L.t){S.login.err="Aceite os termos para criar a conta.";render();break}if(!num){S.login.err="Informe o número do registro profissional.";render();break}const nome=L.ap||(L.n||"").split(" ")[0];S.role="b2c";S.b2cPlan="free";S.login=null;S.c=null;go(landRoute());toast("Conta criada · bem-vindo(a), "+nome,{type:"ok",detail:"Você começa no plano Gratuito"});break}
+   case"lg-su3":{suSave();const L=S.login,num=((document.getElementById("su-num")||{}).value||"").trim();if(!(L.n||"").trim()){S.login.err="Informe seu nome completo.";render();break}if(!L.t){S.login.err="Aceite os termos para criar a conta.";render();break}if(!num){S.login.err="Informe o número do registro profissional.";render();break}const nome=L.ap||(L.n||"").split(" ")[0];S.role="b2c";S.b2cPlan="free";S.login=null;S.c=null;S.jr={on:true,w:true,flow:null,i:0,ck:{},hide:false};go(landRoute());toast("Conta criada · bem-vindo(a), "+nome,{type:"ok",detail:"Você começa no plano Gratuito"});break}
    case"lg-gacc":{if(S.login.mode==="su"){const acc={ok:["Helena Duarte","helena.duarte@exemplo.com.br"],nolink:["Helena","helena.d.pessoal@gmail.com"],other:["Novo usuário","novo.usuario@gmail.com"]}[v];if(v==="ok"){S.login={step:"cred",e:acc[1],ok:"Este e-mail já tem conta. Entre com o Google ou com a senha."};render();break}S.login={step:"su3",n:acc[0],e:acc[1],g:1};render();break}if(v==="ok"){S.login={step:"org"};render();toast("Entrou com o Google · Dra. Helena Duarte",{type:"ok"})}else{S.login={step:"gerr",e:v==="nolink"?"helena.d.pessoal@gmail.com":"outra.conta@gmail.com"};render()}break}
    case"lg-sso":S.login={step:"org"};render();toast("Conta da instituição confirmada");break;
    case"lg-code":{const c=((document.getElementById("lg-c")||{}).value||"").replace(/\D/g,"");if(c.length!==6){S.login.err="Digite os 6 dígitos do código.";render();setTimeout(()=>{const x=document.getElementById("lg-c");if(x)x.focus()},40);break}
@@ -5415,7 +5853,7 @@ case"sa-pay":S.drawer="sapay";renderOverlay();break;
    case"se-del":{const a=S.sa;a.fx.splice(a.sel,1);a.sel=-1;render();break}
    case"se-dup":{const a=S.sa,c=JSON.parse(JSON.stringify(a.fx[a.sel]));c.n+=" (cópia)";delete c.r.key;a.fx.splice(a.sel+1,0,c);a.sel++;render();break}
    case"se-mv":{const a=S.sa,[i,d]=v.split(":").map(Number),j=i+d;if(j<0||j>=a.fx.length)break;[a.fx[i],a.fx[j]]=[a.fx[j],a.fx[i]];a.sel=j;render();break}
-   case"se-ty":{const f=S.sa.fx[S.sa.sel];f.ty=v;if(v==="opcoes"&&!f.r.op)f.r.op=["Baixo","Moderado","Alto"];if(v==="codigo"&&!f.r.cs)f.r.cs="CID-10";render();break}
+   case"se-ty":{const f=S.sa.fx[S.sa.sel];f.ty=v;if(v==="opcoes"&&!f.r.op)f.r.op=["Baixo","Moderado","Alto"];if(v==="codigo"&&!f.r.cs)f.r.cs="CID-10";if(v==="narr"&&!f.r.pts)f.r.pts=["Estado geral"];if(v==="rep"){f.r.sub=f.r.sub||["Descrição","Quantidade"];f.r.disp=f.r.disp||"tabela"}render();break}
    case"se-val":S.sa.fx[S.sa.sel].val.push(v);render();break;
    case"se-valrm":S.sa.fx[S.sa.sel].val.splice(+v,1);render();break;
    case"se-addr":{const e=document.getElementById("se-new-"+k),t=e&&e.value.trim();if(!t)break;const f=S.sa.fx[S.sa.sel];(f.r[k]=f.r[k]||[]).push(t);render();break}
@@ -5424,6 +5862,7 @@ case"sa-pay":S.drawer="sapay";renderOverlay();break;
    case"se-rm":S.sa.fx[S.sa.sel].r[k].splice(+v,1);render();break;
    case"se-beh":case"se-beh0":{const fm=a.dataset.act==="se-beh",x=S.sa;x.beh=v;x.f={rel:"Texto",tab:"Tabela",check:"Checklist",tag:"Tags",graf:"Gráfico"}[v];if(!x.fx.length)x.fx={rel:[seF("Resumo","texto","")],tab:[seF("Item","texto",""),seF("Valor","numero","")],check:[seF("Item 1","simnao","")],tag:[seF("Classificação","opcoes","",{op:["Baixo","Moderado","Alto"]})],graf:[seF("Valor","numero","")]}[v];x.sel=0;x.fmtOpen=fm;render();break}
    case"se-ori":S.sa.ori=v;render();break;
+   case"se-unif":S.sa.unif=!S.sa.unif;render();break;
    case"se-gt":S.sa.gtype=v;render();break;
    case"se-catadd":{const e=document.getElementById("se-new-cat"),t=e&&e.value.trim();if(t){S.sa.cats.push(t);render()}break}
    case"se-catrm":S.sa.cats.splice(+v,1);render();break;
@@ -5518,7 +5957,7 @@ document.addEventListener("input",e=>{
   if(e.target.dataset.sachat){S.sa.chat[e.target.dataset.sachat]=e.target.value;return}
   if(e.target.id==="se-intent"){S.sa.intent=e.target.value;return}
   if(e.target.id==="se-ttxt"){S.sa.test.txt=e.target.value;return}
-  if(e.target.dataset.sef){const a=S.sa,f=a.fx[a.sel],k=e.target.dataset.sef,v=e.target.value;if(k==="ty"){f.ty=v;if(v==="opcoes"&&!f.r.op)f.r.op=["Baixo","Moderado","Alto"];if(v==="codigo"&&!f.r.cs)f.r.cs="CID-10";if(v==="tabela"){f.r.tbl=f.r.tbl||"ex";f.r.vis=f.r.vis||"chips";f.r.nf=f.r.nf||"revisar"}return}if(["n","ins","miss"].includes(k))f[k]=v;else f.r[k]=v;const c=document.querySelector(".se-acc.open .se-acc-t b");if(k==="n"&&c)c.textContent=v;return}
+  if(e.target.dataset.sef){const a=S.sa,f=a.fx[a.sel],k=e.target.dataset.sef,v=e.target.value;if(k==="ty"){f.ty=v;if(v==="opcoes"&&!f.r.op)f.r.op=["Baixo","Moderado","Alto"];if(v==="codigo"&&!f.r.cs)f.r.cs="CID-10";if(v==="narr"&&!f.r.pts)f.r.pts=["Estado geral"];if(v==="rep"){f.r.sub=f.r.sub||["Descrição","Quantidade"];f.r.disp=f.r.disp||"tabela"}if(v==="tabela"){f.r.tbl=f.r.tbl||"ex";f.r.vis=f.r.vis||"chips";f.r.nf=f.r.nf||"revisar"}return}if(["n","ins","miss"].includes(k))f[k]=v;else f.r[k]=v;const c=document.querySelector(".se-acc.open .se-acc-t b");if(k==="n"&&c)c.textContent=v;return}
   if(e.target.dataset.sefn){S.sa.fn[e.target.dataset.sefn]=e.target.value;return}
   if(e.target.dataset.seal){S.sa.al[e.target.dataset.seal]=e.target.value;return}
   const k=e.target.dataset.sa;if(!k||k==="sample")return;
@@ -5550,7 +5989,7 @@ function logCard(){
 }
 /* Envio ao prontuário: resolve pendências → encerra (fecha dados e logs) → assina e envia → integrado ou falha com nova tentativa.
    Nada se perde numa falha: o relatório fica salvo na Lya e o envio pode ser refeito. */
-const pendList=()=>{const c=S.c;return [...C_REV.filter(r=>!c.res[r[0]]).map(r=>({t:r[1],d:r[2],a:`<button class="btn t sm" data-act="c-res" data-val="${r[0]}">${r[3]}</button>`})),...protoVis().filter(p=>pState(p)==="rev").map(p=>({t:"Reconfirmar conduta: "+p.t.replace("Risco de","protocolo de"),d:"Os critérios mudaram depois que você assumiu a conduta.",a:`<button class="btn t sm" data-act="c-proto" data-val="${p.k}">Abrir</button>`}))]};
+const pendList=()=>{const c=S.c;return [...C_REV.filter(r=>!c.res[r[0]]).map(r=>({t:r[1],d:r[2],a:`<button class="btn t sm" data-act="c-res" data-val="${r[0]}">${r[3]}</button>`})),...(tbN()?[{t:"Itens sem vínculo com as Tabelas clínicas",d:"Vincule os itens em amarelo a uma linha da tabela antes de integrar.",a:`<button class="btn t sm" data-act="tb-goto" data-val="${tbOf(c).ex.some(x=>!x.cod)?"ex":"cid"}">Revisar</button>`}]:[]),...protoVis().filter(p=>pState(p)==="rev").map(p=>({t:"Reconfirmar conduta: "+p.t.replace("Risco de","protocolo de"),d:"Os critérios mudaram depois que você assumiu a conduta.",a:`<button class="btn t sm" data-act="c-proto" data-val="${p.k}">Abrir</button>`}))]};
 function doSend(){const c=S.c;if(!c)return;const pl=pendList();
  if(pl.length){S.drawer="pend";renderOverlay();return}
  if(!c.closed){c.sendAfter=true;S.drawer="encerrar";renderOverlay();return}
@@ -5662,10 +6101,11 @@ setInterval(cSave,2000);addEventListener("pagehide",cSave);
 const JR_STEPS=[
  {k:"p1",ph:"prep",sel:".hp2-who",t:"Paciente",x:"Escolha o paciente ou use Atendimento sem cadastro. Dá para atender sem cadastrar ninguém."},
  {k:"p2",ph:"prep",sel:".agw:not(.micw) .agb",t:"Agente",x:"O agente define o que a Lya registra e sugere. Se você não escolher, usamos Clínica Médica."},
- {k:"p4",ph:"prep",sel:".micw .agb",t:"Microfone e modalidade",x:"Presencial: diga uma frase e veja a barra mexer. Telemedicina: marque Telemedicina e compartilhe a aba da chamada, não o aplicativo."},
+ {k:"p3",ph:"prep",sel:'.hp2-seg[aria-label="Modalidade"]',t:"Presencial ou telemedicina",x:"Escolha como será o atendimento. Na telemedicina, compartilhe a aba da chamada, não o aplicativo, para a Lya ouvir você e o paciente."},
+ {k:"p4",ph:"prep",sel:".micw .agb",t:"Microfone",x:"Diga uma frase e veja a barra mexer. Se ela não mexer, troque o dispositivo aqui."},
  {k:"p5",ph:"prep",sel:".hp2-go",t:"Iniciar",x:"A escuta começa quando você clicar aqui.",act:1},
- {k:"l1",ph:"live",sel:'#c-tabs [data-val="trans"]',t:"Transcrição e notas",x:"O que for dito aparece aqui, ao vivo. O que você escrever em Minhas notas também entra no relatório."},
- {k:"l3",ph:"live",sel:'#c-tabs [data-val="apps"]',t:"Em tempo real",x:"Aqui a Lya sugere perguntas, alertas e hipóteses. Você decide o que usar."},
+ {k:"l3",ph:"live",sel:'#c-tabs [data-val="apps"]',t:"Fale naturalmente",x:"Converse como em qualquer consulta. A Lya escuta e monta estes cartões em tempo real: alertas, hipóteses e check-list. Você decide o que usar."},
+ {k:"l1",ph:"live",sel:'#c-tabs [data-val="trans"]',t:"Quer ver a transcrição?",x:"Se quiser conferir o que foi dito, abra a aba Transcrição. O que você escrever em Minhas notas também entra no relatório."},
  {k:"l4",ph:"live",sel:'#c-head [data-act="c-fin"]',t:"Terminou a consulta?",x:"Clique em Gerar relatório. Você pode pausar e voltar quando quiser.",act:1},
  {k:"r1",ph:"rev",sel:".nbar",t:"Relatório pronto",x:"Os trechos em amarelo pedem a sua atenção. Clique no lápis de qualquer seção para editar."},
  {k:"d1",ph:"rev",sel:".crt",t:"Documentos",x:"Antes de encerrar, gere os documentos complementares: atestado, encaminhamento e pedido de exames. Gere, edite, baixe em PDF ou imprima.",opt:1},
@@ -5674,7 +6114,7 @@ const JR_STEPS=[
  {k:"fin",ph:"rev",fin:1}];
 const JR_ORD={prep:0,live:1,rev:2};
 const JR_CK=[["teste","Fazer um atendimento de teste"],["rel","Gerar um relatório"],["ed","Editar uma seção do relatório"],["doc","Gerar um documento"],["hist","Rever o atendimento no Histórico"]];
-const JR_VID=[["0–10 s","Tela Início, cursor no botão Iniciar atendimento","Esta é a Lya. Em três passos você faz o primeiro atendimento."],["10–25 s","Escolha do paciente, do agente e da modalidade","Escolha o paciente, ou atenda sem cadastro. O agente define o que a Lya registra."],["25–35 s","Teste do microfone, barra se mexendo","Fale uma frase e veja a barra mexer. Está tudo certo."],["35–55 s","Atendimento: transcrição ao vivo, Minhas notas e sugestões","A conversa aparece aqui, ao vivo. O que você anota também entra no relatório. Você decide o que usar das sugestões."],["55–70 s","Gerar relatório; relatório pronto com um trecho em amarelo","Terminou? Gere o relatório. O que está em amarelo pede a sua atenção."],["70–90 s","Edição de uma seção; no fim, o logo","Edite o que quiser e assine. A Lya ajuda, a decisão é sempre sua."]];
+const JR_VID=[["0–10 s","Tela Início, cursor no botão Iniciar atendimento","Esta é a Lya. Em três passos você faz o primeiro atendimento."],["10–25 s","Escolha do paciente, do agente e da modalidade","Escolha o paciente, ou atenda sem cadastro. O agente define o que a Lya registra."],["25–35 s","Teste do microfone, barra se mexendo","Fale uma frase e veja a barra mexer. Está tudo certo."],["35–55 s","Atendimento: cartões em tempo real; abas Transcrição e Minhas notas","Fale naturalmente. A Lya monta os cartões em tempo real e você decide o que usar. Se quiser, veja a transcrição ao vivo. O que você anota também entra no relatório."],["55–70 s","Gerar relatório; relatório pronto com um trecho em amarelo","Terminou? Gere o relatório. O que está em amarelo pede a sua atenção."],["70–90 s","Edição de uma seção; no fim, o logo","Edite o que quiser e assine. A Lya ajuda, a decisão é sempre sua."]];
 function jrSt(){return S.jr||(S.jr={on:false,w:false,flow:null,i:0,ck:{},hide:false})}
 function jrOpen(){S.jr={on:true,w:true,flow:null,i:0,ck:{},hide:false};if(S.c&&S.c.teste)S.c=null;S.chatOpen=false;if(typeof renderFab==="function")renderFab();go("inicio")}
 function jrPhase(){if(S.route==="inicio")return S.c&&S.c.teste?null:"prep";if(S.route==="atendimento"&&S.c){const p=S.c.phase;return p==="live"?"live":p==="gen"?null:"rev"}return null}
@@ -5685,13 +6125,14 @@ function jrBlock(){const j=jrSt();if(!j.on||!can("at_criar"))return "";
 function jrPlace(){
  let lay=document.getElementById("jr-layer");if(!lay){lay=document.createElement("div");lay.id="jr-layer";lay.className="jr-layer";document.body.appendChild(lay)}
  document.querySelectorAll(".jr-hl").forEach(e=>e.classList.remove("jr-hl"));
- const j=jrSt();if(!j.on||j.flow!=="teste"){lay.innerHTML="";return}
- const bar=`<div class="jr-bar" role="status">${ic("spark","i s")}<span>Atendimento de teste · paciente fictício · nada é salvo e não conta no plano</span><button class="btn q sm" data-act="jr-exit">Sair do teste</button></div>`;
- if(S.route==="atendimento"&&S.c&&S.c.teste===undefined){S.c.teste=true;S.c.speed=4;j.ck.teste=1}
+ const j=jrSt();if(!j.on||(j.flow!=="teste"&&j.flow!=="tour")){lay.innerHTML="";return}
+ const bar=j.flow!=="teste"?"":`<div class="jr-bar" role="status">${ic("spark","i s")}<span>Atendimento de teste · paciente fictício · nada é salvo e não conta no plano</span><button class="btn q sm" data-act="jr-exit">Sair do teste</button></div>`;
+ if(j.flow==="teste"&&S.route==="atendimento"&&S.c&&S.c.teste===undefined){S.c.teste=true;S.c.speed=4;j.ck.teste=1}
  const now=jrPhase();
  if(!now||S.drawer||S.docMenu){lay.innerHTML=bar;return}
  while(j.i<JR_STEPS.length&&JR_ORD[JR_STEPS[j.i].ph]<JR_ORD[now])j.i++;
  let s=JR_STEPS[j.i];if(!s||s.ph!==now){lay.innerHTML=bar;return}
+ if(s.fin&&j.flow==="tour"){j.flow=null;lay.innerHTML="";return}
  if(s.fin){lay.innerHTML=bar+`<div class="scrim"></div><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="jr-ft"><h3 id="jr-ft">Você fez o seu primeiro atendimento</h3><p class="small muted" style="margin:0">Agora é com um paciente de verdade. Quando quiser, é só clicar em Iniciar atendimento.</p><div class="dlg-a"><button class="btn q" data-act="jr-fin-stay">Continuar vendo o relatório</button><button class="btn p" data-act="jr-fin">Voltar ao início</button></div></div>`;return}
  let el=document.querySelector(s.sel),g=0;
  while(!el&&s&&s.opt&&g++<4){j.i++;s=JR_STEPS[j.i];if(!s||s.ph!==now||s.fin){lay.innerHTML=bar;if(s&&s.fin)jrPlace();return}el=document.querySelector(s.sel)}
@@ -5706,11 +6147,76 @@ function jrPlace(){
  let top=r.bottom+14,pos="bottom";if(top+h>innerHeight-8){top=r.top-h-14;pos="top"}if(top<8){top=Math.max(8,Math.min(innerHeight-h-8,r.top));pos="bottom"}
  const left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2)),ar=Math.max(14,Math.min(w-26,r.left+r.width/2-left-6));
  tip.style.left=left+"px";tip.style.top=top+"px";tip.dataset.pos=pos;tip.querySelector(".jr-ar").style.left=ar+"px"}
+
+/* Tutorial por tela: botão Ajuda (?) › Tutorial desta tela. Mostra item por item, sem alterar dados. Início e Atendimento usam as dicas da jornada. */
+const TUT={
+ pacientes:[["#pac-q","Busca",0],['[data-act="pt-atender"]',"Atender",1],['[data-act="pt-last"]',"Último atendimento",2]],
+ historico:[['[data-act="hf"][data-val="Para revisar"]',"Abas de revisão",0],["th:Avalia","Avaliação",1],['[data-act="hist-exp"]',"Exportar",2]],
+ chat:[["#full-in","Pergunte à Lya",0],[".hask-geral","Perguntas gerais","Aqui a conversa é geral, sem dados de paciente. Para perguntar sobre um paciente, abra o atendimento ou a ficha dele."],['[data-act="c-ask"]',"Experimente","Experimente um exemplo para ver como a Lya responde, sempre com as fontes."]],
+ smartapps:[["select.input","Filtros",0],['[data-go="smartapp-novo"]',"Novo Prompt",1],["btn:Função agente","Função agente",2]],
+ tabelas:[['[data-act="ex-new"]',"Novo exame",0],["btn:CIDs","CIDs",1],["table.t","Inativar em vez de excluir",2]],
+ fluxos:[['[data-act="fx-new"]',"Novo fluxo",0],["table.t","Fluxos publicados",2]],
+ assistentes:[["select.input","Filtros",0],["table.t","Duplicar e excluir",1],["btn:Padrão da Lya","Padrão da Lya",2]],
+ calculadoras:[['select[data-act="cfg-sec"]',"Filtros",0],['[data-act="cfg-open"]',"Cada calculadora",1]],
+ conhecimento:[["label.btn.p","Enviar documento",0],['[data-act="kb-re"]',"Reindexar e excluir",1]],
+ cirurgia:[["btn:Prestadores","Prestadores",0],["table.t","Editar e inativar",1],["th:SIGTAP","Códigos",2]],
+ usuarios:[["#usr-q","Busca e filtros",0],['[data-go="usuario-novo"]',"Novo usuário",2]],
+ perfis:[["#prf-q","Busca",0],['[data-act="rev-open"]',"Sem perfil",1],['[data-go="governanca"]',"Comparar perfis",2]],
+ grupos:[["table.t","Grupo Global",0],['[data-act="rev-open"]',"Sem grupo",1]],
+ governanca:[["btn:Perfis ×","Três visões",0],["#gv-q","Busca e filtros",1],['[data-act="gdlg"][data-val="exportar"]',"Exportar CSV",2]],
+ auditoria:[["#aud-q","Busca",0],["select.input","Filtros",1],['[data-act="aud-x"]',"Antes e depois",2]],
+ relatorios:[['[data-act="rt-per"]',"Período",0],['[data-act="rt-sort"]',"Ordenar",1]],
+ integracao:[['[data-act="mon-met"]',"Filtros",0],['[data-act="mon-open"][data-val="st"]',"Status dos serviços",2]],
+ suporte:[['[data-act="sp-new"]',"Abrir chamado",0],['[data-act="sp-kp"]',"Filtrar",1]],
+ configuracoes:[['[data-act="co-tab"][data-val="docu"]',"Documento",0]],
+ "smartapp-novo":[['[data-act="sa-tpl"][data-val="txt"]',"Descrever ou subir",0],['[data-act="sa-tpl"][data-val="dup"]',"Duplicar existente",1],['[data-act="sa-tpl"][data-val="aviso"]',"Aviso fixo",2]],
+ smartapp:[["#se-intent","Comece por aqui","Cole um texto ou descreva o que você quer. A Lya estrutura o Prompt para você."],['[data-act="sa-type"][data-val="agente"]',"Tipo do Prompt",2],['[data-act="se-pub"]',"Publicar",1]],
+ assistente:[["h3:Identidade","Identidade e acesso","Dê um nome ao agente, diga quando usar e escolha os grupos com acesso."],["h3:Estrutura","Estrutura do atendimento",0],['[data-act="ag-dup"]',"Duplicar","Duplique para criar um agente parecido sem mexer neste."],['[data-act="ag-save"]',"Salvar","As mudanças só valem depois de Salvar."]],
+ fluxo:[["#fx-nm","Nome e destino","Dê um nome ao fluxo e escolha onde ele roda: em tempo real ou no relatório."],['[data-act="fx-ptab"]',"Adicionar etapas","Adicione etapas pela lista: Prompts ou Funções agente."],['[data-act="fx-val"]',"Validar","Valide a ordem das etapas antes de publicar."],['[data-act="fx-pn"][data-val="prev"]',"Preview",2],["#fx-st","Rascunho ou publicado","Só fluxos publicados aparecem para os agentes."]],
+ perfil:[["#pe-q","Buscar permissão",0],['[data-act="pe-tab"]',"Quatro abas","As permissões ficam em quatro abas: Clínico, IA, Gestão e Sistema."],['[data-act="pe-lv"]',"Nível de acesso","Em cada permissão, escolha o nível: Sem acesso, Consulta, Edição ou Total, quando disponíveis."],['[data-act="mem-open"]',"Usuários do perfil",2],['[data-act="pe-save"]',"Salvar",1]],
+ "perfil-novo":[["#pe-copy","Copiar de outro perfil",0],['[data-act="pe-tab"]',"Quatro abas","As permissões ficam em quatro abas: Clínico, IA, Gestão e Sistema."],['[data-act="pe-lv"]',"Nível de acesso",1],['[data-act="mem-open"]',"Vincular usuários",2]],
+ grupo:[["#ge-name","Nome do grupo",1],['[data-act="mem-open"]',"Usuários do grupo","Escolha quem faz parte do grupo."],["#ge-pr","Prompt do grupo",0]],
+ "grupo-novo":[["#ge-name","Nome do grupo",0],['[data-act="mem-open"]',"Usuários do grupo","Escolha quem faz parte do grupo. Dá para fazer isso depois."],["#ge-pr","Prompt do grupo",1]],
+ "usuario-novo":[["#uw-nome","Campos obrigatórios",0],["#uw-prof","Informação profissional","Escolha a profissão, a especialidade e o registro no conselho."],["btn:Cancelar","Cancelar",2]],
+ usuario:[["#uw-prof","Informação profissional","Escolha a profissão, a especialidade e o registro no conselho."],['[data-act="uw-save"]',"Atualizar",0]]
+};
+function tutEl(s){const m=document.querySelector("main")||document;let e=null;
+ if(s.startsWith("btn:")){const x=s.slice(4);e=[...m.querySelectorAll("button")].find(b=>b.textContent.trim().startsWith(x))}
+ else if(s.startsWith("h3:")){const x=s.slice(3);e=[...m.querySelectorAll("h3")].find(b=>b.textContent.trim().startsWith(x))}
+ else if(s.startsWith("th:")){const x=s.slice(3);e=[...m.querySelectorAll("th")].find(b=>b.textContent.includes(x))}
+ else e=m.querySelector(s);
+ if(!e)return null;const r=e.getBoundingClientRect();return r.width===0&&r.height===0?null:e}
+const tutOk=()=>["inicio","atendimento"].includes(S.route)||!!(TUT[S.route]&&HELP_CTX[S.route]);
+function tutBtn(){if(!tutOk()||(S.jr&&S.jr.flow==="teste"))return "";return `<button class="btn p hp-tut" data-act="tut-start">${ic("play","i s")}Tutorial desta tela</button><p class="small muted" style="margin:-4px 0 0;text-align:center">Mostra item por item, sem alterar nada.</p>`}
+function tutStart(){const r=S.route,j=jrSt();S.chatOpen=false;renderFab();
+ if(r==="inicio"||r==="atendimento"){j.on=true;j.w=false;j.flow="tour";j.i=0;j.sc=null;render();return}
+ const c=HELP_CTX[r],T=TUT[r];if(!c||!T)return;
+ const st=[["h1",c[0],c[1]]].concat(T.map(([s,ti,x])=>[s,ti,typeof x==="number"?c[2][x]:x])).filter(x=>tutEl(x[0]));
+ S.tut={r,i:0,st,sc:null};tutPlace()}
+function tutPlace(){
+ let lay=document.getElementById("tut-layer");if(!lay){lay=document.createElement("div");lay.id="tut-layer";lay.className="jr-layer";document.body.appendChild(lay)}
+ const T=S.tut;if(!T||T.r!==S.route){S.tut=null;lay.innerHTML="";return}
+ if(S.drawer||S.docMenu){lay.innerHTML="";return}
+ let s=T.st[T.i],el=s&&tutEl(s[0]);
+ while(!el&&s&&++T.i<T.st.length){s=T.st[T.i];el=tutEl(s[0])}
+ if(!el||!s){S.tut=null;lay.innerHTML="";return}
+ const isH=el.tagName==="H1",rect=()=>{const b=el.getBoundingClientRect();if(!isH)return b;const g=document.createRange();g.selectNodeContents(el);const q=g.getBoundingClientRect(),n=el.nextElementSibling,nb=n?n.getBoundingClientRect():b;return {left:q.left,right:q.right,top:b.top,bottom:Math.max(b.bottom,nb.bottom),width:q.width,height:Math.max(b.bottom,nb.bottom)-b.top}};
+ let r=rect();
+ if((r.bottom>innerHeight-20||r.top<60)&&T.sc!==T.i){T.sc=T.i;el.scrollIntoView({block:"center"});r=rect()}
+ if(!isH)el.classList.add("jr-hl");
+ const last=T.i===T.st.length-1;
+ lay.innerHTML=`<div class="jr-tip" id="tut-tip" role="dialog" aria-label="Tutorial desta tela"><button class="jr-x" data-act="tut-end" aria-label="Fechar tutorial">${ic("x","i s")}</button><span class="jr-n">Dica ${T.i+1} de ${T.st.length}</span><b>${s[1]}</b><p>${s[2]}</p><div class="jr-b">${T.i>0?`<button class="btn q sm" data-act="tut-prev">Anterior</button>`:""}<button class="btn p sm" data-act="tut-next">${last?"Concluir":"Próxima"}</button></div><i class="jr-ar" aria-hidden="true"></i></div>`;
+ const tip=document.getElementById("tut-tip"),w=tip.offsetWidth,h=tip.offsetHeight;
+ let top=r.bottom+14,pos="bottom";if(top+h>innerHeight-8){top=r.top-h-14;pos="top"}if(top<8){top=Math.max(8,Math.min(innerHeight-h-8,r.top));pos="bottom"}
+ const left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2)),ar=Math.max(14,Math.min(w-26,r.left+r.width/2-left-6));
+ tip.style.left=left+"px";tip.style.top=top+"px";tip.dataset.pos=pos;tip.querySelector(".jr-ar").style.left=ar+"px"}
 (function(){
+ const _jp=jrPlace;jrPlace=function(){_jp();tutPlace()};
  const _render=render;render=function(){_render.apply(this,arguments);jrPlace()};
  const _ro=renderOverlay;renderOverlay=function(){_ro.apply(this,arguments);jrPlace()};
  const _rc=refreshConsult;refreshConsult=function(){const r=_rc.apply(this,arguments);jrPlace();return r};
- const _go=go;go=function(r){if(r==="historico"&&S.jr&&S.jr.on)S.jr.ck.hist=1;return _go.apply(this,arguments)};
+ const _go=go;go=function(r){if(r==="historico"&&S.jr&&S.jr.on)S.jr.ck.hist=1;if(S.tut&&S.tut.r!==r)S.tut=null;if(S.jr&&S.jr.flow==="tour"&&r!=="inicio"&&r!=="atendimento")S.jr.flow=null;return _go.apply(this,arguments)};
+ addEventListener("keydown",e=>{if(e.key==="Escape"&&S.tut){S.tut=null;tutPlace()}});
  const _rg=runGen;runGen=function(){if(S.jr&&S.jr.on&&S.c&&S.c.teste)S.jr.ck.rel=1;return _rg.apply(this,arguments)};
  const _vi=V.inicio;V.inicio=()=>jrBlock()+_vi();
  addEventListener("resize",jrPlace);addEventListener("scroll",()=>{if(S.jr&&S.jr.flow==="teste")jrPlace()},true);

@@ -10,6 +10,7 @@ Protótipo navegável da Lya Health (visões B2B hospitalar e B2C) e o guia que 
 |---|---|
 | `lya-ao-vivo.html` | **Guia de orientação (Lya ao vivo):** benchmark, decisões do protótipo, design system e métricas. |
 | `prototipo-lya.html` | Protótipo completo, em um único HTML, que materializa as decisões do guia. Abra direto no navegador. |
+| `jornada-inicial-lya.html` | **Jornada inicial do cliente:** 8 etapas, textos das dicas, vídeos, métricas e decisões D01 a D06. As dicas já estão desenhadas no protótipo (abra com `?jornada=1`). |
 | `assets/` | Logos da Lya usados pelo protótipo. |
 
 ## Como abrir

@@ -13,7 +13,7 @@ Protótipo navegável da Lya Health (visões B2B hospitalar e B2C) e os guias qu
 | `prototipo-lya.html` | Protótipo completo em um único HTML (CSS, JS e dados de exemplo juntos). |
 | `lya-ao-vivo.html` | **Guia de orientação:** benchmark, decisões, fluxos por tela, design system, métricas. |
 | `jornada-inicial-lya.html` | Jornada inicial do cliente: 8 etapas, textos das dicas, vídeos e decisões D01 a D06. |
-| `assets/` | Logos usados pelo protótipo. |
+| `assets/` | Logos e a foto da tela de login. |
 
 ## Como o protótipo funciona
 
@@ -78,6 +78,11 @@ Ainda não validado: aparelho real (iPhone, Android, iPad), toque nos editores d
 
 - Existe adendo na Lya de hoje depois de encerrar e integrar? O protótipo ainda mostra "Mudanças entram como adendo" nesse caso.
 - Ditado: reprocessa só o trecho ou o relatório inteiro? Conta como regeneração? Vale depois de encerrar, antes de integrar?
+- Fluxo cirúrgico sem Dados Clínicos: impedir ou liberar?
+- Médico particular × tempo real: como funciona?
+- Regra de SSO corporativo: está no guia, ainda sem tela.
+- Faixa de Sugestões ainda não lê os alertas criados no editor da Função agente.
+- Foto do login (`assets/login-consulta.jpg`, 2000 px): trocar por imagem de pelo menos 2400 px.
 - Criação de Smart App (Prompt): próxima tela a revisar.
 - Teste em aparelho real.
 

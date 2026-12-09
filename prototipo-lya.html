@@ -299,9 +299,9 @@ body:not(.nav-open):not(.nav-peek) .brand{justify-content:center;padding:0}
 .hero-next .op{color:var(--muted)}
 .hn-tx{flex:1;min-width:220px;display:grid;gap:3px}
 .hn{font-size:22px;font-weight:600;letter-spacing:-.02em}
-.avatar.foto{background:var(--navy-tint) var(--foto,url("assets/avatar-helena.jpg")) 50% 40%/cover no-repeat;color:transparent;font-size:0}
+.avatar.foto{background:var(--navy-tint) var(--foto,url("assets/avatar-usuaria.jpg")) 50% 40%/cover no-repeat;color:transparent;font-size:0}
 .avatar.xl{width:48px;height:48px;font-size:14px;background:var(--surface);color:var(--navy);border:1px solid var(--line)}
-.avatar.xl.foto{width:64px;height:64px;background:var(--navy-tint) var(--foto,url("assets/avatar-helena.jpg")) 50% 40%/cover no-repeat;color:transparent;font-size:0}
+.avatar.xl.foto{width:64px;height:64px;background:var(--navy-tint) var(--foto,url("assets/avatar-usuaria.jpg")) 50% 40%/cover no-repeat;color:transparent;font-size:0}
 /* um só estilo de botão principal: .live mantém o nome, mas usa a mesma cor de .p */
 .btn.live{background:var(--btn);color:var(--on-btn);box-shadow:0 1px 2px rgba(0,70,148,.18)}
 .btn.live:hover:not(:disabled){box-shadow:0 4px 14px rgba(0,70,148,.30)}
@@ -505,6 +505,23 @@ ul.dcl{list-style:none;padding:0;margin:0;display:grid;gap:10px}
 .uw-wrap.pr-w{max-width:1180px}.uw-s.pr-full{grid-template-columns:1fr;gap:14px}.uw-s.pr-full .uw-l small{max-width:720px}
 .pr-act{display:flex;gap:10px;align-items:center;margin-top:12px}.pr-t td{vertical-align:top}.pr-ed td{background:var(--surface-2)}
 @media(max-width:860px){.pr-bar{grid-template-columns:140px minmax(0,1fr) 40px}}
+/* celular: cada linha da tabela "O que a Lya sabe" vira um cartão, sem rolagem lateral */
+@media(max-width:640px){
+.pr-t{overflow:visible;border:0;background:none}.pr-t table,.pr-t tbody{display:block;width:100%;min-width:0}
+.pr-t thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.pr-t tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:14px 0;border-bottom:1px solid var(--line)}
+.pr-t td{display:block;padding:0;border:0;width:auto!important;text-align:left!important;white-space:normal!important;min-width:0}
+.pr-t tr:not(.pr-ed)>td:nth-child(1){grid-area:1/1}
+.pr-t tr:not(.pr-ed)>td:nth-child(5){grid-area:1/2;justify-self:end;align-self:start}
+.pr-t tr:not(.pr-ed)>td:nth-child(2){grid-area:2/1/3/3}
+.pr-t tr:not(.pr-ed)>td:nth-child(3){grid-area:3/1/4/3}
+.pr-t tr:not(.pr-ed)>td:nth-child(4){grid-area:4/1/5/3}
+.pr-t tr:not(.pr-ed)>td:nth-child(4)::before{content:"Atualizado ";}
+.pr-t tr.pr-ed{grid-template-columns:minmax(0,1fr);background:var(--surface-2);padding:14px 12px;border-radius:10px}
+.pr-t tr.pr-ed td{background:none}
+.pr-act{flex-wrap:wrap}.pr-act>span{display:none}.pr-act .btn{flex:1 1 100%;justify-content:center}
+.pr-k{gap:18px 24px}.pr-k>div{max-width:none;flex:1 1 40%}
+}
 .pf{border-bottom:1px solid var(--line);padding:8px 16px;background:var(--navy-tint)}.pf.off{display:flex;align-items:center;gap:8px;background:transparent}.pf-h{display:flex;align-items:center;gap:8px;font-size:13px;flex-wrap:wrap}.pf-h .btn.on{background:var(--navy);color:#fff}.pf-b{padding:10px 0 4px}.pf-b .t td{vertical-align:top}.pf-off td{opacity:.55}.pf-cmp td{vertical-align:top;line-height:1.5}
 .pf-sug{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line);font-size:13px;flex-wrap:wrap}.pf-l{background:none;border:0;color:var(--btn);text-decoration:underline;cursor:pointer;font:inherit;padding:0}
 .tb-rds{display:grid}.tb-rd{display:flex;align-items:center;gap:10px;padding:9px 4px;border:0;border-top:1px solid var(--line);background:none;text-align:left;cursor:pointer;font:inherit;color:var(--ink)}.tb-rd:first-child{border-top:0}.tb-rd i{width:14px;height:14px;border:2px solid var(--line);border-radius:50%;flex:none}.tb-rd.on i{border-color:var(--btn);background:var(--btn);box-shadow:inset 0 0 0 2px var(--surface)}.tb-rd span{flex:1;font-weight:600}.tb-rd small{color:var(--muted)}.tb-rd[disabled]{opacity:.5;cursor:default}

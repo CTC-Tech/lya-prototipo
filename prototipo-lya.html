@@ -1339,6 +1339,8 @@ body.r-login .side,body.r-login .top,body.r-login .main::after{display:none!impo
 .lg-brand{grid-area:1/1/2/3;position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:28px;padding:40px calc(clamp(440px,40%,800px) + 100px) 40px 48px;color:#fff;-webkit-mask-image:radial-gradient(ellipse 62% 75% at 100% 50%,transparent 0,transparent 72%,rgba(0,0,0,.45) 84%,rgba(0,0,0,.85) 94%,#000 100%);mask-image:radial-gradient(ellipse 62% 75% at 100% 50%,transparent 0,transparent 72%,rgba(0,0,0,.45) 84%,rgba(0,0,0,.85) 94%,#000 100%);background:transparent}
 .lg-brand::before,.lg-brand::after{content:"";position:absolute;top:0;bottom:0;left:-26vh;width:min(100%,150vh);-webkit-mask-image:linear-gradient(90deg,#000 0,#000 90%,transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 90%,transparent 100%)}
 .lg-brand::before{z-index:-2;background:url("assets/login-consulta.jpg") 50% 50%/cover no-repeat}
+/* a mesma foto, desfocada e clareada, continua atrás do login: a foto nítida se dissolve nela e não no fundo liso */
+.login::before{content:"";position:absolute;top:-6%;bottom:-6%;left:-26vh;width:min(100%,150vh);z-index:0;background:linear-gradient(color-mix(in srgb,var(--bg) 56%,transparent),color-mix(in srgb,var(--bg) 56%,transparent)),url("assets/login-consulta.jpg") 50% 50%/cover no-repeat;filter:blur(44px) saturate(1);-webkit-mask-image:linear-gradient(90deg,#000 0,#000 80%,transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 80%,transparent 100%);pointer-events:none}
 .lg-brand::after{z-index:-1;background:linear-gradient(180deg,rgba(8,20,60,0) 0%,rgba(8,20,60,.04) 38%,rgba(8,20,60,.55) 72%,rgba(8,20,60,.82) 100%)}
 .lg-brand>*{position:relative}
 .lg-brand>div{margin-bottom:72px}
@@ -1514,7 +1516,7 @@ body.flat .lane2,body.flat .sa,body.flat .se-acc{border:0;border-top:1px solid v
 .lg-orgs button{display:flex;align-items:center;gap:12px;padding:8px 12px;border:1px solid var(--line);border-radius:14px;background:var(--surface);text-align:left;cursor:pointer;font:inherit;color:var(--ink)}
 .lg-orgs button span:nth-child(2){flex:1;display:grid}.lg-orgs small{color:var(--muted);font-size:12.5px}
 .lg-orgs button:hover{border-color:var(--btn);background:var(--navy-tint)}
-@media (max-width:860px){.login{grid-template-columns:1fr}.lg-brand{display:none}.lg-form{grid-area:auto;padding:20px 24px;background:var(--bg)}}
+@media (max-width:860px){.login{grid-template-columns:1fr}.lg-brand{display:none}.login::before{display:none}.lg-form{grid-area:auto;padding:20px 24px;background:var(--bg)}}
 /* microfone sem sinal */
 .hp2-pill.bad{border-color:color-mix(in srgb,var(--danger) 40%,var(--line))}
 .sig.bad i:first-child{background:var(--danger)}

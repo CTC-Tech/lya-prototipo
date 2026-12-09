@@ -2340,6 +2340,17 @@ POST /v1/uso/checar
         <tr><td><b>Idiomas</b></td><td>Os textos fixos têm versão em inglês e espanhol; o conteúdo cadastrado precisa vir nos três idiomas ou cair em português.</td></tr>
       </tbody></table></div>
 
+      <h3>Regra de salvar: a tela fecha</h3>
+      <div class="prose"><p>Padrão de toda a plataforma: ao clicar em <b>Salvar</b> (ou Criar, ou Publicar) e dar tudo certo, a tela de edição <b>fecha sozinha</b> e volta para onde a pessoa estava, com um aviso de confirmação. Se houver erro, a tela continua aberta, o campo com problema recebe o foco e o aviso diz o que corrigir.</p></div>
+      <div class="scroll-x"><table class="metrics"><thead><tr><th>Tipo de tela</th><th>Ao salvar com sucesso</th><th>Exemplos</th></tr></thead><tbody>
+        <tr><td><b>Cadastro ou edição aberta a partir de uma lista</b></td><td>Fecha e volta para a lista, com o item novo ou alterado visível.</td><td>Usuário, Grupo, Perfil, Agente, Prompt (Salvar rascunho e Publicar), Exame, Prestador, Procedimento</td></tr>
+        <tr><td><b>Janela ou painel lateral</b></td><td>Fecha a janela e mostra o aviso na tela que estava por trás.</td><td>Calculadora, dados cirúrgicos, tabelas clínicas</td></tr>
+        <tr><td><b>Edição dentro da própria lista</b></td><td>A linha sai do modo de edição e mostra o valor novo.</td><td>Minha prática, correção de medicamento, edição de seção do relatório</td></tr>
+        <tr><td><b>Tela de ajustes</b></td><td>Volta para a tela de onde a pessoa abriu, com o aviso “salvo”.</td><td>Minha conta, Configurações da organização</td></tr>
+        <tr><td><b>Salvar com erro de validação</b></td><td>Não fecha. Foco no primeiro campo com problema e aviso com o motivo.</td><td>CNPJ inválido, nome de perfil repetido</td></tr>
+      </tbody></table></div>
+      <div class="prose"><p>Quem tem alterações não salvas e tenta sair vê a pergunta “Descartar o que foi alterado?”. O Salvar rascunho de Prompt fecha a tela, e o rascunho continua na lista com o rótulo “Rascunho”.</p></div>
+
       <h3>Perguntas para o desenvolvedor</h3>
       <div class="prose"><p>Cada linha diz o que o protótipo assumiu. Se a resposta for outra, o protótipo muda, não o back.</p></div>
       <div class="scroll-x"><table class="metrics"><thead><tr><th>#</th><th>Tema</th><th>Pergunta</th><th>O que o protótipo assumiu</th></tr></thead><tbody>

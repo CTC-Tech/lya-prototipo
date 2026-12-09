@@ -2003,10 +2003,12 @@ const NAV=[
 const GUARD={cadastro:"at_criar",questionario:null,planos:null,preparar:"at_criar",chat:"at_chat",conhecimento:"sa_list",atendimento:"at_criar",relatorio:null,smartapps:"sa_list","smartapp-novo":"sa_criar",smartapp:"sa_ver",assistentes:"as_list",assistente:"as_ver",fluxos:"fx_list",fluxo:"fx_ver",usuarios:"us_list",usuario:"us_list","usuario-novo":"us_criar","perfil-novo":"us_perm","grupo-novo":"gr_criar",perfis:"us_perm",perfil:"us_perm",grupos:"gr_list",grupo:"gr_ver",governanca:"aud_view",auditoria:"aud_view",relatorios:"rel_view",integracao:"int_view",cirurgia:"cp_list",tabelas:"ex_list",suporte:"sup_open",configuracoes:"cfg",calculadoras:"sa_list"};
 const TITLES={tabelas:"Tabelas clínicas",fluxos:"Fluxos",fluxo:"Fluxo","perfil-novo":"Adicionar novo perfil","grupo-novo":"Adicionar novo grupo",perfil:"Edição de perfil",grupo:"Editar grupo","usuario-novo":"Adicionar novo usuário",usuario:"Editar usuário",login:"Entrar",versoes:"Versões dos documentos",conta:"Minha conta",cadastro:"Novo paciente",questionario:"Questionário do paciente",planos:"Planos",preparar:"Preparar atendimento",chat:"Fale com a Lya",conhecimento:"Base de conhecimento",inicio:"Iniciar atendimento",atendimento:"Atendimento",relatorio:"Relatório clínico",historico:"Histórico",pacientes:"Pacientes",paciente:"Paciente",smartapps:"Prompts","smartapp-novo":"Novo Prompt",smartapp:"Editar Prompt",assistentes:"Agentes",assistente:"Agente",usuarios:"Usuários",usuario:"Usuário",perfis:"Perfis e permissões",perfil:"Perfil",grupos:"Grupos",grupo:"Grupo",governanca:"Mapa de acesso",auditoria:"Auditoria",relatorios:"Relatórios",integracao:"Integração",cirurgia:"Cirurgia",configuracoes:"Configurações",suporte:"Suporte",ajuda:"Ajuda"};
 
+/* Regra padrão: ao salvar, a tela de edição fecha e volta para onde a pessoa estava (a lista), com o aviso de confirmação */
+function saveBack(def){go(S.from&&S.from!=="login"?S.from:(def||"inicio"))}
 function go(r){
   /* agente com Fluxo cirúrgico: qualquer entrada para um novo atendimento passa pelas etapas antes (nunca cai no fluxo clínico) */
   if(r==="atendimento"&&S.route!=="atendimento"&&!(S.route==="anterior"&&S.c)&&!S.cirNext&&!isB2C()&&agcOf(S.prep.as).flux){S.cirEdit=false;S.cir=cirNew();S.drawer="cir";renderOverlay();return}
-  if(r==="atendimento"&&S.route!=="atendimento"&&!(S.route==="anterior"&&S.c))newConsult("live");if(r==="relatorio")newConsult("rev");const prevR=S.route;S.route=r;S.menu=false;try{history.replaceState(null,"","#"+r)}catch(e){}render();window.scrollTo(0,0);if(prevR!==r)setTimeout(kbMain,30)}
+  if(r==="atendimento"&&S.route!=="atendimento"&&!(S.route==="anterior"&&S.c))newConsult("live");if(r==="relatorio")newConsult("rev");const prevR=S.route;if((r==="conta"||r==="configuracoes")&&prevR!==r&&prevR!=="conta"&&prevR!=="configuracoes")S.from=prevR;S.route=r;S.menu=false;try{history.replaceState(null,"","#"+r)}catch(e){}render();window.scrollTo(0,0);if(prevR!==r)setTimeout(kbMain,30)}
 /* Resposta ao usuário (padrão da plataforma): toast com tipo, título, detalhe e ação opcional.
    toast("Rascunho salvo · Salvo às 14:32") ou toast("Publicado",{detail:"...",type:"ok",action:{label:"Ver na lista",go:"smartapps"}}).
    Sem tipo, ele é deduzido do texto: ok (concluído), warn (atenção ou bloqueio), err (falha) ou info. */
@@ -3222,7 +3224,7 @@ function seStatusHtml(s){let c="",t="";if(s.dirty){c="warn";t=`${ic("alert","i s
  return `<span id="se-status" role="status"><span class="se-st ${c}">${t}</span></span>`}
 function seStatus(){const e=document.getElementById("se-status");if(e&&S.sa)e.outerHTML=seStatusHtml(S.sa)}
 function sePublish(){const a=S.sa;a.pubV=(a.pubV||0)+1;a.vis="Publicado";a.updated="agora";a.dirty=false;a.savedAt=hhmm();const e=SAS.find(x=>x.n===a.name);if(e)Object.assign(e,{st:"Publicado",m:a.m,f:a.f,t:a.t,v:"v"+a.pubV});else SAS.unshift({n:a.name,d:a.desc||"Criado no editor",m:a.m,f:a.f,src:Object.keys(a.src).filter(k=>a.src[k]),used:0,st:"Publicado",v:"v"+a.pubV,i:a.icon,t:a.t||"prompt"});a.pubBanner=true;
- toast("Publicado",{detail:`Versão ${a.pubV} às ${a.savedAt}. Já pode ser inserido nos agentes.`,type:"ok",action:{label:"Ver na lista",go:"smartapps"}});render();window.scrollTo(0,0)}
+ toast("Publicado",{detail:`Versão ${a.pubV} às ${a.savedAt}. Já pode ser inserido nos agentes.`,type:"ok"});go("smartapps")}
 function seCard(s,tp){return `<div class="se-card-wrap ${s.m==="Tempo real"?(s.fit==="card2"?"w2":"w1"):"wrel"}"><div class="sa"><div class="sa-h"><b>${s.name||"Sem nome"}</b><span class="ts">${tp==="aviso"?"fixo":s.m==="Tempo real"?"agora":s.m==="Relatório"?"no relatório":"sob demanda"}</span></div>${tp==="aviso"?`<div class="cir-aviso" style="margin:0">${ic("alert","i s")}<div><span>${s.instr||"Texto do aviso."}</span></div></div>`:seOut(s)}</div></div>`}
 function seTestBody(s,tp){const T=s.test;
  if(T.tab==="con")return `<span class="small muted">O formato que força a resposta da Lya, igual no atendimento, no teste e na integração.</span>${pre(seContract(s))}`;
@@ -3621,7 +3623,7 @@ V.relatorios=()=>{const f=S.rtf=S.rtf||{de:"2026-11-22",ate:"2026-11-22",p:"hoje
 
 /* ---- Configurações da organização ---- */
 const UFS=UUF;
-function coNew(){const d={nome:"Hospital Aurora",doc:"00.000.000/0001-00",tel:"(11) 3000-0000",email:"ti@hospitalaurora.org",rua:"Av. Paulista",num:"1000",comp:"Conj. 52",bairro:"Bela Vista",cid:"São Paulo",uf:"SP",cep:"01310-100",logo:true,ass:"Clínica Médica",salvar:true,prog:true,mic:true,janela:"36h",hl:true,hn:true,he:true,hc:true,hk:true,ali:"esq",rodOn:false,rod:""};return {tab:"org",d,o0:JSON.stringify(d),show:false}}
+function coNew(){const d={nome:"Hospital Aurora",doc:"11.222.333/0001-81",tel:"(11) 3000-0000",email:"ti@hospitalaurora.org",rua:"Av. Paulista",num:"1000",comp:"Conj. 52",bairro:"Bela Vista",cid:"São Paulo",uf:"SP",cep:"01310-100",logo:true,ass:"Clínica Médica",salvar:true,prog:true,mic:true,janela:"36h",hl:true,hn:true,he:true,hc:true,hk:true,ali:"esq",rodOn:false,rod:""};return {tab:"org",d,o0:JSON.stringify(d),show:false}}
 const coDirty=()=>JSON.stringify(S.co.d)!==S.co.o0;
 const mskDoc=v=>{const d=v.replace(/\D/g,"").slice(0,14);return d.length<=11?d.replace(/(\d{3})(\d)/,"$1.$2").replace(/(\d{3})(\d)/,"$1.$2").replace(/(\d{3})(\d{1,2})$/,"$1-$2"):d.replace(/(\d{2})(\d)/,"$1.$2").replace(/(\d{3})(\d)/,"$1.$2").replace(/(\d{3})(\d)/,"$1/$2").replace(/(\d{4})(\d{1,2})$/,"$1-$2")};
 const cnpjOk=v=>{const d=v.replace(/\D/g,"");if(d.length!==14||/^(\d)\1+$/.test(d))return false;const dv=n=>{let s=0,p=n-7;for(let i=0;i<n;i++){s+=+d[i]*p--;if(p<2)p=9}const r=s%11;return r<2?0:11-r};return dv(12)===+d[12]&&dv(13)===+d[13]};
@@ -3888,7 +3890,7 @@ V.configuracoes=()=>{
     <div class="card grid" style="gap:10px"><h3>Cotas por grupo</h3><span class="small muted">Opcional. Sem cota, o grupo usa a franquia comum.</span><div class="tw"><table class="t" style="min-width:0"><thead><tr><th>Grupo</th><th>Uso no mês</th><th>Cota</th></tr></thead><tbody>${[["Pronto-socorro","18.240 atend.","25.000"],["Clínica Médica","9.870 atend.","Sem cota"],["Centro cirúrgico","4.310 atend.","8.000"],["Enfermagem","6.020 atend.","Sem cota"]].map(r=>`<tr><td>${r[0]}</td><td class="mono small">${r[1]}</td><td><button class="btn q sm" data-act="toast" data-msg="Cota de ${r[0]} em edição">${r[2]}</button></td></tr>`).join("")}</tbody></table></div>
      <div class="field"><label for="u-pu">Limite por profissional</label><select id="u-pu" class="input"><option>Até 60 perguntas por dia</option><option>Até 120 perguntas por dia</option><option>Sem limite individual</option></select><span class="hint">Evita que uma pessoa consuma a franquia de todos.</span></div></div></div>`}
   else if(t.cur==="ass")b=isB2C()?planoResumo():can("org_bill")?`<div class="card">Plano Institucional · 250 licenças</div>`:lockBox("org_bill","Assinatura e cobrança restritas. Nem o Administrador tem esta permissão por padrão.");
-  return ph("Configurações","Dados e políticas da organização.",`<button class="btn p" data-act="toast" data-msg="Configurações salvas">Salvar</button>`)+t.html+b;
+  return ph("Configurações","Dados e políticas da organização.",`<button class="btn p" data-act="save-back" data-msg="Configurações salvas">Salvar</button>`)+t.html+b;
 };
 
 /* Profissões de assistência à saúde (nomes como na Lya atual): conselho sugerido, especialidades e se prescreve pela Memed.
@@ -4008,7 +4010,7 @@ V.conta=()=>{
     <div class="card grid" style="gap:12px"><h3>Dados para a nota fiscal</h3>${seg("Emitir em nome de",["Pessoa física","Pessoa jurídica"],"Pessoa jurídica")}${fld("ft-doc","CNPJ","12.345.678/0001-90")}${fld("ft-rz","Razão social","Helena Duarte Serviços Médicos Ltda.")}${fld("ft-end","Endereço de cobrança","Av. Paulista, 1000, sala 801 · São Paulo, SP")}</div>
     <div class="card grid" style="gap:10px;align-content:start"><h3>Faturas e notas fiscais</h3><div class="tw"><table class="t" style="min-width:0"><thead><tr><th>Referência</th><th>Status</th><th></th></tr></thead><tbody>${inv.map(r=>`<tr><td>${r[0]}<div class="small muted">${r[2]} · ${r[3]} · ${r[1]}</div></td><td><span class="chip ok">Pago</span></td><td style="text-align:right"><button class="btn t sm" data-act="toast" data-msg="Baixando a fatura de ${r[0]}">${ic("down","i s")}PDF</button></td></tr>`).join("")}</tbody></table></div><span class="hint">A nota fiscal sai junto com a fatura a partir do primeiro mês pago.</span></div>
    </div>`}
-  return ph("Minha conta",t.cur==="fat"?"Plano, pagamento e notas fiscais. No consultório particular, quem controla a cobrança é você.":t.cur==="pratica"?"Como a Lya escreve os seus relatórios do seu jeito, o que ela sabe sobre você e um retrato da sua prática.":"Seus dados e como a Lya trabalha com você.",t.cur==="fat"||t.cur==="pratica"?"":`<button class="btn p" data-act="toast" data-msg="Alterações salvas">Salvar</button>`)+t.html+b;
+  return ph("Minha conta",t.cur==="fat"?"Plano, pagamento e notas fiscais. No consultório particular, quem controla a cobrança é você.":t.cur==="pratica"?"Como a Lya escreve os seus relatórios do seu jeito, o que ela sabe sobre você e um retrato da sua prática.":"Seus dados e como a Lya trabalha com você.",t.cur==="fat"||t.cur==="pratica"?"":`<button class="btn p" data-act="save-back" data-msg="Alterações salvas">Salvar</button>`)+t.html+b;
 };
 /* Suporte (mapeado na Lya em 22/11/2026). Chamados de exemplo; no back vêm do servidor. */
 const SP_CATS=[["Erro","x"],["Dúvida","help"],["Acesso","key"],["Lentidão","clock"],["Outro","msg"],["Financeiro","tag"],["Integração","plug"]];
@@ -5618,7 +5620,7 @@ document.addEventListener("click",e=>{
    case"co-jan":S.co.d.janela=v;render();break;
    case"co-ali":S.co.d.ali=v;render();break;
    case"co-padrao":{Object.assign(S.co.d,{hl:true,hn:true,he:true,hc:true,hk:true,ali:"esq",rodOn:false,rod:""});render();toast("Documento restaurado para o padrão da Lya",{type:"ok"});break}
-   case"co-save":{const W=S.co,E=coErr(W.d),bad=Object.keys(E);if(bad.length){W.show=true;W.tab="org";render();const el=document.getElementById("co-"+bad[0]);if(el){el.scrollIntoView({block:"center"});el.focus()}toast("Confira "+bad.length+" campo"+(bad.length>1?"s":""),{type:"warn",detail:E[bad[0]]});break}W.o0=JSON.stringify(W.d);W.show=false;render();toast("Configurações salvas",{type:"ok",detail:"Vale para toda a organização"});break}
+   case"co-save":{const W=S.co,E=coErr(W.d),bad=Object.keys(E);if(bad.length){W.show=true;W.tab="org";render();const el=document.getElementById("co-"+bad[0]);if(el){el.scrollIntoView({block:"center"});el.focus()}toast("Confira "+bad.length+" campo"+(bad.length>1?"s":""),{type:"warn",detail:E[bad[0]]});break}W.o0=JSON.stringify(W.d);W.show=false;toast("Configurações salvas",{type:"ok",detail:"Vale para toda a organização"});saveBack();break}
    case"co-cancel":if(coDirty())dxOpen({kind:"conf",t:"Descartar o que foi alterado?",d:"As mudanças ainda não foram salvas e serão perdidas.",ok:"Descartar",danger:1,act:"co-discard",cancel:"Continuar editando"});break;
    case"co-discard":S.co=coNew();S.drawer=null;renderOverlay();render();toast("Alterações descartadas");break;
    case"cxvw":S.cxf=S.cxf||{o:"az",tipo:"",st:"",vw:"lista"};S.cxf.vw=v;render();break;
@@ -5694,7 +5696,7 @@ document.addEventListener("click",e=>{
    case"sp-del":{const x=SUP.find(y=>y.id===S.spo);dxOpen({kind:"conf",t:"Excluir este chamado?",d:"“"+x.t+"” e as mensagens saem da sua lista e não dá para desfazer.",ok:"Excluir",danger:1,act:"sp-del-ok",cancel:"Cancelar"});break}
    case"sp-del-ok":{const i=SUP.findIndex(y=>y.id===S.spo);if(i>=0)SUP.splice(i,1);S.spo=null;S.drawer=null;renderOverlay();render();toast("Chamado excluído");break}
    case"skip":{const v=document.getElementById("view");v.tabIndex=-1;v.focus();break}
-   case"ag-save":{const n=S.agEd||"Cardiologia",a=agcOf(n),er=[];if(!n.trim())er.push("o nome");if(!(a.desc||"").trim())er.push("a descrição");if(!(a.grp||[]).length)er.push("ao menos um grupo");if(er.length){toast("Preencha "+er.join(", ")+" antes de salvar")}else{delete a.nw;toast("Agente salvo · vale para os próximos atendimentos")}render();break}
+   case"ag-save":{const n=S.agEd||"Cardiologia",a=agcOf(n),er=[];if(!n.trim())er.push("o nome");if(!(a.desc||"").trim())er.push("a descrição");if(!(a.grp||[]).length)er.push("ao menos um grupo");if(er.length){toast("Preencha "+er.join(", ")+" antes de salvar")}else{delete a.nw;toast("Agente salvo · vale para os próximos atendimentos",{type:"ok"});go("assistentes");break}render();break}
    case"ag-dup":{const o=S.agEd||"Cardiologia",a=agcOf(o);let n="Cópia de "+o,k=2;while((S.agc&&S.agc[n])||ASS.some(x=>x[0]===n))n="Cópia de "+o+" "+k++;S.agc[n]=JSON.parse(JSON.stringify(a));S.agc[n].nw=1;const base=ASS.find(x=>x[0]===o)||["","Padrão","",0];const row=[n,base[1],base[2],0];ASS.unshift(row);ASSX.unshift(row);S.agEd=n;S.agIns=null;go("assistente");toast("Agente duplicado · ajuste o nome e salve");break}
    case"agi-open":S.agIns=S.agIns===v?null:v;S.agInsT=null;render();break;
    case"agi-tab":S.agInsT=v;render();break;
@@ -5881,6 +5883,7 @@ case"pd-notif":S.notifRead=v==="1";render();break;
    case"org-chat":S.orgChat=!S.orgChat;S.chatOpen=false;toast(S.orgChat?"Fale com a Lya ligado para a organização":"Fale com a Lya desligado para a organização");render();break;
    case"c-next":S.consent=false;go("preparar");break;
    case"theme":{const r=document.documentElement;const cur=r.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");r.setAttribute("data-theme",cur==="dark"?"light":"dark");try{localStorage.setItem("lya-theme",r.getAttribute("data-theme"))}catch(_){}renderTop();if(S.c&&document.getElementById("c-head"))refreshConsult(["head"]);break}
+   case"save-back":toast(a.dataset.msg||"Alterações salvas",{type:"ok"});saveBack();break;
    case"toast":toast(a.dataset.msg||"Feito",a.dataset.type?{type:a.dataset.type}:undefined);break;
    case"toast-x":S.toast=null;renderOverlay();break;
    case"simulate":S.role=v;toast("Vendo a Lya como "+prof(v).name);go("inicio");break;
@@ -5988,7 +5991,7 @@ case"sa-pay":S.drawer="sapay";renderOverlay();break;
    case"se-pdfrm":S.sa.pdf=null;render();renderOverlay();break;
    case"se-ttab":S.sa.test.tab=v;renderOverlay();break;
    case"se-run":{const a=S.sa,e=document.getElementById("se-ttxt");if(e)a.test.txt=e.value;const sm=SE_SAMP[a.test.src],tx=(a.test.txt||(sm?sm.txt:"")).trim();if(!tx){toast("Escreva ou escolha um texto do atendimento");break}a.test.txt=tx;a.test.facts=sm&&tx===sm.txt.trim()?sm.facts:{__custom:tx};a.test.run="load";renderOverlay();setTimeout(()=>{if(S.sa===a){a.test.run=true;a.tested=true;if(S.route==="smartapp")render();renderOverlay()}},900);break}
-   case"se-save":{const a=S.sa;a.updated="agora";a.dirty=false;a.savedAt=hhmm();toast("Rascunho salvo",{detail:`Salvo às ${a.savedAt}. Ainda não vai para a equipe.`,type:"ok"});render();setTimeout(()=>{const e=document.querySelector("#se-status .se-st");if(e)e.classList.add("pulse")},0);break}
+   case"se-save":{const a=S.sa;a.updated="agora";a.dirty=false;a.savedAt=hhmm();toast("Rascunho salvo",{detail:`Salvo às ${a.savedAt}. Ainda não vai para a equipe.`,type:"ok"});go("smartapps");break}
    case"se-pubclose":S.sa.pubBanner=false;render();break;
    case"se-pub":{const a=S.sa,e=SAS.find(x=>x.n===a.name),u=e?e.used:0;GD.pubprompt.l=[`Nova versão: v${(a.pubV||0)+1}`,u?`Já está em ${u} ${u>1?"agentes":"agente"}: eles passam a usar esta versão`:"Ainda não está em nenhum agente: depois de publicar, insira em um agente","Dá para voltar à versão anterior pelo histórico"];S.gd="pubprompt";S.gdErr=false;S.drawer="gdlg";renderOverlay();break}
    case"se-fnm":S.sa.fn.m=v;render();break;

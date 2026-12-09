@@ -46,13 +46,13 @@ Ao integrar com o atendimento aberto, a Lya pergunta:
 Depois do envio abre o quadro **Integração**, com cada item enviado (✓ Enviado / ✗ Não enviado), o resultado (sucesso ou falha com "Tentar novamente") e **Ver dados enviados** (JSON, com Copiar e CPF mascarado). Qualquer alteração depois de integrar mostra "Há alterações depois da última integração".
 
 ### Ditado no relatório (microfone)
-**Proposta a validar com o dev:** o microfone é um complemento, não um reprocessamento. Ditar → revisar ("Onde entra · O que muda") → Aplicar ou Descartar → Desfazer. Só o que foi ditado muda; só nasce pendência no que foi tocado; não conta no limite de regenerações. O reprocessamento completo continua sendo o **Regenerar**.
+**Decidido:** o ditado reprocessa o relatório inteiro, porque o back de hoje não gera só por trecho. Ditar → parar → confirmar ("Reprocessar o relatório com o ditado?") → Reprocessar tudo ou Descartar. Alguns trechos podem mudar, incluindo edições do médico, e conta no limite de regenerações do plano. Depois de encerrado e integrado, o microfone fica desligado.
 
 ## O que o back precisa dar (resumo)
 
 - Saída estruturada por tipo de campo: `type`, `required_points`, `item`, `repeat` (e os demais dez tipos descritos no guia).
 - Integração: status por item (relatório, documentos, prescrição), comprovante, resposta do hospital e o JSON enviado.
-- Ditado: receber o trecho ditado e devolver só o que muda, por seção, para o front mostrar a revisão.
+- Ditado: receber o texto ditado junto com o atendimento e devolver o relatório inteiro refeito (o mesmo contrato do Regenerar).
 - Tabelas clínicas: vínculo por item (código) com a origem (Lya ou médico).
 
 ## Resolução e adaptação de tela
@@ -76,17 +76,21 @@ Regras para quem constrói:
 
 Ainda não validado: aparelho real (iPhone, Android, iPad), toque nos editores de Agente e de Fluxo.
 
-## Pendências e perguntas em aberto
+## Decisões fechadas e pendências
 
-- Existe adendo na Lya de hoje depois de encerrar e integrar? O protótipo ainda mostra "Mudanças entram como adendo" nesse caso.
-- Ditado: reprocessa só o trecho ou o relatório inteiro? Conta como regeneração? Vale depois de encerrar, antes de integrar?
-- (Decidido) Fluxo cirúrgico liga Dados Clínicos e o mantém ligado, porque ali ficam os dados confirmados antes de iniciar.
-- (Decidido) Aviso fixo do editor fica só no topo de Em tempo real, fora da faixa de Sugestões.
-- Médico particular × tempo real: como funciona?
-- Regra de SSO corporativo: está no guia, ainda sem tela.
+| Tema | Decisão |
+|---|---|
+| Adendo | Depois de **encerrar e integrar** não existe adendo: o atendimento fica somente leitura. Quem precisa complementar deve **pausar** em vez de encerrar; pausado, o atendimento continua aberto. |
+| Ditado no relatório | O back de hoje reprocessa o **relatório inteiro**; gerar só por trecho exigiria mudar o back e fica para depois. O ditado confirma, refaz tudo e conta no limite de regenerações. |
+| Médico particular (B2C) | Usa o tempo real, incluído no plano, **sem distinção** do B2B. |
+| SSO corporativo | Não existe hoje, nem como tela. Fica para uma versão futura, em que o médico entra direto. |
+| Fluxo cirúrgico | Liga Dados Clínicos e o mantém ligado. É muito específico: o link de teste com médicos usa só o atendimento da linha normal. |
+| Aviso fixo do editor | Fica só no topo de Em tempo real, fora da faixa de Sugestões. |
+
+Em aberto:
 - Foto do login (`assets/login-consulta.jpg`, 2000 px): trocar por imagem de pelo menos 2400 px.
 - Criação de Smart App (Prompt): próxima tela a revisar.
-- Teste em aparelho real.
+- Teste em aparelho real, teclado (TAB) e leitor de tela.
 
 ## Regras do repositório
 

@@ -1336,8 +1336,8 @@ body.r-atendimento,body.r-relatorio{overflow-x:clip}
 /* login */
 body.r-login .side,body.r-login .top,body.r-login .main::after{display:none!important}
 .login{position:fixed;inset:0;z-index:70;display:grid;grid-template-columns:minmax(0,1fr) clamp(440px,40%,800px);background:var(--bg)} /* foto 60% · login 40% (mín. 440 px para o formulário) */
-.lg-brand{grid-area:1/1/2/3;position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:28px;padding:40px calc(clamp(440px,40%,800px) + 32px) 40px 48px;color:#fff;background:transparent}
-.lg-brand::before,.lg-brand::after{content:"";position:absolute;top:0;bottom:0;left:-12vh;width:min(98%,146vh);-webkit-mask-image:linear-gradient(90deg,#000 0,#000 68%,rgba(0,0,0,.6) 80%,rgba(0,0,0,.2) 90%,transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 68%,rgba(0,0,0,.6) 80%,rgba(0,0,0,.2) 90%,transparent 100%)}
+.lg-brand{grid-area:1/1/2/3;position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:28px;padding:40px calc(clamp(440px,40%,800px) + 100px) 40px 48px;color:#fff;background:transparent}
+.lg-brand::before,.lg-brand::after{content:"";position:absolute;top:0;bottom:0;left:-26vh;width:min(100%,150vh);-webkit-mask-image:linear-gradient(90deg,#000 0,#000 90%,transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 90%,transparent 100%)}
 .lg-brand::before{z-index:-2;background:url("assets/login-consulta.jpg") 50% 50%/cover no-repeat}
 .lg-brand::after{z-index:-1;background:linear-gradient(180deg,rgba(8,20,60,0) 0%,rgba(8,20,60,.04) 38%,rgba(8,20,60,.55) 72%,rgba(8,20,60,.82) 100%)}
 .lg-brand>*{position:relative}
@@ -1346,7 +1346,7 @@ body.r-login .side,body.r-login .top,body.r-login .main::after{display:none!impo
 :root[data-theme="dark"] .lg-logo.lt{display:none}:root[data-theme="dark"] .lg-logo.dk{display:block}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .lg-logo.lt{display:none}:root:not([data-theme="light"]) .lg-logo.dk{display:block}}
 .lg-brand h2,.lg-brand p{text-shadow:0 1px 10px rgba(10,24,90,.22)}.lg-brand h2{font-size:38px;line-height:1.1;font-weight:700;letter-spacing:-.02em;max-width:500px;margin:0 0 14px;color:#fff}.lg-brand p{max-width:470px;opacity:1;color:#EAF1FF;font-size:17px;line-height:1.5}.lg-brand .small{opacity:.7}
-.lg-form{grid-area:1/2/2/3;display:grid;place-items:center;padding:20px 32px;overflow-y:auto;position:relative;z-index:1;background:linear-gradient(90deg,transparent 0,color-mix(in srgb,var(--bg) 88%,transparent) 110px,var(--bg) 190px)}
+.lg-form{grid-area:1/2/2/3;display:grid;place-items:center;padding:20px 32px 20px 122px;overflow-y:auto;position:relative;z-index:1;margin-left:-90px;background:var(--bg);border-radius:90px 0 0 90px/50% 0 0 50%;box-shadow:-16px 0 44px 4px color-mix(in srgb,var(--bg) 78%,transparent),-6px 0 24px rgba(8,20,60,.10)}
 .lg-box{width:min(380px,100%);display:grid;gap:11px}
 .lg-box h1{font-size:22px;font-weight:600;letter-spacing:-.015em;margin:0;color:var(--navy)}.lg-box>p{margin:-6px 0 4px}
 .lg-go{width:100%;justify-content:center;height:44px}
@@ -1514,7 +1514,7 @@ body.flat .lane2,body.flat .sa,body.flat .se-acc{border:0;border-top:1px solid v
 .lg-orgs button{display:flex;align-items:center;gap:12px;padding:8px 12px;border:1px solid var(--line);border-radius:14px;background:var(--surface);text-align:left;cursor:pointer;font:inherit;color:var(--ink)}
 .lg-orgs button span:nth-child(2){flex:1;display:grid}.lg-orgs small{color:var(--muted);font-size:12.5px}
 .lg-orgs button:hover{border-color:var(--btn);background:var(--navy-tint)}
-@media (max-width:860px){.login{grid-template-columns:1fr}.lg-brand{display:none}.lg-form{grid-area:auto;padding:20px 24px;background:var(--bg)}}
+@media (max-width:860px){.login{grid-template-columns:1fr}.lg-brand{display:none}.lg-form{grid-area:auto;margin-left:0;padding:20px 24px;background:var(--bg);border-radius:0;box-shadow:none}}
 /* microfone sem sinal */
 .hp2-pill.bad{border-color:color-mix(in srgb,var(--danger) 40%,var(--line))}
 .sig.bad i:first-child{background:var(--danger)}

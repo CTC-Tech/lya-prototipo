@@ -99,7 +99,7 @@ body:not(.nav-open):not(.nav-peek) .rail-toggle{justify-content:center;padding:0
   .rail-toggle{display:none}
   .side.open{transform:none}
   .menu-btn{display:grid}
-  .content{padding:18px max(16px,env(safe-area-inset-right,0px)) 56px max(16px,env(safe-area-inset-left,0px))}
+  .content{padding:18px max(16px,env(safe-area-inset-right,0px)) calc(80px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
   .top{padding-left:max(16px,env(safe-area-inset-left,0px))}
 }
 
@@ -1887,7 +1887,9 @@ tr.click:focus-visible{outline:2px solid var(--teal);outline-offset:-2px;backgro
 /* adaptação de tela: tablet e celular */
 @media (max-width:1000px){
  .cbody .cside{position:static;top:auto}
- .cside .chs,#c-side .side-card.chs{height:auto;min-height:420px;max-height:none}
+ .cside .chs,#c-side .side-card.chs,body.r-atendimento #c-side .side-card.chs,body.r-relatorio #c-side .side-card.chs{height:auto!important;min-height:420px;max-height:none;overflow:visible}
+ body.r-atendimento #c-side .chs .ch-body,body.r-relatorio #c-side .chs .ch-body{max-height:none;overflow:visible;flex:none;height:auto;min-height:0}
+ body.r-atendimento .content,body.r-relatorio .content{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
  .chead{flex-wrap:wrap}
  body.r-atendimento .cleft .cmain,body.r-relatorio .cleft .cmain{max-height:none;overflow:visible}
  .nbar{flex-wrap:wrap;row-gap:8px}

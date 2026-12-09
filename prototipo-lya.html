@@ -1336,9 +1336,10 @@ body.r-atendimento,body.r-relatorio{overflow-x:clip}
 /* login */
 body.r-login .side,body.r-login .top,body.r-login .main::after{display:none!important}
 .login{position:fixed;inset:0;z-index:70;display:grid;grid-template-columns:minmax(0,1fr) clamp(440px,40%,800px);background:var(--bg)} /* foto 60% · login 40% (mín. 440 px para o formulário) */
-.lg-brand{grid-area:1/1/2/3;position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:28px;padding:40px calc(clamp(440px,40%,800px) + 32px) 40px 48px;color:#fff;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 56%,rgba(0,0,0,.55) 67%,rgba(0,0,0,.18) 77%,transparent 87%);mask-image:linear-gradient(90deg,#000 0,#000 56%,rgba(0,0,0,.55) 67%,rgba(0,0,0,.18) 77%,transparent 87%);background:radial-gradient(120% 90% at 100% 100%,color-mix(in srgb,var(--teal) 70%,transparent),transparent 60%),linear-gradient(150deg,var(--btn),color-mix(in srgb,var(--btn) 70%,#000))}
-.lg-brand::before{content:"";position:absolute;inset:0;z-index:-2;background:url("assets/login-consulta.jpg") -24vh 50%/auto 100% no-repeat}
-.lg-brand::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,20,60,0) 0%,rgba(8,20,60,.04) 38%,rgba(8,20,60,.55) 72%,rgba(8,20,60,.82) 100%)}
+.lg-brand{grid-area:1/1/2/3;position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:28px;padding:40px calc(clamp(440px,40%,800px) + 32px) 40px 48px;color:#fff;background:transparent}
+.lg-brand::before,.lg-brand::after{content:"";position:absolute;top:0;bottom:0;left:-12vh;width:min(98%,146vh);-webkit-mask-image:linear-gradient(90deg,#000 0,#000 68%,rgba(0,0,0,.6) 80%,rgba(0,0,0,.2) 90%,transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 68%,rgba(0,0,0,.6) 80%,rgba(0,0,0,.2) 90%,transparent 100%)}
+.lg-brand::before{z-index:-2;background:url("assets/login-consulta.jpg") 50% 50%/cover no-repeat}
+.lg-brand::after{z-index:-1;background:linear-gradient(180deg,rgba(8,20,60,0) 0%,rgba(8,20,60,.04) 38%,rgba(8,20,60,.55) 72%,rgba(8,20,60,.82) 100%)}
 .lg-brand>*{position:relative}
 .lg-brand>div{margin-bottom:72px}
 .lg-logo{display:block;height:38px;width:auto;margin:0 auto 6px}.lg-logo.dk{display:none}

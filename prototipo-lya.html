@@ -2079,7 +2079,7 @@ function renderSide(){
   });
   const hidden=NAV.flatMap(x=>x[1]).filter(i=>i[3]&&!can(i[3])).length;
   h+=`</nav><div class="side-foot" style="margin-top:auto">${isB2C()?`<div class="plan-mini txt"><span>Plano <b>Gratuito</b> · ${PLAN.used}/${PLAN.limit}</span>${planMeter()}<button class="btn p sm" data-go="planos">Upgrade</button></div><button class="rail-up" data-go="planos" title="Plano Gratuito: ${PLAN.used} de ${PLAN.limit} atendimentos. Fazer upgrade">${ic("bolt","i s")}</button>`:""}${orgId()}
-   <button class="side-pd" data-act="pdock-m" type="button">${ic("sliders","i s")}<span class="nl">Controles do protótipo</span></button>
+   ${MEDICO?"":`<button class="side-pd" data-act="pdock-m" type="button">${ic("sliders","i s")}<span class="nl">Controles do protótipo</span></button>`}
    <button class="rail-toggle" data-act="rail" aria-expanded="${open}" title="${open?"Recolher menu":"Expandir menu"}">${ic(open?"chevl":"chev")}<span class="nl">${open?"Recolher menu":"Expandir menu"}</span></button></div>`;
   const el=document.getElementById("side");el.innerHTML=h;el.classList.toggle("open",S.menu);
   document.body.classList.toggle("nav-open",!!open);

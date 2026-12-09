@@ -87,10 +87,13 @@ Ainda não validado: aparelho real (iPhone, Android, iPad), toque nos editores d
 | Fluxo cirúrgico | Liga Dados Clínicos e o mantém ligado. É muito específico: o link de teste com médicos usa só o atendimento da linha normal. |
 | Função agente | Só existe, e só é cobrada, nas organizações que a configuram (contrato). Sem ela, some da lista de Prompts, do filtro, do Novo Prompt, do editor e do "inserir em agente". O botão "Protótipo" tem o controle "Função agente" para simular. |
 | Aviso fixo do editor | Fica só no topo de Em tempo real, fora da faixa de Sugestões. |
+| Novidades da Lya na Home | **Desligado por padrão.** Só aparece quando a organização liga a chave em Configurações › Organização › Recursos. Orientações na seção 20 do guia. |
 
-Em aberto:
-- Criação de Smart App (Prompt): próxima tela a revisar.
+Em aberto (a lista completa e as **perguntas para o desenvolvedor** estão na seção 20 do `lya-ao-vivo.html`, "Para o desenvolvedor"):
+- Revisão final da tela Novo Prompt.
 - Teste em aparelho real, teclado (TAB) e leitor de tela.
+- A foto do login e a foto de perfil são imagens geradas por IA, de exemplo: para produção, usar fotografia com direito de uso.
+- Tradução em inglês e espanhol dos textos novos.
 
 ## Regras do repositório
 

@@ -85,6 +85,7 @@ Ainda não validado: aparelho real (iPhone, Android, iPad), toque nos editores d
 | Médico particular (B2C) | Usa o tempo real, incluído no plano, **sem distinção** do B2B. |
 | SSO corporativo | Não existe hoje, nem como tela. Fica para uma versão futura, em que o médico entra direto. |
 | Fluxo cirúrgico | Liga Dados Clínicos e o mantém ligado. É muito específico: o link de teste com médicos usa só o atendimento da linha normal. |
+| Função agente | Só existe, e só é cobrada, nas organizações que a configuram (contrato). Sem ela, some da lista de Prompts, do filtro, do Novo Prompt, do editor e do "inserir em agente". O botão "Protótipo" tem o controle "Função agente" para simular. |
 | Aviso fixo do editor | Fica só no topo de Em tempo real, fora da faixa de Sugestões. |
 
 Em aberto:

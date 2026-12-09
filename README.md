@@ -19,6 +19,7 @@ Protótipo navegável da Lya Health (visões B2B hospitalar e B2C) e os guias qu
 ## Como o protótipo funciona
 
 - **Controles do protótipo:** o botão "Protótipo" (canto inferior esquerdo) troca o perfil ("Ver como"), a paleta, a velocidade da simulação e liga cenários de teste (por exemplo "Falha no 1º envio" da integração). Esses controles não fazem parte do produto.
+- **Link para os médicos:** `?medico=1` abre o protótipo no login, entra como Médico do hospital (sem escolher organização) e esconde os controles do protótipo. Para o guia de primeiro uso junto, use `?medico=1&jornada=1`. Sem o parâmetro, o dev continua vendo todos os controles.
 - **Idiomas:** `?ui=en` ou `?ui=es` muda a interface. Texto novo sem tradução aparece em português.
 - **Estado e telas:** o estado fica em `S`; cada tela é uma função em `V[rota]`; `go("rota")` navega e `render()` redesenha. Ações de clique vão por `data-act` e `data-val`, tratadas em um único `switch`.
 - **Dados de exemplo ficam em constantes** para serem trocados pela saída real do back: `CASES` (atendimentos), `RN_CASO` (relatório estruturado), `TB_CASO` (Tabelas clínicas), `DICT_CASO` (ditado), `AGC0` (agentes).

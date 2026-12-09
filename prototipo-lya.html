@@ -4522,6 +4522,7 @@ try{new MutationObserver(()=>{if(S.pal)applyPal(S.pal)}).observe(document.docume
    Não fazem parte da Lya; servem para quem constrói ver cada estado que a plataforma precisa ter. */
 const PD_GO=["inicio","chat","historico","pacientes","conhecimento","smartapps","assistentes","fluxos","usuarios","perfis","grupos","governanca","auditoria","relatorios","integracao","cirurgia","tabelas","configuracoes","conta","planos","suporte","ajuda"];
 function protoDock(){
+  if(MEDICO)return "";
   const atd=S.c&&(S.route==="atendimento"||S.route==="relatorio")&&S.c.phase==="live";
   const seg=(act,cur,opts)=>`<div class="seg">${opts.map(o=>`<button class="${cur===o[0]?"on":""}" data-act="${act}" data-val="${o[0]}">${o[1]}</button>`).join("")}</div>`;
   const f=(l,ctl,d)=>`<div class="pd-f"><span>${l}</span>${ctl}${d?`<small class="pd-d">${d}</small>`:""}</div>`;
@@ -5886,7 +5887,7 @@ case"pd-notif":S.notifRead=v==="1";render();break;
    case"lg-sso":S.login={step:"org"};render();toast("Conta da instituição confirmada");break;
    case"lg-code":{const c=((document.getElementById("lg-c")||{}).value||"").replace(/\D/g,"");if(c.length!==6){S.login.err="Digite os 6 dígitos do código.";render();setTimeout(()=>{const x=document.getElementById("lg-c");if(x)x.focus()},40);break}
     S.lg2=S.lg2||0;if(c==="000000"){S.lg2++;const e=S.login.e;if(S.lg2>=5){S.lg2=0;S.login={step:"blocked",e};render();break}S.login={step:"code",e,err:"Código incorreto. Abra o app autenticador, espere o código mudar e digite o novo. Você tem mais "+(5-S.lg2)+" tentativa"+(5-S.lg2>1?"s":"")+"."};render();setTimeout(()=>{const x=document.getElementById("lg-c");if(x)x.focus()},40);break}
-    S.lg2=0;S.login={step:"org"};render();break}
+    S.lg2=0;if(MEDICO){S.role="medico";S.login=null;S.c=null;go(landRoute());toast("Bem-vinda, Dra. Helena");break}S.login={step:"org"};render();break}
    case"lg-back":S.login={step:"cred"};render();break;
    case"lg-org":S.role=v;S.login=null;S.c=null;go(landRoute());toast(can("at_criar")?"Bem-vinda, Dra. Helena":"Entrou como "+prof(S.role).name);break;
    case"go-login":S.login={step:"cred",info:"Você saiu da Lya. Entre de novo quando quiser."};S.umenu=null;renderOverlay();go("login");break;
@@ -6227,6 +6228,9 @@ try{const th=localStorage.getItem("lya-theme");if(th)document.documentElement.se
 document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="j"&&canChat()){e.preventDefault();if(inSideChat()){const i=document.getElementById("chat-in");if(i)i.focus();return}S.chatOpen=!S.chatOpen;renderFab();renderTop();return}if(e.target.closest("input,textarea,select"))return;if(e.key==="["){S.navOpen=!S.navOpen;renderSide()}});
 try{const qp=new URLSearchParams(location.search).get("pal"),pl=qp&&PALS[qp]?qp:localStorage.getItem("lya-pal");applyPal(pl&&PALS[pl]?pl:"azul")}catch(_){applyPal("azul")}
 {const h=(location.hash||"").slice(1);if(h&&(V[h]))S.route=h;}
+/* Link para os médicos (?medico=1): começa no login, entra como Médico do hospital (sem escolher organização) e não mostra os controles do protótipo. */
+const MEDICO=(function(){try{return new URLSearchParams(location.search).get("medico")==="1"}catch(e){return false}})();
+if(MEDICO){S.role="medico";S.route="login";S.login={step:"cred"}}
 /* Atendimento em andamento sobrevive a recarregar a página (ex.: nova versão publicada):
    volta o mesmo caso, agente e progresso, em vez de abrir um atendimento clínico novo. */
 function cSave(){try{if(!S.c||!["atendimento","relatorio"].includes(S.route))return;const k=Object.keys(CASES).find(x=>CASES[x]===CS);sessionStorage.setItem("lya-c",JSON.stringify({k,c:S.c,as:S.prep.as,mod:S.prep.mod,route:S.route,pt:PT}))}catch(_){}}

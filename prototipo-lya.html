@@ -299,8 +299,9 @@ body:not(.nav-open):not(.nav-peek) .brand{justify-content:center;padding:0}
 .hero-next .op{color:var(--muted)}
 .hn-tx{flex:1;min-width:220px;display:grid;gap:3px}
 .hn{font-size:22px;font-weight:600;letter-spacing:-.02em}
-.avatar.foto{background:var(--navy-tint) url("assets/avatar-helena.jpg") 50% 40%/cover no-repeat;color:transparent;font-size:0}
+.avatar.foto{background:var(--navy-tint) var(--foto,url("assets/avatar-helena.jpg")) 50% 40%/cover no-repeat;color:transparent;font-size:0}
 .avatar.xl{width:48px;height:48px;font-size:14px;background:var(--surface);color:var(--navy);border:1px solid var(--line)}
+.avatar.xl.foto{width:64px;height:64px;background:var(--navy-tint) var(--foto,url("assets/avatar-helena.jpg")) 50% 40%/cover no-repeat;color:transparent;font-size:0}
 /* um só estilo de botão principal: .live mantém o nome, mas usa a mesma cor de .p */
 .btn.live{background:var(--btn);color:var(--on-btn);box-shadow:0 1px 2px rgba(0,70,148,.18)}
 .btn.live:hover:not(:disabled){box-shadow:0 4px 14px rgba(0,70,148,.30)}
@@ -5994,6 +5995,7 @@ case"sa-pay":S.drawer="sapay";renderOverlay();break;
 });
 document.addEventListener("toggle",e=>{const d=e.target;if(d.dataset&&d.dataset.semore!==undefined)S.seMore=d.open;if(d.dataset&&d.dataset.pdsec){S.pdSec=S.pdSec||{};S.pdSec[d.dataset.pdsec]=d.open}},true);
 document.addEventListener("change",e=>{
+  if(e.target.dataset.upfile==="Foto do perfil"){const f=e.target.files[0];if(!f)return;if(!/^image\//.test(f.type)){toast("Escolha uma imagem (JPG ou PNG)");return}const r=new FileReader();r.onload=()=>{document.documentElement.style.setProperty("--foto","url("+r.result+")");toast("Foto atualizada")};r.readAsDataURL(f);return}
   if(e.target.dataset.upfile){const fs=[...e.target.files].map(f=>f.name);if(!fs.length)return;if(e.target.dataset.upfile==="Base de conhecimento"){fs.slice().reverse().forEach(n=>kbInit().unshift([n.replace(/[.][a-z0-9]+$/i,""),"Manual","—","—","hoje","Indexando"]));S.kbf={q:"",t:"",st:""};if(S.route==="conhecimento")render()}toast(`${fs.length>1?fs.length+" arquivos enviados":fs[0]+" enviado"} · ${e.target.dataset.upfile}${/Exames|Base/.test(e.target.dataset.upfile)?" · a Lya está lendo":""}`);return}
   if(e.target.dataset.chatfile){const id=e.target.dataset.chatfile;const fs=[...e.target.files].map(f=>f.name);if(!fs.length)return;S.chatFiles=S.chatFiles||{};S.chatFiles[id]=(S.chatFiles[id]||[]).concat(fs);S.chatPlus=false;id==="home-in"||id==="full-in"?render():chatRefresh();toast(fs.length>1?`${fs.length} arquivos anexados à pergunta`:`${fs[0]} anexado à pergunta`);const ta=document.getElementById(id);if(ta)ta.focus();return}
   if(e.target.dataset.pf){if(S.login)suSave();S.pf[e.target.dataset.pf]={p:e.target.value,reg:null};render();const pf=PROFS.find(x=>x[0]===e.target.value);toast(`Profissão: ${pf[0]} · registro sugerido ${pf[1]}`);return}

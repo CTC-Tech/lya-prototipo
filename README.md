@@ -89,7 +89,6 @@ Ainda não validado: aparelho real (iPhone, Android, iPad), toque nos editores d
 | Aviso fixo do editor | Fica só no topo de Em tempo real, fora da faixa de Sugestões. |
 
 Em aberto:
-- Foto do login (`assets/login-consulta.jpg`, 2000 px): trocar por imagem de pelo menos 2400 px.
 - Criação de Smart App (Prompt): próxima tela a revisar.
 - Teste em aparelho real, teclado (TAB) e leitor de tela.
 

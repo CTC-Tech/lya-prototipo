@@ -1646,6 +1646,7 @@ select:focus-visible,select.sel-open{outline:none;border-color:var(--btn);box-sh
 .ag-ins{position:absolute;top:calc(100% + 6px);left:0;z-index:20;width:min(300px,80vw);display:grid;gap:8px;padding:10px;border-radius:14px;background:var(--surface);border:1px solid var(--line);box-shadow:0 18px 44px rgba(12,26,44,.18)}
 .ag-ins-t{display:flex;gap:4px;flex-wrap:wrap}.ag-ins-t button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 10px;font:500 12px var(--f-sans);color:var(--muted);cursor:pointer}.ag-ins-t button.on{background:var(--navy-tint);border-color:transparent;color:var(--navy)}
 .ag-ins-l{display:grid;gap:2px;max-height:200px;overflow:auto}.ag-ins-l button{display:flex;align-items:center;justify-content:space-between;gap:8px;border:0;background:transparent;border-radius:8px;padding:8px 10px;font:400 13px var(--f-sans);color:var(--ink);cursor:pointer;text-align:left}.ag-ins-l button:hover{background:var(--surface-2)}.ag-ins-l button:disabled{opacity:.45;cursor:default}
+.tip1{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}.tip1 .sp{flex:1 1 320px;min-width:0}
 .flux-n{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:10px;background:var(--lilac-tint);color:var(--ink);font-size:12.5px}.flux-n svg{color:var(--lilac);flex:none;margin-top:2px}
 .mini-st{display:flex;gap:4px;flex-wrap:wrap}.mini-st span{font-size:11px;padding:3px 8px;border-radius:999px;background:var(--lilac-tint);color:var(--lilac)}
 .mini-av{display:flex;gap:6px;align-items:center;font-size:12px;padding:6px 10px;border-radius:8px;background:var(--warn-tint);color:var(--warn)}
@@ -3282,10 +3283,10 @@ V.assistente=()=>{
     <div class="card grid" style="gap:10px"><div class="card-h" style="margin:0"><h3>Estrutura do atendimento</h3><span class="hint">Tudo o que aparece no atendimento vem daqui, nesta ordem</span></div>
      <div class="grid g3" style="gap:12px;align-items:start">${lane("rt")}${lane("rep")}${lane("doc")}</div></div>
     <div class="card grid" style="gap:10px"><div class="card-h" style="margin:0"><h3>Recursos no atendimento</h3><span class="hint">Abas e recursos do atendimento padrão; o que for desligado some para o médico</span></div>
-     <div class="grid g2" style="gap:8px">${R.map(r=>`<div class="src"><div class="tx"><b>${r[1]}</b><small>${r[2]}</small></div>${sw(a[r[0]],"agf",`data-val="${r[0]}"`,!ed)}</div>`).join("")}</div>
+     <div class="grid g2" style="gap:8px">${R.map(r=>`<div class="src"><div class="tx"><b>${r[1]}</b><small>${r[2]}</small></div>${sw(a[r[0]],"agf",`data-val="${r[0]}"`,!ed||(r[0]==="dc"&&a.flux))}</div>`).join("")}</div>
      <div class="card-h" style="margin:6px 0 0"><h3 style="font-size:13px">Integrações externas</h3><span class="hint">Contratadas e conectadas no Lya admin; aqui você só escolhe se este agente usa</span></div>
      <div class="grid g2" style="gap:8px">${RI.map(r=>`<div class="src"><div class="tx"><b style="display:flex;gap:6px;align-items:center">${r[0]==="memed"?MEMED_IC:""}${r[1]}</b><small>${r[2]}</small></div>${sw(a[r[0]],"agf",`data-val="${r[0]}"`,!ed)}</div>`).join("")}</div>
-     ${a.flux?`<div class="flux-n">${ic("layers","i s")}<span><b>Antes de iniciar:</b> Atendimento → Procedimentos → Equipe. Os dados ficam em <b>Dados Clínicos</b>.</span></div>`:""}</div>
+     ${a.flux?`<div class="flux-n">${ic("layers","i s")}<span><b>Antes de iniciar:</b> Atendimento → Procedimentos → Equipe. Os dados ficam em <b>Dados Clínicos</b>, que por isso fica sempre ligado neste agente.</span></div>`:""}</div>
    </div>
   </div>`;
 };
@@ -5524,7 +5525,7 @@ document.addEventListener("click",e=>{
    case"ag-info":dxOpen({kind:"agp",n:v});break;
    case"agp-open":S.drawer=null;renderOverlay();S.agEd=v;S.agIns=null;go("assistente");break;
    case"ag-ed":S.agEd=v;S.agIns=null;go("assistente");break;
-   case"agf":{const a=agcOf(S.agEd||"Cardiologia");a[v]=!a[v];if(v==="flux"&&a.flux){CIR_PAD.slice().reverse().forEach(d=>{if(!a.rt.some(x=>x[0]===d[0]))a.rt.unshift(d)});toast("Fluxo cirúrgico ligado · Check-list cirúrgico e Sugestões de OPME entram como padrão");render();break}render();toast(`${{prev:"Atendimento anterior",flux:"Fluxo cirúrgico",chat:"Fale com a Lya",ex:"Anexos",dc:"Dados Clínicos",calc:"Calculadoras",memed:"Memed",mevo:"Mevo"}[v]} ${a[v]?"ligado":"desligado"}`);break}
+   case"agf":{const a=agcOf(S.agEd||"Cardiologia");if(v==="dc"&&a.flux&&a.dc){toast("Dados Clínicos fica ligado enquanto o Fluxo cirúrgico estiver ligado. Ele guarda o que foi confirmado antes de iniciar.",{type:"warn"});render();break}a[v]=!a[v];if(v==="flux"&&a.flux){a.dc=true;CIR_PAD.slice().reverse().forEach(d=>{if(!a.rt.some(x=>x[0]===d[0]))a.rt.unshift(d)});toast("Fluxo cirúrgico ligado · Check-list cirúrgico e Sugestões de OPME entram como padrão. Dados Clínicos também ficou ligado: ele guarda o que for confirmado antes de iniciar");render();break}render();toast(`${{prev:"Atendimento anterior",flux:"Fluxo cirúrgico",chat:"Fale com a Lya",ex:"Anexos",dc:"Dados Clínicos",calc:"Calculadoras",memed:"Memed",mevo:"Mevo"}[v]} ${a[v]?"ligado":"desligado"}`);break}
    case"rate":{const r=rateOf(rateKey());r.n=+v;if(r.n>=4){r.ok=true;r.m=[];r.t="";toast("Avaliação enviada · obrigada")}else r.ok=false;refreshConsult(["main"]);break}
    case"rate-m":{const r=rateOf(rateKey());r.m=r.m.includes(v)?r.m.filter(x=>x!==v):r.m.concat(v);refreshConsult(["main"]);break}
    case"rate-send":{const r=rateOf(rateKey());r.ok=true;toast("Avaliação enviada · obrigada, vamos usar para melhorar");refreshConsult(["main"]);break}
@@ -5768,7 +5769,8 @@ case"pd-notif":S.notifRead=v==="1";render();break;
   case"jr-exit":{jrSt().flow=null;if(S.c&&S.c.teste)S.c=null;go("inicio");break}
   case"jr-fin":{jrSt().flow=null;if(S.c&&S.c.teste)S.c=null;go("inicio");toast("Pronto. Agora é com um paciente de verdade.");break}
   case"jr-fin-stay":jrSt().flow=null;jrPlace();break;
-  case"jr-open":jrOpen();break;
+  case"jr-open":S.tipOk=true;jrOpen();break;
+  case"tip-ok":S.tipOk=true;render();break;
   case"tut-start":tutStart();break;
   case"tut-next":{const T=S.tut;if(!T)break;if(T.i>=T.st.length-1){S.tut=null;tutPlace()}else{T.i++;tutPlace()}break}
   case"tut-prev":{const T=S.tut;if(T&&T.i>0){T.i--;T.sc=null;tutPlace()}break}
@@ -6231,6 +6233,8 @@ try{const qp=new URLSearchParams(location.search).get("pal"),pl=qp&&PALS[qp]?qp:
 /* Link para os médicos (?medico=1): começa no login, entra como Médico do hospital (sem escolher organização) e não mostra os controles do protótipo. */
 const MEDICO=(function(){try{return new URLSearchParams(location.search).get("medico")==="1"}catch(e){return false}})();
 if(MEDICO){S.role="medico";S.route="login";S.login={step:"cred"}}
+/* Ajuda na 1ª visita: dica curta e dispensável no Início, só para quem inicia atendimentos e fora do guia de primeiro uso. */
+(function(){const _v=V.inicio;V.inicio=()=>{const tip=(!S.tipOk&&can("at_criar")&&!(S.jr&&S.jr.on))?`<div class="banner info tip1" role="region" aria-label="Primeira visita">${ic("spark","i s")}<span class="sp"><b>Primeira vez por aqui?</b> Escolha o paciente, confira o agente e toque em Iniciar atendimento. A Lya escuta, escreve e sugere; nada vai para o prontuário sem a sua revisão.</span><button class="btn g sm" data-act="jr-open">Ver o passo a passo</button><button class="btn p sm" data-act="tip-ok">Entendi</button></div>`:"";return tip+_v()}})();
 /* Atendimento em andamento sobrevive a recarregar a página (ex.: nova versão publicada):
    volta o mesmo caso, agente e progresso, em vez de abrir um atendimento clínico novo. */
 function cSave(){try{if(!S.c||!["atendimento","relatorio"].includes(S.route))return;const k=Object.keys(CASES).find(x=>CASES[x]===CS);sessionStorage.setItem("lya-c",JSON.stringify({k,c:S.c,as:S.prep.as,mod:S.prep.mod,route:S.route,pt:PT}))}catch(_){}}

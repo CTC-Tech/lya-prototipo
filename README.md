@@ -80,10 +80,10 @@ Ainda não validado: aparelho real (iPhone, Android, iPad), toque nos editores d
 
 - Existe adendo na Lya de hoje depois de encerrar e integrar? O protótipo ainda mostra "Mudanças entram como adendo" nesse caso.
 - Ditado: reprocessa só o trecho ou o relatório inteiro? Conta como regeneração? Vale depois de encerrar, antes de integrar?
-- Fluxo cirúrgico sem Dados Clínicos: impedir ou liberar?
+- (Decidido) Fluxo cirúrgico liga Dados Clínicos e o mantém ligado, porque ali ficam os dados confirmados antes de iniciar.
+- (Decidido) Aviso fixo do editor fica só no topo de Em tempo real, fora da faixa de Sugestões.
 - Médico particular × tempo real: como funciona?
 - Regra de SSO corporativo: está no guia, ainda sem tela.
-- Faixa de Sugestões ainda não lê os alertas criados no editor da Função agente.
 - Foto do login (`assets/login-consulta.jpg`, 2000 px): trocar por imagem de pelo menos 2400 px.
 - Criação de Smart App (Prompt): próxima tela a revisar.
 - Teste em aparelho real.

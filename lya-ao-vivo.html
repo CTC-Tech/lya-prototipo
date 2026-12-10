@@ -2374,12 +2374,22 @@ POST /v1/uso/checar
 
       <h3>Atendimento: 1, 2 ou 3 Prompts em tempo real</h3>
       <div class="prose"><p>A aba <b>Em tempo real</b> mostra os Prompts do agente ao lado do check-list. A grade se reorganiza conforme a quantidade, sem espaço vazio.</p></div>
-      <div class="scroll-x"><table class="metrics"><thead><tr><th>Prompts</th><th>Quais aparecem no protótipo</th><th>Como abrir</th></tr></thead><tbody>
-        <tr><td><b>1</b></td><td>Hipóteses diagnósticas, em largura total, com o check-list ao lado</td><td>Endereço com <code>rt=1</code>, ou Controles do protótipo › Prompts em tempo real</td></tr>
-        <tr><td><b>2</b></td><td>Alergias e Hipóteses diagnósticas, uma sobre a outra</td><td><code>rt=2</code></td></tr>
-        <tr><td><b>3</b> (padrão)</td><td>Alergias, Queixa principal e Hipóteses diagnósticas</td><td><code>rt=3</code> ou sem o parâmetro</td></tr>
+      <div class="scroll-x"><table class="metrics"><thead><tr><th>Prompts</th><th>O que aparece</th><th>Como abrir</th></tr></thead><tbody>
+        <tr><td><b>1</b></td><td>Só o check-list, em largura total</td><td>Endereço com <code>rt=1</code>, ou Controles do protótipo › Prompts em tempo real</td></tr>
+        <tr><td><b>2</b></td><td>Hipóteses diagnósticas e check-list</td><td><code>rt=2</code></td></tr>
+        <tr><td><b>3</b> (padrão)</td><td>Alergias, Queixa principal, Hipóteses diagnósticas e check-list</td><td><code>rt=3</code> ou sem o parâmetro</td></tr>
       </tbody></table></div>
-      <div class="prose"><p>Exemplo para os médicos: <code>…/prototipo-lya.html?medico=1&amp;rt=2</code>. No celular os cartões ocupam a largura toda e o check-list vem logo abaixo.</p></div>
+      <div class="prose"><p><b>Telas pequenas</b> (celular e tablet pequeno, até 760 px): os Prompts ficam empilhados, um abaixo do outro, em largura total, e o check-list vem por último. Exemplo para os médicos: <code>…/prototipo-lya.html?medico=1&amp;rt=2</code>.</p></div>
+
+      <h3>Instalar App</h3>
+      <div class="prose"><p>A Lya de produção já é um app instalável (PWA do Chrome), e isso precisa continuar. Na barra do topo há o botão <b>Instalar App</b>, com ícone de download, antes do idioma, e a dica "Use a Lya com mais praticidade: instale o app no seu dispositivo." No protótipo o clique abre uma janela com a explicação e o botão Instalar; depois de instalado o botão some.</p></div>
+      <div class="scroll-x"><table class="metrics"><thead><tr><th>Onde</th><th>Como aparece</th></tr></thead><tbody>
+        <tr><td><b>Desktop</b></td><td>Botão azul com ícone e texto na barra do topo</td></tr>
+        <tr><td><b>Atendimento e relatório</b></td><td>Só o ícone, porque o cabeçalho já é cheio</td></tr>
+        <tr><td><b>Tablet</b></td><td>Só o ícone</td></tr>
+        <tr><td><b>Celular</b></td><td>Item azul no fim do menu lateral</td></tr>
+        <tr><td><b>Para o dev</b></td><td>Manter o manifesto e o fluxo atuais (<code>beforeinstallprompt</code>). Esconder o botão quando o app já estiver instalado. No iPhone (Safari) não há prompt: orientar Compartilhar › Adicionar à Tela de Início.</td></tr>
+      </tbody></table></div>
 
       <h3>Perguntas para o desenvolvedor</h3>
       <div class="prose"><p>Cada linha diz o que o protótipo assumiu. Se a resposta for outra, o protótipo muda, não o back.</p></div>

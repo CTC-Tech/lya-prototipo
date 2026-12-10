@@ -854,6 +854,9 @@ details.dx.dx-hl ul.dsl li{background:var(--surface);border-radius:8px;padding:7
 }
 @media (max-width:1099px){.sagrid.rt .a-cap,.sagrid.rt .a-abc{grid-column:1/-1}}
 @media (max-width:1099px){.sagrid.rt.n1>.sa,.sagrid.rt.n2>.sa{grid-column:1/-1}}
+@media (min-width:1100px){.sagrid.rt.n1{grid-template-columns:minmax(0,1fr);grid-template-areas:"chk"}}
+/* Telas pequenas (celular e tablet pequeno): Prompts em tempo real empilhados, um abaixo do outro */
+@media (max-width:760px){.sagrid.rt{grid-template-columns:minmax(0,1fr)}.sagrid.rt>.sa{grid-column:1/-1}}
 .sagrid.rt .sa{padding:8px 12px;gap:4px}
 .sagrid.rt .sq{gap:6px}.sagrid.rt .sq li small{font-size:11.5px}
 .sagrid.rt .capc .cap-g{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
@@ -921,8 +924,8 @@ button.ev:hover{opacity:1;color:var(--navy);text-decoration:underline}
  .cbody.split .cside{position:static;height:100%;grid-template-rows:auto minmax(0,1fr)}
  .cbody.split .chs{height:auto;min-height:0}
  .cbody.split .sagrid.rt{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"alg qx" "hip hip" "chk chk"}
- .cbody.split .sagrid.rt.n1{grid-template-areas:"hip hip" "chk chk"}
- .cbody.split .sagrid.rt.n2{grid-template-areas:"alg alg" "hip hip" "chk chk"}
+ .cbody.split .sagrid.rt.n1{grid-template-areas:"chk chk"}
+ .cbody.split .sagrid.rt.n2{grid-template-areas:"hip hip" "chk chk"}
  .cbody.split .sagrid.rt .a-chk{height:230px}
  .cbody.split .sagrid.rt.derm{grid-template-areas:"cap cap" "alg qx" "hip hip" "chk chk"}
 }
@@ -950,6 +953,12 @@ button.ev:hover{opacity:1;color:var(--navy);text-decoration:underline}
 @media (max-width:980px){.pdock{left:14px}}
 /* atendimento sem barra do topo: paciente, controles e ferramentas do usuário numa linha */
 .utools{display:inline-flex;align-items:center;gap:8px}
+.side-app{display:none;align-items:center;gap:10px;width:100%;min-height:44px;padding:0 12px;margin:0 0 6px;border:0;border-radius:10px;background:var(--btn);color:var(--on-btn);font:600 14px var(--f-sans);cursor:pointer}
+@media (max-width:640px){.appbtn{display:none}.side-app{display:flex}}
+.appbtn{height:36px;padding:0 14px;gap:8px;white-space:nowrap}
+@media (max-width:1099px){.appbtn{width:40px;height:40px;padding:0;justify-content:center}.appbtn span{display:none}}
+/* No atendimento o cabeçalho é cheio: só o ícone */
+body.r-atendimento .appbtn,body.r-relatorio .appbtn{width:36px;padding:0;justify-content:center}body.r-atendimento .appbtn span,body.r-relatorio .appbtn span{display:none}
 .avatar.ubtn{border:0;cursor:pointer;font:inherit}
 .chead-u{display:none}
 @media (min-width:981px){
@@ -2124,6 +2133,7 @@ function renderSide(){
   });
   const hidden=NAV.flatMap(x=>x[1]).filter(i=>i[3]&&!can(i[3])).length;
   h+=`</nav><div class="side-foot" style="margin-top:auto">${isB2C()?`<div class="plan-mini txt"><span>Plano <b>Gratuito</b> · ${PLAN.used}/${PLAN.limit}</span>${planMeter()}<button class="btn p sm" data-go="planos">Upgrade</button></div><button class="rail-up" data-go="planos" title="Plano Gratuito: ${PLAN.used} de ${PLAN.limit} atendimentos. Fazer upgrade">${ic("bolt","i s")}</button>`:""}${orgId()}
+   ${S.appInst?"":`<button class="side-app" data-act="app-install" type="button">${ic("down","i s")}<span class="nl">Instalar App</span></button>`}
    ${MEDICO?"":`<button class="side-pd" data-act="pdock-m" type="button">${ic("sliders","i s")}<span class="nl">Controles do protótipo</span></button>`}
    <button class="rail-toggle" data-act="rail" aria-expanded="${open}" title="${open?"Recolher menu":"Expandir menu"}">${ic(open?"chevl":"chev")}<span class="nl">${open?"Recolher menu":"Expandir menu"}</span></button></div>`;
   const el=document.getElementById("side");el.innerHTML=h;el.classList.toggle("open",S.menu);
@@ -2133,7 +2143,7 @@ const isDark=()=>document.documentElement.getAttribute("data-theme")==="dark"||(
 /* Notificações: o que precisa de atenção, com atalho para a tela certa */
 const NOTIFS=[["doc","Relatório de Paulo Mendes pronto para revisar","há 5 min","relatorio",1],["file","Exame de Ana Ribeiro lido e organizado em Dados Clínicos","há 1 h","pacientes",1],["alert","Clara Souza: erro de envio ao prontuário","ontem","historico",0],["spark","Novidade: importe o catálogo de OPME por planilha","há 2 dias","inicio",0]];
 const notifUnread=()=>S.notifRead?0:NOTIFS.filter(n=>n[4]).length;
-const userTools=()=>`<span class="utools"><button class="iconbtn ulang" data-act="uilang" aria-haspopup="menu" aria-expanded="${!!S.ulang}" aria-label="Idioma da plataforma: ${uiL()[1]}" title="Idioma da plataforma">${ic("lang","i s")}<span>${uiL()[2]}</span></button><button class="iconbtn tsize" data-act="usize" aria-haspopup="menu" aria-expanded="${!!S.usize}" aria-label="Tamanho da interface" title="Tamanho da interface"><span style="font:600 15px var(--f-sans)">T</span><span style="font:600 11px var(--f-sans)">t</span></button><button class="iconbtn" data-act="theme" aria-label="Alternar tema" title="Tema claro ou escuro">${ic(isDark()?"sun":"moon")}</button><button class="iconbtn" data-act="help-open" aria-label="Ajuda da Lya" title="Ajuda: dúvidas e chamados">${ic("help")}</button><button class="iconbtn nbell" data-act="notif" aria-label="Notificações${notifUnread()?`: ${notifUnread()} novas`:""}" aria-expanded="${!!S.notif}" title="Notificações">${ic("bell")}${notifUnread()?`<span class="nb-dot">${notifUnread()}</span>`:""}</button><button class="avatar foto ubtn" data-act="umenu" aria-haspopup="menu" aria-expanded="${!!S.umenu}" title="Dra. Helena Duarte · seu perfil" aria-label="Dra. Helena Duarte · seu perfil"></button></span>`;
+const userTools=()=>`<span class="utools">${S.appInst?"":`<button class="btn p appbtn" data-act="app-install" aria-haspopup="dialog" title="Use a Lya com mais praticidade: instale o app no seu dispositivo." aria-label="Instalar App">${ic("down","i s")}<span>Instalar App</span></button>`}<button class="iconbtn ulang" data-act="uilang" aria-haspopup="menu" aria-expanded="${!!S.ulang}" aria-label="Idioma da plataforma: ${uiL()[1]}" title="Idioma da plataforma">${ic("lang","i s")}<span>${uiL()[2]}</span></button><button class="iconbtn tsize" data-act="usize" aria-haspopup="menu" aria-expanded="${!!S.usize}" aria-label="Tamanho da interface" title="Tamanho da interface"><span style="font:600 15px var(--f-sans)">T</span><span style="font:600 11px var(--f-sans)">t</span></button><button class="iconbtn" data-act="theme" aria-label="Alternar tema" title="Tema claro ou escuro">${ic(isDark()?"sun":"moon")}</button><button class="iconbtn" data-act="help-open" aria-label="Ajuda da Lya" title="Ajuda: dúvidas e chamados">${ic("help")}</button><button class="iconbtn nbell" data-act="notif" aria-label="Notificações${notifUnread()?`: ${notifUnread()} novas`:""}" aria-expanded="${!!S.notif}" title="Notificações">${ic("bell")}${notifUnread()?`<span class="nb-dot">${notifUnread()}</span>`:""}</button><button class="avatar foto ubtn" data-act="umenu" aria-haspopup="menu" aria-expanded="${!!S.umenu}" title="Dra. Helena Duarte · seu perfil" aria-label="Dra. Helena Duarte · seu perfil"></button></span>`;
 function renderTop(){
   const dark=document.documentElement.getAttribute("data-theme")==="dark"||(!document.documentElement.getAttribute("data-theme")&&matchMedia("(prefers-color-scheme: dark)").matches);
   document.getElementById("top").innerHTML=`
@@ -2882,7 +2892,7 @@ function saGridRcu(){
   const ts=x=>`<span class="ts">${t>=x?mmss(x):"aguardando"}</span>`;
   const q=[[8,"Diarreia 6–7x/dia"],[36,"Sangue e muco"]].filter(x=>t>=x[0]);
   const ck=chkList([["Queixa principal registrada",8],["Adesão ao tratamento avaliada",18],["Medicações revisadas",18,1],["Alergias confirmadas",27,1],["Sangue e febre investigados",36],["Sinais vitais",42,1],["Exame físico abdominal",42],["Peso registrado",999,1],["Sinais de alarme orientados",999],["Plano e retorno definidos",50,1]],t);
-  const nRt=[1,2,3].includes(S.rtn)?S.rtn:3,keys=nRt===1?["hip"]:nRt===2?["alg","hip"]:["alg","qx","hip"];
+  const nRt=[1,2,3].includes(S.rtn)?S.rtn:3,keys=nRt===1?[]:nRt===2?["hip"]:["alg","qx","hip"];
   const only=(k,h)=>keys.includes(k)?h:"";
   return `<div class="sagrid rt n${nRt}" style='--areas:${saAreas(keys)}'>
   ${only("alg",`<div class="sa a-alg ${t>=27?"crit":""}"><div class="sa-h"><b>${ic("alert","i s")}Alergias</b>${t>=27?'<span class="chip red mono">CRÍTICO</span>':ts(27)}</div>${t>=27?`<div class="chips"><span class="chip red">Metoclopramida</span></div><span class="evrow">${evT(27,"transcrição")}${evS("confirmada no prontuário")}</span>`:wt("alg")}</div>`)}
@@ -5573,6 +5583,11 @@ function renderOverlay(){
 }</pre><p class="hint">Este acesso foi registrado na auditoria.</p>`:lockBox("int_payload","Conteúdo do payload restrito. Perfis com acesso: Integração TI.")}</div></div>`}
   if(S.drawer==="encerrar"&&S.c)h+=encDlg();
   if(S.drawer==="intchoice"&&S.c)h+=intChoiceDlg();if(S.drawer==="intres"&&S.c)h+=intResDlg();if(S.drawer==="intjson"&&S.c)h+=intJsonDlg();
+  if(S.drawer==="appinst")h+=`<div class="scrim" data-act="close"></div><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="ai-t" style="width:min(480px,94vw)"><h3 id="ai-t">Instalar a Lya neste dispositivo</h3>
+   <p class="small muted" style="margin:0">A Lya abre em janela própria, sem a barra do navegador, com ícone na área de trabalho ou na tela inicial. É o mesmo sistema, sempre atualizado.</p>
+   <div class="src"><div class="tx"><b>Computador (Chrome ou Edge)</b><small>Confirme a instalação na janela do navegador.</small></div></div>
+   <div class="src"><div class="tx"><b>iPhone ou iPad (Safari)</b><small>Toque em Compartilhar e depois em Adicionar à Tela de Início.</small></div></div>
+   <div class="dlg-a"><button class="btn q" data-act="close">Agora não</button><button class="btn p" data-act="app-install-go">${ic("down","i s")}Instalar</button></div></div>`;
   if(S.drawer==="tele")h+=teleDlg();
   if(S.drawer==="gdlg")h+=gDlg();
   if(S.drawer==="dlgx")h+=dlgX();
@@ -6003,6 +6018,8 @@ case"pd-notif":S.notifRead=v==="1";render();break;
    case"fab-full":S.chatOpen=false;go("chat");break;
    case"org-chat":S.orgChat=!S.orgChat;S.chatOpen=false;toast(S.orgChat?"Fale com a Lya ligado para a organização":"Fale com a Lya desligado para a organização");render();break;
    case"c-next":S.consent=false;go("preparar");break;
+   case"app-install":S.menu=false;S.drawer="appinst";S.usize=S.ulang=S.umenu=S.notif=null;renderOverlay();break;
+   case"app-install-go":S.appInst=true;S.drawer=null;renderOverlay();renderTop();renderSide();toast("Lya instalada. Abra pelo ícone, em janela própria");break;
    case"theme":{const r=document.documentElement;const cur=r.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");r.setAttribute("data-theme",cur==="dark"?"light":"dark");try{localStorage.setItem("lya-theme",r.getAttribute("data-theme"))}catch(_){}renderTop();if(S.c&&document.getElementById("c-head"))refreshConsult(["head"]);break}
    case"save-back":toast(a.dataset.msg||"Alterações salvas",{type:"ok"});saveBack();break;
    case"toast":toast(a.dataset.msg||"Feito",a.dataset.type?{type:a.dataset.type}:undefined);break;

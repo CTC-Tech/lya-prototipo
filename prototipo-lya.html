@@ -853,10 +853,11 @@ details.dx.dx-hl ul.dsl li{background:var(--surface);border-radius:8px;padding:7
  .a-alg{grid-area:alg}.a-qx{grid-area:qx}.a-hip{grid-area:hip}.a-sq{grid-area:sq}.a-chk{grid-area:chk}.a-abc{grid-area:abc}.a-cap{grid-area:cap}
 }
 @media (max-width:1099px){.sagrid.rt .a-cap,.sagrid.rt .a-abc{grid-column:1/-1}}
-@media (max-width:1099px){.sagrid.rt.n1>.sa,.sagrid.rt.n2>.sa{grid-column:1/-1}}
-@media (min-width:1100px){.sagrid.rt.n1{grid-template-columns:minmax(0,1fr);grid-template-areas:"chk"}}
+@media (max-width:1099px){.sagrid.rt.n1>.sa,.sagrid.rt.n2>.sa,.sagrid.rt.n3>.sa{grid-column:1/-1}}
+@media (min-width:1100px){.sagrid.rt.n1{grid-template-columns:minmax(0,1fr);grid-template-areas:"chk"}.sagrid.rt.derm.n1{grid-template-areas:"cap" "chk"}}
 /* Telas pequenas (celular e tablet pequeno): Prompts em tempo real empilhados, um abaixo do outro */
 @media (max-width:760px){.sagrid.rt{grid-template-columns:minmax(0,1fr)}.sagrid.rt>.sa{grid-column:1/-1}}
+.rtsw{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:0 0 6px;flex-wrap:wrap}.rtsw .seg button{min-width:36px;padding:5px 10px}
 .sagrid.rt .sa{padding:8px 12px;gap:4px}
 .sagrid.rt .sq{gap:6px}.sagrid.rt .sq li small{font-size:11.5px}
 .sagrid.rt .capc .cap-g{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
@@ -926,8 +927,12 @@ button.ev:hover{opacity:1;color:var(--navy);text-decoration:underline}
  .cbody.split .sagrid.rt{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"alg qx" "hip hip" "chk chk"}
  .cbody.split .sagrid.rt.n1{grid-template-areas:"chk chk"}
  .cbody.split .sagrid.rt.n2{grid-template-areas:"hip hip" "chk chk"}
+ .cbody.split .sagrid.rt.n3{grid-template-areas:"alg alg" "hip hip" "chk chk"}
  .cbody.split .sagrid.rt .a-chk{height:230px}
  .cbody.split .sagrid.rt.derm{grid-template-areas:"cap cap" "alg qx" "hip hip" "chk chk"}
+ .cbody.split .sagrid.rt.derm.n1{grid-template-areas:"cap cap" "chk chk"}
+ .cbody.split .sagrid.rt.derm.n2{grid-template-areas:"cap cap" "hip hip" "chk chk"}
+ .cbody.split .sagrid.rt.derm.n3{grid-template-areas:"cap cap" "alg alg" "hip hip" "chk chk"}
 }
 .fab2{background:var(--navy-tint);border-color:color-mix(in srgb,var(--btn) 35%,transparent);color:var(--navy);font-weight:600;height:44px;padding:0 18px 0 15px;box-shadow:0 8px 24px rgba(0,70,148,.28)}
 .fab2:hover{background:color-mix(in srgb,var(--navy-tint) 70%,var(--btn) 12%);border-color:var(--btn)}
@@ -2533,7 +2538,7 @@ function cMainInner(){
   if(c.tab!=="trans"&&c.hl!=null)c.hl=null;
   if(c.tab==="trans")return trWrap(can("at_trtr")||c.phase!=="live"?(can("at_trrel")||c.phase==="live"?transHtml():lockBox("at_trrel","Transcrição oculta para este perfil")):lockBox("at_trtr","Transcrição ao vivo oculta para este perfil"));
   if(c.tab==="ctx")return dadosClinicos();
-  if(c.tab==="apps")return c.cir?cirLive():desdeCard()+saGrid();
+  if(c.tab==="apps")return c.cir?cirLive():desdeCard()+rtSwitch()+saGrid();
   if(!["apps","ctx","trans","nota","receita"].includes(c.tab)&&c.tab!=="exames"&&c.tab!=="parecer"&&c.tab!=="orient")return docHtml(c.tab);
   if(c.tab==="exames")return `<div class="doc"><h3>Solicitação de exames</h3><ol>${(S.c.tb?tbOf(S.c).ex.map(x=>x.nome+(x.cod?` (${x.cod})`:" · sem código")):CS.exames).map(x=>`<li>${x}</li>`).join("")}</ol><p class="small muted">Indicação clínica: ${CS.exInd}</p></div>`;
   if(c.tab==="receita"){const r=CS.receita,ok=c.res[r[0]];
@@ -2803,6 +2808,8 @@ const hyp2=(rows,t,extra)=>{const ev=[...new Set(rows.flatMap(r=>r[3]))].sort((a
 const SA_SIZE={alg:1,qx:1,hip:2,abc:2};
 function saAreas(keys,cap){const rows=[];let row=[];keys.forEach(k=>{const n=SA_SIZE[k]||1;if(row.length+n>2){rows.push([...row,...row.slice(0,2-row.length)]);row=[]}for(let i=0;i<n;i++)row.push(k);if(row.length>=2){rows.push(row);row=[]}});if(row.length)rows.push([...row,row[0]]);
   return (cap?'"cap cap cap" ':"")+rows.map(r=>`"${r.join(" ")} chk"`).join(" ")}
+/* Só no protótipo: troca a quantidade de Smart Apps da aba Em tempo real (conta o check-list), também no link dos médicos */
+function rtSwitch(){const n=rtN();return `<div class="rtsw"><span class="small muted">Protótipo · Smart Apps em tempo real</span><div class="seg" role="group" aria-label="Quantidade de Smart Apps em tempo real">${[["1","1"],["2","2"],["3","3"],["4","4"]].map(o=>`<button class="${String(n)===o[0]?"on":""}" aria-pressed="${String(n)===o[0]}" data-act="pd-rt" data-val="${o[0]}">${o[1]}</button>`).join("")}</div></div>`}
 function saGrid(){return CS===CASES.derm?saGridDerm():saGridRcu()}
 function capCard(t){
   const ok=S.c&&S.c.ptok;
@@ -2815,15 +2822,18 @@ function capStrip(t){
   const it=(l,v,at)=>`<span class="cs-i ${t>=at?"in":""}"><small>${l}</small><b>${t>=at?v:'<span class="muted">aguardando</span>'}</b>${t>=at&&at?evT(at):""}</span>`;
   return `<div class="sa capstrip ${t>=3?"flash-soft":""}"><span class="cs-t">${ic("user","i s")}Captado da fala</span>${it("Nascimento","01/07/1995 · 31 anos",3)}${it("Peso","55 kg",8)}${it("Altura","1,70 m",8)}${t>=8?`<span class="cs-a"><button class="btn p sm" data-act="c-ptok" data-val="cap">Confirmar</button><button class="btn g sm" data-act="c-pt" title="“Primeiro de set” foi entendido como julho. Confira.">Revisar</button></span>`:'<span class="chip line cs-a">Ouvindo</span>'}</div>`;
 }
+const rtN=()=>[1,2,3,4].includes(S.rtn)?S.rtn:4;
+const rtKeys=n=>n===1?[]:n===2?["hip"]:n===3?["alg","hip"]:["alg","qx","hip"];
 function saGridDerm(){
   const t=S.c?S.c.t:C_END, wait=`<span class="small muted">Ainda não identificado no atendimento</span>`;
   const ts=x=>`<span class="ts">${t>=x?mmss(x):"aguardando"}</span>`;
   const abc=[["A","Assimetria","não descrita",0],["B","Bordas","irregulares",1],["C","Cor","escura, heterogênea",1],["D","Diâmetro","≈ 20 mm (> 6 mm)",1],["E","Evolução","cresceu e escureceu · questionário",1]];
   const ck=chkList([["Lesão descrita",17,1],["Critérios ABCDE avaliados",19,1],["História familiar perguntada",26],["Exposição solar avaliada",999],["Fotografia da lesão",999,1],["Consentimento do procedimento",999,1],["Anatomopatológico solicitado",31,1],["Fio de sutura registrado",38],["Orientação de curativo",44],["Retorno definido",44]],t);
-  return `<div class="sagrid rt derm" style='--areas:${saAreas(["alg","qx","hip"],!(S.c&&S.c.ptok))}'>${S.c&&S.c.ptok?"":`<div class="a-cap">${capStrip(t)}</div>`}
-  <div class="sa a-qx"><div class="sa-h"><b>Queixa principal</b>${ts(12)}</div>${t>=8?`<div class="chips">${t>=12?'<span class="chip navy">Lesão pigmentada no antebraço</span>':""}<span class="chip navy">Perda de 15 kg</span>${evT(8)}${t>=12?evT(12):""}</div>`:wt("qx")}</div>
-  <div class="sa a-alg"><div class="sa-h"><b>${ic("alert","i s")}Alergias</b>${ts(1)}</div><span class="small muted">Nenhuma alergia relatada até agora. Pergunte antes de prescrever.</span></div>
-  <div class="sa a-hip ${t>=19?"crit":""}"><div class="sa-h"><b>Hipóteses diagnósticas</b>${t>=19?'<span class="chip red mono">ABCDE 4/5</span>':ts(19)}</div>${t>=19?hyp2([["Lesão melanocítica a esclarecer","D48.5",70,[17,"questionário 25/10"]],["Perda de peso anormal","R63.4",t>=26?55:45,[8]]],t,`<div class="abc-mini" title="Sinais de alerta da lesão">${abc.map(a=>`<span class="${a[3]?"hit":""}" title="${a[1]}: ${a[2]}"><b>${a[0]}</b>${a[1]}</span>`).join("")}</div>`):wt("hip")}</div>
+  const nRt=rtN(),keys=rtKeys(nRt),only=(k,h)=>keys.includes(k)?h:"";
+  return `<div class="sagrid rt derm n${nRt}" style='--areas:${saAreas(keys,!(S.c&&S.c.ptok))}'>${S.c&&S.c.ptok?"":`<div class="a-cap">${capStrip(t)}</div>`}
+  ${only("qx",`<div class="sa a-qx"><div class="sa-h"><b>Queixa principal</b>${ts(12)}</div>${t>=8?`<div class="chips">${t>=12?'<span class="chip navy">Lesão pigmentada no antebraço</span>':""}<span class="chip navy">Perda de 15 kg</span>${evT(8)}${t>=12?evT(12):""}</div>`:wt("qx")}</div>`)}
+  ${only("alg",`<div class="sa a-alg"><div class="sa-h"><b>${ic("alert","i s")}Alergias</b>${ts(1)}</div><span class="small muted">Nenhuma alergia relatada até agora. Pergunte antes de prescrever.</span></div>`)}
+  ${only("hip",`<div class="sa a-hip ${t>=19?"crit":""}"><div class="sa-h"><b>Hipóteses diagnósticas</b>${t>=19?'<span class="chip red mono">ABCDE 4/5</span>':ts(19)}</div>${t>=19?hyp2([["Lesão melanocítica a esclarecer","D48.5",70,[17,"questionário 25/10"]],["Perda de peso anormal","R63.4",t>=26?55:45,[8]]],t,`<div class="abc-mini" title="Sinais de alerta da lesão">${abc.map(a=>`<span class="${a[3]?"hit":""}" title="${a[1]}: ${a[2]}"><b>${a[0]}</b>${a[1]}</span>`).join("")}</div>`):wt("hip")}</div>`)}
   <div class="sa a-chk"><div class="sa-h"><b>Check-list do procedimento</b></div>${ck.html}</div></div>`;
 }
 
@@ -2892,7 +2902,7 @@ function saGridRcu(){
   const ts=x=>`<span class="ts">${t>=x?mmss(x):"aguardando"}</span>`;
   const q=[[8,"Diarreia 6–7x/dia"],[36,"Sangue e muco"]].filter(x=>t>=x[0]);
   const ck=chkList([["Queixa principal registrada",8],["Adesão ao tratamento avaliada",18],["Medicações revisadas",18,1],["Alergias confirmadas",27,1],["Sangue e febre investigados",36],["Sinais vitais",42,1],["Exame físico abdominal",42],["Peso registrado",999,1],["Sinais de alarme orientados",999],["Plano e retorno definidos",50,1]],t);
-  const nRt=[1,2,3].includes(S.rtn)?S.rtn:3,keys=nRt===1?[]:nRt===2?["hip"]:["alg","qx","hip"];
+  const nRt=rtN(),keys=rtKeys(nRt);
   const only=(k,h)=>keys.includes(k)?h:"";
   return `<div class="sagrid rt n${nRt}" style='--areas:${saAreas(keys)}'>
   ${only("alg",`<div class="sa a-alg ${t>=27?"crit":""}"><div class="sa-h"><b>${ic("alert","i s")}Alergias</b>${t>=27?'<span class="chip red mono">CRÍTICO</span>':ts(27)}</div>${t>=27?`<div class="chips"><span class="chip red">Metoclopramida</span></div><span class="evrow">${evT(27,"transcrição")}${evS("confirmada no prontuário")}</span>`:wt("alg")}</div>`)}
@@ -4689,7 +4699,7 @@ function protoDock(){
    cen+=f("Paciente",seg("pd-empty",S.emptyDay?"1":"0",[["0","Com paciente"],["1","Sem paciente"]]),b2c?"Sem paciente: ninguém escolhido ainda; a Lya pede o nome antes do relatório.":"Sem paciente: nenhum paciente na espera nem atendimento aberto.");
    cen+=f("Microfone",seg("pd-mic",S.micOff?"1":"0",[["0","Com sinal"],["1","Sem sinal"]]),"Sem sinal: aviso e botão de iniciar bloqueado.");
   }
-  if(S.route==="atendimento"&&!b2c&&!agcOf(S.prep.as).flux)cen+=f("Prompts em tempo real",seg("pd-rt",String([1,2,3].includes(S.rtn)?S.rtn:3),[["1","1 Prompt"],["2","2 Prompts"],["3","3 Prompts"]]),"Quantos Prompts o agente mostra na aba Em tempo real, ao lado do check-list. Link: acrescente rt=1, rt=2 ou rt=3 ao endereço.");
+  if(S.route==="atendimento"&&!b2c&&!agcOf(S.prep.as).flux)cen+=f("Smart Apps em tempo real",seg("pd-rt",String(rtN()),[["1","1 Smart App"],["2","2 Smart Apps"],["3","3 Smart Apps"],["4","4 Smart Apps"]]),"Quantos Smart Apps aparecem na aba Em tempo real, contando o check-list. Link: acrescente rt=1, rt=2, rt=3 ou rt=4 ao endereço.");
   if(atd)cen+=f("Velocidade da simulação",seg("c-speed",String(S.c.speed),[["1","1x"],["4","4x"]]),"Acelera a transcrição e os alertas ao vivo.");
   if(!b2c&&["atendimento","relatorio","historico","inicio"].includes(S.route))cen+=f("Integração com o prontuário",seg("pd-int",S.intFail?"1":"0",[["0","Envia com sucesso"],["1","Falha no 1º envio"]]),"Falha: o envio vai para Atendimentos › Erro de envio.");
   cen+=f("Notificações",seg("pd-notif",S.notifRead?"1":"0",[["0","Com novas"],["1","Todas lidas"]]));
@@ -5872,7 +5882,7 @@ document.addEventListener("click",e=>{
    case"pd-mic":S.micOff=v==="1";render();break;
    case"pd-empty":S.emptyDay=v==="1";if(S.prep)S.prep.pt=null;render();break;
 case"pd-case":S.prep.as=v==="cir"?"Ortopedia · Cirurgia":"Clínica Médica";if(S.route==="atendimento"||S.route==="relatorio"){S.c=null;go("inicio")}else render();toast(v==="cir"?"Atendimento cirúrgico: clique em Iniciar atendimento":"Atendimento clínico");break;
-case"pd-ctr":S.contractRT=v==="1";render();break;case"pd-rt":S.rtn=+v;render();toast(v==="1"?"Em tempo real com 1 Prompt":`Em tempo real com ${v} Prompts`);break;
+case"pd-ctr":S.contractRT=v==="1";render();break;case"pd-rt":S.rtn=+v;render();toast(v==="1"?"Em tempo real com 1 Smart App (o check-list)":`Em tempo real com ${v} Smart Apps`);break;
    case"pd-fn":S.contractFn=v==="1";render();break;
 case"pd-notif":S.notifRead=v==="1";render();break;
    case"empty-day":S.emptyDay=!S.emptyDay;render();break;
@@ -6406,7 +6416,7 @@ try{const qp=new URLSearchParams(location.search).get("pal"),pl=qp&&PALS[qp]?qp:
 /* Link para os médicos (?medico=1): começa no login, entra como Médico do hospital (sem escolher organização) e não mostra os controles do protótipo. */
 const MEDICO=(function(){try{return new URLSearchParams(location.search).get("medico")==="1"}catch(e){return false}})();
 if(MEDICO){S.role="medico";S.route="login";S.login={step:"cred"}}
-try{const q=+new URLSearchParams(location.search).get("rt");if([1,2,3].includes(q))S.rtn=q}catch(e){}
+try{const m=(location.search+"&"+location.hash.replace("#","&")).match(/[&?]rt=(\d)/);const q=m?+m[1]:0;if([1,2,3,4].includes(q))S.rtn=q}catch(e){}
 applyScale();
 /* Ajuda na 1ª visita: dica curta e dispensável no Início, só para quem inicia atendimentos e fora do guia de primeiro uso. */
 (function(){const _v=V.inicio;V.inicio=()=>{const tip=(!S.tipOk&&can("at_criar")&&!(S.jr&&S.jr.on))?`<div class="banner info tip1" role="region" aria-label="Primeira visita">${ic("spark","i s")}<span class="sp"><b>Primeira vez por aqui?</b> Escolha o paciente, confira o agente e toque em Iniciar atendimento. A Lya escuta, escreve e sugere; nada vai para o prontuário sem a sua revisão.</span><button class="btn g sm" data-act="jr-open">Ver o passo a passo</button><button class="btn p sm" data-act="tip-ok">Entendi</button></div>`:"";return tip+_v()}})();

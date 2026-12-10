@@ -2372,14 +2372,16 @@ POST /v1/uso/checar
         <tr><td><b>Janelas, menus e guia</b></td><td>Aparecem no lugar certo em qualquer ampliação, e a altura de menu lateral e janelas respeita a parte visível da tela (barra do Safari no iPhone).</td></tr>
       </tbody></table></div>
 
-      <h3>Atendimento: 1, 2 ou 3 Prompts em tempo real</h3>
-      <div class="prose"><p>A aba <b>Em tempo real</b> mostra os Prompts do agente ao lado do check-list. A grade se reorganiza conforme a quantidade, sem espaço vazio.</p></div>
-      <div class="scroll-x"><table class="metrics"><thead><tr><th>Prompts</th><th>O que aparece</th><th>Como abrir</th></tr></thead><tbody>
-        <tr><td><b>1</b></td><td>Só o check-list, em largura total</td><td>Endereço com <code>rt=1</code>, ou Controles do protótipo › Prompts em tempo real</td></tr>
+      <h3>Atendimento: 1, 2, 3 ou 4 Smart Apps em tempo real</h3>
+      <div class="prose"><p>A aba <b>Em tempo real</b> mostra os Smart Apps do agente. <b>A contagem inclui o check-list</b>, que está em todas as versões. A grade se reorganiza conforme a quantidade, sem espaço vazio. Vale para o caso clínico e para o de dermatologia.</p></div>
+      <div class="scroll-x"><table class="metrics"><thead><tr><th>Smart Apps</th><th>O que aparece</th><th>Como abrir</th></tr></thead><tbody>
+        <tr><td><b>1</b></td><td>Só o check-list, em largura total</td><td><code>rt=1</code></td></tr>
         <tr><td><b>2</b></td><td>Hipóteses diagnósticas e check-list</td><td><code>rt=2</code></td></tr>
-        <tr><td><b>3</b> (padrão)</td><td>Alergias, Queixa principal, Hipóteses diagnósticas e check-list</td><td><code>rt=3</code> ou sem o parâmetro</td></tr>
+        <tr><td><b>3</b></td><td>Alergias, Hipóteses diagnósticas e check-list</td><td><code>rt=3</code></td></tr>
+        <tr><td><b>4</b> (padrão)</td><td>Alergias, Queixa principal, Hipóteses diagnósticas e check-list</td><td><code>rt=4</code> ou sem o parâmetro</td></tr>
       </tbody></table></div>
-      <div class="prose"><p><b>Telas pequenas</b> (celular e tablet pequeno, até 760 px): os Prompts ficam empilhados, um abaixo do outro, em largura total, e o check-list vem por último. Exemplo para os médicos: <code>…/prototipo-lya.html?medico=1&amp;rt=2</code>.</p></div>
+      <div class="prose"><p><b>Como trocar:</b> na própria tela de Atendimento, acima dos cartões, há o seletor <b>Protótipo · Smart Apps em tempo real</b> com 1, 2, 3 e 4. Ele aparece também no link dos médicos. Pelo endereço: <code>…/prototipo-lya.html?medico=1&amp;rt=2</code>. O <code>rt</code> também funciona depois do <code>#</code>. O seletor é só do protótipo e não vai para produção. No link de administrador também dá para trocar em Controles do protótipo › Cenário · Atendimento.</p></div>
+      <div class="prose"><p><b>Telas pequenas</b> (celular e tablet pequeno, até 760 px): os Smart Apps ficam empilhados, um abaixo do outro, em largura total, e o check-list vem por último.</p></div>
 
       <h3>Instalar App (a Lya como aplicativo no computador e no celular)</h3>
       <div class="prose"><p><b>Atenção, dev: isto já existe em produção e não pode ser perdido na nova interface.</b> A Lya é um app instalável (PWA, o aplicativo do Chrome). O botão <b>Instalar App</b> fica na barra do topo, antes da lupa. A nova interface precisa manter o botão, o manifesto e o fluxo de instalação.</p></div>

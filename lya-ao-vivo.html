@@ -2381,15 +2381,25 @@ POST /v1/uso/checar
       </tbody></table></div>
       <div class="prose"><p><b>Telas pequenas</b> (celular e tablet pequeno, até 760 px): os Prompts ficam empilhados, um abaixo do outro, em largura total, e o check-list vem por último. Exemplo para os médicos: <code>…/prototipo-lya.html?medico=1&amp;rt=2</code>.</p></div>
 
-      <h3>Instalar App</h3>
-      <div class="prose"><p>A Lya de produção já é um app instalável (PWA do Chrome), e isso precisa continuar. Na barra do topo há o botão <b>Instalar App</b>, com ícone de download, antes do idioma, e a dica "Use a Lya com mais praticidade: instale o app no seu dispositivo." No protótipo o clique abre uma janela com a explicação e o botão Instalar; depois de instalado o botão some.</p></div>
+      <h3>Instalar App (a Lya como aplicativo no computador e no celular)</h3>
+      <div class="prose"><p><b>Atenção, dev: isto já existe em produção e não pode ser perdido na nova interface.</b> A Lya é um app instalável (PWA, o aplicativo do Chrome). O botão <b>Instalar App</b> fica na barra do topo, antes da lupa. A nova interface precisa manter o botão, o manifesto e o fluxo de instalação.</p></div>
+      <div class="scroll-x"><table class="metrics"><thead><tr><th>O que a produção tem hoje</th><th>O que fazer na nova interface</th></tr></thead><tbody>
+        <tr><td><b>Manifesto</b> em <code>/manifest.webmanifest</code>: nome "Lya Health", nome curto "Lya", <code>start_url</code> e <code>scope</code> "/", <code>display</code> "standalone", cor do tema #336DFF, fundo #FFF, idioma pt-BR</td><td>Manter. Se a nova interface mudar as cores (tema escuro, por exemplo), revisar a cor do tema e do fundo do manifesto.</td></tr>
+        <tr><td><b>Ícones</b> 64, 192, 512 e 512 "maskable"</td><td>Manter. Se a marca mudar, trocar os quatro.</td></tr>
+        <tr><td><b>Atalhos do ícone</b> (botão direito): Iniciar atendimento (<code>/iniciar-atendimento</code>), Histórico (<code>/historico</code>), Pacientes (<code>/pacientes</code>)</td><td>Se as rotas da nova interface mudarem, atualizar os endereços no manifesto. Atalho com rota que não existe abre página de erro.</td></tr>
+        <tr><td><b>Imagens de divulgação</b> na janela de instalação (<code>/pwa/slide-1.png</code> a <code>slide-3.png</code>: Smart Apps, Perfis de Assistentes, Visão Geral)</td><td>Trocar por capturas da nova interface, senão o Chrome mostra a tela antiga.</td></tr>
+        <tr><td><b>Service worker</b> em <code>/sw.js</code>, escopo "/"</td><td>Manter. Conferir que o app instalado recebe a nova interface após a publicação, sem ficar preso na versão antiga em cache.</td></tr>
+        <tr><td><b>Botão Instalar App</b> usa o evento <code>beforeinstallprompt</code> do navegador</td><td>Guardar o evento, chamar <code>prompt()</code> no clique e esconder o botão se o app já estiver instalado ou aberto como app. Se a pessoa cancelar, avisar de forma amigável e manter o botão. Hoje a produção mostra "Instalação cancelada pelo usuário.", e o protótipo troca por uma frase mais acolhedora.</td></tr>
+      </tbody></table></div>
+      <div class="prose"><p><b>Como funciona a instalação, para testar:</b> no Chrome ou no Edge, o clique em Instalar abre uma janela do <u>próprio navegador</u> pedindo a confirmação. Essa janela não é da Lya e não dá para mudar o visual. Depois de confirmar, a Lya abre em janela própria, sem a barra do navegador, e ganha ícone na área de trabalho ou na tela inicial. No <b>iPhone e iPad</b> o Safari não tem esse prompt: a orientação é Compartilhar › Adicionar à Tela de Início, e o protótipo já explica isso na janela. O Chrome só oferece a instalação em endereço seguro (https) e quando manifesto, ícones e service worker estão corretos. Se o botão não aparecer, o primeiro lugar para olhar é a aba Application, seção Manifest, nas ferramentas do desenvolvedor do Chrome.</p></div>
+      <div class="prose"><p><b>Onde aparece o botão no protótipo:</b></p></div>
       <div class="scroll-x"><table class="metrics"><thead><tr><th>Onde</th><th>Como aparece</th></tr></thead><tbody>
-        <tr><td><b>Desktop</b></td><td>Botão azul com ícone e texto na barra do topo</td></tr>
+        <tr><td><b>Desktop e TV</b></td><td>Botão azul com ícone de download e o texto "Instalar App"</td></tr>
         <tr><td><b>Atendimento e relatório</b></td><td>Só o ícone, porque o cabeçalho já é cheio</td></tr>
         <tr><td><b>Tablet</b></td><td>Só o ícone</td></tr>
         <tr><td><b>Celular</b></td><td>Item azul no fim do menu lateral</td></tr>
-        <tr><td><b>Para o dev</b></td><td>Manter o manifesto e o fluxo atuais (<code>beforeinstallprompt</code>). Esconder o botão quando o app já estiver instalado. No iPhone (Safari) não há prompt: orientar Compartilhar › Adicionar à Tela de Início.</td></tr>
       </tbody></table></div>
+      <div class="prose"><p><b>Mensagem ao clicar</b> (no lugar da frase antiga "instale o app no seu dispositivo"): título "Tenha a Lya a um clique", com três motivos para instalar: abre direto em janela própria; atalhos para Iniciar atendimento, Histórico e Pacientes; sempre atualizado, sem loja de aplicativos. Depois, o passo a passo e os botões "Agora não" e "Instalar a Lya".</p></div>
 
       <h3>Perguntas para o desenvolvedor</h3>
       <div class="prose"><p>Cada linha diz o que o protótipo assumiu. Se a resposta for outra, o protótipo muda, não o back.</p></div>

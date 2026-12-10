@@ -1334,6 +1334,26 @@ body.r-atendimento,body.r-relatorio{overflow-x:clip}
 .tele-pop{position:absolute;top:58px;z-index:40;display:grid;gap:6px;width:280px;padding:14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);box-shadow:0 18px 44px rgba(12,26,44,.18)}
 .tele-off{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--danger) 35%,transparent);background:var(--danger-tint);color:var(--danger);font:600 12.5px var(--f-sans);cursor:pointer;white-space:nowrap}
 .tele-off span{font-weight:500;text-decoration:underline}
+.tele-chip.live{border-color:color-mix(in srgb,var(--ok) 40%,transparent);background:color-mix(in srgb,var(--ok) 8%,var(--surface))}
+.tele-chip .rec{width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none;box-shadow:0 0 0 0 color-mix(in srgb,var(--ok) 55%,transparent);animation:telepulse 1.8s infinite}
+@keyframes telepulse{70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
+@media (prefers-reduced-motion:reduce){.tele-chip .rec{animation:none}}
+@media (max-width:1180px){.tele-chip .tc-src{display:none}}
+.tl-focus{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:var(--navy-tint);color:var(--navy);font-size:13px;line-height:1.45}
+.tl-focus svg{flex:none;margin-top:2px}
+.tele-pop .btn{justify-content:flex-start}
+.mini-lya{position:fixed;right:18px;bottom:18px;z-index:70;width:min(300px,calc(var(--vw100) - 24px));border-radius:16px;background:var(--surface);border:1px solid var(--line);box-shadow:0 20px 50px rgba(12,26,44,.28);overflow:hidden;font:500 13px var(--f-sans);color:var(--ink)}
+.mini-lya header{display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--navy);color:#fff}
+.mini-lya header b{flex:1;font-weight:600}
+.mini-lya header button{background:transparent;border:0;color:#fff;cursor:pointer;font:500 12px var(--f-sans);opacity:.85}
+.mini-lya .rec{width:8px;height:8px;border-radius:50%;background:#4ade80;flex:none}
+.mini-lya .mb{display:grid;gap:8px;padding:12px}
+.mini-lya .mal{display:flex;gap:8px;align-items:flex-start;padding:9px 10px;border-radius:10px;background:var(--danger-tint);color:var(--danger);font-weight:600;line-height:1.4}
+.mini-lya .mal svg{flex:none;margin-top:2px}
+.mini-lya .mn{color:var(--muted);font-size:12px;line-height:1.4}
+.mini-lya .btn{justify-content:center}
+.sysnote{position:fixed;top:14px;right:14px;z-index:90;width:min(340px,calc(var(--vw100) - 28px));display:flex;gap:10px;padding:12px 14px;border-radius:14px;background:rgba(32,36,44,.96);color:#fff;box-shadow:0 18px 40px rgba(0,0,0,.35);font:500 13px/1.4 var(--f-sans);cursor:pointer}
+.sysnote b{display:block;font-weight:600}.sysnote small{display:block;margin-top:4px;opacity:.75;font-size:11.5px}
 .chead{min-width:0}.chead .ptwrap{min-width:0;flex:0 1 auto}.chead .pt2{min-width:0;max-width:100%}.chead .pt2 small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tele-dlg{width:min(560px,calc(var(--vw100) - 32px))}
 .tl-plats{display:flex;gap:6px;flex-wrap:wrap}
@@ -2234,7 +2254,7 @@ function homePrep(mode){
     ${micSel()}
    </div>
    ${files.length?`<div class="hp2-files">${files.map((f,i)=>`<span class="hp2-file">${ic("file","i s")}${f.n}<small>${f.st==="lendo"?"lendo…":f.res}</small><button data-act="prep-unfile" data-val="${i}" aria-label="Remover ${f.n}">${ic("x","i s")}</button></span>`).join("")}</div>`:""}
-   ${p.mod==="Telemedicina"?`<div class="hp2-tele">${ic("video","i s")}<span><b>Telemedicina:</b> abra a chamada numa aba do navegador e compartilhe o áudio dela ao iniciar.</span></div>`:""}
+   ${p.mod==="Telemedicina"?`<div class="hp2-tele">${ic("video","i s")}<span><b>Telemedicina:</b> abra a chamada numa aba do navegador. Ao iniciar, a Lya pede para compartilhar o áudio dela e você continua na Lya.</span></div>`:""}
    <div class="hp2-cta"><button class="hp2-go" data-act="hp-start"><span class="hp2-mic">${ic(p.mod==="Telemedicina"?"screen":"mic")}</span>${p.mod==="Telemedicina"?"Compartilhar e iniciar":"Iniciar atendimento"}</button><span class="small muted">${p.mod==="Telemedicina"?"Só a aba escolhida é compartilhada · o vídeo não é usado":""}</span></div>
   </section>`;
 }
@@ -2396,15 +2416,33 @@ function langBtn(where){
 /* Telemedicina: a Lya ouve o médico pelo microfone e o paciente pelo áudio da aba da videochamada compartilhada. */
 const TELE_PLATS=["Google Meet","Zoom no navegador","Teams no navegador","WhatsApp Web","Outra no navegador"];
 const TELE_TABS={"Google Meet":"Meet · Consulta Paulo Mendes","Zoom no navegador":"Zoom · Sala 4821 (app.zoom.us)","Teams no navegador":"Teams · Teleconsulta (teams.microsoft.com)","WhatsApp Web":"WhatsApp · Chamada de vídeo","Outra no navegador":"Plataforma do hospital · Teleconsulta"};
-function teleChip(){const t=S.c.tele;return t.share?`<button class="tele-chip" data-act="tele-pop" title="Telemedicina · ${t.plat}">${ic("video","i s")}<span class="tc-src">Você <span class="sig" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span><span class="tc-src">Paciente <span class="sig ok" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span></button>${S.telePop?`<div class="tele-pop" role="dialog" aria-label="Telemedicina"><b>Telemedicina · ${t.plat}</b><span class="small muted">Aba compartilhada: ${t.tab}</span><span class="small muted">Você: Jabra Speak · Paciente: áudio da aba</span><button class="btn g sm" data-act="tele-stop">Simular queda do compartilhamento</button></div>`:""}`
+function teleChip(){const t=S.c.tele;return t.share?`<button class="tele-chip live" data-act="tele-pop" title="Telemedicina · ${t.plat}. A Lya está ouvindo a chamada." aria-label="Ouvindo a chamada · ${t.plat}"><span class="rec" aria-hidden="true"></span><b>Ouvindo a chamada</b><span class="tc-src">Você <span class="sig" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span><span class="tc-src">Paciente <span class="sig ok" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span></button>${S.telePop?`<div class="tele-pop" role="dialog" aria-label="Telemedicina"><b>Telemedicina · ${t.plat}</b><span class="small muted">Aba compartilhada: ${t.tab}</span><span class="small muted">Você: Jabra Speak · Paciente: áudio da aba</span><button class="btn g sm" data-act="tele-mini">${ic("screen","i s")}${S.mini?"Fechar":"Abrir"} a mini janela da Lya</button><button class="btn g sm" data-act="tele-alert">${ic("alert","i s")}Simular alerta crítico</button><button class="btn g sm" data-act="tele-stop">Simular queda do compartilhamento</button></div>`:""}`
  :`<button class="tele-off" data-act="tele-reshare" title="O compartilhamento parou. Clique para compartilhar a aba da chamada de novo.">${ic("alert","i s")}Paciente sem áudio<span>· Compartilhar</span></button>`}
+/* Título da aba, mini janela flutuante e notificação: o médico percebe a Lya mesmo olhando a chamada. */
+function teleLive(){return !!(S.c&&S.c.tele&&S.c.phase==="live")}
+function teleTitle(){const c=S.c,live=teleLive();const t=!live?"Lya Protótipo":!c.tele.share?"⚠ Sem áudio do paciente · Lya":S.teleAlert?"⚠ Alergia · Lya":"● Ouvindo · Lya";if(document.title!==t)document.title=t}
+setInterval(teleTitle,1500);
+function teleSync(){
+  const c=S.c,live=teleLive();teleTitle();
+  let m=document.getElementById("mini-lya");
+  if(!live||!S.mini){if(m)m.remove();return}
+  const h=`<header><span class="rec" aria-hidden="true"></span><b>${c.tele.share?"Lya · ouvindo a chamada":"Lya · sem áudio do paciente"}</b><span id="mini-t">${mmss(c.t)}</span><button data-act="mini-close" aria-label="Fechar a mini janela">${ic("x","i s")}</button></header>
+  <div class="mb">${S.teleAlert?`<div class="mal">${ic("alert","i s")}<span>Alerta crítico: o paciente citou alergia a penicilina.</span></div>`:`<span class="mn">Nenhum alerta crítico até agora. A Lya avisa aqui se algo importante aparecer.</span>`}
+  <span class="mn">Prévia: na Lya real, esta janela flutua por cima da chamada (Chrome 116 ou mais recente).</span>
+  <button class="btn p sm" data-act="mini-back">Voltar à Lya</button></div>`;
+  if(!m){m=document.createElement("div");m.id="mini-lya";m.className="mini-lya";m.setAttribute("role","region");m.setAttribute("aria-label","Mini janela da Lya");document.body.appendChild(m)}
+  m.innerHTML=h;
+}
+function sysNote(t,d){let n=document.getElementById("sysnote");if(n)n.remove();n=document.createElement("div");n.id="sysnote";n.className="sysnote";n.setAttribute("role","status");n.setAttribute("data-act","sysnote-x");n.innerHTML=`${ic("alert","i s")}<span><b>${t}</b>${d}<small>Notificação do sistema (simulação)</small></span>`;document.body.appendChild(n);setTimeout(()=>{if(n.isConnected)n.remove()},8000)}
 function teleDlg(){const t=S.tele||{};const ready=t.tab&&t.audio;
  return `<div class="scrim" data-act="close"></div><div class="dlg tele-dlg" role="dialog" aria-modal="true" aria-labelledby="tl-t"><h3 id="tl-t">${t.re?"Compartilhar a videochamada de novo":"Compartilhe a videochamada"}</h3>
   <p class="small muted" style="margin:0">A Lya ouve você pelo microfone e o paciente pelo áudio da aba da chamada. Só a aba escolhida é compartilhada; o vídeo não é usado.</p>
+  <div class="tl-focus">${ic("check","i s")}<span><b>Você continua na Lya.</b> Ao compartilhar, o navegador não leva você para a chamada. Na janela do Chrome, escolha a aba da chamada e deixe <b>“Compartilhar com áudio da guia”</b> ligado.</span></div>
   <div class="field"><span class="lbl">1 · Onde está a chamada</span><span class="tl-note">${ic("alert","i s")}<span>A Lya capta o áudio de <b>abas do navegador</b>. Se a chamada estiver no aplicativo do Zoom ou do Teams instalado no computador, abra-a pelo navegador antes de começar.</span></span><div class="tl-plats">${TELE_PLATS.map(x=>`<button class="${t.plat===x?"on":""}" data-act="tele-plat" data-val="${x}">${x}</button>`).join("")}</div></div>
   <div class="field"><span class="lbl">2 · Escolha a aba da chamada</span><div class="tl-tabs">${[TELE_TABS[t.plat]||TELE_TABS["Outra no navegador"],"Lya Health · Atendimento","Gmail · Caixa de entrada"].map(x=>`<button class="${t.tab===x?"on":""}" data-act="tele-tab" data-val="${x}"><span class="tl-thumb">${ic(x.startsWith("Lya")||x.startsWith("Gmail")?"doc":"video","i s")}</span><span>${x}</span>${t.tab===x?ic("check","i s"):""}</button>`).join("")}</div>
    ${t.tab&&t.tab!==(TELE_TABS[t.plat]||TELE_TABS["Outra no navegador"])?`<span class="hint" style="color:var(--warn)">Essa aba não parece ser a da chamada. A Lya não vai ouvir o paciente.</span>`:""}</div>
   <div class="src"><div class="tx"><b>3 · Compartilhar o áudio da aba</b><small>${t.audio?"Ligado: a Lya ouve o paciente":"Desligado: a Lya não ouve o paciente"}</small></div>${sw(t.audio,"tele-audio")}</div>
+  <div class="src"><div class="tx"><b>Manter a Lya na frente</b><small>${t.keep!==false?"Ligado: depois de compartilhar, você continua nesta tela":"Desligado: o navegador pode levar você para a aba da chamada"} · Chrome e Edge no computador</small></div>${sw(t.keep!==false,"tele-keep")}</div>
   <div class="tl-test"><span class="tl-l">Você · Jabra Speak</span><span class="tl-m on"><i style="width:62%"></i></span><span class="tl-l">Paciente · áudio da chamada</span><span class="tl-m ${ready?"on":""}"><i style="width:${ready?48:0}%"></i></span></div>
   ${t.err?`<p class="small" style="color:var(--danger);margin:0">${t.err}</p>`:""}
   <div class="dlg-a"><button class="btn q" data-act="close">Cancelar</button><button class="btn p" data-act="tele-go">${ic("screen","i s")}${t.re?"Compartilhar":"Compartilhar e iniciar"}</button></div></div>`}
@@ -6101,11 +6139,17 @@ case"pd-notif":S.notifRead=v==="1";render();break;
    case"tele-tab":S.tele.tab=v;S.tele.err=null;renderOverlay();break;
    case"tele-audio":S.tele.audio=!S.tele.audio;S.tele.err=null;renderOverlay();break;
    case"tele-go":{const t=S.tele;if(!t.tab){t.err="Escolha a aba da videochamada para continuar.";renderOverlay();break}if(!t.audio){t.err="Ligue “Compartilhar o áudio da aba”: sem ele a Lya não ouve o paciente.";renderOverlay();break}S.drawer=null;renderOverlay();
-     if(t.re&&S.c&&S.c.tele){S.c.tele.share=true;S.c.tele.tab=t.tab;cLog("Compartilhamento retomado · "+t.plat);refreshConsult(["head"]);toast("Compartilhamento retomado. A Lya voltou a ouvir o paciente.")}
-     else{S.teleCfg={plat:t.plat,tab:t.tab,share:true};if(S.cirNext&&S.route==="atendimento")newConsult("live");go("atendimento");toast("Telemedicina: ouvindo você e o paciente")}break}
+     if(t.re&&S.c&&S.c.tele){S.c.tele.share=true;S.c.tele.tab=t.tab;cLog("Compartilhamento retomado · "+t.plat);refreshConsult(["head"]);teleSync();toast("Compartilhamento retomado. A Lya voltou a ouvir o paciente.")}
+     else{S.teleCfg={plat:t.plat,tab:t.tab,share:true,keep:t.keep!==false};if(S.cirNext&&S.route==="atendimento")newConsult("live");go("atendimento");toast("Ouvindo a chamada · "+(t.keep!==false?"você continua na Lya":"volte à Lya pela aba do navegador"));setTimeout(teleSync,0)}break}
    case"tele-pop":S.telePop=!S.telePop;refreshConsult(["head"]);break;
-   case"tele-stop":S.telePop=false;S.c.tele.share=false;cLog("Compartilhamento interrompido · paciente sem áudio");refreshConsult(["head"]);toast("O compartilhamento parou. A Lya não está ouvindo o paciente.");break;
-   case"tele-reshare":S.tele={plat:S.c.tele.plat,tab:null,audio:true,re:true};S.drawer="tele";renderOverlay();break;
+   case"tele-keep":S.tele.keep=S.tele.keep===false;renderOverlay();break;
+   case"tele-mini":S.mini=!S.mini;S.telePop=false;refreshConsult(["head"]);teleSync();break;
+   case"tele-alert":S.telePop=false;S.teleAlert=true;S.mini=true;refreshConsult(["head"]);teleSync();sysNote("Lya · Alerta crítico","Paciente citou alergia a penicilina. Toque para voltar à Lya.");break;
+   case"mini-back":S.teleAlert=false;S.mini=false;teleSync();window.scrollTo(0,0);toast("De volta à Lya");break;
+   case"mini-close":S.mini=false;teleSync();break;
+   case"sysnote-x":{const n=document.getElementById("sysnote");if(n)n.remove();S.teleAlert=false;teleSync();break}
+   case"tele-stop":S.telePop=false;S.c.tele.share=false;teleSync();cLog("Compartilhamento interrompido · paciente sem áudio");refreshConsult(["head"]);toast("O compartilhamento parou. A Lya não está ouvindo o paciente.");break;
+   case"tele-reshare":S.tele={plat:S.c.tele.plat,tab:null,audio:true,re:true,keep:true};S.drawer="tele";renderOverlay();break;
    case"sa-step":S.saStep=+v;render();window.scrollTo(0,0);break;
    case"sa-tpl":if(v==="dup"){GD.dupprompt.f=[["Prompt de origem","sel",SAS.filter(x=>can("sa_rt")||((x.m!=="Tempo real"&&x.t==="prompt")||x.t==="aviso")).map(x=>x.n)]];S.gd="dupprompt";S.gdErr=false;S.drawer="gdlg";renderOverlay();break}S.saStep=1;S.sa=newSA(v==="txt"?"tags":v);if(v==="txt"){S.sa.fields=[];S.sa.name="";S.sa.instr=""}go("smartapp");break;
 case"sa-open":S.saStep=1;S.sa=saFrom(SAS[+v]);go("smartapp");break;
@@ -6242,7 +6286,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&(S.drawer||S.menu))
     if(!S.c||S.c.paused||S.c.phase!=="live"||!["atendimento","relatorio","anterior"].includes(S.route))return;
     if(S.c.t>=C_END)return;
     const before=S.c.t;S.c.t=Math.min(C_END,S.c.t+(reduce?C_END:S.c.speed));
-    const t=document.getElementById("c-timer");if(t)t.textContent=mmss(S.c.t);
+    const t=document.getElementById("c-timer");if(t)t.textContent=mmss(S.c.t);const mt=document.getElementById("mini-t");if(mt)mt.textContent=mmss(S.c.t);
     const changed=[...C_LINES,...C_SECS.flatMap(s=>s[1]),...C_INS].some(x=>x[0]>before&&x[0]<=S.c.t)||C_SECS.flatMap(s=>s[1]).some(l=>S.c.t-l[0]<7&&S.c.t-l[0]>=5);
     if(changed){if(["nota","trans","apps","ctx"].includes(S.c.tab))refreshConsult(["main"]);if(S.c.pop||isB2C())refreshConsult(["head"]);const sg=document.getElementById("c-sg");if(sg)sg.innerHTML=sgBar();const cnt=document.getElementById("c-inscount");if(cnt)cnt.textContent=insVis().length}
   },1000);

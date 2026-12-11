@@ -2415,6 +2415,16 @@ POST /v1/uso/checar
       </tbody></table></div>
       <div class="prose"><p><b>O que o navegador não deixa mudar:</b> a janela “Escolha o que compartilhar” e o aviso “Parar de compartilhar” são do Chrome. A Lya só pode preparar a pessoa antes e confirmar depois. Quem usa o aplicativo do Teams ou do Zoom instalado no computador não consegue compartilhar áudio de aba; a orientação continua sendo abrir a chamada pelo navegador.</p></div>
 
+      <h3>Janela “O que há de novo na Lya?” ao entrar</h3>
+      <div class="prose"><p><b>Por que existe:</b> a Voa, concorrente, abre uma janela de novidades em carrossel quando a pessoa entra na plataforma (no exemplo que a Erika avaliou, “13 / 16”, com imagem, título, etiqueta “Novo”, texto com “Ver mais”, Anterior e Próximo). A produção da Lya já tem esse comportamento e ele não pode se perder na nova interface.</p></div>
+      <div class="scroll-x"><table class="metrics"><thead><tr><th>Item</th><th>Como é no protótipo</th></tr></thead><tbody>
+        <tr><td><b>Quando abre</b></td><td>Uma vez por sessão, logo depois do login, para quem pode atender. Não abre durante a jornada de primeiro uso. Pode ser desligada pela organização em Configurações › Recursos (“Janela ‘O que há de novo’ ao entrar”).</td></tr>
+        <tr><td><b>Conteúdo</b></td><td>Cabeçalho com título e X; imagem; título do item com etiqueta “Novo”; texto com 3 linhas e “Ver mais”; botão de ação do item (quando há); rodapé com Anterior, “n / total” e Próximo, que vira <b>Concluir</b> no último. Fechar pelo X, pelo fundo ou pela tecla Esc.</td></tr>
+        <tr><td><b>Itens de exemplo</b></td><td>Telemedicina sem sair da Lya; Importe seu catálogo de OPME (só hospital e só para quem pode abrir Cirurgia); Fale com a Lya; Questionário pré-atendimento; Anexe exames e laudos; Instale a Lya no computador (abre o Instalar App). Os mesmos itens alimentam o cartão “Novidades da Lya” da Home.</td></tr>
+        <tr><td><b>Reabrir</b></td><td>No menu do usuário (foto no topo), item “O que há de novo”.</td></tr>
+        <tr><td><b>Onde fica o conteúdo</b></td><td>Pergunta 18 abaixo: lista fixa no protótipo; em produção deve vir do back, com título, texto, imagem, ação e data de publicação.</td></tr>
+      </tbody></table></div>
+
       <h3>Perguntas para o desenvolvedor</h3>
       <div class="prose"><p>Cada linha diz o que o protótipo assumiu. Se a resposta for outra, o protótipo muda, não o back.</p></div>
       <div class="scroll-x"><table class="metrics"><thead><tr><th>#</th><th>Tema</th><th>Pergunta</th><th>O que o protótipo assumiu</th></tr></thead><tbody>
@@ -2435,6 +2445,7 @@ POST /v1/uso/checar
         <tr><td>15</td><td>Ditado</td><td>O back aceita o texto ditado junto com a transcrição e devolve o relatório inteiro refeito (o mesmo contrato do Regenerar)?</td><td>Sim: ditar, confirmar e reprocessar tudo.</td></tr>
         <tr><td>16</td><td>Telas grandes de lista</td><td>As listas (Prompts, Agentes, Pacientes, Histórico) vêm paginadas e ordenadas pelo servidor?</td><td>Paginação e ordenação feitas no front sobre dados de exemplo.</td></tr>
         <tr><td>17</td><td>Telemedicina · foco</td><td>O <code>getDisplayMedia</code> da produção usa <code>CaptureController</code>? Dá para chamar <code>setFocusBehavior("no-focus-change")</code> e testar com Teams, Meet e Zoom na web? Por que o botão azul do topo fica sem texto depois do compartilhamento?</td><td>Sim: a Lya fica na frente, com o chip “Ouvindo a chamada”. Quem não tem suporte (Safari, Firefox) vê o aviso para voltar pela aba.</td></tr>
+        <tr><td>18</td><td>Novidades ao entrar</td><td>Como a produção decide qual novidade mostrar (data, versão, perfil, organização) e como grava que a pessoa já viu, para não repetir a cada login? Existe imagem por item? Dá para a organização desligar?</td><td>Abre uma vez por sessão com 6 itens fixos; sem registro de “já visto”; a organização liga e desliga em Recursos.</td></tr>
       </tbody></table></div>
 
       <h3>O que ainda está pendente</h3>

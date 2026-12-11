@@ -929,6 +929,33 @@ button.ev:hover{opacity:1;color:var(--navy);text-decoration:underline}
 .abc-mini span{font-size:10.5px;padding:1px 5px;white-space:nowrap;border-radius:5px;border:1px solid var(--line);color:var(--muted)}
 .abc-mini span b{margin-right:3px;font-family:var(--f-mono)}
 .abc-mini span.hit{border-color:var(--danger);background:var(--danger-tint);color:var(--danger)}
+/* ---------- versões do cabeçalho do atendimento (?cab=a, b ou c) ---------- */
+.cab .ch-rec,.cab .ch-act{display:inline-flex;align-items:center;gap:8px;flex:none}
+.cab .chead .ptwrap{flex:1 1 auto;min-width:0}.cab .chead .ptbtn{max-width:100%}.cab .chead .ptbtn>span{min-width:0;overflow:hidden}
+.cab .chead .sp{display:none}.cab .chead .ptbtn>span{white-space:nowrap}
+.recbar{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 4px 0 12px;border-radius:999px;background:var(--teal-tint);color:var(--teal-ink)}
+.recbar .timer{font-size:14px;color:var(--ink)}
+.recbar .wave{height:16px}
+.recbar.paused{background:var(--warn-tint);color:var(--warn)}
+.rec-st{font-size:12.5px;font-weight:600}
+.recp{width:28px;height:28px;border-radius:50%;border:0;background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 0 0 1px var(--line)}
+.recp:hover{box-shadow:0 0 0 1px var(--btn);color:var(--btn)}
+.cab .ch-enc svg{display:none}
+/* A: uma linha só; o que é da gravação fica numa cápsula */
+/* B: duas linhas fixas. Em cima, paciente e ferramentas; embaixo, gravação e ações */
+.cab-b body.r-atendimento .chead,.cab-b .chead{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"pt u" "rec act";gap:10px 12px}
+.cab-b .chead .ptwrap{grid-area:pt;justify-self:start}.cab-b .chead .chead-u{grid-area:u;margin:0}
+.cab-b .ch-rec{grid-area:rec}.cab-b .ch-act{grid-area:act;justify-self:end}
+/* C: uma linha; quando aperta, Encerrar vira ícone e Instalar App sai do cabeçalho; abaixo de 1180 px passa para duas linhas */
+@media (max-width:1500px){.cab-c .ch-enc .lbl{display:none}.cab-c .ch-enc svg{display:block}.cab-c .ch-enc{padding:9px 10px}}
+@media (max-width:1320px){.cab-c .chead .chead-u .appbtn{display:none!important}}
+@media (max-width:1180px){
+ .cab-c body.r-atendimento .chead,.cab-c .chead{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"pt u" "rec act";gap:10px 12px}
+ .cab-c .chead .ptwrap{grid-area:pt;justify-self:start}.cab-c .chead .chead-u{grid-area:u;margin:0}
+ .cab-c .ch-rec{grid-area:rec}.cab-c .ch-act{grid-area:act;justify-self:end}
+ .cab-c .ch-enc .lbl{display:inline}.cab-c .ch-enc svg{display:none}
+}
+@media (max-width:1000px){.cab body.r-atendimento .chead,.cab .chead{display:flex;flex-wrap:wrap;gap:10px}.cab .ch-rec,.cab .ch-act{flex-wrap:wrap}.cab .chead .ptwrap{flex-basis:100%}}
 /* chat aberto: tela dividida ao meio, cada lado rola por dentro */
 @media (min-width:1001px){
  .cbody{transition:grid-template-columns .25s cubic-bezier(.2,.7,.2,1)}
@@ -2420,6 +2447,9 @@ const LANGS=[["pt","Português (Brasil)"],["en","Inglês"],["es","Espanhol"]];
 const UILANG=[["pt","Português (Brasil)","PT"],["en","English","EN"],["es","Español","ES"]];
 const uiL=()=>UILANG.find(x=>x[0]===(S.ui||"pt"));
 /* Tamanho da interface, no topo como na Lya atual: aumenta tudo na mesma proporção. */
+/* Só para teste: versões do cabeçalho do atendimento (?cab=a, b ou c). Sem o parâmetro, fica o cabeçalho atual. */
+const CAB=(function(){try{const v=new URLSearchParams(location.search).get("cab");return ["a","b","c"].includes(v)?v:""}catch(e){return ""}})();
+if(CAB)document.documentElement.classList.add("cab","cab-"+CAB);
 const USIZE=[["p","Padrão",1,"Tt"],["m","Grande",1.1,"Tt"],["g","Maior",1.2,"Tt"]];
 /* Telas grandes (TV, monitor 2K/4K): a interface se amplia sozinha para ocupar a tela, como se ela tivesse sempre ~1440 x 800 px.
    Abaixo de 1700 px de largura nada muda. O "Tamanho da interface" do usuário multiplica esse ajuste. */
@@ -2477,7 +2507,8 @@ function teleDlg(){const t=S.tele||{};const ready=t.tab&&t.audio;
   <div class="dlg-a"><button class="btn q" data-act="close">Cancelar</button><button class="btn p" data-act="tele-go">${ic("screen","i s")}${t.re?"Compartilhar":"Compartilhar e iniciar"}</button></div></div>`}
 function cHead(){
   const c=S.c;let ctl="";
-  if(c.phase==="live")ctl=`${c.tele?teleChip():`<span class="dev" title="Jabra Speak">${ic("mic","i s")}<span class="dev-n">Jabra Speak</span><span class="sig" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span>`}${langBtn("head")}${c.paused?`<span class="chip warn">${ic("pause","i s")}Pausado</span>`:`<span class="wave" aria-hidden="true">${"<i></i>".repeat(5)}</span>`}<span class="timer ${c.paused?"muted":""}" id="c-timer">${mmss(c.t)}</span><button class="btn ${c.paused?"live":"g"}" data-act="c-pause">${c.paused?ic("play","i s")+"Continuar":ic("pause","i s")+"Pausar"}</button><button class="btn p" data-act="c-fin" title="Gera o relatório com o que foi ouvido até agora. O atendimento continua aberto.">${ic("doc","i s")}Gerar relatório</button><button class="btn g" data-act="c-enc">Encerrar atendimento</button>`;
+  if(c.phase==="live"&&CAB)ctl=`<span class="ch-rec">${c.tele?teleChip():`<span class="recbar ${c.paused?"paused":""}" title="Microfone: Jabra Speak">${ic("mic","i s")}<span class="sig" aria-hidden="true"><i></i><i></i><i></i><i></i></span>${c.paused?`<span class="rec-st">Pausado</span>`:`<span class="wave" aria-hidden="true">${"<i></i>".repeat(5)}</span>`}<span class="timer ${c.paused?"muted":""}" id="c-timer">${mmss(c.t)}</span><button class="recp" data-act="c-pause" aria-label="${c.paused?"Continuar":"Pausar"}" title="${c.paused?"Continuar":"Pausar"}">${ic(c.paused?"play":"pause","i s")}</button></span>`}${langBtn("head")}</span><span class="ch-act"><button class="btn p" data-act="c-fin" title="Gera o relatório com o que foi ouvido até agora. O atendimento continua aberto.">${ic("doc","i s")}Gerar relatório</button><button class="btn g ch-enc" data-act="c-enc" title="Encerrar atendimento" aria-label="Encerrar atendimento">${ic("x","i s")}<span class="lbl">Encerrar atendimento</span></button></span>`;
+  else if(c.phase==="live")ctl=`${c.tele?teleChip():`<span class="dev" title="Jabra Speak">${ic("mic","i s")}<span class="dev-n">Jabra Speak</span><span class="sig" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span>`}${langBtn("head")}${c.paused?`<span class="chip warn">${ic("pause","i s")}Pausado</span>`:`<span class="wave" aria-hidden="true">${"<i></i>".repeat(5)}</span>`}<span class="timer ${c.paused?"muted":""}" id="c-timer">${mmss(c.t)}</span><button class="btn ${c.paused?"live":"g"}" data-act="c-pause">${c.paused?ic("play","i s")+"Continuar":ic("pause","i s")+"Pausar"}</button><button class="btn p" data-act="c-fin" title="Gera o relatório com o que foi ouvido até agora. O atendimento continua aberto.">${ic("doc","i s")}Gerar relatório</button><button class="btn g" data-act="c-enc">Encerrar atendimento</button>`;
   else if(c.phase==="gen")ctl=`<span class="pill navy"><span class="spin"></span>${C_GEN[Math.min(c.gen,4)]}</span>`;
   else if(c.phase==="rev"){const pend=C_REV.filter(r=>!c.res[r[0]]).length;ctl=c.send==="sending"?`<span class="pill navy"><span class="spin"></span>${isB2C()?"Assinando o relatório…":"Assinando e enviando ao sistema do hospital…"}</span>`:c.send==="fail"?`<span class="chip danger">${ic("alert","i s")}Falha no envio</span><button class="btn p" data-act="c-send">${ic("hist","i s")}Tentar de novo</button>`:c.closed?`<span class="chip line">${ic("lock","i s")}Atendimento encerrado · ${mmss(c.t)}</span>${can("at_criar")?`<button class="btn p" data-act="c-send" title="${pend?"Há pendências para resolver antes":"Assina com seu certificado e envia ao prontuário"}">${ic(isB2C()?"check":"link","i s")}${isB2C()?"Assinar e finalizar":c.intDone?"Integrar de novo":"Assinar e enviar ao prontuário"}${pend?` <span class="cnt">${pend}</span>`:""}</button>`:""}`:`<span class="chip line">Relatório gerado · ${mmss(c.t)}</span>${can("at_criar")?`<button class="btn g" data-act="c-resume">${ic("mic","i s")}Retomar atendimento</button><button class="btn p" data-act="c-enc">Encerrar atendimento</button>`:""}`}
   else if(c.hist)ctl=`<span class="chip line">${ic("lock","i s")}Encerrado em ${c.hist.when.split(" ")[0]} às ${c.hist.end} · somente leitura</span><span class="chip ok">${ic("check","i s")}Enviado ao prontuário</span>`;

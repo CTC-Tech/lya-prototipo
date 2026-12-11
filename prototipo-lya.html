@@ -1678,10 +1678,10 @@ body.flat .lane2,body.flat .sa,body.flat .se-acc{border:0;border-top:1px solid v
 .ed-tag{font:500 10.5px var(--f-sans);text-transform:uppercase;letter-spacing:.04em;padding:1px 7px;border-radius:999px;background:var(--warn-tint);color:var(--warn)}
 .ns-ta{width:100%;min-height:80px;resize:vertical;font:inherit;line-height:1.55}
 .nbar.resumed{background:var(--teal-tint)}
-body.r-atendimento .cleft .cmain,body.r-relatorio .cleft .cmain{position:relative;max-height:calc(var(--vh100) - var(--cm-top,170px) - 14px);max-height:calc(100dvh - var(--cm-top,170px) - 14px);overflow-y:auto}
+body.r-atendimento .cleft .cmain,body.r-relatorio .cleft .cmain{position:relative;max-height:calc(var(--vh100) - var(--cm-top,170px) - 14px);overflow-y:auto}
 /* Atendimento e relatório ocupam exatamente a altura da janela: sem folga embaixo, a página não ganha rolagem à toa. */
 body.r-atendimento .content,body.r-relatorio .content{padding-bottom:0}
-body.r-atendimento #c-side .side-card.chs,body.r-relatorio #c-side .side-card.chs{max-height:calc(var(--vh100) - var(--cs-top,143px) - 14px);max-height:calc(100dvh - var(--cs-top,143px) - 14px);min-height:0;overflow:hidden}
+body.r-atendimento #c-side .side-card.chs,body.r-relatorio #c-side .side-card.chs{max-height:calc(var(--vh100) - var(--cs-top,143px) - 14px);min-height:0;overflow:hidden}
 body.r-atendimento #c-side .chs .ch-body,body.r-relatorio #c-side .chs .ch-body{min-height:0;overflow-y:auto}
 .ns-eda{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
 /* etapa 7: envio ao prontuário */
@@ -6347,7 +6347,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&(S.drawer||S.menu))
     const before=S.c.t;S.c.t=Math.min(C_END,S.c.t+(reduce?C_END:S.c.speed));
     const t=document.getElementById("c-timer");if(t)t.textContent=mmss(S.c.t);const mt=document.getElementById("mini-t");if(mt)mt.textContent=mmss(S.c.t);
     const changed=[...C_LINES,...C_SECS.flatMap(s=>s[1]),...C_INS].some(x=>x[0]>before&&x[0]<=S.c.t)||C_SECS.flatMap(s=>s[1]).some(l=>S.c.t-l[0]<7&&S.c.t-l[0]>=5);
-    if(changed){if(["nota","trans","apps","ctx"].includes(S.c.tab))refreshConsult(["main"]);if(S.c.pop||isB2C())refreshConsult(["head"]);const sg=document.getElementById("c-sg");if(sg)sg.innerHTML=sgBar();const cnt=document.getElementById("c-inscount");if(cnt)cnt.textContent=insVis().length}
+    if(changed){if(["nota","trans","apps","ctx"].includes(S.c.tab))refreshConsult(["main"]);if(S.c.pop||isB2C())refreshConsult(["head"]);const sg=document.getElementById("c-sg");if(sg){const h0=sg.offsetHeight;sg.innerHTML=sgBar();if(sg.offsetHeight!==h0)fitMain()}const cnt=document.getElementById("c-inscount");if(cnt)cnt.textContent=insVis().length}
   },1000);
 })();
 function logCard(){

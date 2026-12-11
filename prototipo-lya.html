@@ -946,6 +946,18 @@ button.ev:hover{opacity:1;color:var(--navy);text-decoration:underline}
  .cbody.split .sagrid.rt.derm.n2{grid-template-areas:"cap cap" "hip hip" "chk chk"}
  .cbody.split .sagrid.rt.derm.n3{grid-template-areas:"cap cap" "alg alg" "hip hip" "chk chk"}
 }
+/* Em tempo real ocupa a altura útil da tela (monitor e notebook): os cartões crescem até o fim da janela e cada um rola por dentro */
+@media (min-width:1100px) and (min-height:620px){
+ body.r-atendimento .cbody:not(.split) .cleft .cmain:has(>.sagrid.rt){display:flex;flex-direction:column;height:calc(var(--vh100) - var(--cm-top,170px) - 14px);overflow:hidden}
+ .cbody:not(.split) .cmain>.sagrid.rt{flex:1;min-height:0;grid-template-rows:repeat(2,minmax(0,1fr))}
+ .cbody:not(.split) .cmain>.sagrid.rt.n1{grid-template-rows:minmax(0,1fr)}
+ .cbody:not(.split) .cmain>.sagrid.rt.hascap{grid-template-rows:auto repeat(2,minmax(0,1fr))}
+ .cbody:not(.split) .cmain>.sagrid.rt.hascap.n1{grid-template-rows:auto minmax(0,1fr)}
+ .cbody:not(.split) .cmain>.sagrid.rt>.sa{min-height:0;overflow:auto;align-content:start;scrollbar-width:thin}
+ .cbody:not(.split) .cmain>.sagrid.rt>.a-chk{display:flex;flex-direction:column;overflow:hidden}
+ .cbody:not(.split) .cmain>.sagrid.rt .a-chk .chk3{flex:1;min-height:0;align-content:start}
+}
+}
 .fab2{background:var(--navy-tint);border-color:color-mix(in srgb,var(--btn) 35%,transparent);color:var(--navy);font-weight:600;height:44px;padding:0 18px 0 15px;box-shadow:0 8px 24px rgba(0,70,148,.28)}
 .fab2:hover{background:color-mix(in srgb,var(--navy-tint) 70%,var(--btn) 12%);border-color:var(--btn)}
 /* controles do protótipo: fora da interface, canto inferior esquerdo */
@@ -2593,7 +2605,7 @@ function cMainInner(){
   if(c.tab!=="trans"&&c.hl!=null)c.hl=null;
   if(c.tab==="trans")return trWrap(can("at_trtr")||c.phase!=="live"?(can("at_trrel")||c.phase==="live"?transHtml():lockBox("at_trrel","Transcrição oculta para este perfil")):lockBox("at_trtr","Transcrição ao vivo oculta para este perfil"));
   if(c.tab==="ctx")return dadosClinicos();
-  if(c.tab==="apps")return c.cir?cirLive():rtSwitch()+saGrid();
+  if(c.tab==="apps")return c.cir?cirLive():saGrid();
   if(c.tab==="ult")return ultHtml();
   if(!["apps","ctx","trans","nota","receita"].includes(c.tab)&&c.tab!=="exames"&&c.tab!=="parecer"&&c.tab!=="orient")return docHtml(c.tab);
   if(c.tab==="exames")return `<div class="doc"><h3>Solicitação de exames</h3><ol>${(S.c.tb?tbOf(S.c).ex.map(x=>x.nome+(x.cod?` (${x.cod})`:" · sem código")):CS.exames).map(x=>`<li>${x}</li>`).join("")}</ol><p class="small muted">Indicação clínica: ${CS.exInd}</p></div>`;
@@ -2865,8 +2877,6 @@ const hyp2=(rows,t,extra)=>{const ev=[...new Set(rows.flatMap(r=>r[3]))].sort((a
 const SA_SIZE={alg:1,qx:1,hip:2,abc:2};
 function saAreas(keys,cap){const rows=[];let row=[];keys.forEach(k=>{const n=SA_SIZE[k]||1;if(row.length+n>2){rows.push([...row,...row.slice(0,2-row.length)]);row=[]}for(let i=0;i<n;i++)row.push(k);if(row.length>=2){rows.push(row);row=[]}});if(row.length)rows.push([...row,row[0]]);
   return (cap?'"cap cap cap" ':"")+rows.map(r=>`"${r.join(" ")} chk"`).join(" ")}
-/* Só no protótipo: troca a quantidade de Smart Apps da aba Em tempo real (conta o check-list), também no link dos médicos */
-function rtSwitch(){const n=rtN();return `<div class="rtsw"><span class="small muted">Protótipo · Smart Apps em tempo real</span><div class="seg" role="group" aria-label="Quantidade de Smart Apps em tempo real">${[["1","1"],["2","2"],["3","3"],["4","4"]].map(o=>`<button class="${String(n)===o[0]?"on":""}" aria-pressed="${String(n)===o[0]}" data-act="pd-rt" data-val="${o[0]}">${o[1]}</button>`).join("")}</div></div>`}
 function saGrid(){return CS===CASES.derm?saGridDerm():saGridRcu()}
 function capCard(t){
   const ok=S.c&&S.c.ptok;
@@ -2887,7 +2897,7 @@ function saGridDerm(){
   const abc=[["A","Assimetria","não descrita",0],["B","Bordas","irregulares",1],["C","Cor","escura, heterogênea",1],["D","Diâmetro","≈ 20 mm (> 6 mm)",1],["E","Evolução","cresceu e escureceu · questionário",1]];
   const ck=chkList([["Lesão descrita",17,1],["Critérios ABCDE avaliados",19,1],["História familiar perguntada",26],["Exposição solar avaliada",999],["Fotografia da lesão",999,1],["Consentimento do procedimento",999,1],["Anatomopatológico solicitado",31,1],["Fio de sutura registrado",38],["Orientação de curativo",44],["Retorno definido",44]],t);
   const nRt=rtN(),keys=rtKeys(nRt),only=(k,h)=>keys.includes(k)?h:"";
-  return `<div class="sagrid rt derm n${nRt}" style='--areas:${saAreas(keys,!(S.c&&S.c.ptok))}'>${S.c&&S.c.ptok?"":`<div class="a-cap">${capStrip(t)}</div>`}
+  return `<div class="sagrid rt derm n${nRt} ${S.c&&S.c.ptok?"":"hascap"}" style='--areas:${saAreas(keys,!(S.c&&S.c.ptok))}'>${S.c&&S.c.ptok?"":`<div class="a-cap">${capStrip(t)}</div>`}
   ${only("qx",`<div class="sa a-qx"><div class="sa-h"><b>Queixa principal</b>${ts(12)}</div>${t>=8?`<div class="chips">${t>=12?'<span class="chip navy">Lesão pigmentada no antebraço</span>':""}<span class="chip navy">Perda de 15 kg</span>${evT(8)}${t>=12?evT(12):""}</div>`:wt("qx")}</div>`)}
   ${only("alg",`<div class="sa a-alg"><div class="sa-h"><b>${ic("alert","i s")}Alergias</b>${ts(1)}</div><span class="small muted">Nenhuma alergia relatada até agora. Pergunte antes de prescrever.</span></div>`)}
   ${only("hip",`<div class="sa a-hip ${t>=19?"crit":""}"><div class="sa-h"><b>Hipóteses diagnósticas</b>${t>=19?'<span class="chip red mono">ABCDE 4/5</span>':ts(19)}</div>${t>=19?hyp2([["Lesão melanocítica a esclarecer","D48.5",70,[17,"questionário 25/10"]],["Perda de peso anormal","R63.4",t>=26?55:45,[8]]],t,`<div class="abc-mini" title="Sinais de alerta da lesão">${abc.map(a=>`<span class="${a[3]?"hit":""}" title="${a[1]}: ${a[2]}"><b>${a[0]}</b>${a[1]}</span>`).join("")}</div>`):wt("hip")}</div>`)}

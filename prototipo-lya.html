@@ -1344,6 +1344,10 @@ body.r-atendimento,body.r-relatorio{overflow-x:clip}
 .tele-pop{position:absolute;top:58px;z-index:40;display:grid;gap:6px;width:280px;padding:14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);box-shadow:0 18px 44px rgba(12,26,44,.18)}
 .tele-off{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--danger) 35%,transparent);background:var(--danger-tint);color:var(--danger);font:600 12.5px var(--f-sans);cursor:pointer;white-space:nowrap}
 .tele-off span{font-weight:500;text-decoration:underline}
+.painel .side,.painel .top,.painel #fab,.painel .appbtn{display:none!important}
+.painel .shell{grid-template-columns:minmax(0,1fr)}
+.painel .content{padding:12px 12px 24px}
+.painel .chead .ctl,.painel .chead{gap:8px}
 .tele-chip.live{border-color:color-mix(in srgb,var(--ok) 40%,transparent);background:color-mix(in srgb,var(--ok) 8%,var(--surface))}
 .tele-chip .rec{width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none;box-shadow:0 0 0 0 color-mix(in srgb,var(--ok) 55%,transparent);animation:telepulse 1.8s infinite}
 @keyframes telepulse{70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
@@ -4767,6 +4771,7 @@ function protoDock(){
    cen+=f("Paciente",seg("pd-empty",S.emptyDay?"1":"0",[["0","Com paciente"],["1","Sem paciente"]]),b2c?"Sem paciente: ninguém escolhido ainda; a Lya pede o nome antes do relatório.":"Sem paciente: nenhum paciente na espera nem atendimento aberto.");
    cen+=f("Microfone",seg("pd-mic",S.micOff?"1":"0",[["0","Com sinal"],["1","Sem sinal"]]),"Sem sinal: aviso e botão de iniciar bloqueado.");
   }
+  if(S.route==="atendimento")cen+=f("Lya no painel lateral (extensão)",`<a class="btn g sm" href="${location.pathname.endsWith("prototipo-lya.html")?"prototipo-lateral.html":"lateral.html"}" target="_blank" rel="noopener">Abrir demonstração</a>`,"Simula a extensão do Chrome: a Lya numa coluna ao lado da videochamada, só com o tempo real; ao gerar o relatório, abre em tela inteira.");
   if(S.route==="atendimento"&&!b2c&&!agcOf(S.prep.as).flux)cen+=f("Smart Apps em tempo real",seg("pd-rt",String(rtN()),[["1","1 Smart App"],["2","2 Smart Apps"],["3","3 Smart Apps"],["4","4 Smart Apps"]]),"Quantos Smart Apps aparecem na aba Em tempo real, contando o check-list. Link: acrescente rt=1, rt=2, rt=3 ou rt=4 ao endereço.");
   if(atd)cen+=f("Velocidade da simulação",seg("c-speed",String(S.c.speed),[["1","1x"],["4","4x"]]),"Acelera a transcrição e os alertas ao vivo.");
   if(!b2c&&["atendimento","relatorio","historico","inicio"].includes(S.route))cen+=f("Integração com o prontuário",seg("pd-int",S.intFail?"1":"0",[["0","Envia com sucesso"],["1","Falha no 1º envio"]]),"Falha: o envio vai para Atendimentos › Erro de envio.");
@@ -6042,7 +6047,7 @@ case"pd-notif":S.notifRead=v==="1";render();break;
    case"c-docmenu-x":S.docMenu=null;renderOverlay();break;
    case"c-doc":jrSt().ck.doc=1;S.docMenu=null;S.c.docs=[...(S.c.docs||[]),v];S.c.tab=v;renderOverlay();refreshConsult(["tabs","main"]);toast(docName(v)+" gerado a partir do relatório");break;
    case"c-speed":S.c.speed=+v;refreshConsult(["head"]);renderFab();break;
-   case"c-fin":{const heard=C_LINES.filter(l=>l[0]<=S.c.t).length;if(S.c.phase==="live"&&heard<3){S.drawer=heard?"few":"none";renderOverlay();break}runGen();break}
+   case"c-fin":{const heard=C_LINES.filter(l=>l[0]<=S.c.t).length;if(S.c.phase==="live"&&heard<3){S.drawer=heard?"few":"none";renderOverlay();break}if(document.documentElement.classList.contains("painel")){try{parent.postMessage({lya:"full",to:"relatorio"},"*")}catch(e){}toast("Abrindo o relatório em tela inteira");break}runGen();break}
    case"few-go":S.drawer=null;renderOverlay();runGen();break;
    case"c-enc":S.drawer="encerrar";renderOverlay();break;
    case"int-mode":S.intMode=v;renderOverlay();break;
@@ -6636,6 +6641,11 @@ function tutPlace(){
  addEventListener("resize",jrPlace);addEventListener("scroll",()=>{if(S.jr&&S.jr.flow==="teste")jrPlace()},true);
  try{if(new URLSearchParams(location.search).get("jornada")==="1")S.jr={on:true,w:true,flow:null,i:0,ck:{},hide:false}}catch(e){}
 })();
+
+/* Modo painel lateral (demonstração da extensão do Chrome): ?painel=1 abre só o tempo real da telemedicina, sem menus; ?tela=relatorio abre o relatório em tela inteira. */
+try{const q=location.search+"&"+location.hash.replace("#","&");
+ if(/[&?]painel=1/.test(q)){S.role="medico";S.login=null;document.documentElement.classList.add("painel");S.teleCfg={plat:"Google Meet",tab:"Meet · Consulta Paulo Mendes",share:true,keep:true};S.prep.mod="Telemedicina";newConsult("live");S.c.t=75;S.route="atendimento"}
+ else if(/[&?]tela=relatorio/.test(q)){S.role="medico";S.login=null;S.prep.mod="Telemedicina";newConsult("rev");S.c.tele={plat:"Google Meet",tab:"Meet · Consulta Paulo Mendes",share:false};S.route="relatorio"}}catch(e){}
 
 render();
 

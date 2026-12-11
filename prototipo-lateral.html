@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lya no painel lateral (demonstração)</title>
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#dfe3ea;color:#1c2330;display:flex;flex-direction:column}
+.note{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:8px 14px;background:#0c1a2c;color:#fff;font-size:12.5px;text-align:center}
+.note b{font-weight:600}.note button{background:transparent;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:999px;padding:3px 10px;font:inherit;cursor:pointer}
+.win{flex:1;min-height:0;display:flex;flex-direction:column;margin:10px;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 14px 40px rgba(12,26,44,.25)}
+.tabs{display:flex;align-items:flex-end;gap:2px;padding:8px 10px 0;background:#cfd4dd}
+.tab{display:flex;align-items:center;gap:8px;max-width:240px;min-width:0;padding:8px 14px;border-radius:10px 10px 0 0;background:transparent;border:0;font:inherit;font-size:12.5px;color:#3b4557;cursor:pointer}
+.tab span.t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tab.on{background:#f4f6fa;color:#1c2330;font-weight:600}
+.tab .dot{width:8px;height:8px;border-radius:50%;background:#d93025;flex:none}
+.tab .dot.g{background:#1e8e3e}
+.bar{display:flex;align-items:center;gap:10px;padding:6px 12px;background:#f4f6fa;border-bottom:1px solid #dfe3ea}
+.url{flex:1;min-width:0;padding:6px 14px;border-radius:999px;background:#e6eaf1;color:#3b4557;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ext{position:relative;display:grid;place-items:center;width:34px;height:34px;border-radius:8px;border:0;background:transparent;cursor:pointer}
+.ext:hover,.ext.on{background:#dfe3ea}
+.ext img{width:22px;height:22px;object-fit:contain}
+.ext i{font-style:normal;font-weight:700;color:#336dff}
+.ext .hint{position:absolute;top:44px;right:0;z-index:5;width:230px;padding:10px 12px;border-radius:12px;background:#336dff;color:#fff;font-size:12.5px;line-height:1.4;box-shadow:0 10px 30px rgba(51,109,255,.4);text-align:left}
+.ext .hint:before{content:"";position:absolute;top:-6px;right:12px;width:12px;height:12px;background:#336dff;transform:rotate(45deg)}
+.main{flex:1;min-height:0;display:flex}
+.page{flex:1;min-width:0;position:relative;background:#202124;display:flex;flex-direction:column}
+.grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:14px}
+.tile{position:relative;border-radius:14px;background:#3c4043;display:grid;place-items:center;min-height:0}
+.tile .av{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font-size:30px;font-weight:600;color:#fff}
+.tile .nm{position:absolute;left:12px;bottom:10px;color:#fff;font-size:13px}
+.ctr{display:flex;gap:12px;justify-content:center;padding:12px;background:#202124}
+.ctr span{width:42px;height:42px;border-radius:50%;background:#3c4043}
+.ctr span.end{width:56px;border-radius:21px;background:#d93025}
+.panel{flex:none;width:400px;max-width:92vw;display:flex;flex-direction:column;background:#fff;border-left:1px solid #dfe3ea}
+.panel header{display:flex;align-items:center;gap:8px;padding:8px 10px 8px 14px;border-bottom:1px solid #e6eaf1;font-weight:600;font-size:13px}
+.panel header span{flex:1}.panel header button{border:0;background:transparent;cursor:pointer;font-size:16px;color:#5a6577;border-radius:6px;width:28px;height:28px}
+.panel header button:hover{background:#eef1f6}
+.panel iframe,.full iframe{flex:1;min-height:0;width:100%;border:0;background:#f7f8fb}
+.full{flex:1;min-height:0;display:flex}
+.full iframe{height:100%}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);padding:10px 16px;border-radius:999px;background:#0c1a2c;color:#fff;font-size:13px;z-index:6}
+.callout{position:absolute;top:18px;right:18px;max-width:300px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.96);font-size:13px;line-height:1.45;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+[hidden]{display:none!important}
+@media (max-width:760px){.grid{grid-template-columns:1fr}.panel{position:absolute;right:0;top:0;bottom:0;z-index:4;box-shadow:-10px 0 30px rgba(0,0,0,.25)}.main{position:relative}}
+</style>
+</head>
+<body>
+<div class="note"><span><b>Demonstração:</b> a extensão da Lya no Chrome, abrindo o tempo real numa coluna ao lado da chamada. Ideia em avaliação, não existe ainda.</span><button id="reset" type="button">Reiniciar</button></div>
+<div class="win" role="application" aria-label="Janela do Chrome (simulada)">
+  <div class="tabs" role="tablist">
+    <button class="tab on" id="t1" role="tab" aria-selected="true"><i class="dot"></i><span class="t">Meet · Consulta Paulo Mendes</span></button>
+    <button class="tab" id="t2" role="tab" aria-selected="false" hidden><i class="dot g"></i><span class="t">Lya · Relatório</span></button>
+  </div>
+  <div class="bar">
+    <div class="url" id="url">meet.google.com/abc-defg-hij</div>
+    <button class="ext" id="ext" type="button" aria-label="Lya Health (extensão): abrir ou fechar o painel lateral" title="Lya Health"><img src="assets/lya-simbolo.png" alt="" onerror="this.replaceWith(Object.assign(document.createElement('i'),{textContent:'L'}))"><span class="hint" id="hint">Clique no ícone da Lya. Ela abre ao lado da chamada, sem você sair desta aba.</span></button>
+  </div>
+  <div class="main" id="v1">
+    <div class="page">
+      <div class="grid">
+        <div class="tile"><span class="av" style="background:#7a5af8">PM</span><span class="nm">Paulo Mendes (paciente)</span></div>
+        <div class="tile"><span class="av" style="background:#1e8e3e">HD</span><span class="nm">Você</span></div>
+      </div>
+      <div class="ctr"><span></span><span></span><span></span><span class="end"></span></div>
+      <div class="callout" id="callout" hidden></div>
+    </div>
+    <aside class="panel" id="panel" hidden aria-label="Painel lateral da Lya">
+      <header><span>Lya Health</span><button id="x" type="button" aria-label="Fechar o painel">×</button></header>
+      <iframe id="f1" title="Lya no painel lateral"></iframe>
+    </aside>
+  </div>
+  <div class="full" id="v2" hidden><iframe id="f2" title="Lya, relatório em tela inteira"></iframe></div>
+</div>
+<div class="toast" id="toast" hidden></div>
+<script>
+(function(){
+  var app=/prototipo-lateral/.test(location.pathname)?"prototipo-lya.html":"index.html";
+  var $=function(i){return document.getElementById(i)};
+  var open=false,loaded=false;
+  function show(v){$("v1").hidden=v!==1;$("v2").hidden=v!==2;$("t1").classList.toggle("on",v===1);$("t2").classList.toggle("on",v===2);$("t1").setAttribute("aria-selected",v===1);$("t2").setAttribute("aria-selected",v===2);$("url").textContent=v===1?"meet.google.com/abc-defg-hij":"app.lyahealth.com.br/relatorio";document.title=v===1?"Lya no painel lateral (demonstração)":"Lya · Relatório"}
+  function panel(o){open=o;$("panel").hidden=!o;$("ext").classList.toggle("on",o);$("hint").hidden=true;$("callout").hidden=!o;
+    if(o&&!loaded){loaded=true;$("f1").src=app+"?medico=1&painel=1&v="+Date.now()}
+    if(o){$("callout").innerHTML="<b>Painel lateral</b><br>A Lya ouve a chamada e mostra os Smart Apps em tempo real. Quando você clicar em <b>Gerar relatório</b>, ela abre em tela inteira.";}
+  }
+  $("ext").onclick=function(){panel(!open)};
+  $("x").onclick=function(){panel(false)};
+  $("t1").onclick=function(){show(1)};
+  $("t2").onclick=function(){show(2)};
+  window.addEventListener("message",function(e){
+    var d=e.data;if(!d||d.lya!=="full")return;
+    if(!$("f2").src||$("f2").src==="")$("f2").src=app+"?medico=1&tela=relatorio&v="+Date.now();
+    $("t2").hidden=false;
+    var t=$("toast");t.textContent="Relatório aberto em tela inteira, numa nova aba";t.hidden=false;setTimeout(function(){t.hidden=true},3500);
+    panel(false);show(2);
+  });
+  $("reset").onclick=function(){location.reload()};
+})();
+</script>
+</body>
+</html>

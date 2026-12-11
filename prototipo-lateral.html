@@ -27,6 +27,21 @@ body{font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;backgro
 .ext .hint:before{content:"";position:absolute;top:-6px;right:12px;width:12px;height:12px;background:#336dff;transform:rotate(45deg)}
 .main{flex:1;min-height:0;display:flex}
 .page{flex:1;min-width:0;position:relative;background:#202124;display:flex;flex-direction:column}
+.page.ehrmode{background:#f4f6fa}
+.meet{flex:1;min-height:0;display:flex;flex-direction:column}
+.ehr{flex:1;min-height:0;display:flex;flex-direction:column;color:#1c2330}
+.ehr .hd{display:flex;align-items:center;gap:12px;padding:10px 16px;background:#0f766e;color:#fff;font-weight:600}
+.ehr .hd small{font-weight:400;opacity:.85}
+.ehr .bd{flex:1;min-height:0;display:grid;grid-template-columns:170px minmax(0,1fr);overflow:hidden}
+.ehr .nv{background:#fff;border-right:1px solid #dfe3ea;padding:12px 8px;display:grid;gap:4px;align-content:start;font-size:13px}
+.ehr .nv span{padding:7px 10px;border-radius:8px;color:#3b4557}.ehr .nv span.on{background:#e0f2f1;color:#0f766e;font-weight:600}
+.ehr .mn{padding:16px;display:grid;gap:12px;align-content:start;overflow:hidden}
+.ehr .pt{display:flex;gap:12px;align-items:center;padding:12px 14px;background:#fff;border:1px solid #dfe3ea;border-radius:12px}
+.ehr .pt b{font-size:15px}.ehr .pt small{color:#5a6577;display:block}
+.ehr .box{background:#fff;border:1px solid #dfe3ea;border-radius:12px;padding:12px 14px;display:grid;gap:8px}
+.ehr .ln{height:9px;border-radius:5px;background:#e6eaf1}
+.ehr .box b{font-size:13px}
+.fundo{display:inline-flex;gap:6px;align-items:center}.fundo select{background:#16283f;color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:3px 8px;font:inherit}
 .grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:14px}
 .tile{position:relative;border-radius:14px;background:#3c4043;display:grid;place-items:center;min-height:0}
 .tile .av{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font-size:30px;font-weight:600;color:#fff}
@@ -48,7 +63,7 @@ body{font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;backgro
 </style>
 </head>
 <body>
-<div class="note"><span><b>Demonstração:</b> a extensão da Lya no Chrome, abrindo o tempo real numa coluna ao lado da chamada. Ideia em avaliação, não existe ainda.</span><button id="reset" type="button">Reiniciar</button></div>
+<div class="note"><label class="fundo">Tela de fundo <select id="fundo" aria-label="Tela de fundo da demonstração"><option value="meet">Chamada de vídeo (Meet)</option><option value="ehr">Prontuário do hospital</option></select></label><span><b>Demonstração:</b> a extensão da Lya no Chrome, abrindo o tempo real numa coluna ao lado da página. Ideia em avaliação, não existe ainda.</span><button id="reset" type="button">Reiniciar</button></div>
 <div class="win" role="application" aria-label="Janela do Chrome (simulada)">
   <div class="tabs" role="tablist">
     <button class="tab on" id="t1" role="tab" aria-selected="true"><i class="dot"></i><span class="t">Meet · Consulta Paulo Mendes</span></button>
@@ -59,12 +74,25 @@ body{font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;backgro
     <button class="ext" id="ext" type="button" aria-label="Lya Health (extensão): abrir ou fechar o painel lateral" title="Lya Health"><img src="assets/lya-simbolo.png" alt="" onerror="this.replaceWith(Object.assign(document.createElement('i'),{textContent:'L'}))"><span class="hint" id="hint">Clique no ícone da Lya. Ela abre ao lado da chamada, sem você sair desta aba.</span></button>
   </div>
   <div class="main" id="v1">
-    <div class="page">
+    <div class="page" id="page">
+      <div class="meet" id="meet">
       <div class="grid">
         <div class="tile"><span class="av" style="background:#7a5af8">PM</span><span class="nm">Paulo Mendes (paciente)</span></div>
         <div class="tile"><span class="av" style="background:#1e8e3e">HD</span><span class="nm">Você</span></div>
       </div>
       <div class="ctr"><span></span><span></span><span></span><span class="end"></span></div>
+      </div>
+      <div class="ehr" id="ehr" hidden>
+        <div class="hd">Sistema do hospital <small>· Prontuário eletrônico</small></div>
+        <div class="bd">
+          <div class="nv"><span>Agenda</span><span class="on">Evolução</span><span>Prescrição</span><span>Exames</span><span>Documentos</span></div>
+          <div class="mn">
+            <div class="pt"><b>Paulo Mendes</b><small>54 anos · Prontuário 00482913 · Retorno</small></div>
+            <div class="box"><b>Evolução do dia</b><i class="ln" style="width:92%"></i><i class="ln" style="width:78%"></i><i class="ln" style="width:85%"></i><i class="ln" style="width:40%"></i></div>
+            <div class="box"><b>Prescrição</b><i class="ln" style="width:70%"></i><i class="ln" style="width:55%"></i></div>
+          </div>
+        </div>
+      </div>
       <div class="callout" id="callout" hidden></div>
     </div>
     <aside class="panel" id="panel" hidden aria-label="Painel lateral da Lya">
@@ -80,11 +108,19 @@ body{font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;backgro
   var app=/prototipo-lateral/.test(location.pathname)?"prototipo-lya.html":"index.html";
   var $=function(i){return document.getElementById(i)};
   var open=false,loaded=false;
-  function show(v){$("v1").hidden=v!==1;$("v2").hidden=v!==2;$("t1").classList.toggle("on",v===1);$("t2").classList.toggle("on",v===2);$("t1").setAttribute("aria-selected",v===1);$("t2").setAttribute("aria-selected",v===2);$("url").textContent=v===1?"meet.google.com/abc-defg-hij":"app.lyahealth.com.br/relatorio";document.title=v===1?"Lya no painel lateral (demonstração)":"Lya · Relatório"}
+  var show=function(v){$("v1").hidden=v!==1;$("v2").hidden=v!==2;$("t1").classList.toggle("on",v===1);$("t2").classList.toggle("on",v===2);$("t1").setAttribute("aria-selected",v===1);$("t2").setAttribute("aria-selected",v===2);$("url").textContent=v===1?"meet.google.com/abc-defg-hij":"app.lyahealth.com.br/relatorio";document.title=v===1?"Lya no painel lateral (demonstração)":"Lya · Relatório"};
   function panel(o){open=o;$("panel").hidden=!o;$("ext").classList.toggle("on",o);$("hint").hidden=true;$("callout").hidden=!o;
     if(o&&!loaded){loaded=true;$("f1").src=app+"?medico=1&painel=1&v="+Date.now()}
     if(o){$("callout").innerHTML="<b>Painel lateral</b><br>A Lya ouve a chamada e mostra os Smart Apps em tempo real. Quando você clicar em <b>Gerar relatório</b>, ela abre em tela inteira.";}
   }
+  function fundo(f){var e=f==="ehr";$("meet").hidden=e;$("ehr").hidden=!e;$("page").classList.toggle("ehrmode",e);$("fundo").value=f;
+    $("t1").querySelector(".t").textContent=e?"Prontuário · Paulo Mendes":"Meet · Consulta Paulo Mendes";$("t1").querySelector(".dot").style.background=e?"#0f766e":"#d93025";
+    if($("v1").hidden===false)$("url").textContent=e?"prontuario.hospital.com.br/paciente/00482913":"meet.google.com/abc-defg-hij";
+    if(!e||true){var c=$("callout");}
+  }
+  var _show=show;show=function(v){_show(v);if(v===1)$("url").textContent=$("fundo").value==="ehr"?"prontuario.hospital.com.br/paciente/00482913":"meet.google.com/abc-defg-hij"};
+  $("fundo").onchange=function(){fundo(this.value)};
+  try{var q=new URLSearchParams(location.search).get("fundo");if(q==="ehr")fundo("ehr")}catch(e){}
   $("ext").onclick=function(){panel(!open)};
   $("x").onclick=function(){panel(false)};
   $("t1").onclick=function(){show(1)};

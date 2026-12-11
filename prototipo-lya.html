@@ -4771,7 +4771,7 @@ function protoDock(){
    cen+=f("Paciente",seg("pd-empty",S.emptyDay?"1":"0",[["0","Com paciente"],["1","Sem paciente"]]),b2c?"Sem paciente: ninguém escolhido ainda; a Lya pede o nome antes do relatório.":"Sem paciente: nenhum paciente na espera nem atendimento aberto.");
    cen+=f("Microfone",seg("pd-mic",S.micOff?"1":"0",[["0","Com sinal"],["1","Sem sinal"]]),"Sem sinal: aviso e botão de iniciar bloqueado.");
   }
-  if(S.route==="atendimento")cen+=f("Lya no painel lateral (extensão)",`<a class="btn g sm" href="${location.pathname.endsWith("prototipo-lya.html")?"prototipo-lateral.html":"lateral.html"}" target="_blank" rel="noopener">Abrir demonstração</a>`,"Simula a extensão do Chrome: a Lya numa coluna ao lado da videochamada, só com o tempo real; ao gerar o relatório, abre em tela inteira.");
+  if(S.route==="atendimento"||S.route==="inicio")cen+=f("Lya no painel lateral (extensão)",`<button class="btn g sm" data-act="lat-open" data-val="meet">Chamada de vídeo</button> <button class="btn g sm" data-act="lat-open" data-val="ehr">Prontuário</button>`,"Simula a extensão do Chrome: uma tela de fundo falsa com a Lya numa coluna ao lado, só com o tempo real; ao gerar o relatório, abre em tela inteira. Esc fecha.");
   if(S.route==="atendimento"&&!b2c&&!agcOf(S.prep.as).flux)cen+=f("Smart Apps em tempo real",seg("pd-rt",String(rtN()),[["1","1 Smart App"],["2","2 Smart Apps"],["3","3 Smart Apps"],["4","4 Smart Apps"]]),"Quantos Smart Apps aparecem na aba Em tempo real, contando o check-list. Link: acrescente rt=1, rt=2, rt=3 ou rt=4 ao endereço.");
   if(atd)cen+=f("Velocidade da simulação",seg("c-speed",String(S.c.speed),[["1","1x"],["4","4x"]]),"Acelera a transcrição e os alertas ao vivo.");
   if(!b2c&&["atendimento","relatorio","historico","inicio"].includes(S.route))cen+=f("Integração com o prontuário",seg("pd-int",S.intFail?"1":"0",[["0","Envia com sucesso"],["1","Falha no 1º envio"]]),"Falha: o envio vai para Atendimentos › Erro de envio.");
@@ -6077,6 +6077,8 @@ case"pd-notif":S.notifRead=v==="1";render();break;
    case"cite-refs":S.citeRefs=S.citeRefs===+v?null:+v;chatRefresh();break;
    case"chat-plus":S.chatMenuFor=v;S.chatPlus=!S.chatPlus;S.chatFontes=false;v==="home-in"?render():chatRefresh();break;
    case"chat-fontes":S.chatMenuFor=v;S.chatFontes=!S.chatFontes;S.chatPlus=false;v==="home-in"?render():chatRefresh();break;
+   case"lat-open":{S.pdock=false;renderFab();const pg=location.pathname.endsWith("prototipo-lya.html")?"prototipo-lateral.html":"lateral.html";let ov=document.getElementById("lat-ov");if(ov)ov.remove();ov=document.createElement("div");ov.id="lat-ov";ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");ov.setAttribute("aria-label","Demonstração: a Lya no painel lateral do Chrome");ov.style.cssText="position:fixed;inset:0;z-index:300;background:#dfe3ea";ov.innerHTML=`<iframe title="Demonstração do painel lateral" src="${pg}?fundo=${v==="ehr"?"ehr":"meet"}&t=${Date.now()}" style="width:100%;height:100%;border:0"></iframe><button data-act="lat-x" class="btn p sm" style="position:fixed;left:10px;top:8px;z-index:301">Fechar demonstração ×</button>`;document.body.appendChild(ov);break}
+   case"lat-x":{const ov=document.getElementById("lat-ov");if(ov)ov.remove();break}
    case"nw-n":S.nw.i++;S.nw.more=false;renderOverlay();break;
    case"nw-p":S.nw.i=Math.max(0,S.nw.i-1);S.nw.more=false;renderOverlay();break;
    case"nw-more":S.nw.more=!S.nw.more;renderOverlay();break;
@@ -6320,7 +6322,7 @@ document.addEventListener("input",e=>{
   if(k==="name"){const h=document.querySelector(".ph h1");}
   clearTimeout(window._rt);window._rt=setTimeout(()=>{const pos=e.target.selectionStart,id=e.target.id;render();const el=document.getElementById(id);if(el){el.focus();try{el.setSelectionRange(pos,pos)}catch(_){}}},500);
 });
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&(S.drawer||S.menu)){S.drawer=null;S.menu=false;renderOverlay()}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&(S.drawer||S.menu)){S.drawer=null;S.menu=false;renderOverlay()}});document.addEventListener("keydown",e=>{if(e.key==="Escape"){const ov=document.getElementById("lat-ov");if(ov)ov.remove()}});
 
 /* ---------- relógio do atendimento simulado ---------- */
 (function live(){

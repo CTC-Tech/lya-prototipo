@@ -840,6 +840,8 @@ details.dx.dx-hl>summary:hover{background:transparent}
 details.dx.dx-hl .ico{background:var(--btn);color:var(--on-btn)}
 details.dx.dx-hl .dx-t b{color:var(--navy)}
 details.dx.dx-hl ul.dsl li{background:var(--surface);border-radius:8px;padding:7px 10px}
+.ult{display:grid;gap:16px}.ult-h{display:flex;gap:10px;align-items:center}.ult-h .sp{display:grid;gap:1px}.ult-h .ico{background:var(--btn);color:var(--on-btn)}
+.ult ul.dsl li{background:var(--hero);border-radius:8px;padding:7px 10px}
 .fatt{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);max-width:560px}
 .fatt .ico{width:30px;height:30px;border-radius:8px;flex:none}
 .fatt-t{display:grid;flex:1;min-width:0}.fatt-t b{font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fatt-t small{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
@@ -2395,7 +2397,7 @@ const MEDFIX={rcu:[["Mesalasina 800","MESALAZINA 800",91],["Loperamina 2 MG","LO
 function useCase(k){CS=CASES[k];CS.meds=MEDFIX[k]||[];C_LINES=CS.lines;C_SECS=CS.secs;C_END=CS.end;C_INS=CS.ins;C_REV=CS.rev;PT=CS.pt}
 useCase("rcu");
 const C_GEN=["Juntando a transcrição completa","Conferindo fatos críticos: doses, alergias e valores","Organizando no modelo do agente","Montando a prescrição e os documentos","Separando o que você precisa conferir"];
-function newConsult(phase){S.chatMsgs=[];S.cite=null;S.citeRefs=null;delete S.dxOpen["Resumo do último atendimento"];useCase(isB2C()?"derm":"rcu");S.c={phase,t:phase==="live"?0:C_END,tab:phase==="live"?"apps":"nota",speed:1,res:{},gen:0,panel:true,ins:{},showEmpty:false,closed:phase!=="live",ev:phase==="live"?[[0,"Atendimento iniciado · Jabra Speak"]]:[]};if(phase==="live"&&S.teleCfg){S.c.tele=S.teleCfg;S.c.ev.push([0,"Telemedicina · áudio da aba compartilhado ("+S.teleCfg.plat+")"]);S.teleCfg=null}if(phase==="live"&&S.cirNext){const x=S.cirNext;S.cirNext=null;useCase("cir");S.c.cir=x.cir;S.c.ag=x.ag;S.c.ev.push([0,`Fluxo cirúrgico · ${x.cir.aviso} · ${x.cir.proc.length} procedimento(s) · equipe confirmada`])}if(phase==="live"&&S.ptSel&&S.ptSel[0]!==PT.nome)PT=Object.assign({},PT,{nome:S.ptSel[0],ini:S.ptSel[0].split(" ").map(w=>w[0]).join("").slice(0,2),idade:S.ptSel[1]});}
+function newConsult(phase){S.chatMsgs=[];S.cite=null;S.citeRefs=null;useCase(isB2C()?"derm":"rcu");S.c={phase,t:phase==="live"?0:C_END,tab:phase==="live"?"apps":"nota",speed:1,res:{},gen:0,panel:true,ins:{},showEmpty:false,closed:phase!=="live",ev:phase==="live"?[[0,"Atendimento iniciado · Jabra Speak"]]:[]};if(phase==="live"&&S.teleCfg){S.c.tele=S.teleCfg;S.c.ev.push([0,"Telemedicina · áudio da aba compartilhado ("+S.teleCfg.plat+")"]);S.teleCfg=null}if(phase==="live"&&S.cirNext){const x=S.cirNext;S.cirNext=null;useCase("cir");S.c.cir=x.cir;S.c.ag=x.ag;S.c.ev.push([0,`Fluxo cirúrgico · ${x.cir.aviso} · ${x.cir.proc.length} procedimento(s) · equipe confirmada`])}if(phase==="live"&&S.ptSel&&S.ptSel[0]!==PT.nome)PT=Object.assign({},PT,{nome:S.ptSel[0],ini:S.ptSel[0].split(" ").map(w=>w[0]).join("").slice(0,2),idade:S.ptSel[1]});}
 const cLog=(t)=>{if(S.c)S.c.ev.push([S.c.t,t])};
 const mmss=t=>String(Math.floor(t/60)).padStart(2,"0")+":"+String(Math.floor(t%60)).padStart(2,"0");
 const capd=()=>!isB2C()||S.c.t>=PT.cap||S.c.phase!=="live";
@@ -2480,7 +2482,7 @@ S.profDocs=Object.fromEntries(["admin","gestor","medico","enf","qa","ti","b2c"].
 const myDocs=()=>S.profDocs[S.role]||[];
 function cTabs(){
   const c=S.c,rep=c.repOk||c.phase!=="live";
-  const t=[["apps",`Em tempo real${c.phase==="live"?' <span class="ldot"></span>':' <span class="cnt">5</span>'}`],...(agcOf(c.ag).dc===false?[]:[["ctx","Dados Clínicos"]]),["trans","Transcrição"],...(agcOf(c.ag).calc===false?[]:[["calc","Calculadoras"]]),["notas",`Minhas notas${c.notes||(c.hist?c.files:S.prep.files||[]).length?' <span class="dotn"></span>':""}`]];
+  const t=[["apps",`Em tempo real${c.phase==="live"?' <span class="ldot"></span>':' <span class="cnt">5</span>'}`],...(CS.prev&&!c.cir?[["ult",`Último atendimento <span class="cnt" title="Itens em aberto">${CS.prev.aberto.length}</span>`]]:[]),...(agcOf(c.ag).dc===false?[]:[["ctx","Dados Clínicos"]]),["trans","Transcrição"],...(agcOf(c.ag).calc===false?[]:[["calc","Calculadoras"]]),["notas",`Minhas notas${c.notes||(c.hist?c.files:S.prep.files||[]).length?' <span class="dotn"></span>':""}`]];
   if(rep){t.push(["nota",`${ic("doc","i s")}${c.cir&&agcOf(c.ag).rep[0]?agcOf(c.ag).rep[0][0]:"Relatório"}`],...(agcOf(c.ag).memed===false&&agcOf(c.ag).mevo===false?[]:[["receita",`${MEMED_IC}Prescrição`]]));(c.docs||[]).forEach(k=>t.push([k,c.hist?docName(k):`${docName(k)}<span class="tx" role="button" aria-label="Remover ${docName(k)}" data-act="c-undoc" data-val="${k}">${ic("x","i s")}</span>`]))}
   if(c.hist)t.forEach(x=>{const d=verDocOf(x[0]);if(d&&vChanged(d))x[1]+=' <span class="ed-dot" title="Editado pelo profissional"></span>'});
   const left=myDocs().filter(k=>!(c.docs||[]).includes(k));
@@ -2591,7 +2593,8 @@ function cMainInner(){
   if(c.tab!=="trans"&&c.hl!=null)c.hl=null;
   if(c.tab==="trans")return trWrap(can("at_trtr")||c.phase!=="live"?(can("at_trrel")||c.phase==="live"?transHtml():lockBox("at_trrel","Transcrição oculta para este perfil")):lockBox("at_trtr","Transcrição ao vivo oculta para este perfil"));
   if(c.tab==="ctx")return dadosClinicos();
-  if(c.tab==="apps")return c.cir?cirLive():desdeCard()+rtSwitch()+saGrid();
+  if(c.tab==="apps")return c.cir?cirLive():rtSwitch()+saGrid();
+  if(c.tab==="ult")return ultHtml();
   if(!["apps","ctx","trans","nota","receita"].includes(c.tab)&&c.tab!=="exames"&&c.tab!=="parecer"&&c.tab!=="orient")return docHtml(c.tab);
   if(c.tab==="exames")return `<div class="doc"><h3>Solicitação de exames</h3><ol>${(S.c.tb?tbOf(S.c).ex.map(x=>x.nome+(x.cod?` (${x.cod})`:" · sem código")):CS.exames).map(x=>`<li>${x}</li>`).join("")}</ol><p class="small muted">Indicação clínica: ${CS.exInd}</p></div>`;
   if(c.tab==="receita"){const r=CS.receita,ok=c.res[r[0]];
@@ -2721,14 +2724,15 @@ function prevHtml(){
    ${P.secs.map(([t,txt,to])=>`<div class="pv-s"><h4>${t}</h4><p>${txt}</p>${to?(c.brought&&c.brought[t]?`<span class="chip ok">${ic("check","i s")}No relatório · ${to}</span>`:`<button class="btn g sm" data-act="c-bring" data-val="${t}">${ic("plus","i s")}Trazer para o relatório</button>`):""}</div>`).join("")}
    <button class="btn q sm" data-act="toast" data-msg="Abrindo o relatório completo de 12/08">Abrir relatório completo ${ic("chev","i s")}</button></div>`;
 }
-function desdeCard(){
+// Resumo do último atendimento: aba própria ao lado de Em tempo real, para não ocupar a área útil da tela
+function ultHtml(){
   const P=CS.prev;if(!P)return "";
-  const body=`<div class="desde-g">
+  return `<div class="ult"><div class="ult-h"><span class="ico">${ic("hist","i s")}</span><span class="sp"><b>Atendimento de ${P.data}</b><small class="muted">${P.quem} · ${P.aberto.length} itens em aberto</small></span></div>
+   <div class="desde-g">
    <div><h4>Combinado em ${P.data.slice(0,5)}</h4><ul class="dsl">${P.combinado.map(r=>`<li><span>${r[0]}</span><small class="${r[2]==="warn"?"warn-t":r[2]==="ok"?"ok-t":"muted"}">${r[1]}</small></li>`).join("")}</ul></div>
    <div><h4>O que mudou</h4><ul class="dsl">${P.mudou.map(r=>`<li><span>${r[0]}</span><small class="${r[2]==="pior"?"dang":"ok-t"}">${r[1]}</small></li>`).join("")}</ul></div>
    <div><h4>Em aberto</h4><ul class="dsl">${P.aberto.map(r=>`<li><span>${r[0]}</span><small class="warn-t">${r[1]}</small></li>`).join("")}</ul></div></div>
-   <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn g sm" data-go="anterior">${ic("doc","i s")}Ver atendimento anterior</button>${canChat()?`<button class="btn q sm" data-act="c-ask" data-val="O que mudou desde o último atendimento?">${ic("spark","i s")}O que mudou? Fale com a Lya</button>`:""}</div>`;
-  return `<div style="margin-bottom:14px">${dcBlock("hist","Resumo do último atendimento",`${P.data.slice(0,5)} · ${P.quem.split(" · ")[0]}`,body,P.aberto.length,true,`${P.aberto.length} itens em aberto · ${P.aberto.map(a=>a[0].toLowerCase()).join(" e ")}`).replace('<details class="dx"','<details class="dx dx-hl"')}</div>`;
+   <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn g sm" data-go="anterior">${ic("doc","i s")}Ver atendimento anterior</button>${canChat()?`<button class="btn q sm" data-act="c-ask" data-val="O que mudou desde o último atendimento?">${ic("spark","i s")}O que mudou? Fale com a Lya</button>`:""}</div></div>`;
 }
 // origem na transcrição: clicar leva à fala exata
 const evT=(t,lbl)=>`<button class="ev" data-act="c-ev" data-val="${t}" title="Ver na transcrição">${mmss(t)}${lbl?" · "+lbl:""}</button>`;

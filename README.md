@@ -28,7 +28,8 @@ Protótipo navegável da Lya Health (visões B2B hospitalar e B2C) e os guias qu
 ## Principais decisões
 
 - Iniciar atendimento na Home, com agente, modalidade, exames e microfone.
-- Atendimento em uma tela só: Em tempo real, Dados Clínicos, Transcrição, Calculadoras, Minhas notas, Relatório, Prescrição e documentos.
+- Atendimento em uma tela só: Em tempo real, Último atendimento, Dados Clínicos, Transcrição, Calculadoras, Minhas notas, Relatório, Prescrição e documentos.
+- O resumo do último atendimento (combinado, o que mudou e itens em aberto) fica na aba **Último atendimento**, ao lado de Em tempo real, com o número de itens em aberto na aba. Não ocupa mais a área de Em tempo real.
 - Telemedicina com a aba da videochamada compartilhada.
 - Porta única "Lya" com dois modos: Fale com a Lya (clínico) e Ajuda (chatbot com chamados).
 - Novos nomes: Assistentes → Agentes, Smart Apps → Prompts.

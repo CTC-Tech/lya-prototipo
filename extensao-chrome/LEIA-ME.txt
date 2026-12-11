@@ -1,0 +1,21 @@
+LYA HEALTH · PROTÓTIPO DO PAINEL LATERAL (só o front)
+
+O que é: uma extensão do Chrome de teste. Clicar no ícone da Lya abre a Lya numa
+coluna ao lado da página, como o Claude no Chrome. Mostra o protótipo (tempo real da
+telemedicina, com os Smart Apps empilhados). "Gerar relatório" abre o relatório em
+tela inteira numa nova aba. Não grava áudio, não tem login e não usa dados reais.
+
+Como instalar (uma vez):
+1. Abra chrome://extensions
+2. Ligue "Modo do desenvolvedor" (canto superior direito).
+3. Clique em "Carregar sem compactação" e escolha esta pasta.
+4. Clique no ícone de quebra-cabeça da barra do Chrome e fixe "Lya Health".
+
+Como usar:
+- Abra qualquer página (por exemplo, uma chamada no Meet) e clique no ícone da Lya.
+- O painel acompanha você ao trocar de aba. Para fechar, use o X do painel.
+- Precisa de internet: o painel carrega o protótipo publicado em
+  https://ctc-tech.github.io/lya-prototipo/ (sempre a versão mais recente).
+
+Para remover: chrome://extensions, botão "Remover" na Lya Health.
+Requer Chrome ou Edge 114 ou mais recente, no computador.

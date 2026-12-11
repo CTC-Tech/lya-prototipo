@@ -1338,7 +1338,8 @@ body.r-atendimento,body.r-relatorio{overflow-x:clip}
 .tele-chip .rec{width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none;box-shadow:0 0 0 0 color-mix(in srgb,var(--ok) 55%,transparent);animation:telepulse 1.8s infinite}
 @keyframes telepulse{70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
 @media (prefers-reduced-motion:reduce){.tele-chip .rec{animation:none}}
-@media (max-width:1180px){.tele-chip .tc-src{display:none}}
+.tele-chip{flex:none;white-space:nowrap}.tele-chip b{font-weight:600;white-space:nowrap}
+@media (max-width:1600px){.tele-chip .tc-src{display:none}}
 .tl-focus{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:var(--navy-tint);color:var(--navy);font-size:13px;line-height:1.45}
 .tl-focus svg{flex:none;margin-top:2px}
 .tele-pop .btn{justify-content:flex-start}

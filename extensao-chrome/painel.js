@@ -6,6 +6,9 @@ if (!navigator.onLine) { frame.style.display = "none"; document.getElementById("
 window.addEventListener("message", (e) => {
   if (e.origin !== "https://ctc-tech.github.io") return;
   if (e.data && e.data.lya === "full") {
-    chrome.tabs.create({ url: BASE + "?medico=1&tela=relatorio&t=" + Date.now() });
+    // O relatório abre em tela inteira: o painel lateral some nessa aba (continua na aba da chamada).
+    chrome.tabs.create({ url: BASE + "?medico=1&tela=relatorio&t=" + Date.now() }, (tab) => {
+      if (tab && tab.id != null) chrome.sidePanel.setOptions({ tabId: tab.id, enabled: false });
+    });
   }
 });

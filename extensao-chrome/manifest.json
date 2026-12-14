@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Lya Health (protótipo do painel lateral)",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Protótipo só do front: abre a Lya numa coluna ao lado da página, como o Claude no Chrome. Não grava áudio nem usa dados reais.",
   "minimum_chrome_version": "114",
   "permissions": ["sidePanel"],

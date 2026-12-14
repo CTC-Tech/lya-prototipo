@@ -1362,6 +1362,25 @@ body.r-atendimento,body.r-relatorio{overflow-x:clip}
 .painel .shell{grid-template-columns:minmax(0,1fr)}
 .painel .content{padding:12px 12px 24px}
 .painel .chead .ctl,.painel .chead{gap:8px}
+/* painel lateral: Sugestões viram um ícone no canto do cabeçalho (bolinha vermelha ou amarela + número); a lista abre ao clicar */
+.painel .consult2{position:relative}
+.painel #c-sg{position:absolute;top:8px;right:10px;z-index:6}
+.painel .chead .ptwrap{padding-right:46px}
+/* painel estreito: o Fale com a Lya não pode ser mais largo que a coluna (as pílulas de atalho rolam por dentro; texto e fontes quebram linha) */
+.painel .cbody,.painel .cside,.painel .cside .side-card,.painel .chs,.painel .chs>*,.painel .ch-quick{min-width:0;max-width:100%}
+.painel .chs{overflow-x:hidden}
+.painel .ch-quick{overflow-x:auto}
+.sgi-w{position:relative}
+.sgi{position:relative;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
+.sgi:hover{background:var(--surface-2)}
+.sgi-n{position:absolute;top:-8px;right:-8px;min-width:14px;height:16px;padding:0 5px;border-radius:999px;font:600 10px/16px var(--f-mono);text-align:center;color:#fff;background:var(--teal-ink);border:2px solid var(--surface);box-sizing:content-box}
+.sgi.sev-c{border-color:color-mix(in srgb,var(--danger) 45%,transparent);color:var(--danger)}
+.sgi.sev-c .sgi-n{background:var(--danger);animation:sgipulse 1.6s ease-in-out infinite}
+.sgi.sev-w .sgi-n{background:var(--warn)}
+@keyframes sgipulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--danger) 45%,transparent)}50%{box-shadow:0 0 0 5px transparent}}
+.sgl{position:absolute;top:46px;right:0;width:min(330px,calc(var(--vw100) - 24px));max-height:70vh;overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:10px;display:grid;gap:6px;z-index:7}
+.sgl-h{display:flex;justify-content:space-between;gap:8px;align-items:baseline;padding:2px 4px 4px}
+.sgl .sgp{width:100%;max-width:none;height:auto;min-height:36px;padding:8px 12px;border-radius:10px;white-space:normal;text-align:left;justify-content:flex-start}
 .tele-chip.live{border-color:color-mix(in srgb,var(--ok) 40%,transparent);background:color-mix(in srgb,var(--ok) 8%,var(--surface))}
 .tele-chip .rec{width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none;box-shadow:0 0 0 0 color-mix(in srgb,var(--ok) 55%,transparent);animation:telepulse 1.8s infinite}
 @keyframes telepulse{70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
@@ -2623,6 +2642,12 @@ function sgBar(){
   if(c.phase==="rev"){C_REV.filter(r=>!c.res[r[0]]).forEach(r=>pills.push(`<button class="sgp k-w" data-act="sg-open" data-val="rev:${r[0]}"><i></i>${r[1]}</button>`));protoVis().filter(p=>pState(p)==="rev").forEach(p=>pills.push(`<button class="sgp k-w" data-act="c-proto" data-val="${p.k}"><i></i>Reconfirmar conduta: ${p.t.replace("Risco de","protocolo de")}</button>`))}
   if(c.closed&&c.phase!=="gen"&&c.ev.length)pills.push(`<button class="sgp k-l" data-act="sg-log"><i></i>Registro de controle</button>`);
   if(!pills.length)return "";
+  if(document.documentElement.classList.contains("painel")){
+    /* painel lateral da extensão: sem faixa, só um ícone com a bolinha da pior gravidade e o número; clicar abre a lista */
+    const nc=pills.filter(p=>/ k-c[ "]/.test(p)).length,nw=pills.filter(p=>/ k-(w|p|rev)[ "]/.test(p)).length,sev=nc?"c":nw?"w":"i",open=!!c.sgPanel;
+    const txt=[nc?nc+(nc>1?" alertas críticos":" alerta crítico"):"",nw?nw+(nw>1?" atenções":" atenção"):"",pills.length-nc-nw?(pills.length-nc-nw)+" sugest"+(pills.length-nc-nw>1?"ões":"ão"):""].filter(Boolean).join(", ");
+    return `<div class="sgi-w"><button class="sgi sev-${sev}" data-act="sg-panel" aria-expanded="${open}" aria-haspopup="true" aria-label="Alertas e sugestões da Lya: ${txt}" title="${txt}">${ic("bell","i")}<b class="sgi-n" aria-hidden="true">${pills.length}</b></button>${open?`<div class="sgl" role="region" aria-label="Alertas e sugestões da Lya"><div class="sgl-h"><b>${c.phase==="rev"?"Antes de enviar":"Alertas e sugestões"}</b><span class="small muted">${txt}</span></div>${pills.join("")}</div>`:""}</div>`;
+  }
   const max=c.sgAll?pills.length:4,more=pills.length-max;
   return `<div class="sgbar ${c.sgAll?"all":""}" role="region" aria-label="Sugestões da Lya"><span class="sg-l">${ic("spark","i s")}${c.phase==="rev"?"Antes de enviar":"Sugestões"}</span>${pills.slice(0,max).join("")}${more>0?`<button class="sgp sg-more" data-act="sg-all">+${more}</button>`:c.sgAll&&pills.length>4?`<button class="sgp sg-more" data-act="sg-all">Mostrar menos</button>`:""}</div>`;
 }
@@ -4918,6 +4943,10 @@ const chatConv=()=>`<div class="chatpage"><aside class="card chat-list"><button 
   <section class="card chfull">${S.chatMsgs.length?`<div class="ch-body" id="ch-body">${chatThread()}</div>${chatComposer()}`:chatLanding()}</section></div>`;
 
 function chatRefresh(){if(S.route==="chat")render();else if(inSideChat()&&canChat()){refreshConsult(["side"]);const b=document.getElementById("ch-body");if(b)b.scrollTop=b.scrollHeight}else renderFab();setTimeout(()=>{const i=document.getElementById("chat-in");if(i)i.focus()},40)}
+/* painel lateral: a lista de alertas fecha ao escolher um item, ao clicar fora ou com Esc */
+function sgPanelClose(){if(S.c&&S.c.sgPanel){S.c.sgPanel=false;const sg=document.getElementById("c-sg");if(sg)sg.innerHTML=sgBar()}}
+document.addEventListener("click",e=>{if(!(S.c&&S.c.sgPanel))return;const t=e.target;if(t.closest&&t.closest(".sgl .sgp"))setTimeout(sgPanelClose,0);else if(!(t.closest&&t.closest("#c-sg")))sgPanelClose()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&S.c&&S.c.sgPanel){sgPanelClose();const b=document.querySelector(".sgi");if(b)b.focus()}});
 document.addEventListener("keydown",e=>{if(e.target.id==="help-in"&&e.key==="Enter"&&e.target.value.trim()){e.preventDefault();helpAsk(e.target.value);renderFab();setTimeout(()=>{const n=document.getElementById("help-in");if(n)n.focus()},40)}});
 document.addEventListener("keydown",e=>{if((e.target.id==="chat-in"||e.target.id==="home-in"||e.target.id==="full-in")&&e.key==="Enter"&&!e.shiftKey){e.preventDefault();if(e.target.value.trim()){chatAsk(e.target.value,e.target.id);e.target.value="";if(e.target.id==="home-in"){S.chatOpen=false;S.tab.chatv="conv";go("chat")}else chatRefresh()}}});
 /* ---------- render ---------- */
@@ -5991,6 +6020,7 @@ case"pd-notif":S.notifRead=v==="1";render();break;
    case"c-proto-no":{const p=CS.protos.find(x=>x.k===v);S.c.pNo=S.c.pNo||{};S.c.pNo[v]=p.lvl[1];cLog("Protocolo dispensado (Agora não): "+p.t+" · "+p.lvl[1]);S.c.pOpen=null;sideFit();refreshConsult(["main"]);toast("Ok. O alerta volta se o risco mudar.");break}
    case"c-proto-undo":{const p=CS.protos.find(x=>x.k===v);if(S.c.pOk)delete S.c.pOk[v];cLog("Conduta retirada do relatório: "+p.t);sideFit();refreshConsult(["main"]);toast("Conduta retirada do relatório");break}
    case"c-proto-ok":{const pp=CS.protos.find(p=>p.k===v);S.c.pOk=S.c.pOk||{};const re=!!S.c.pOk[v];S.c.pOk[v]={lvl:pp.lvl[1],at:S.c.t};if(S.c.pNo)delete S.c.pNo[v];cLog((re?"Conduta reconfirmada: ":"Conduta do protocolo assumida: ")+pp.t+" · "+pp.lvl[1]+" · v"+pp.ver);}S.c.pOpen=null;sideFit();refreshConsult(["main"]);toast("Conduta assumida. Vai para Avaliação e plano no relatório.");break;
+   case"sg-panel":{S.c.sgPanel=!S.c.sgPanel;const sg=document.getElementById("c-sg");if(sg)sg.innerHTML=sgBar();break}
    case"sg-open":{const r=a.getBoundingClientRect();S.sgOpen={k:v,x:Math.min(r.left,innerWidth-340),y:r.bottom+6};renderOverlay();break}
    case"sg-all":S.c.sgAll=!S.c.sgAll;{const sg=document.getElementById("c-sg");if(sg)sg.innerHTML=sgBar()}fitSplit();break;
    case"sg-x":S.sgOpen=null;renderOverlay();break;

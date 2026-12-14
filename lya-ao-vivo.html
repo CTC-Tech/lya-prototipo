@@ -2219,8 +2219,46 @@ POST /v1/uso/checar
         <div><b>StatusChip</b><span>Estado de salvamento sempre visível ao lado do nome: não salvo, rascunho salvo, publicado e versão.</span><span class="new">novo</span></div>
         <div><b>Paginação</b><span>Rodapé de toda lista que pode passar de uma página: “21–30 de 248 usuários”, Por página (10, 25 ou 50), anterior, números com reticências e próxima. Mesmo componente em todas as telas.</span><span class="new">novo</span></div>
         <div><b>Banner</b><span>Faixa que fica na tela até ser fechada: informativa, verde (publicado), âmbar (atenção).</span><span class="new">revisado</span></div>
+        <div><b>SystemBar</b><span>Faixa fixa no topo do app, acima do cabeçalho, para avisos da conta e da plataforma (pagamento, uso, deploy). Ver “Faixa de aviso do sistema”.</span><span class="new">novo</span></div>
       </div>
     
+      <h3 id="faixa-aviso">Faixa de aviso do sistema</h3>
+      <p class="small muted" style="max-width:72ch">Uma faixa fixa no topo do app, <b>acima do cabeçalho</b>, em todas as telas. É um aviso que vale para a conta ou para a plataforma inteira (cobrança, uso do plano, deploy). Fica ao lado das notificações do sino, que continuam para o que é de cada pessoa. Referência: o banner de pendência financeira já usado hoje (ícone, título e texto em duas linhas, botão à direita) e a faixa “Primeira vez por aqui?”.</p>
+      <div class="scroll-x"><table class="metrics">
+        <thead><tr><th>Aviso</th><th>Quando aparece</th><th>Nível</th><th>Botão</th><th>Fechar</th></tr></thead>
+        <tbody>
+          <tr><td><b>Pagamento pendente</b></td><td>A cobrança da assinatura falhou e a Lya está tentando de novo.</td><td><span class="tag high">Atenção</span></td><td>Regularizar pagamento (abre o portal de pagamento em outra aba)</td><td>Sim</td></tr>
+          <tr><td><b>Acesso suspenso</b></td><td>A cobrança não foi regularizada no prazo e o acesso foi suspenso.</td><td><span class="tag crit">Crítico</span></td><td>Regularizar pagamento</td><td>Não</td></tr>
+          <tr><td><b>Uso perto do limite</b></td><td>A partir de 70, 80 ou 90% (a organização escolhe) da franquia, dos créditos ou do plano.</td><td><span class="tag high">Atenção</span></td><td>Gestor: Uso e limites. Plano individual: Ver planos.</td><td>Sim</td></tr>
+          <tr><td><b>Limite do mês atingido</b></td><td>Franquia, créditos ou atendimentos acabaram. Some quando renova ou amplia.</td><td><span class="tag crit">Crítico</span></td><td>Uso e limites ou Ver planos. Quem não é gestor lê “O gestor já foi avisado”.</td><td>Não</td></tr>
+          <tr><td><b>Renovação de créditos</b></td><td>7 dias antes de renovar o plano ou os créditos.</td><td><span class="tag med">Informativo</span></td><td>Ver plano ou Uso e limites</td><td>Sim</td></tr>
+          <tr><td><b>Período de teste acabando</b></td><td>3 dias antes do fim do teste. Desligado por padrão.</td><td><span class="tag high">Atenção</span></td><td>Ver planos</td><td>Sim</td></tr>
+          <tr><td><b>Deploy ou manutenção programada</b></td><td>Escrito à mão, com data de início e fim, antes da atualização (“Hoje às 22:00, por cerca de 10 minutos, a Lya fica indisponível. Conclua os atendimentos antes.”).</td><td><span class="tag high">Atenção</span></td><td>Saiba mais (status dos serviços), opcional</td><td>Sim</td></tr>
+          <tr><td><b>Atualização em andamento</b></td><td>Durante o deploy: “Alguns recursos podem ficar lentos. O que você escreveu está salvo.”</td><td><span class="tag high">Atenção</span></td><td>Sem botão</td><td>Não</td></tr>
+          <tr><td><b>Novidade ou outro aviso</b></td><td>Escrito à mão, para anunciar algo sem urgência.</td><td><span class="tag med">Informativo</span></td><td>Opcional (ex.: Novidades da Lya)</td><td>Configurável</td></tr>
+        </tbody></table></div>
+      <div class="jr-spec">
+        <div class="box"><h4>Como se comporta</h4><ul>
+          <li><b>Uma faixa por vez</b>, a mais grave primeiro (crítico, atenção, informativo). Havendo outras, aparece “1 de N” para ver o próximo.</li>
+          <li><b>Fixa no topo:</b> acompanha a rolagem no computador, e o cabeçalho desce a altura dela. No celular ela fica no fluxo da página e rola junto, mais compacta e sem o ícone.</li>
+          <li><b>Fechar:</b> o X (ou “Entendi”, quando não há botão) esconde aquele aviso para a pessoa. Ele volta se o aviso mudar de nível ou de texto. Crítico e “atualização em andamento” não fecham.</li>
+          <li><b>Não aparece dentro do atendimento nem no painel lateral:</b> a tela do atendimento ocupa a janela e o médico não pode perder o foco. Quando o atendimento termina, o aviso volta.</li>
+          <li><b>Cores:</b> tom suave por nível (azul, âmbar, vermelho), do Design system. Botão sólido na cor do nível.</li>
+          <li><b>Quem vê:</b> cada aviso tem público (todos ou só gestores). Quem não pode agir recebe só o texto, sem botão.</li>
+          <li><b>Acessibilidade:</b> região rotulada “Avisos do sistema”; <span class="mono">role="status"</span> nos informativos e de atenção, <span class="mono">role="alert"</span> nos críticos.</li>
+        </ul></div>
+        <div class="box"><h4>Como configurar e implementar</h4><ul>
+          <li><b>Avisos automáticos da conta:</b> o back decide pelo estado da conta (cobrança, uso, renovação, teste). Na organização, o administrador liga ou desliga cada um e escolhe a partir de quantos % avisar, em <b>Configurações › Avisos</b>.</li>
+          <li><b>Aviso da plataforma:</b> tipo (deploy, manutenção, novidade, outro), nível, mensagem de até 140 caracteres, botão e destino, “mostrar de / até”, público e “pode ser fechado”. Tem prévia igual à faixa real e os estados rascunho, no ar e retirado.</li>
+          <li><b>Contrato sugerido:</b> <span class="mono">GET /avisos-ativos</span> devolve <span class="mono">[{ id, tipo, nivel, titulo, texto, acao: { rotulo, destino, externo }, fechavel, inicio, fim, publico }]</span> já filtrado para a pessoa e para o momento. O front pede ao abrir o app, ao trocar de tela e a cada 60 s.</li>
+          <li><b>Dispensa:</b> guardar por pessoa, com <span class="mono">id</span> e versão do aviso, para o aviso voltar quando mudar.</li>
+          <li><b>Cobrança:</b> “pendente” e “suspenso” vêm do estado da assinatura no provedor de pagamento (o exemplo atual usa o Stripe); o botão abre o portal dele.</li>
+          <li><b>Registro:</b> criar, publicar e retirar um aviso entram na auditoria, com quem fez e quando.</li>
+        </ul></div>
+      </div>
+      <div class="prose"><p><b>Onde ver no protótipo:</b> no botão <b>Controles do protótipo</b>, o item <b>Faixa de aviso</b> alterna entre Nenhum, Deploy, Atualizando, Pagamento pendente, Acesso suspenso, Uso 90%, Esgotado e Renovação. Em <b>Configurações › Avisos</b> (perfil com permissão de editar a organização) ficam os interruptores dos avisos automáticos e o formulário do aviso da plataforma, com prévia. Para os médicos, o aviso aparece sem botão quando só o gestor pode agir.</p></div>
+      <div class="callout" style="margin-top:12px"><h4>Perguntas em aberto</h4><p class="small">1) Quem publica o aviso de deploy e manutenção: só a equipe CTC (no painel administrativo) ou também o gestor da organização? O protótipo supõe a equipe CTC. 2) Para clientes institucionais, que cobram por contrato e não por cartão, o botão de pagamento leva a quê? 3) Em quantos dias de atraso a cobrança passa de “pendente” para “acesso suspenso”?</p></div>
+
       <h3>Navegação pelo teclado (TAB)</h3>
       <p class="small muted" style="max-width:72ch">O front novo precisa funcionar só com o teclado, de ponta a ponta. Vale para toda tela e todo componente novo.</p>
       <div class="jr-spec">

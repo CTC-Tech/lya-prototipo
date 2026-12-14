@@ -83,7 +83,7 @@ body:not(.nav-open):not(.nav-peek) .rail-toggle{justify-content:center;padding:0
 .side-foot{margin-top:auto;padding:12px 8px 0;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);display:grid;gap:2px}
 .side-foot b{color:var(--ink);font-weight:600}
 .main{min-width:0;display:flex;flex-direction:column}
-.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px 20px}
+.top{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--sysbar-h,0px));z-index:20;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px 20px}
 .top .crumb{font-size:13px;color:var(--muted);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .top .crumb b{color:var(--ink);font-weight:600}
 .viewas{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:3px 4px 3px 12px}
@@ -389,7 +389,7 @@ body:not(.nav-open):not(.nav-peek) .brand{justify-content:center;padding:0}
 .fresh{background:var(--hl);border-radius:4px;padding:1px 3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .pend{background:var(--warn-tint);color:var(--warn);border-radius:4px;padding:1px 4px}
 .alg{color:var(--danger);font-weight:600}
-.cside{display:grid;gap:12px;position:sticky;top:76px}
+.cside{display:grid;gap:12px;position:sticky;top:calc(76px + var(--sysbar-h,0px))}
 .side-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px}
 .side-card.rev{border-color:var(--warn)}
 .side-card h3{font-size:14px;font-weight:600;display:flex;gap:8px;align-items:center}
@@ -1363,6 +1363,25 @@ body.r-atendimento,body.r-relatorio{overflow-x:clip}
 .painel .content{padding:12px 12px 24px}
 .painel .chead .ctl,.painel .chead{gap:8px}
 /* painel lateral: Sugestões viram um ícone no canto do cabeçalho (bolinha vermelha ou amarela + número); a lista abre ao clicar */
+/* faixa de aviso do sistema: fixa no topo do app, acima do cabeçalho. Ícone em quadrado, título e texto em duas linhas, botão sólido à direita */
+#sysbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:22}
+#sysbar:empty{display:none}
+.sbar{display:flex;align-items:center;gap:12px;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px 20px;border-bottom:1px solid var(--line);background:var(--navy-tint);--lc:var(--navy);flex-wrap:wrap}
+.sbar.lv-warn{background:var(--warn-tint);--lc:var(--warn)}
+.sbar.lv-crit{background:var(--danger-tint);--lc:var(--danger)}
+.sbar .sb-ic{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;flex:none;color:var(--lc);background:color-mix(in srgb,var(--lc) 14%,transparent)}
+.sbar .sb-tx{flex:1;min-width:200px;display:grid;gap:1px;font-size:13px;line-height:1.4;color:var(--ink)}
+.sbar .sb-tx b{color:var(--lc);font-weight:600;font-size:13.5px}
+.sbar .sb-btn{display:inline-flex;align-items:center;gap:6px;font:600 12.5px/1 var(--f-sans);padding:9px 13px;border-radius:8px;border:1px solid var(--lc);background:var(--lc);color:var(--surface);cursor:pointer;white-space:nowrap}
+.sbar.lv-info .sb-btn{background:var(--btn);border-color:var(--btn);color:var(--on-btn)}
+.sbar .sb-btn.g{background:transparent;color:var(--lc)}
+.sbar .sb-btn:hover{filter:brightness(1.06)}
+.sbar .sb-x{color:var(--muted)}
+.sbar .sb-n{font:600 11.5px var(--f-mono);color:var(--muted);background:none;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:2px;padding:4px 6px;border-radius:6px}
+.sbar .sb-n:hover{background:color-mix(in srgb,currentColor 10%,transparent)}
+.bar-prev .sbar{border:1px solid var(--line);border-radius:10px}
+@media (max-width:760px){#sysbar{position:static}.sbar{padding:8px 12px;gap:8px}.sbar .sb-ic{display:none}.sbar .sb-tx{min-width:0;flex:1 1 0}.sbar .sb-btn{padding:8px 10px}}
+.bar-prev{pointer-events:none}
 .painel .consult2{position:relative}
 .painel #c-sg{position:absolute;top:8px;right:10px;z-index:6}
 .painel .chead .ptwrap{padding-right:46px}
@@ -1869,7 +1888,7 @@ select:focus-visible,select.sel-open{outline:none;border-color:var(--btn);box-sh
 .sae{display:grid;grid-template-columns:200px minmax(0,1fr) 360px;gap:16px;align-items:start}
 @media (max-width:1280px){.sae{grid-template-columns:minmax(0,1fr) 340px}.sae .steps{display:none}}
 @media (max-width:900px){.sae{grid-template-columns:minmax(0,1fr)}}
-.steps{position:sticky;top:76px;display:grid;gap:2px}
+.steps{position:sticky;top:calc(76px + var(--sysbar-h,0px));display:grid;gap:2px}
 .steps a{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:8px;font-size:13px;color:var(--ink);text-decoration:none;cursor:pointer}
 .steps a:hover{background:var(--surface-2)}
 .steps .num{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font:600 11px var(--f-mono);color:var(--muted);flex:none}
@@ -1896,7 +1915,7 @@ select:focus-visible,select.sel-open{outline:none;border-color:var(--btn);box-sh
 .base{border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .base summary{cursor:pointer;padding:10px 12px;font-size:12.5px;display:flex;gap:8px;align-items:center;background:var(--surface-2)}
 .base pre{margin:0;padding:12px;font:11.5px/1.6 var(--f-mono);white-space:pre-wrap;color:var(--muted);max-height:220px;overflow:auto}
-.prev{position:sticky;top:76px;display:grid;gap:12px}
+.prev{position:sticky;top:calc(76px + var(--sysbar-h,0px));display:grid;gap:12px}
 .pv-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:10px}
 .pv-frame{background:var(--bg);border-radius:10px;padding:12px;border:1px solid var(--line)}
 .checklist{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:12.5px}
@@ -2096,6 +2115,7 @@ pre.int-json{max-height:min(calc(var(--vh100)*0.52),420px);overflow:auto}
 <div class="shell">
   <aside class="side" id="side" aria-label="Menu principal"></aside>
   <div class="main">
+    <div id="sysbar" role="region" aria-label="Avisos do sistema"></div>
     <header class="top" id="top"></header>
     <main class="content" id="view"></main>
   </div>
@@ -3860,11 +3880,12 @@ function coView(){const W=S.co,d=W.d,E=coErr(d),wr=can("org_edit"),dis=wr?"":"di
  else if(W.tab==="ger")body=sec("Agente padrão","Qual agente abre ao iniciar um atendimento",`<div class="field"><label for="co-ass">Agente padrão</label><select id="co-ass" class="input" data-co="ass" ${dis}>${ASS.map(a=>`<option ${d.ass===a[0]?"selected":""}>${a[0]}</option>`).join("")}</select><span class="hint">Vale quando o médico não tem um padrão definido no próprio usuário.</span></div>`)
   +sec("Recursos","O que fica ligado nos atendimentos da organização",`${tg("salvar","Salvar transcrições")}${tg("prog","Exibir progresso de áudio")}${tg("mic","Teste de microfone antes do atendimento")}`)
   +sec("Atendimentos visíveis","Por quanto tempo os atendimentos aparecem nas listas",`<div class="seg" role="group" aria-label="Janela de atendimentos visíveis"><button class="${d.janela==="36h"?"on":""}" data-act="co-jan" data-val="36h" aria-pressed="${d.janela==="36h"}" ${dis}>Últimas 36h</button><button class="${d.janela==="sempre"?"on":""}" data-act="co-jan" data-val="sempre" aria-pressed="${d.janela==="sempre"}" ${dis}>Sempre ativo</button></div><p class="hint" style="margin:8px 0 0">Vale para a lista de Pacientes e para o Histórico dos médicos.</p>`);
+ else if(W.tab==="avisos")body=avisosView();
  else{const hd=[d.hl&&(d.logo?`<span class="co-pl">${ORG_LOGO}</span>`:""),d.hn&&`<b>${d.nome}</b>`,d.he&&[d.rua,d.num,d.bairro,d.cid&&d.cid+(d.uf?"/"+d.uf:"")].filter(Boolean).join(", "),d.hc&&d.doc&&"CNPJ: "+d.doc,d.hk&&[d.tel,d.email].filter(Boolean).join(" · ")].filter(Boolean);
   body=sec("Cabeçalho","O que a identificação da instituição mostra nos documentos. Campos vazios são omitidos.",`${tg("hl","Logo")}${tg("hn","Nome da instituição")}${tg("he","Endereço")}${tg("hc","CNPJ / CPF")}${tg("hk","Contato (telefone e e-mail)")}<div class="field" style="margin-top:14px"><span class="lbl">Alinhamento</span><div class="seg" role="group" aria-label="Alinhamento do cabeçalho"><button class="${d.ali==="esq"?"on":""}" data-act="co-ali" data-val="esq" aria-pressed="${d.ali==="esq"}" ${dis}>Esquerda</button><button class="${d.ali==="centro"?"on":""}" data-act="co-ali" data-val="centro" aria-pressed="${d.ali==="centro"}" ${dis}>Centro</button></div></div>`)
   +sec("Rodapé","Data, hora e número da página são fixos em todo documento",`${tg("rodOn","Exibir texto no rodapé")}${d.rodOn?`<div class="field" style="margin-top:12px"><label for="co-rod">Texto do rodapé</label><input id="co-rod" class="input" data-co="rod" maxlength="120" value="${d.rod.replace(/"/g,"&quot;")}" ${dis}><span class="hint mono" id="co-rodc">${d.rod.length}/120</span></div>`:""}`)
   +sec("Prévia","Como o documento fica com as escolhas acima",`<div class="co-doc" style="text-align:${d.ali==="centro"?"center":"left"}"><div class="co-dh">${hd.length?hd.map(x=>`<div>${x}</div>`).join(""):`<span class="muted small">Cabeçalho vazio</span>`}<small class="muted">Data: ${agoraBR().slice(0,10)}</small></div><i class="co-ln"></i><i class="co-ln s"></i><i class="co-ln"></i><i class="co-ln s"></i><div class="co-df"><small>${agoraBR().slice(0,10)} ${agoraBR().slice(12,17)}</small>${d.rodOn&&d.rod?`<small>${d.rod.replace(/</g,"&lt;")}</small>`:""}<small>Lya by CTC</small><small>pág. 1</small></div></div>`)}
- return `<div class="uw-wrap">`+ph("Configurações","Altere as configurações da organização.","")+`<div class="tabs co-tabs" role="tablist">${[["org","Dados da organização"],["ger","Configurações gerais"],["docu","Documento"]].map(([k,l])=>`<button role="tab" class="${W.tab===k?"on":""}" aria-selected="${W.tab===k}" data-act="co-tab" data-val="${k}">${l}</button>`).join("")}</div><div role="tabpanel">${body}</div><div class="pe-foot" id="co-side">${coSide()}</div></div>`}
+ return `<div class="uw-wrap">`+ph("Configurações","Altere as configurações da organização.","")+`<div class="tabs co-tabs" role="tablist">${[["org","Dados da organização"],["ger","Configurações gerais"],["avisos","Avisos"],["docu","Documento"]].map(([k,l])=>`<button role="tab" class="${W.tab===k?"on":""}" aria-selected="${W.tab===k}" data-act="co-tab" data-val="${k}">${l}</button>`).join("")}</div><div role="tabpanel">${body}</div><div class="pe-foot" id="co-side">${coSide()}</div></div>`}
 function coPaint(){const W=S.co;if(!W)return;const E=coErr(W.d);document.querySelectorAll("[data-coe]").forEach(el=>{const k=el.dataset.coe,m=(W.show||(W.t&&W.t[k]))&&E[k],i=document.getElementById("co-"+k);el.textContent=m||"";el.hidden=!m;if(i){if(m)i.setAttribute("aria-invalid","true");else i.removeAttribute("aria-invalid")}});const s=document.getElementById("co-side");if(s)s.innerHTML=coSide()}
 
 /* Relatórios */
@@ -4793,6 +4814,64 @@ function palVars(v){const k=["btn","navy","navy-tint","hero","teal","teal-ink","
 function applyPal(id){const P=PALS[id]||PALS.lilas;S.pal=id;const r=document.documentElement;const dark=(r.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))==="dark";
  Object.entries(palVars(P[dark?3:2])).forEach(([k,v])=>r.style.setProperty(k,v));try{localStorage.setItem("lya-pal",id)}catch(e){}}
 try{new MutationObserver(()=>{if(S.pal)applyPal(S.pal)}).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{if(S.pal)applyPal(S.pal)})}catch(e){}
+/* ---------- Faixa de aviso do sistema (topo do conteúdo, todas as telas) ----------
+   Avisos automáticos da conta (pagamento, uso, créditos esgotados, renovação, teste) + um aviso manual da plataforma (deploy, manutenção, novidade).
+   Uma faixa por vez, a mais grave primeiro; some no atendimento (a tela ocupa a janela). Fechar esconde até o aviso mudar. */
+const BAR_LV={info:"Informativo",warn:"Atenção",crit:"Crítico"};
+const BAR_AUTO=[
+ ["pag","Pagamento pendente ou acesso suspenso","Cobrança que falhou (pendente) ou que passou do prazo (acesso suspenso). O botão leva ao portal de pagamento.","Gestores e financeiro","warn"],
+ ["uso","Uso perto do limite","A partir da porcentagem escolhida abaixo, da franquia, dos créditos ou do plano.","Gestores; no plano individual, a própria pessoa","warn"],
+ ["esg","Franquia ou créditos esgotados","Ao chegar a 100%. Some quando renova ou amplia.","Todos da organização","crit"],
+ ["ren","Renovação de créditos ou do plano","7 dias antes de renovar.","Gestores","info"],
+ ["teste","Período de teste acabando","3 dias antes do fim do teste.","Todos","warn"]];
+const BAR_TYPES={
+ deploy:["Atualização programada","Hoje às 22:00, por cerca de 10 minutos, a Lya fica indisponível. Conclua os atendimentos antes.","warn"],
+ manut:["Manutenção programada","No sábado, das 02:00 às 04:00, alguns recursos podem ficar indisponíveis. Atendimentos em andamento não são afetados.","warn"],
+ nov:["Novidade na Lya","Agora você pode ver as novidades da plataforma em um só lugar.","info"],
+ outro:["Aviso","","info"]};
+const BAR_DEST=[["none","Sem botão"],["status","Status dos serviços"],["news","Novidades da Lya"],["ext","Página externa"]];
+const barS=()=>S.bar||(S.bar={auto:{pag:1,uso:1,esg:1,ren:1,teste:0},lim:"80",man:{tipo:"deploy",lvl:"warn",msg:BAR_TYPES.deploy[1],btn:"Saiba mais",dest:"status",ini:"",fim:"",aud:"todos",x:true,pub:false,at:""},scen:"nenhum",dis:{},i:0});
+function manNotice(){const M=barS().man;return {id:"man",lv:M.lvl,t:BAR_TYPES[M.tipo][0],m:M.msg||"Escreva a mensagem do aviso.",a:M.dest!=="none"&&M.btn?{l:M.btn,act:"toast",msg:"Abre: "+(BAR_DEST.find(x=>x[0]===M.dest)||[])[1]}:null,x:M.x}}
+function barNotices(){const B=barS(),o=[],b2=isB2C(),adm=!b2&&can("org_edit"),sc=B.scen,pl=USE_PLANS[usePlan()];
+ const ok=k=>B.auto[k];
+ if(sc==="deploy")o.push({id:"dep",lv:"warn",t:BAR_TYPES.deploy[0],m:BAR_TYPES.deploy[1],a:{l:"Saiba mais",act:"toast",msg:"Abre: Status dos serviços"},x:true});
+ if(sc==="agora")o.push({id:"dep2",lv:"warn",t:"Atualização em andamento",m:"Alguns recursos podem ficar lentos ou indisponíveis por alguns minutos. O que você escreveu está salvo.",x:false});
+ if(sc==="pag"&&ok("pag"))o.push({id:"pag",lv:"warn",t:"Pagamento pendente",m:"A cobrança da sua assinatura falhou e estamos tentando novamente. Regularize para não perder o acesso.",a:b2||adm?{l:"Regularizar pagamento",act:"toast",msg:"Abre o portal do Stripe, em outra aba",ext:1}:null,x:true});
+ if(sc==="susp"&&ok("pag"))o.push({id:"susp",lv:"crit",t:"Acesso suspenso",m:"Não conseguimos cobrar a assinatura e o acesso foi suspenso. Regularize o pagamento para voltar a usar a Lya.",a:b2||adm?{l:"Regularizar pagamento",act:"toast",msg:"Abre o portal do Stripe, em outra aba",ext:1}:null,x:false});
+ if(sc==="uso"&&ok("uso")){const u=Math.round(pl.at*(b2?.9:.9));o.push({id:"uso",lv:"warn",t:"Uso perto do limite",m:b2?`Você usou ${u.toLocaleString("pt-BR")} de ${pl.at.toLocaleString("pt-BR")} atendimentos do plano ${pl.n} em outubro. Renova em 01/11.`:`A franquia da organização chegou a 90% (${u.toLocaleString("pt-BR")} de ${pl.at.toLocaleString("pt-BR")} atendimentos). Renova em 01/11.`,a:b2?{l:"Ver planos",go:"planos"}:adm?{l:"Uso e limites",act:"go-uso"}:null,x:true})}
+ if(sc==="esg"&&ok("esg"))o.push({id:"esg",lv:"crit",t:"Limite do mês atingido",m:b2?`Os ${pl.at} atendimentos do plano ${pl.n} acabaram. Renova em 01/11, ou mude de plano para continuar agora.`:`A franquia de atendimentos da organização acabou neste mês. ${adm?"Amplie a franquia ou libere excedente.":"O gestor já foi avisado."}`,a:b2?{l:"Ver planos",go:"planos"}:adm?{l:"Uso e limites",act:"go-uso"}:null,x:false});
+ if(sc==="ren"&&ok("ren"))o.push({id:"ren",lv:"info",t:"Renovação de créditos",m:"Seus créditos renovam em 01/11, em 7 dias. O que sobrar não acumula para o mês seguinte.",a:b2?{l:"Ver plano",go:"planos"}:adm?{l:"Uso e limites",act:"go-uso"}:null,x:true});
+ const M=B.man;if(M.pub&&(M.aud!=="gestores"||adm))o.push(manNotice());
+ const ord={crit:0,warn:1,info:2};return o.filter(n=>!B.dis[n.id]||!n.x).sort((a,b)=>ord[a.lv]-ord[b.lv])}
+function barItem(n,i,tot){const a=n.a,ab=a?`<button class="sb-btn" ${a.go?`data-go="${a.go}"`:`data-act="${a.act}"${a.msg?` data-msg="${a.msg}"`:""}`}>${a.l}${a.ext?ic("link","i s"):""}</button>`:"";
+ const cl=n.x?(a?`<button class="iconbtn sb-x" data-act="bar-x" data-val="${n.id}" aria-label="Fechar aviso">${ic("x","i s")}</button>`:`<button class="sb-btn g" data-act="bar-x" data-val="${n.id}">Entendi</button>`):"";
+ const nx=tot>1?`<button class="sb-n" data-act="bar-next" aria-label="Próximo aviso, ${i+1} de ${tot}">${i+1} de ${tot}${ic("chev","i s")}</button>`:"";
+ return `<div class="sbar lv-${n.lv}" role="${n.lv==="crit"?"alert":"status"}"><span class="sb-ic">${ic(n.lv==="info"?"spark":"alert")}</span><div class="sb-tx"><b>${n.t}</b><span>${n.m}</span></div>${nx}${ab}${cl}</div>`}
+function barInner(){const B=barS(),L=barNotices();if(!L.length)return "";const i=B.i%L.length;return barItem(L[i],i,L.length)}
+function barHidden(){return !!S.login||document.documentElement.classList.contains("painel")||S.route==="atendimento"||S.route==="relatorio"||S.route==="login"}
+function renderBar(){const el=document.getElementById("sysbar");if(!el)return;el.innerHTML=barHidden()?"":barInner();document.documentElement.style.setProperty("--sysbar-h",(getComputedStyle(el).position==="sticky"?el.offsetHeight||0:0)+"px")}
+addEventListener("resize",()=>{try{renderBar()}catch(e){}});
+function updateBarPrev(){const M=barS().man,p=document.getElementById("bar-prev"),c=document.getElementById("bar-cnt");if(p)p.innerHTML=barItem(manNotice(),0,1);if(c)c.textContent=(M.msg||"").length+" / 140"}
+function avisosView(){const B=barS(),M=B.man,wr=can("org_edit"),dis=wr?"":"disabled";
+ const seg=(f,cur,ops)=>`<div class="seg" role="group">${ops.map(o=>`<button class="${cur===o[0]?"on":""}" data-act="bar-set" data-f="${f}" data-val="${o[0]}" aria-pressed="${cur===o[0]}" ${dis}>${o[1]}</button>`).join("")}</div>`;
+ const auto=BAR_AUTO.map(r=>`<div class="src"><div class="tx"><b>${r[1]}</b><small>${r[2]} Quem vê: ${r[3]}.</small></div><span class="chip ${r[4]==="crit"?"danger":r[4]==="warn"?"warn":"line"}">${BAR_LV[r[4]]}</span>${sw(B.auto[r[0]],"bar-auto",`data-val="${r[0]}"`,!wr)}</div>`).join("");
+ const ed=edSec("Avisos automáticos da conta","Aparecem sozinhos na faixa fixa do topo, acima do cabeçalho, além das notificações (sino). Desligue o que a organização não quer ver.",auto+`<div class="field" style="margin-top:12px;max-width:320px"><label for="bar-lim">Avisar uso a partir de</label><select id="bar-lim" class="input" data-bar="lim" ${dis}>${["70","80","90"].map(x=>`<option value="${x}" ${B.lim===x?"selected":""}>${x}% da franquia ou do plano</option>`).join("")}</select></div>`)
+  +edSec("Aviso da plataforma","Deploy, manutenção ou novidade, escrito por quem opera a Lya (equipe CTC, no painel administrativo). Está aqui para validar o desenho.",
+   `<div class="uw-g"><div class="field sp2"><span class="lbl">Tipo</span>${seg("tipo",M.tipo,[["deploy","Deploy"],["manut","Manutenção"],["nov","Novidade"],["outro","Outro"]])}<span class="hint">Escolher o tipo preenche uma mensagem pronta, que você pode editar.</span></div>
+    <div class="field sp2"><span class="lbl">Nível</span>${seg("lvl",M.lvl,[["info","Informativo"],["warn","Atenção"],["crit","Crítico"]])}<span class="hint">Informativo é azul, Atenção é âmbar e Crítico é vermelho. Use Crítico só quando a pessoa precisa agir agora.</span></div>
+    <div class="field sp2"><label for="bar-msg">Mensagem</label><input id="bar-msg" class="input" data-bar="msg" maxlength="140" value="${(M.msg||"").replace(/"/g,"&quot;")}" ${dis}><span class="hint" id="bar-cnt">${(M.msg||"").length} / 140</span></div>
+    <div class="field"><label for="bar-btn">Texto do botão</label><input id="bar-btn" class="input" data-bar="btn" maxlength="24" value="${(M.btn||"").replace(/"/g,"&quot;")}" ${dis}></div>
+    <div class="field"><label for="bar-dest">O botão abre</label><select id="bar-dest" class="input" data-bar="dest" ${dis}>${BAR_DEST.map(o=>`<option value="${o[0]}" ${M.dest===o[0]?"selected":""}>${o[1]}</option>`).join("")}</select></div>
+    <div class="field"><label for="bar-ini">Mostrar de</label><input id="bar-ini" class="input" type="datetime-local" data-bar="ini" value="${M.ini}" ${dis}><span class="hint">Em branco: no ar assim que publicar.</span></div>
+    <div class="field"><label for="bar-fim">Até</label><input id="bar-fim" class="input" type="datetime-local" data-bar="fim" value="${M.fim}" ${dis}><span class="hint">Em branco: até retirar do ar.</span></div>
+    <div class="field"><label for="bar-aud">Quem vê</label><select id="bar-aud" class="input" data-bar="aud" ${dis}><option value="todos" ${M.aud==="todos"?"selected":""}>Todos os usuários</option><option value="gestores" ${M.aud==="gestores"?"selected":""}>Só gestores</option></select></div>
+    <div class="src"><div class="tx"><b>Pode ser fechado</b><small>Quem fecha não vê de novo, a menos que o aviso mude. Desligue para avisos que não podem passar despercebidos.</small></div>${sw(M.x,"bar-xtog","",!wr)}</div></div>`)
+  +edSec("Prévia","Como a faixa aparece no topo de cada tela",`<div class="bar-prev" id="bar-prev" inert>${barItem(manNotice(),0,1)}</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center">${M.pub?`<span class="chip ok">${ic("check","i s")}No ar${M.at?" desde "+M.at:""}</span><button class="btn p" data-act="bar-pub" ${dis}>Atualizar aviso</button><button class="btn g" data-act="bar-off" ${dis}>Retirar do ar</button>`:`<button class="btn p" data-act="bar-pub" ${dis}>Publicar aviso</button><button class="btn g" data-act="bar-draft" ${dis}>Salvar rascunho</button><span class="small muted">Rascunho: ainda não aparece para ninguém.</span>`}</div>`)
+  +edSec("Regras","Valem para todos os avisos",`<ul class="small" style="margin:0;padding-left:18px;display:grid;gap:4px"><li>Uma faixa por vez, a mais grave primeiro; “1 de N” mostra as outras.</li><li>Não aparece dentro do atendimento nem no painel lateral, para não tirar o foco do médico.</li><li>Não substitui as notificações (sino): a faixa é para o que vale para a organização inteira.</li></ul>`);
+ return ed}
+document.addEventListener("input",e=>{const k=e.target&&e.target.dataset&&e.target.dataset.bar;if(!k)return;const B=barS();if(k==="lim")B.lim=e.target.value;else B.man[k]=e.target.value;updateBarPrev();if(k==="lim"||k==="aud"||k==="dest")return});
+document.addEventListener("change",e=>{const k=e.target&&e.target.dataset&&e.target.dataset.bar;if(!k)return;const B=barS();if(k==="lim")B.lim=e.target.value;else B.man[k]=e.target.value;updateBarPrev();renderBar()});
+
 /* Controles do protótipo: simulam quem usa, o cenário da tela atual e a aparência.
    Não fazem parte da Lya; servem para quem constrói ver cada estado que a plataforma precisa ter. */
 const PD_GO=["inicio","chat","historico","pacientes","conhecimento","smartapps","assistentes","fluxos","usuarios","perfis","grupos","governanca","auditoria","relatorios","integracao","cirurgia","tabelas","configuracoes","conta","planos","suporte","ajuda"];
@@ -4820,7 +4899,7 @@ function protoDock(){
    ${sec("quem","Quem está usando",
      f("Ver como",`<select data-act="viewas" aria-label="Ver como">${VIEWAS.map(v=>`<option value="${v}" ${v===S.role?"selected":""}>${prof(v).name}</option>`).join("")}</select>`,b2c?"Médico particular: é o cliente e controla o plano.":"Hospital: o perfil define menu, permissões e telas.")
      +(b2c?f("Plano",seg("pd-plan",S.b2cPlan||"free",[["free","Gratuito"],["pro","Unlimited"]])):"")
-     +f("Função agente",seg("pd-fn",fnOn()?"1":"0",[["1","Habilitada"],["0","Não configurada"]]),"Só existe e só é cobrada nas organizações que a configuram. Sem ela, some de Prompts, do editor e dos agentes.")+f("Uso do plano",seg("pd-use",S.useLvl||"ok",[["ok","Normal"],["near","Perto do limite"],["out","Esgotado"]]),"Mostra os avisos e as travas de uso.")+(can("as_edit")&&!can("sa_rt")?f("Contrato",seg("pd-ctr",S.contractRT===false?"0":"1",[["1","Tempo real habilitado"],["0","Sem tempo real"]]),"O administrador da organização só usa Prompts e Funções agente de tempo real se o contrato habilitar."):""),true)}
+     +f("Função agente",seg("pd-fn",fnOn()?"1":"0",[["1","Habilitada"],["0","Não configurada"]]),"Só existe e só é cobrada nas organizações que a configuram. Sem ela, some de Prompts, do editor e dos agentes.")+f("Uso do plano",seg("pd-use",S.useLvl||"ok",[["ok","Normal"],["near","Perto do limite"],["out","Esgotado"]]),"Mostra os avisos e as travas de uso.")+f("Faixa de aviso",seg("pd-bar",barS().scen,[["nenhum","Nenhum"],["deploy","Deploy"],["agora","Atualizando"],["pag","Pagamento pendente"],["susp","Acesso suspenso"],["uso","Uso 90%"],["esg","Esgotado"],["ren","Renovação"]]),"Faixa fixa no topo do app, acima do cabeçalho. O aviso da plataforma é escrito em Configurações › Avisos (administrador).")+(can("as_edit")&&!can("sa_rt")?f("Contrato",seg("pd-ctr",S.contractRT===false?"0":"1",[["1","Tempo real habilitado"],["0","Sem tempo real"]]),"O administrador da organização só usa Prompts e Funções agente de tempo real se o contrato habilitar."):""),true)}
    ${sec("cen",`Cenário · ${TITLES[S.route]||"esta tela"}`,cen,true)}
    ${sec("nav","Navegar",
      f("Ir para a tela",`<select data-pdgo aria-label="Ir para a tela">${PD_GO.filter(r=>(r!=="planos"||b2c)&&(!GUARD[r]||can(GUARD[r]))).map(r=>`<option value="${r}" ${r===S.route?"selected":""}>${TITLES[r]}</option>`).join("")}</select>`)
@@ -5686,7 +5765,7 @@ function render(){
   renderSide();renderTop();
   const g=GUARD[S.route];
   const fn=V[S.route]||V.inicio;
-  document.getElementById("view").innerHTML=(S.route==="chat"&&!S.orgChat)?orgChatOff():(g&&!can(g))?noAccess(g):fn();
+  document.getElementById("view").innerHTML=(S.route==="chat"&&!S.orgChat)?orgChatOff():(g&&!can(g))?noAccess(g):fn();renderBar();
   renderFab();
   renderOverlay();
   fitSplit();tabsFit();stackTables();
@@ -5994,6 +6073,15 @@ document.addEventListener("click",e=>{
    case"ag-pick":S.prep.as=v;S.agOpen=false;render();toast("Agente: "+v);break;
    case"pal":applyPal(v);renderFab();toast("Cores: "+PALS[v][0]);break;
    case"pd-use":S.useLvl=v;S.useExtra={};render();break;
+   case"pd-bar":{const B=barS();B.scen=v;B.dis={};B.i=0;renderBar();break}
+   case"bar-x":{const B=barS();B.dis[v]=1;B.i=0;renderBar();break}
+   case"bar-next":{barS().i++;renderBar();break}
+   case"bar-auto":{const B=barS();B.auto[v]=!B.auto[v];render();break}
+   case"bar-set":{const M=barS().man,f=a.dataset.f;M[f]=v;if(f==="tipo"){M.msg=BAR_TYPES[v][1];M.lvl=BAR_TYPES[v][2]}render();break}
+   case"bar-xtog":{const M=barS().man;M.x=!M.x;render();break}
+   case"bar-pub":{const B=barS(),M=B.man;if(!M.msg.trim()){toast("Atenção · Escreva a mensagem do aviso antes de publicar");break}M.pub=true;M.at=new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});B.dis={};B.i=0;render();toast("Aviso no ar · Aparece na faixa do topo para quem for do público escolhido");break}
+   case"bar-off":{barS().man.pub=false;render();toast("Aviso retirado do ar");break}
+   case"bar-draft":toast("Rascunho salvo · Ainda não aparece para os usuários");break;
    case"pd-plan":S.b2cPlan=v;S.useExtra={};render();break;
    case"go-uso":S.tab.cfg="uso";go("configuracoes");break;
    case"pd-mic":S.micOff=v==="1";render();break;

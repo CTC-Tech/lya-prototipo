@@ -3,13 +3,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap">
 <style>
-/* Paleta do protótipo: azul #2450E6 para ação, lilás #7C5CFA para o que está ao vivo, verde só para sucesso. Layout: documento de leitura com sumário fixo à esquerda; mockups saem da coluna de texto e ocupam a largura total. */
+/* Paleta oficial = a do protótipo (Azul Lya refinado): azul #2C4FD6 para ação, azul-claro #4C8DFF para o que está ao vivo, verde só para sucesso. Valores lidos do protótipo; ver seção Design system. Layout: documento de leitura com sumário fixo à esquerda; mockups saem da coluna de texto e ocupam a largura total. */
 :root{
-  --bg:#F3F5F9; --surface:#FFFFFF; --surface-2:#EBEFF5; --ink:#0C1A2C; --muted:#5A6884; --line:#DCE2EB;
-  --navy:#1536A8; --navy-tint:#E6ECFF; --btn:#2450E6; --on-btn:#FFFFFF;
-  --teal:#7C5CFA; --teal-ink:#5B3FD0; --teal-tint:#EFEAFE;
+  --bg:#FAFAFB; --surface:#FFFFFF; --surface-2:#EEF0F3; --ink:#1B2839; --muted:#5C6675; --line:#E4E6EA;
+  --navy:#162B73; --navy-tint:#EBF1FF; --btn:#2C4FD6; --on-btn:#FFFFFF;
+  --teal:#4C8DFF; --teal-ink:#2C62D0; --teal-tint:#E6EFFF;
   --danger:#B8302A; --danger-tint:#FCE6E4; --warn:#9A5B00; --warn-tint:#FDF0D9; --ok:#087A5D;
-  --hl:rgba(124,92,250,.16);
+  --hl:color-mix(in srgb,#4C8DFF 16%,transparent);
   --shadow:0 1px 2px rgba(13,27,42,.06),0 10px 28px rgba(0,70,148,.08);
   --f-sans:"Geist",ui-sans-serif,system-ui,"Segoe UI",Roboto,sans-serif;
   --f-mono:"Geist Mono",ui-monospace,"SFMono-Regular",Consolas,monospace;
@@ -20,18 +20,18 @@
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#0A1018; --surface:#111A27; --surface-2:#172231; --ink:#E7ECF4; --muted:#9AA8BC; --line:#263346;
-  --navy:#9DB2FF; --navy-tint:#1A2650; --btn:#3A63F0; --on-btn:#FFFFFF;
-  --teal:#A996FF; --teal-ink:#BBAAFF; --teal-tint:#241D44;
+  --navy:#BCCBFF; --navy-tint:#1A2550; --btn:#8FA8FF; --on-btn:#0A1233;
+  --teal:#7FB0FF; --teal-ink:#A9C8FF; --teal-tint:#16244A;
   --danger:#FF8A80; --danger-tint:#3A1715; --warn:#F5B54A; --warn-tint:#33250D; --ok:#4BD9B2;
-  --hl:rgba(169,150,255,.18);
+  --hl:color-mix(in srgb,#7FB0FF 16%,transparent);
   --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px rgba(0,0,0,.35);
   color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0A1018; --surface:#111A27; --surface-2:#172231; --ink:#E7ECF4; --muted:#9AA8BC; --line:#263346;
-  --navy:#9DB2FF; --navy-tint:#1A2650; --btn:#3A63F0; --on-btn:#FFFFFF;
-  --teal:#A996FF; --teal-ink:#BBAAFF; --teal-tint:#241D44;
+  --navy:#BCCBFF; --navy-tint:#1A2550; --btn:#8FA8FF; --on-btn:#0A1233;
+  --teal:#7FB0FF; --teal-ink:#A9C8FF; --teal-tint:#16244A;
   --danger:#FF8A80; --danger-tint:#3A1715; --warn:#F5B54A; --warn-tint:#33250D; --ok:#4BD9B2;
-  --hl:rgba(169,150,255,.18);
+  --hl:color-mix(in srgb,#7FB0FF 16%,transparent);
   --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px rgba(0,0,0,.35);
   color-scheme:dark}
 
@@ -58,7 +58,7 @@ nav.toc a::before{content:counter(t,decimal-leading-zero);font-family:var(--f-mo
 nav.toc a:hover{background:var(--surface-2);color:var(--ink)}
 @media (max-width:980px){nav.toc{position:static}nav.toc ol{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}}
 
-.mark{width:26px;height:26px;border-radius:7px;background:conic-gradient(from 45deg,var(--teal),#2450E6,var(--teal));position:relative;flex:none}
+.mark{width:26px;height:26px;border-radius:7px;background:conic-gradient(from 45deg,var(--teal),var(--btn),var(--teal));position:relative;flex:none}
 .mark::after{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--surface)}
 
 main{min-width:0}
@@ -208,7 +208,7 @@ mark{background:var(--hl);color:inherit;border-radius:3px;padding:0 2px}
 .app{font-size:13px}
 .app-top{display:flex;align-items:center;gap:14px;padding:10px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .app-top .pt{display:flex;align-items:center;gap:10px;min-width:0}
-.avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--teal),#2450E6);color:#fff;display:grid;place-items:center;font-weight:600;font-size:12px;flex:none}
+.avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--btn));color:#fff;display:grid;place-items:center;font-weight:600;font-size:12px;flex:none}
 .app-top .pt b{font-size:14px;display:block;line-height:1.2}
 .app-top .pt small{color:var(--muted);font-size:12px}
 .app-top .sp{flex:1}
@@ -316,6 +316,7 @@ table.labs{border-collapse:collapse;width:100%;min-width:520px;font-size:12.5px}
 .palette{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:20px}
 .swatch{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
 .swatch .c{height:64px}
+.dot{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid var(--line);vertical-align:-2px;margin-right:6px}
 .swatch .i{padding:10px 12px;font-size:12.5px;display:grid;gap:2px}
 .swatch .i b{font-weight:600}
 .swatch .i span{font-family:var(--f-mono);font-size:11px;color:var(--muted)}
@@ -414,7 +415,7 @@ footer.end{border-top:1px solid var(--line);padding-top:20px;font-size:13px;colo
 .jr-st i{font-style:normal;font:600 11px var(--f-mono);color:var(--muted)}
 .jr-st.done{border-color:color-mix(in srgb,var(--navy) 40%,var(--line))}
 .jr-tag{justify-self:start;font:600 10.5px var(--f-sans);letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:var(--surface-2);color:var(--muted)}
-.jr-st.done .jr-tag{background:#E6F3F7;color:var(--navy)}
+.jr-st.done .jr-tag{background:var(--navy-tint);color:var(--navy)}
 .jr-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:30px 0 8px}.jr-h h3{margin:0}
 .jr-h .jr-tag{align-self:center}
 table.metrics td ul{margin:4px 0 0;padding-left:18px}
@@ -494,7 +495,7 @@ pre.jr-code{margin:0;padding:14px 16px;border-radius:12px;background:#0F1B2D;col
         <p><a class="btn p" href="https://claude.ai/artifact/LJdk2XHdSbZD8nmqcvrj92" target="_blank" rel="noopener">Abrir o protótipo da Lya</a></p>
       </div>
       <div class="dgrid">
-        <div class="dcard"><span class="tag ok">Decidido</span><h4>Paleta: azul para ação, lilás para o que está ao vivo</h4><div class="sws"><i style="background:#2450E6"></i><i style="background:#7C5CFA"></i><i style="background:#087A5D"></i><i style="background:#9A5B00"></i><i style="background:#B8302A"></i><i style="background:#0C1A2C"></i><i style="background:#F3F5F9"></i></div><p>Azul <span class="mono">#2450E6</span> em botões e seleção. Lilás <span class="mono">#7C5CFA</span> (botões em <span class="mono">#6E4FE0</span>) no que acontece agora: “Iniciar atendimento”, escuta ao vivo, onda de áudio, card recém-atualizado. Verde fica só para sucesso (enviado, respondido, sincronizado). Âmbar e vermelho só para alerta clínico.</p></div>
+        <div class="dcard"><span class="tag ok">Decidido</span><h4>Paleta: Azul Lya refinado (a única oficial)</h4><div class="sws"><i style="background:#2C4FD6"></i><i style="background:#4C8DFF"></i><i style="background:#162B73"></i><i style="background:#087A5D"></i><i style="background:#9A5B00"></i><i style="background:#B8302A"></i><i style="background:#1B2839"></i><i style="background:#FAFAFB"></i></div><p>Azul <span class="mono">#2C4FD6</span> em botões e seleção; azul-claro <span class="mono">#4C8DFF</span> (texto <span class="mono">#2C62D0</span>) no que acontece agora: escuta ao vivo, onda de áudio, card recém-atualizado, o que a Lya sugere. Verde só para sucesso. Âmbar e vermelho só para alerta clínico. Fonte: Geist e Geist Mono. Tabela completa, com tema escuro, em <a href="#ds">Design system</a>. Outras cores que foram cogitadas ficam em “Histórico”, só como registro.</p></div>
         <div class="dcard"><span class="tag ok">Decidido</span><h4>Logos da Lya e menu recolhido</h4><p>Menu em barra de ícones de 68 px, com o símbolo da Lya no topo e “Novo atendimento” logo abaixo. Abre com um clique (ou a tecla <span class="mono">[</span>) e mostra o logo completo. A escolha fica salva.</p></div>
         <div class="dcard"><span class="tag ok">Decidido</span><h4>Atendimento em uma tela só</h4><p>Ao vivo → gerando o relatório → antes de enviar → enviado, sem trocar de página. Durante o atendimento, só <b>Em tempo real · Dados Clínicos · Transcrição</b>. Relatório e Prescrição aparecem ao gerar o relatório.</p></div>
         <div class="dcard"><span class="tag ok">Decidido</span><h4>Relatório, Prescrição e documentos por perfil</h4><p>“Gerar relatório” cria duas abas automáticas: <b>Relatório</b> e <b>Prescrição</b>, com o ícone da Memed, já montada pela Lya para emitir. O botão “Criar” adiciona os complementares a partir do relatório: atestado, solicitação de exames, encaminhamento, orientações ao paciente, parecer técnico, relatório técnico, relatório para convênio, relatório de auditoria e declaração de comparecimento. Cada perfil libera quais pode usar, em Perfis › Documentos do atendimento.</p></div>
@@ -517,7 +518,7 @@ pre.jr-code{margin:0;padding:14px 16px;border-radius:12px;background:#0F1B2D;col
         <div class="dcard"><span class="tag ok">Decidido</span><h4>Controles do protótipo: cada controle é um estado a construir</h4><p>O botão “Protótipo” (canto inferior esquerdo) não faz parte da Lya. Ele simula os cenários que a plataforma precisa tratar, em quatro seções:</p>
          <p><b>Quem está usando:</b> Ver como (perfis do hospital e médico particular), plano (Gratuito ou Unlimited) e uso do plano (normal, perto do limite, esgotado).</p>
          <p><b>Cenário da tela:</b> muda conforme a tela aberta. No hospital, <b>Tipo de atendimento: Clínico / Cirúrgico</b>. O Cirúrgico usa o agente “Ortopedia · Cirurgia” e o caso de exemplo de osteossíntese de tornozelo, com transcrição ditada, OPME e descrição cirúrgica. Em Iniciar atendimento: <b>Com paciente / Sem paciente</b>, nos dois modelos (B2B e B2C), e microfone com ou sem sinal. No atendimento: velocidade da simulação. No hospital: integração com sucesso ou falha no primeiro envio. Em todas as telas: notificações com novas ou todas lidas.</p>
-         <p><b>Navegar</b> (só as telas que o perfil pode abrir, e começar pelo login) e <b>Cores</b> (paletas em avaliação).</p>
+         <p><b>Navegar</b> (só as telas que o perfil pode abrir, e começar pelo login) e <b>Cores</b> (paletas só para comparar; a oficial é a Azul Lya refinado, que abre por padrão).</p>
          <p>Cada opção tem uma frase curta explicando o que simula. <b>Regra para quem constrói:</b> todo controle novo vira um estado que a tela real precisa implementar. Novos cenários entram na seção “Cenário” da tela correspondente.</p></div>
         <div class="dcard"><span class="tag ok">Decidido</span><h4>O agente define o atendimento, inclusive o Fluxo cirúrgico</h4><p>Tudo o que aparece na tela de atendimento vem da configuração do agente (Ferramentas de IA › Agentes). Mapeado na Lya atual em 08/11/2026 e levado ao protótipo com o agente de exemplo “Ortopedia · Cirurgia”.</p>
          <p><b>Recursos no atendimento</b> (chaves): Atendimento anterior, <b>Fluxo cirúrgico</b>, Fale com a Lya e Exames.</p>
@@ -658,7 +659,7 @@ pre.jr-code{margin:0;padding:14px 16px;border-radius:12px;background:#0F1B2D;col
           <tr><td><b>Dados pessoais</b></td><td>Nome, data de nascimento, CPF, usuário de prontuário, e-mail, telefone e endereço. Só o administrador edita.</td><td>Mantidos no cadastro do administrador. No Meu perfil, CPF e usuário de prontuário ficam só para leitura.</td></tr>
           <tr><td><b>O que a Lya atual não tem</b></td><td>—</td><td>Como quer ser chamado, consentimento de novidades, aceite dos termos com versão, certificado digital (CFM para médicos), Memed, carimbo do PDF, 2FA por app autenticador e sessões ativas.</td></tr>
         </tbody></table></div>
-      <div class="jr-h"><h3>01 · Entrada</h3><span class="jr-tag" style="background:#E6F3F7;color:var(--navy)">Ajustada</span></div>
+      <div class="jr-h"><h3>01 · Entrada</h3><span class="jr-tag" style="background:var(--navy-tint);color:var(--navy)">Ajustada</span></div>
       <div class="scroll-x"><table class="metrics">
         <thead><tr><th>Tela · estado</th><th>O que o usuário vê</th><th>Ações</th><th>Resposta da Lya / próximo passo</th></tr></thead>
         <tbody>
@@ -672,7 +673,7 @@ pre.jr-code{margin:0;padding:14px 16px;border-radius:12px;background:#0F1B2D;col
           <tr><td><b>Conta › Usuários › Dados cadastrais</b> (administrador)</td><td>Mesmos campos da Lya atual: Nome*, Data de nascimento*, CPF*, E-mail*, Telefone*, Usuário de prontuário, Endereço opcional (CEP, rua, número, complemento, bairro, cidade e estado), Profissão*, Especialidade*, Tipo de registro*, Número do registro*, UF*, Status da conta*. O agente padrão fica em Acesso e permissões.</td><td>Salvar · Voltar · Convidar usuário (e-mail, profissão, perfil, grupo)</td><td>Usa o mesmo bloco “Atuação profissional” do Meu perfil. Inativo não entra na Lya, mas o histórico continua. No convite, a pessoa completa o registro no conselho e configura o app autenticador no primeiro acesso.</td></tr>
         </tbody></table></div>
 
-      <div class="jr-h"><h3>01 · Esqueci minha senha e entrar com Google</h3><span class="jr-tag" style="background:#E6F3F7;color:var(--navy)">No protótipo</span></div>
+      <div class="jr-h"><h3>01 · Esqueci minha senha e entrar com Google</h3><span class="jr-tag" style="background:var(--navy-tint);color:var(--navy)">No protótipo</span></div>
       <div class="scroll-x"><table class="metrics">
         <thead><tr><th>Tela · estado</th><th>O que o usuário vê</th><th>Ações</th><th>Resposta da Lya / próximo passo</th></tr></thead>
         <tbody>
@@ -700,7 +701,7 @@ pre.jr-code{margin:0;padding:14px 16px;border-radius:12px;background:#0F1B2D;col
           <li><b>Auditoria:</b> login, falha e conta sem vínculo viram evento com e-mail, método (Google ou senha) e origem.</li>
         </ul></div>
       </div>
-      <div class="jr-h"><h3>01 · Mapa completo do login: estados, mensagens e saídas</h3><span class="jr-tag" style="background:#E6F3F7;color:var(--navy)">Verificado em 22/11/2026</span></div>
+      <div class="jr-h"><h3>01 · Mapa completo do login: estados, mensagens e saídas</h3><span class="jr-tag" style="background:var(--navy-tint);color:var(--navy)">Verificado em 22/11/2026</span></div>
       <div class="prose"><p>Todo caminho do login com a mensagem exata que a pessoa lê. Regra geral: <b>toda falha diz o que aconteceu e o que fazer</b>; erro aparece junto do campo, é anunciado por leitor de tela (<span class="mono">role="alert"</span>) e leva o foco ao campo com problema; todo estado tem “Voltar”; a mensagem de senha incorreta e a de e-mail sem conta são iguais, para não revelar quem tem conta.</p></div>
       <div class="scroll-x"><table class="metrics"><thead><tr><th>Estado</th><th>O que dispara</th><th>O que a pessoa lê</th><th>Para onde vai</th></tr></thead><tbody>
           <tr><td><b>Login</b></td><td>Abrir a Lya, ou “Voltar ao login” de qualquer etapa</td><td>—</td><td>Entrar · Continuar com Google · Esqueci minha senha · Criar conta</td></tr>
@@ -748,7 +749,7 @@ pre.jr-code{margin:0;padding:14px 16px;border-radius:12px;background:#0F1B2D;col
           <li><b>Simulações no protótipo:</b> senha <span class="mono">errada</span> (senha incorreta), código <span class="mono">000000</span> (código errado), e o e-mail <span class="mono">helena.duarte@exemplo.com.br</span> (conta que já existe).</li>
         </ul></div>
       </div>
-      <div class="jr-h"><h3>01 · Sessão de 1 hora</h3><span class="jr-tag" style="background:#E6F3F7;color:var(--navy)">Regra de segurança</span></div>
+      <div class="jr-h"><h3>01 · Sessão de 1 hora</h3><span class="jr-tag" style="background:var(--navy-tint);color:var(--navy)">Regra de segurança</span></div>
       <div class="jr-spec">
         <div class="box"><h4>Regra</h4><ul>
           <li><b>A sessão dura 1 hora</b> e depois pede o login de novo. Por isso o login <b>não tem “Manter conectado”</b>; manter a opção prometeria uma sessão longa que a regra não permite.</li>
@@ -761,7 +762,7 @@ pre.jr-code{margin:0;padding:14px 16px;border-radius:12px;background:#0F1B2D;col
           <li><b>Contagem:</b> 1 hora contada desde o login (absoluta) ou desde a última ação (por inatividade). O texto da tela hoje diz “após 1 hora”, ou seja, absoluta; ajustar o texto se a regra for por inatividade.</li>
         </ul></div>
       </div>
-      <div class="jr-h"><h3>01 · Criar conta (médico particular, B2C)</h3><span class="jr-tag" style="background:#E6F3F7;color:var(--navy)">No protótipo</span></div>
+      <div class="jr-h"><h3>01 · Criar conta (médico particular, B2C)</h3><span class="jr-tag" style="background:var(--navy-tint);color:var(--navy)">No protótipo</span></div>
       <div class="prose"><p>Quem atende por conta própria cria a conta sozinho, na própria tela de login (“Ainda não tem conta? Criar conta”). Quem trabalha em hospital ou clínica que já usa a Lya não se cadastra: recebe o convite do administrador. Toda etapa tem <b>Voltar</b>, embaixo do botão principal.</p></div>
       <div class="scroll-x"><table class="metrics">
         <thead><tr><th>Tela · estado</th><th>O que o usuário vê</th><th>Ações</th><th>Resposta da Lya / próximo passo</th></tr></thead>
@@ -784,7 +785,7 @@ pre.jr-code{margin:0;padding:14px 16px;border-radius:12px;background:#0F1B2D;col
           <li><b>Auditoria:</b> conta criada, e-mail confirmado e termos aceitos viram eventos.</li>
         </ul></div>
       </div>
-      <div class="jr-h"><h3>02 · Iniciar atendimento</h3><span class="jr-tag" style="background:#E6F3F7;color:var(--navy)">Ajustada</span></div>
+      <div class="jr-h"><h3>02 · Iniciar atendimento</h3><span class="jr-tag" style="background:var(--navy-tint);color:var(--navy)">Ajustada</span></div>
       <div class="scroll-x"><table class="metrics">
         <thead><tr><th>Tela · estado</th><th>O que o usuário vê</th><th>Ações</th><th>Resposta da Lya / próximo passo</th></tr></thead>
         <tbody>
@@ -798,7 +799,7 @@ pre.jr-code{margin:0;padding:14px 16px;border-radius:12px;background:#0F1B2D;col
           <tr><td><b>Telemedicina</b></td><td>Aviso de que a chamada precisa estar <b>numa aba do navegador</b> (Meet, Zoom ou Teams na versão web, WhatsApp Web): a Lya não capta áudio de aplicativos instalados no computador. O botão vira “Compartilhar e iniciar”.</td><td>Escolher onde está a chamada (Google Meet, Zoom no navegador, Teams no navegador, WhatsApp Web, Outra no navegador) · escolher a aba · ligar o áudio da aba · Compartilhar e iniciar</td><td>Sem aba ou sem áudio, não segue e explica por quê. Aba errada: aviso. Ao iniciar, o cabeçalho mostra <b>“Ouvindo a chamada”</b> (ponto verde) com “Você” e “Paciente”; se o compartilhamento cair, “Paciente sem áudio · Compartilhar”. O passo avisa “Você continua na Lya” e tem a chave “Manter a Lya na frente”.</td></tr>
         </tbody></table></div>
 
-      <div class="jr-h"><h3>03 · Atendimento ao vivo</h3><span class="jr-tag" style="background:#E6F3F7;color:var(--navy)">Ajustada</span></div>
+      <div class="jr-h"><h3>03 · Atendimento ao vivo</h3><span class="jr-tag" style="background:var(--navy-tint);color:var(--navy)">Ajustada</span></div>
       <div class="scroll-x"><table class="metrics">
         <thead><tr><th>Tela · estado</th><th>O que o usuário vê</th><th>Ações</th><th>Resposta da Lya / próximo passo</th></tr></thead>
         <tbody>
@@ -813,7 +814,7 @@ pre.jr-code{margin:0;padding:14px 16px;border-radius:12px;background:#0F1B2D;col
           <tr><td><b>Gerar relatório cedo demais</b></td><td>Sem nenhuma fala: “A Lya ainda não ouviu a conversa” (só Continuar ouvindo). Com pouco conteúdo: “Ainda há pouco para o relatório”, com o tempo ouvido.</td><td>Continuar ouvindo · Gerar mesmo assim</td><td>Gerar mesmo assim cria o relatório com seções vazias para preencher. Geração e depois: etapa 06.</td></tr>
         </tbody></table></div>
 
-      <div class="jr-h"><h3>04 · Riscos e sugestões</h3><span class="jr-tag" style="background:#E6F3F7;color:var(--navy)">Ajustada</span></div>
+      <div class="jr-h"><h3>04 · Riscos e sugestões</h3><span class="jr-tag" style="background:var(--navy-tint);color:var(--navy)">Ajustada</span></div>
       <div class="scroll-x"><table class="metrics">
         <thead><tr><th>Tela · estado</th><th>O que o usuário vê</th><th>Ações</th><th>Resposta da Lya / próximo passo</th></tr></thead>
         <tbody>
@@ -826,7 +827,7 @@ pre.jr-code{margin:0;padding:14px 16px;border-radius:12px;background:#0F1B2D;col
           <tr><td><b>Prescrição</b></td><td>“Sugestão do protocolo de TEP: Enoxaparina 40 mg SC 1x/dia, somente se houver internação”.</td><td>Adicionar à prescrição · Ignorar</td><td>Nada entra na Memed sem o clique; a escolha fica no registro de controle.</td></tr>
         </tbody></table></div>
 
-      <div class="jr-h"><h3>04 · Assumir conduta: como o conteúdo compõe o relatório</h3><span class="jr-tag" style="background:#E6F3F7;color:var(--navy)">No protótipo</span></div>
+      <div class="jr-h"><h3>04 · Assumir conduta: como o conteúdo compõe o relatório</h3><span class="jr-tag" style="background:var(--navy-tint);color:var(--navy)">No protótipo</span></div>
       <div class="prose"><p>O card de risco (ex.: “Risco de TEP · Baixo”) mostra o escore, os critérios que colocaram o paciente no protocolo, com a origem de cada um, e a <b>conduta padronizada da instituição</b>. Ao clicar em <b>Assumir conduta</b>, esse conteúdo passa a fazer parte do relatório. As regras abaixo valem para qualquer protocolo (sepse, TEP e os que a instituição cadastrar).</p></div>
       <div class="jr-spec">
         <div class="box"><h4>O que entra no relatório</h4><ol>
@@ -925,7 +926,7 @@ pre.jr-code{margin:0;padding:14px 16px;border-radius:12px;background:#0F1B2D;col
 }</pre>
       </div>
 
-      <div class="jr-h"><h3>05 · Fale com a Lya</h3><span class="jr-tag" style="background:#E6F3F7;color:var(--navy)">Ajustada</span></div>
+      <div class="jr-h"><h3>05 · Fale com a Lya</h3><span class="jr-tag" style="background:var(--navy-tint);color:var(--navy)">Ajustada</span></div>
       <div class="scroll-x"><table class="metrics">
         <thead><tr><th>Tela · estado</th><th>O que o usuário vê</th><th>Ações</th><th>Resposta da Lya / próximo passo</th></tr></thead>
         <tbody>
@@ -938,7 +939,7 @@ pre.jr-code{margin:0;padding:14px 16px;border-radius:12px;background:#0F1B2D;col
           <tr><td><b>Limite de perguntas</b></td><td>Aos 80%: rodapé âmbar com “N de M perguntas”. Aos 100%: aviso no lugar do campo.</td><td>Ver planos · Falar com o suporte · Uso e limites</td><td>O atendimento continua; só o chat pausa (ver “Uso, limites e travas”).</td></tr>
         </tbody></table></div>
 
-      <div class="jr-h"><h3>06 · Gerar relatório</h3><span class="jr-tag" style="background:#E6F3F7;color:var(--navy)">Ajustada</span></div>
+      <div class="jr-h"><h3>06 · Gerar relatório</h3><span class="jr-tag" style="background:var(--navy-tint);color:var(--navy)">Ajustada</span></div>
       <div class="scroll-x"><table class="metrics">
         <thead><tr><th>Tela · estado</th><th>O que o usuário vê</th><th>Ações</th><th>Resposta da Lya / próximo passo</th></tr></thead>
         <tbody>
@@ -951,7 +952,7 @@ pre.jr-code{margin:0;padding:14px 16px;border-radius:12px;background:#0F1B2D;col
           <tr><td><b>Prescrição e documentos</b></td><td>Prescrição montada na Memed (com sugestões de protocolo para confirmar); “Criar” para documentos liberados ao perfil.</td><td>Adicionar/Ignorar sugestão · Criar documento · remover documento</td><td>Abas de documento podem rolar com setas quando não cabem.</td></tr>
         </tbody></table></div>
 
-      <div class="jr-h"><h3>06 · Avaliação do relatório</h3><span class="jr-tag" style="background:#E6F3F7;color:var(--navy)">No protótipo</span></div>
+      <div class="jr-h"><h3>06 · Avaliação do relatório</h3><span class="jr-tag" style="background:var(--navy-tint);color:var(--navy)">No protótipo</span></div>
       <div class="prose"><p>Ao fim do relatório, abaixo das seções, um cartão pergunta <b>“Como você avaliaria este relatório?”</b> com 5 estrelas. É a nota do médico sobre o texto que a Lya escreveu, e alimenta o CSAT dos médicos na tela Relatórios.</p></div>
       <div class="jr-spec">
         <div class="box"><h4>Comportamento</h4><ul>
@@ -968,7 +969,7 @@ pre.jr-code{margin:0;padding:14px 16px;border-radius:12px;background:#0F1B2D;col
           <li><b>Privacidade:</b> o comentário é texto livre e pode trazer dado do paciente; tratar como o resto do atendimento, com a mesma retenção e sem expor o nome do paciente na análise agregada.</li>
         </ul></div>
       </div>
-      <div class="jr-h"><h3>07 · Revisar, encerrar e integrar</h3><span class="jr-tag" style="background:#E6F3F7;color:var(--navy)">Ajustada</span></div>
+      <div class="jr-h"><h3>07 · Revisar, encerrar e integrar</h3><span class="jr-tag" style="background:var(--navy-tint);color:var(--navy)">Ajustada</span></div>
       <div class="prose"><p>Uma ação só, em dois lugares (cabeçalho “Assinar e enviar ao prontuário” e barra do relatório “Integrar ao prontuário”), que segue sempre a mesma ordem: <b>pendências → escolher entre só integrar ou encerrar e integrar → enviando → resultado</b> (integrado ou falha com nova tentativa). <b>Integrar e encerrar são ações diferentes:</b> o médico pode integrar ao prontuário, voltar ao atendimento para complementar e integrar de novo.</p></div>
       <div class="scroll-x"><table class="metrics">
         <thead><tr><th>Tela · estado</th><th>O que o usuário vê</th><th>Ações</th><th>Resposta da Lya / próximo passo</th></tr></thead>
@@ -980,7 +981,7 @@ pre.jr-code{margin:0;padding:14px 16px;border-radius:12px;background:#0F1B2D;col
           <tr><td><b>Falha no envio</b></td><td>No diálogo de integração, cada item com ✗ “Não enviado” e o quadro vermelho “Falha ao entregar a integração”, com o motivo e o código técnico. Mensagem vermelha no topo: “Não foi possível integrar ao prontuário. O sistema do hospital não respondeu a tempo. Nada foi perdido…”; cabeçalho “Falha no envio · Tentar de novo”.</td><td>Tentar novamente · Ver dados enviados</td><td>Relatório salvo e assinado na Lya; nova tentativa automática a cada 5 min por 1 hora, com aviso do resultado; o atendimento aparece em “Com erro de envio” no Histórico e em Integração.</td></tr>
           <tr><td><b>B2C</b></td><td>“Assinar e finalizar” no lugar do envio; mensagem “Relatório assinado · 09:47 · PDF pronto”.</td><td>Baixar PDF · Enviar ao paciente · Novo atendimento</td><td>Sem prontuário externo: o relatório fica na Lya e no PDF.</td></tr>
         </tbody></table></div>
-      <div class="jr-h"><h3>07b · Ditar no relatório (microfone)</h3><span class="jr-tag" style="background:#E6F3F7;color:var(--navy)">Decidido</span></div>
+      <div class="jr-h"><h3>07b · Ditar no relatório (microfone)</h3><span class="jr-tag" style="background:var(--navy-tint);color:var(--navy)">Decidido</span></div>
       <div class="prose"><p>Decisão: <b>o ditado reprocessa o relatório inteiro.</b> O back de hoje não gera só por trecho, e mudar isso fica para depois. O médico dita, a Lya mostra o que ouviu e, com a confirmação dele, refaz o relatório todo com a conversa e o ditado. Como o relatório é gerado de novo, alguns trechos podem mudar, inclusive edições do médico, e <b>conta no limite de regenerações do plano</b>. Depois de integrado, qualquer alteração pede nova integração.</p></div>
       <div class="scroll-x"><table class="metrics">
         <thead><tr><th>Passo</th><th>O que o usuário vê</th><th>O que a Lya faz</th></tr></thead>
@@ -991,7 +992,7 @@ pre.jr-code{margin:0;padding:14px 16px;border-radius:12px;background:#0F1B2D;col
           <tr><td><b>4 · Já integrado</b></td><td>Faixa amarela no topo: “Há alterações depois da última integração”, com o botão “Integrar de novo”.</td><td>O prontuário continua com a versão anterior até o médico integrar de novo (ver 07: “Só integrar”).</td></tr>
           <tr><td><b>Bloqueios</b></td><td>Microfone desligado quando o relatório já está integrado e somente leitura (atendimento encerrado).</td><td>—</td></tr>
         </tbody></table></div>
-      <div class="jr-h"><h3>07c · Resolução e adaptação de tela</h3><span class="jr-tag" style="background:#E6F3F7;color:var(--navy)">Validada em emulação</span></div>
+      <div class="jr-h"><h3>07c · Resolução e adaptação de tela</h3><span class="jr-tag" style="background:var(--navy-tint);color:var(--navy)">Validada em emulação</span></div>
       <div class="prose"><p>A Lya roda no navegador (não é aplicativo). O protótipo foi validado de 1920 px a 360 px de largura, em 42 telas, sem rolagem lateral e sem espaço em branco no fim da página. Fontes: <a href="https://gs.statcounter.com/screen-resolution-stats/desktop/brazil">monitores e notebooks no Brasil</a>, <a href="https://gs.statcounter.com/screen-resolution-stats/mobile/worldwide">celulares</a> e <a href="https://gs.statcounter.com/screen-resolution-stats/tablet/worldwide">tablets</a> (StatCounter, 2026).</p></div>
       <div class="scroll-x"><table class="metrics">
         <thead><tr><th>Grupo</th><th>Tamanhos úteis validados</th><th>Comportamento</th></tr></thead>
@@ -1002,7 +1003,7 @@ pre.jr-code{margin:0;padding:14px 16px;border-radius:12px;background:#0F1B2D;col
         </tbody></table></div>
       <div class="prose"><p>Regras para o dev, o detalhamento e o que falta validar (aparelho real, toque nos editores de Agente e Fluxo) estão no README do repositório.</p></div>
 
-      <div class="jr-h"><h3>08 · Histórico</h3><span class="jr-tag" style="background:#E6F3F7;color:var(--navy)">Ajustada</span></div>
+      <div class="jr-h"><h3>08 · Histórico</h3><span class="jr-tag" style="background:var(--navy-tint);color:var(--navy)">Ajustada</span></div>
       <div class="scroll-x"><table class="metrics">
         <thead><tr><th>Tela · estado</th><th>O que o usuário vê</th><th>Ações</th><th>Resposta da Lya / próximo passo</th></tr></thead>
         <tbody>
@@ -1014,7 +1015,7 @@ pre.jr-code{margin:0;padding:14px 16px;border-radius:12px;background:#0F1B2D;col
           <tr><td><b>Não sumarizado</b></td><td>“Sem documentos” e “Por quê?”.</td><td>Por quê?</td><td>Explica o motivo (ex.: atendimento curto demais para sumarizar).</td></tr>
           <tr><td><b>Exportar</b></td><td>“Exportar N atendimentos” com os filtros da tela: formato (CSV ou PDF dos relatórios), relatórios finais, versões IA × final, transcrições (só com permissão e até 90 dias), CPF e telefone sempre mascarados.</td><td>Exportar · Cancelar</td><td>Download preparado e exportação registrada na Auditoria (quem, quando, o quê).</td></tr>
         </tbody></table></div>
-          <div class="jr-h"><h3>09 · Pacientes</h3><span class="jr-tag" style="background:#E6F3F7;color:var(--navy)">Verificada</span></div>
+          <div class="jr-h"><h3>09 · Pacientes</h3><span class="jr-tag" style="background:var(--navy-tint);color:var(--navy)">Verificada</span></div>
       <div class="scroll-x"><table class="metrics"><thead><tr><th>Tela · estado</th><th>Entradas</th><th>Saídas</th><th>Permissão</th><th>Verificação</th></tr></thead><tbody>
           <tr><td><b>Lista</b></td><td>Busca (nome, setor ou ID externo), setor, período (Hoje, Últimas 36 h, Todos), página e tamanho da página.</td><td>Lista paginada com o total (“21–30 de 86 pacientes”). Sem resultado: estado vazio com “Limpar filtros”.</td><td>Ver a lista: perfil clínico. Ações pedem <span class="mono">at_criar</span>.</td><td>Cliques e filtros testados, sem erro.</td></tr>
           <tr><td><b>Atender</b></td><td>Botão “Atender” na linha do paciente.</td><td>Abre a preparação do atendimento já com o paciente escolhido. Com agente de Fluxo cirúrgico, passa pelas etapas antes.</td><td><span class="mono">at_criar</span></td><td>Testado.</td></tr>
@@ -1024,7 +1025,7 @@ pre.jr-code{margin:0;padding:14px 16px;border-radius:12px;background:#0F1B2D;col
         </tbody></table></div>
 
 
-      <div class="jr-h"><h3>10 · Prompts</h3><span class="jr-tag" style="background:#E6F3F7;color:var(--navy)">Verificada</span></div>
+      <div class="jr-h"><h3>10 · Prompts</h3><span class="jr-tag" style="background:var(--navy-tint);color:var(--navy)">Verificada</span></div>
       <div class="scroll-x"><table class="metrics"><thead><tr><th>Tela · estado</th><th>Entradas</th><th>Saídas</th><th>Permissão</th><th>Verificação</th></tr></thead><tbody>
           <tr><td><b>Lista</b></td><td>Busca (nome ou descrição), aba Personalizados ou Padrão, tipo (Prompt, Função agente, Aviso fixo), momento (Tempo real, Relatório, Documento), ordenação (Mais novo, Mais usado, A a Z), página (12, 24 ou 48).</td><td>Tabela paginada, uma linha por Prompt (nome e descrição, tipo, onde aparece, formato, o que lê, versão, em quantos agentes e status). A linha leva ao editor. Sem resultado: “Nenhum Prompt com esses filtros”.</td><td><span class="mono">sa_list</span>. “Novo Prompt”: <span class="mono">sa_criar</span>.</td><td>Ordenação não funcionava; corrigida. Demais controles testados.</td></tr>
           <tr><td><b>Novo Prompt</b></td><td>Escolha do modelo (descrever ou subir documento, Relatório completo, Documento, Duplicar, Aviso fixo, Extrair, Função agente, Checklist, Classificar, Tabela).</td><td>Cria o rascunho e abre o editor. “Duplicar existente” abre o diálogo para escolher o Prompt de origem.</td><td>Tempo real e Função agente só com <span class="mono">sa_rt</span>.</td><td>Testado.</td></tr>
@@ -1034,7 +1035,7 @@ pre.jr-code{margin:0;padding:14px 16px;border-radius:12px;background:#0F1B2D;col
         </tbody></table></div>
 
 
-      <div class="jr-h"><h3>11 · Agentes</h3><span class="jr-tag" style="background:#E6F3F7;color:var(--navy)">Verificada</span></div>
+      <div class="jr-h"><h3>11 · Agentes</h3><span class="jr-tag" style="background:var(--navy-tint);color:var(--navy)">Verificada</span></div>
       <div class="scroll-x"><table class="metrics"><thead><tr><th>Tela · estado</th><th>Entradas</th><th>Saídas</th><th>Permissão</th><th>Verificação</th></tr></thead><tbody>
           <tr><td><b>Lista</b></td><td>Busca por nome, filtros de Prompt e Grupo, ordenação, aba Personalizados ou Padrão, página (12, 24 ou 48).</td><td>Tabela com uma linha por agente (nome e descrição, Prompts, Fluxo cirúrgico e grupo, sem contagem de pessoas). A coluna Prompts mostra um ícone “i” com o total; clicar abre um pop-up com os Prompts do agente por momento (Em tempo real, Relatório, Documentos) e o tipo de cada um, com o botão “Abrir agente”. “Novo agente” cria o rascunho e abre a tela do agente.</td><td><span class="mono">as_list</span>, <span class="mono">as_criar</span></td><td>Filtros Prompt, Grupo e Ordenação não funcionavam; corrigidos. Agente novo não entrava na lista; corrigido.</td></tr>
           <tr><td><b>Tela do agente</b></td><td>Identidade e acesso (nome, descrição, grupos); Estrutura do atendimento (Em tempo real, Relatório, Documentos, com Inserir, subir, descer e remover); recursos (Atendimento anterior, Fluxo cirúrgico, Fale com a Lya, Anexos, Dados Clínicos, Calculadoras) e integrações (Memed, Mevo).</td><td>O atendimento passa a mostrar só o que o agente liga. Anexos desligado oculta o envio na tela inicial, em Minhas notas e em Dados Clínicos.</td><td><span class="mono">as_edit</span>; tempo real e Função agente: <span class="mono">sa_rt</span> e contrato.</td><td>Testado (41 controles).</td></tr>
@@ -1043,14 +1044,14 @@ pre.jr-code{margin:0;padding:14px 16px;border-radius:12px;background:#0F1B2D;col
         </tbody></table></div>
 
 
-      <div class="jr-h"><h3>12 · Calculadoras</h3><span class="jr-tag" style="background:#E6F3F7;color:var(--navy)">Verificada</span></div>
+      <div class="jr-h"><h3>12 · Calculadoras</h3><span class="jr-tag" style="background:var(--navy-tint);color:var(--navy)">Verificada</span></div>
       <div class="scroll-x"><table class="metrics"><thead><tr><th>Tela · estado</th><th>Entradas</th><th>Saídas</th><th>Permissão</th><th>Verificação</th></tr></thead><tbody>
           <tr><td><b>Lista</b></td><td>Busca por nome, sigla ou fórmula; especialidade; situação (Todas, Ativas, Desativadas, Revisar); “Ativar as mais usadas”.</td><td>Catálogo de 74 calculadoras por especialidade, com quantas estão ativas.</td><td><span class="mono">sa_list</span></td><td>164 controles testados, sem erro.</td></tr>
           <tr><td><b>Configuração de uma calculadora</b></td><td>Ativar, agentes em que aparece (todos ou escolhidos), de onde a Lya preenche cada campo (cadastro, Dados Clínicos, fala ou digitado) e onde o resultado entra no relatório.</td><td>A calculadora aparece na aba Calculadoras do atendimento dos agentes escolhidos. O agente pode ocultar a aba inteira.</td><td><span class="mono">sa_list</span></td><td>Testado.</td></tr>
         </tbody></table></div>
 
 
-      <div class="jr-h"><h3>13 · Base de conhecimento</h3><span class="jr-tag" style="background:#E6F3F7;color:var(--navy)">Verificada</span></div>
+      <div class="jr-h"><h3>13 · Base de conhecimento</h3><span class="jr-tag" style="background:var(--navy-tint);color:var(--navy)">Verificada</span></div>
       <div class="scroll-x"><table class="metrics"><thead><tr><th>Tela · estado</th><th>Entradas</th><th>Saídas</th><th>Permissão</th><th>Verificação</th></tr></thead><tbody>
           <tr><td><b>Lista</b></td><td>Busca por nome, tipo (Protocolo clínico, Diretriz, Tabela, Manual), situação (Indexado, Indexando, Erro de leitura), página.</td><td>Tabela paginada. Sem resultado: estado vazio com “Limpar filtros”.</td><td><span class="mono">sa_list</span></td><td>Era só uma tabela fixa; busca, filtros e paginação criados.</td></tr>
           <tr><td><b>Enviar documento</b></td><td>Um ou mais arquivos.</td><td>O documento entra na lista como “Indexando” e o aviso diz que a Lya está lendo.</td><td><span class="mono">sa_edit</span></td><td>Criado e testado.</td></tr>
@@ -1058,7 +1059,7 @@ pre.jr-code{margin:0;padding:14px 16px;border-radius:12px;background:#0F1B2D;col
         </tbody></table></div>
 
 
-      <div class="jr-h"><h3>14 · Usuários: cadastro e edição</h3><span class="jr-tag" style="background:#E6F3F7;color:var(--navy)">Mapeado na Lya em 22/11/2026</span></div>
+      <div class="jr-h"><h3>14 · Usuários: cadastro e edição</h3><span class="jr-tag" style="background:var(--navy-tint);color:var(--navy)">Mapeado na Lya em 22/11/2026</span></div>
       <div class="prose"><p>Mapeado em <span class="mono">app.lyahealth.com.br/conta/usuarios</span>, só leitura (nada foi criado nem salvo). O back não muda: o protótipo repete as funções que já existem e só melhora o que é do front. Três grupos abaixo: o que a Lya atual faz, o que o front melhora sem pedir nada ao back, e o que o protótipo antigo tinha e <b>não existe</b>, por isso saiu.</p></div>
       <h3>O que a Lya atual faz</h3>
       <div class="scroll-x"><table class="metrics"><thead><tr><th>Tela · estado</th><th>O que existe na Lya atual</th><th>Ação</th><th>Resultado</th></tr></thead><tbody>
@@ -1109,7 +1110,7 @@ pre.jr-code{margin:0;padding:14px 16px;border-radius:12px;background:#0F1B2D;col
           <li><b>Lista:</b> 15 por página, busca, filtros de status e profissão, quatro ordens, só tabela (sem cartões).</li>
         </ul></div>
       </div>
-      <div class="jr-h"><h3>14 · Usuários: ajustes de padrão e validação</h3><span class="jr-tag" style="background:#E6F3F7;color:var(--navy)">Protótipo v226</span></div>
+      <div class="jr-h"><h3>14 · Usuários: ajustes de padrão e validação</h3><span class="jr-tag" style="background:var(--navy-tint);color:var(--navy)">Protótipo v226</span></div>
       <div class="prose"><p>Princípio desta etapa: o protótipo garante as informações e as jornadas que a Lya atual já tem, mas segue o desenho que criamos, sem copiar a tela da Lya. O formulário de usuário agora combina com Perfil e Grupo.</p></div>
       <h3>Decisões de tela</h3><div class="scroll-x"><table class="metrics"><thead><tr><th>Decisão</th><th>Antes</th><th>Agora</th><th>Depende do back?</th></tr></thead><tbody>
           <tr><td>Só lista</td><td>Usuários, Perfis e Grupos alternavam entre cartões e lista.</td><td>Só a lista (tabela). O botão de alternar e a visão em cartões saíram das três telas.</td><td>Só front.</td></tr>
@@ -1134,7 +1135,7 @@ pre.jr-code{margin:0;padding:14px 16px;border-radius:12px;background:#0F1B2D;col
           <tr><td>Ao salvar com erro</td><td>Mostrava o primeiro erro.</td><td>Mostra o erro em cada campo, leva o foco ao primeiro e avisa quantos faltam.</td><td>Só front.</td></tr>
         </tbody></table></div>
 <div class="jr-spec"><div class="box"><h4>A confirmar com o back</h4><ul><li>Se as regras de formato acima valem também no back, para o mesmo cadastro por outros caminhos.</li><li>Idade mínima de 18 anos, formato do usuário de prontuário e tabela de conselhos por profissão.</li></ul></div></div>
-      <div class="jr-h"><h3>15 · Perfis e Permissões</h3><span class="jr-tag" style="background:#E6F3F7;color:var(--navy)">Mapeada na Lya em 22/11/2026</span></div>
+      <div class="jr-h"><h3>15 · Perfis e Permissões</h3><span class="jr-tag" style="background:var(--navy-tint);color:var(--navy)">Mapeada na Lya em 22/11/2026</span></div>
       <div class="prose"><p>Mapeado em <span class="mono">app.lyahealth.com.br/conta/perfis-e-permissoes</span>, só leitura. O catálogo tem <b>85 permissões</b> nas listas (Clínico 28, IA 28, Gestão 21, Sistema 8); o contador da tela mostra “83”, diferença a conferir com o back. Nomes antigos viraram os novos no front: Smart App é Prompt e Assistente é Agente.</p></div>
       <h3>O que a Lya atual faz</h3>
       <div class="scroll-x"><table class="metrics"><thead><tr><th>Tela · estado</th><th>O que existe na Lya atual</th><th>Ação</th><th>Resultado</th></tr></thead><tbody>
@@ -1172,7 +1173,7 @@ pre.jr-code{margin:0;padding:14px 16px;border-radius:12px;background:#0F1B2D;col
         <li><b>Quando o perfil muda:</b> vale no próximo login ou na hora? O protótipo diz “no próximo login”.</li>
         <li><b>Mais de um perfil por usuário:</b> o protótipo assume um.</li>
       </ul></div></div>
-      <div class="jr-h"><h3>Tabelas clínicas, Fluxos e fonte dos itens</h3><span class="jr-tag" style="background:#E6F3F7;color:var(--navy)">Protótipo v254</span></div>
+      <div class="jr-h"><h3>Tabelas clínicas, Fluxos e fonte dos itens</h3><span class="jr-tag" style="background:var(--navy-tint);color:var(--navy)">Protótipo v254</span></div>
       <div class="prose"><p>Mapeado na Lya de homologação em 04/12/2026 (somente leitura: nada foi criado nem salvo lá). O produto ganhou três telas novas e dois usos novos de Prompt: <b>Exames</b> e <b>CIDs</b> em Tabelas clínicas, <b>Fluxos</b> em Ferramentas de IA, e Prompts cujos itens vêm de uma tabela (pedido de exames e diagnósticos). No protótipo, a tela de Cirurgia serviu de modelo para as tabelas, e o padrão de edição (Voltar no topo, seções com título à esquerda, rodapé fixo) serviu para o Fluxo. O back não muda; o que depende dele está marcado.</p></div>
       <div class="scroll-x"><table class="metrics"><thead><tr><th>Tela</th><th>Como é na Lya atual</th><th>Como ficou no protótipo</th></tr></thead><tbody>
           <tr><td><b>Exames</b><br><small class="muted">Inteligência → Tabelas clínicas</small></td><td>Catálogo da organização com 700 exames, cartões com nome, código, Laboratorial (sim/não) e status. Busca por nome ou código, filtro Laboratorial e ordenação. Janela “Novo exame” com nome e código obrigatórios e dois interruptores (Laboratorial, Ativo).</td><td>Mesma função, em tabela (sem cartões): Exame, Código, Laboratorial, Usado em, Status. Janela com as mesmas validações (nome e código obrigatórios; código só com números e sem repetir). Excluir pede confirmação e avisa quantos Prompts usam o exame; inativar é o caminho recomendado. A coluna <b>Usado em</b> é proposta (precisa do back).</td></tr>
@@ -1246,7 +1247,7 @@ pre.jr-code{margin:0;padding:14px 16px;border-radius:12px;background:#0F1B2D;col
         <li><b>“N revisados” no Histórico é de medicamentos:</b> o chip ao lado do status (“2 revisados”) conta medicamentos que a Lya corrigiu na transcrição comparando com o catálogo (por exemplo “LASIX 40” → “LASIX”, com % de confiança, “Corrigido” e “Alterar”). Não tem relação com as tabelas de exames e CIDs. O protótipo ganhou o chip e o bloco <b>“Ver correções da Lya”</b> no fim da Transcrição: uma linha por medicamento (“ouvido” riscado → correto), % de confiança e a marca Corrigido. O médico pode <b>Alterar</b> (escolhe do catálogo), <b>Manter como ouvido</b>, tirar a correção ou <b>Adicionar correção</b>; o que ele mexe vira “Ajustado por você”. No Histórico fica só leitura. Depende do back: catálogo de medicamentos, % de confiança e a checagem de conflitos (marca × princípio ativo), que o texto da HML cita mas o protótipo não desenha.</li>
         <li><b>Fora do protótipo:</b> grupos de exame e materiais, que aparecem no mapa de permissões, não estão desenhados aqui.</li>
       </ul></div></div>
-      <div class="jr-h"><h3>Perfil do médico: relatório com a cara de quem atende</h3><span class="jr-tag" style="background:#E6F3F7;color:var(--navy)">Protótipo v261 · proposta, depende do back</span></div>
+      <div class="jr-h"><h3>Perfil do médico: relatório com a cara de quem atende</h3><span class="jr-tag" style="background:var(--navy-tint);color:var(--navy)">Protótipo v261 · proposta, depende do back</span></div>
       <div class="prose"><p>Origem: um médico comentou que a Lya não o “conhece”, e o time fala em <b>perfilização</b>. O ponto central não é a retrospectiva nem os números: é que o perfil <b>entra em toda geração de relatório e de documento</b>, para que o texto saia do jeito de cada médico (o que ele mais usa, como ele registra), e não igual para todos. Hoje a padronização vem do Prompt (antes Smart App) e da instituição; o perfil é a camada do médico <b>dentro</b> dessa padronização. Inspiração para a camada de números: a Retrospectiva 2026 do Dr. Ghattas.</p></div>
       <div class="jr-h"><h3>Quem decide o quê</h3></div>
       <div class="scroll-x"><table class="metrics"><thead><tr><th>Quem</th><th>Define</th><th>Onde</th></tr></thead><tbody>
@@ -1287,7 +1288,7 @@ pre.jr-code{margin:0;padding:14px 16px;border-radius:12px;background:#0F1B2D;col
         <li><b>Retrospectiva:</b> gerada por quem e quando (todo dezembro, sob pedido?), e se o médico pode compartilhar.</li>
         <li><b>Dados de exemplo:</b> os números, as linhas e os textos da comparação são inventados; só a estrutura vem da Retrospectiva do Dr. Ghattas.</li>
       </ul></div></div>
-      <div class="jr-h"><h3>Primeiros passos: jornada inicial do cliente</h3><span class="jr-tag" style="background:#E6F3F7;color:var(--navy)">Protótipo v263 · proposta, depende do back</span></div>
+      <div class="jr-h"><h3>Primeiros passos: jornada inicial do cliente</h3><span class="jr-tag" style="background:var(--navy-tint);color:var(--navy)">Protótipo v263 · proposta, depende do back</span></div>
       <div class="prose"><p>Os concorrentes mostram um vídeo ou um passo a passo na primeira vez. Na Lya, a jornada é <b>fazer um atendimento de teste</b> com dicas ancoradas nos botões reais, e o documento completo (etapas, textos, vídeos, métricas e as seis decisões) está em <b>Jornada inicial do cliente na Lya</b>. Aqui estão as decisões de tela do protótipo. Para ver, abra o protótipo com <span class="mono">?jornada=1</span> ou use <b>Ajuda da Lya › Primeiros passos</b>.</p></div>
       <div class="jr-h"><h3>O que está desenhado no protótipo</h3></div>
       <div class="scroll-x"><table class="metrics"><thead><tr><th>Onde</th><th>O que mostra</th></tr></thead><tbody>
@@ -1320,7 +1321,7 @@ pre.jr-code{margin:0;padding:14px 16px;border-radius:12px;background:#0F1B2D;col
         <li><b>Medição (decisão D06):</b> eventos anônimos de etapa (iniciou, concluiu, pulou, saiu do teste), sem dado clínico. Falta confirmar com o jurídico.</li>
         <li><b>Vídeos:</b> gravar os três vídeos curtos e hospedá-los; o texto de cada um está no documento da jornada.</li>
       </ul></div></div>
-      <div class="jr-h"><h3>Idioma da plataforma: telas em inglês e espanhol</h3><span class="jr-tag" style="background:#E6F3F7;color:var(--navy)">Protótipo v248</span></div>
+      <div class="jr-h"><h3>Idioma da plataforma: telas em inglês e espanhol</h3><span class="jr-tag" style="background:var(--navy-tint);color:var(--navy)">Protótipo v248</span></div>
       <div class="prose"><p>O seletor PT / EN / ES da barra superior (e o da tela Conta) agora troca o idioma de toda a interface na hora, e a escolha fica gravada no navegador.</p></div><div class="scroll-x"><table class="metrics"><thead><tr><th>Item</th><th>Como funciona</th></tr></thead><tbody>
           <tr><td>O que é traduzido</td><td>Menus, títulos, tabelas, filtros, botões, formulários e suas mensagens de validação, janelas de confirmação, avisos (toasts), ajuda da tela, estados vazios, datas e plurais. Cerca de 1.860 textos em cada idioma.</td></tr>
           <tr><td>O que não é traduzido</td><td>Nomes de pessoas, e-mails, CPF e conteúdo clínico (transcrição, relatório, exames): seguem o idioma do atendimento. As calculadoras clínicas mantêm os nomes oficiais em inglês.</td></tr>
@@ -1328,7 +1329,7 @@ pre.jr-code{margin:0;padding:14px 16px;border-radius:12px;background:#0F1B2D;col
           <tr><td>Para o back</td><td>No produto, os textos devem sair de arquivos de idioma (chave → texto) por tela, no lugar do dicionário por frase do protótipo. A lista de frases do protótipo serve de base para esses arquivos.</td></tr>
           <tr><td>A confirmar</td><td>Revisão das traduções por pessoa nativa, em especial a terminologia clínica em espanhol (usei a forma geral, sem variante regional) e se o idioma da plataforma fica salvo por usuário no cadastro.</td></tr>
         </tbody></table></div>
-      <div class="jr-h"><h3>Mapa de acesso: telas por usuário</h3><span class="jr-tag" style="background:#E6F3F7;color:var(--navy)">Protótipo v247</span></div>
+      <div class="jr-h"><h3>Mapa de acesso: telas por usuário</h3><span class="jr-tag" style="background:var(--navy-tint);color:var(--navy)">Protótipo v247</span></div>
       <div class="prose"><p>Para o comitê de segurança e para auditoria responderem “quem chega em qual tela”, o Mapa de acesso ganhou a matriz de telas por usuário, calculada a partir do perfil de cada um.</p></div><div class="scroll-x"><table class="metrics"><thead><tr><th>Item</th><th>Antes</th><th>Agora</th></tr></thead><tbody>
           <tr><td>Onde fica</td><td>Mapa de acesso tinha duas matrizes: Perfis × permissões-chave e Grupos × agentes.</td><td>Mapa de acesso passa a ter três abas, como a Cirurgia: <b>Telas por usuário</b> (abre nela), Perfis × permissões e Grupos × agentes. As duas antigas continuam como estavam.</td></tr>
           <tr><td>A matriz</td><td>—</td><td>Uma linha por usuário (nome e perfil) e uma coluna por tela do menu, agrupadas em Clínico, Inteligência, Governança, Operação e Organização. Cada célula mostra ✓ (acessa) ou — (não acessa). A primeira coluna fica fixa na rolagem lateral.</td></tr>
@@ -1338,14 +1339,14 @@ pre.jr-code{margin:0;padding:14px 16px;border-radius:12px;background:#0F1B2D;col
           <tr><td>Ações</td><td>—</td><td>Clicar na linha abre o usuário. Para mudar o acesso, edita-se o perfil ou troca-se o perfil do usuário; a matriz só mostra, não altera. Exportar CSV continua no topo.</td></tr>
         </tbody></table></div>
 <div class="jr-spec"><div class="box"><h4>A confirmar com o back</h4><ul><li>Esta matriz é calculada no front com a regra do menu. No back, precisa vir de uma consulta única (usuário × permissões efetivas).</li><li>O Mapa de acesso e a Auditoria usam a mesma permissão no protótipo (visualizar trilha de auditoria); decidir se o Mapa merece permissão própria.</li></ul></div></div>
-      <div class="jr-h"><h3>15 · Perfis: edição por nível de acesso</h3><span class="jr-tag" style="background:#E6F3F7;color:var(--navy)">Protótipo v231</span></div>
+      <div class="jr-h"><h3>15 · Perfis: edição por nível de acesso</h3><span class="jr-tag" style="background:var(--navy-tint);color:var(--navy)">Protótipo v231</span></div>
       <div class="prose"><p>A edição de perfil deixou de copiar a lista de interruptores da Lya atual. O desenho novo parte do que a pessoa quer decidir (quanto acesso em cada área) e deixa o detalhe a um clique.</p></div><div class="scroll-x"><table class="metrics"><thead><tr><th>Decisão</th><th>Antes</th><th>Agora</th><th>Depende do back?</th></tr></thead><tbody>
           <tr><td>Permissões em abas com 85 interruptores</td><td>Quatro abas (Clínico, IA, Gestão, Sistema) com uma lista longa de interruptores por área.</td><td>Uma página só, em seções (Identificação, Usuários, Permissões). Em Permissões, cada área é uma linha com um <b>nível de acesso</b>: Sem acesso, Consulta (ver e listar), Edição (criar e alterar) ou Total (inclui excluir e os itens sensíveis). A seta abre as permissões da área, uma a uma, para o ajuste fino.</td><td>Só front: o que se grava continua sendo a lista de permissões.</td></tr>
           <tr><td>Personalizado</td><td>—</td><td>Se o ajuste fino não bater com nenhum nível, a área mostra “Personalizado”.</td><td>Só front.</td></tr>
           <tr><td>Regra dos níveis</td><td>—</td><td>Consulta: listar e visualizar. Edição: criar, editar, atualizar e as demais ações. Total: excluir, desativar, gerenciar e tudo que é sensível. As áreas só mostram os níveis que têm.</td><td><b>A confirmar:</b> a classificação de cada permissão em nível é regra minha, a partir do nome.</td></tr>
           <tr><td>Mesmo no resto</td><td>Busca, “Só sensíveis”, “Mostrar propostas”, “Copiar permissões de…” e a dica de listar.</td><td>Ficam a busca (que abre as áreas com resultado), o “Copiar permissões de…” em perfil novo e a dica de listar. “Só sensíveis” e “Mostrar propostas” e a frase de legenda dos níveis saíram; o significado de cada nível aparece na dica ao passar o mouse. As permissões de proposta, que dependem do back, deixam de aparecer.</td><td>Só front.</td></tr>
         </tbody></table></div>
-<div class="jr-h"><h3>Padrão das telas de edição</h3><span class="jr-tag" style="background:#E6F3F7;color:var(--navy)">Protótipo v232</span></div>
+<div class="jr-h"><h3>Padrão das telas de edição</h3><span class="jr-tag" style="background:var(--navy-tint);color:var(--navy)">Protótipo v232</span></div>
       <div class="prose"><p>Usuário, Perfil e Grupo agora usam os mesmos blocos. Quem aprende uma tela reconhece as outras, e a identidade da Lya fica na estrutura, não em caixas ou cores fortes. Daqui em diante, qualquer tela de edição nova (agente, Prompt, procedimento, prestador) parte deste padrão.</p></div><div class="scroll-x"><table class="metrics"><thead><tr><th>Elemento</th><th>O que é</th><th>Como aparece</th></tr></thead><tbody>
           <tr><td>Cabeçalho</td><td>Título, frase de apoio e botão Voltar.</td><td>Igual nas três telas.</td></tr>
           <tr><td>Seções</td><td>Título e explicação à esquerda, campos à direita, separadas por linha fina. Sem quadros.</td><td>Usuário: Dados pessoais, Contato, Formação e registro, Acesso, Endereço. Perfil: Identificação, Usuários, Permissões. Grupo: Identificação, Usuários, Prompt do grupo e Agentes.</td></tr>
@@ -1354,7 +1355,7 @@ pre.jr-code{margin:0;padding:14px 16px;border-radius:12px;background:#0F1B2D;col
           <tr><td>Rodapé fixo</td><td>Fica na base da tela. À esquerda “Criado em …” e, se for o caso, Excluir; no meio, “Alterações não salvas” (bolinha e texto âmbar) que aparece ao mudar algo; à direita Cancelar e a ação principal (Criar, Atualizar ou Salvar alterações).</td><td>Igual nas três telas. Cancelar com mudança pergunta se descarta.</td></tr>
           <tr><td>Prompt do grupo</td><td>Janela com botão “Expandir”.</td><td>Campo grande na própria página, com contador de caracteres. A janela deixou de ser necessária.</td></tr>
         </tbody></table></div>
-<div class="jr-h"><h3>16 · Grupos</h3><span class="jr-tag" style="background:#E6F3F7;color:var(--navy)">Mapeada na Lya em 22/11/2026</span></div>
+<div class="jr-h"><h3>16 · Grupos</h3><span class="jr-tag" style="background:var(--navy-tint);color:var(--navy)">Mapeada na Lya em 22/11/2026</span></div>
       <div class="prose"><p>Mapeado em <span class="mono">app.lyahealth.com.br/conta/grupos</span>, só leitura (nada criado nem excluído).</p></div>
       <h3>O que a Lya atual faz</h3>
       <div class="scroll-x"><table class="metrics"><thead><tr><th>Tela · estado</th><th>O que existe na Lya atual</th><th>Ação</th><th>Resultado</th></tr></thead><tbody>
@@ -1388,7 +1389,7 @@ pre.jr-code{margin:0;padding:14px 16px;border-radius:12px;background:#0F1B2D;col
         <li><b>Quem decide quais grupos são Global</b> (painel administrativo da Lya) e se o nome pode mudar um dia.</li>
         <li><b>Texto das mensagens de erro</b> de nome repetido ou vazio.</li>
       </ul></div></div>
-      <div class="jr-h"><h3>17 · Relatórios</h3><span class="jr-tag" style="background:#E6F3F7;color:var(--navy)">Mapeada na Lya em 22/11/2026</span></div>
+      <div class="jr-h"><h3>17 · Relatórios</h3><span class="jr-tag" style="background:var(--navy-tint);color:var(--navy)">Mapeada na Lya em 22/11/2026</span></div>
       <div class="prose"><p>Mapeado em <span class="mono">app.lyahealth.com.br/relatorios</span>, só leitura. É um painel de indicadores que carrega em alguns segundos (“Carregando relatórios…”). Os números do protótipo são os que apareceram na organização de teste.</p></div>
       <h3>O que a Lya atual faz</h3><div class="scroll-x"><table class="metrics"><thead><tr><th>Bloco</th><th>O que existe na Lya atual</th><th>Ação</th><th>Resultado</th></tr></thead><tbody>
           <tr><td>Filtro de data</td><td>Seletor de período com dois campos de data e um calendário. Abre em hoje.</td><td>Escolher as datas</td><td>Atualiza todos os blocos do painel.</td></tr>
@@ -1408,7 +1409,7 @@ pre.jr-code{margin:0;padding:14px 16px;border-radius:12px;background:#0F1B2D;col
           <tr><td>Botão Exportar</td><td>Não existe.</td><td>Retirado.</td></tr>
         </tbody></table></div>
 
-      <div class="jr-h"><h3>18 · Auditoria</h3><span class="jr-tag" style="background:#E6F3F7;color:var(--navy)">Mapeada na Lya em 22/11/2026</span></div>
+      <div class="jr-h"><h3>18 · Auditoria</h3><span class="jr-tag" style="background:var(--navy-tint);color:var(--navy)">Mapeada na Lya em 22/11/2026</span></div>
       <div class="prose"><p>Mapeado em <span class="mono">app.lyahealth.com.br/auditoria</span>, só leitura. A auditoria da Lya atual é um <b>histórico de alterações</b>, não um registro de acessos.</p></div>
       <h3>O que a Lya atual faz</h3><div class="scroll-x"><table class="metrics"><thead><tr><th>Tela · estado</th><th>O que existe na Lya atual</th><th>Ação</th><th>Resultado</th></tr></thead><tbody>
           <tr><td>Lista</td><td>Texto: “Histórico de quem alterou o quê e quando (Smart Apps, Assistentes e afins).” Botão “Atualizar”. Colunas Quando (data e hora), Quem (iniciais, nome e e-mail, ou “Sistema”), Item (nome e tipo), Ação (etiqueta) e Campos (quantidade). Seta em cada linha.</td><td>Atualizar · expandir</td><td>Atualizar recarrega a lista.</td></tr>
@@ -1428,7 +1429,7 @@ pre.jr-code{margin:0;padding:14px 16px;border-radius:12px;background:#0F1B2D;col
         </tbody></table></div>
 
       <div class="jr-spec"><div class="box"><h4>Decisão para o time</h4><ul><li>As telas anteriores do guia citam a Auditoria registrando exportação, acesso a payload, login e concessão de permissão. <b>A Lya atual não faz isso.</b> Para ter esses registros o back precisa de eventos novos: decidir se entram ou se saem do desenho.</li></ul></div></div>
-      <div class="jr-h"><h3>19 · Configurações da organização</h3><span class="jr-tag" style="background:#E6F3F7;color:var(--navy)">Mapeada na Lya em 22/11/2026</span></div>
+      <div class="jr-h"><h3>19 · Configurações da organização</h3><span class="jr-tag" style="background:var(--navy-tint);color:var(--navy)">Mapeada na Lya em 22/11/2026</span></div>
       <div class="prose"><p>Mapeado em <span class="mono">app.lyahealth.com.br/configuracoes</span>, só leitura (nada foi salvo). Os textos dos “i” dos recursos não foram lidos.</p></div>
       <h3>O que a Lya atual faz</h3><div class="scroll-x"><table class="metrics"><thead><tr><th>Tela · estado</th><th>O que existe na Lya atual</th><th>Ação</th><th>Resultado</th></tr></thead><tbody>
           <tr><td>Cartão lateral</td><td>Logo (com “Remover logo” ou envio), nome da organização, e-mail, telefone e CNPJ/CPF. Botões Cancelar e Salvar.</td><td>Remover logo · Cancelar · Salvar</td><td>Salva as três abas de uma vez.</td></tr>
@@ -1448,7 +1449,7 @@ pre.jr-code{margin:0;padding:14px 16px;border-radius:12px;background:#0F1B2D;col
           <tr><td>Minhas preferências dentro de Configurações</td><td>Estão em Minha conta.</td><td>Mantidas só para quem não administra a organização.</td></tr>
         </tbody></table></div>
 
-      <div class="jr-h"><h3>19 · Configurações: nova estrutura</h3><span class="jr-tag" style="background:#E6F3F7;color:var(--navy)">Protótipo v244</span></div>
+      <div class="jr-h"><h3>19 · Configurações: nova estrutura</h3><span class="jr-tag" style="background:var(--navy-tint);color:var(--navy)">Protótipo v244</span></div>
       <div class="prose"><p>A tela deixou de seguir o modelo da Lya atual. Funções e validações são as mesmas; o desenho agora é o das demais telas de edição, com fichário porque é uma tela de gestão.</p></div><div class="scroll-x"><table class="metrics"><thead><tr><th>Item</th><th>Antes</th><th>Agora</th></tr></thead><tbody>
           <tr><td>Estrutura</td><td>Cartão lateral com logo, resumo e Salvar, mais três abas com faixas cinza de seção.</td><td>Padrão das telas de edição: três abas em fichário (Dados da organização, Configurações gerais, Documento); em cada uma, seções com título e explicação à esquerda e campos à direita; rodapé fixo com “Alterações não salvas”, Cancelar e Salvar alterações. Sem cartão lateral, sem faixas e sem resumo repetido.</td></tr>
           <tr><td>Dados da organização</td><td>Duas faixas: informações cadastrais e endereço.</td><td>Identidade (logo com Remover ou Enviar, nome e CPF/CNPJ), Contato (telefone e e-mail) e Endereço (rua, CEP, número, complemento, bairro, cidade e UF).</td></tr>
@@ -1456,7 +1457,7 @@ pre.jr-code{margin:0;padding:14px 16px;border-radius:12px;background:#0F1B2D;col
           <tr><td>Documento</td><td>Duas colunas com opções e prévia.</td><td>Seções em sequência: Cabeçalho (itens e alinhamento), Rodapé e Prévia do documento ao vivo. “Restaurar Padrão Lya” fica no rodapé fixo, só nesta aba.</td></tr>
           <tr><td>Validações</td><td>CPF/CNPJ, e-mail, telefone e CEP.</td><td>Mantidas, com os avisos nos mesmos campos. Salvar com erro não grava e mostra as mensagens.</td></tr>
         </tbody></table></div>
-<div class="jr-h"><h3>20 · Cirurgia: procedimentos e prestadores</h3><span class="jr-tag" style="background:#E6F3F7;color:var(--navy)">Mapeada na Lya em 22/11/2026</span></div>
+<div class="jr-h"><h3>20 · Cirurgia: procedimentos e prestadores</h3><span class="jr-tag" style="background:var(--navy-tint);color:var(--navy)">Mapeada na Lya em 22/11/2026</span></div>
       <div class="prose"><p>Mapeado em <span class="mono">app.lyahealth.com.br/cirurgia</span>, só leitura. As duas listas estavam vazias na organização de teste e abri as janelas de cadastro apenas para ler os campos, sem salvar nada. Os dados de exemplo do protótipo são fictícios.</p></div>
       <h3>O que a Lya atual faz</h3><div class="scroll-x"><table class="metrics"><thead><tr><th>Tela · estado</th><th>O que existe na Lya atual</th><th>Ação</th><th>Resultado</th></tr></thead><tbody>
           <tr><td>Menu</td><td>Cirurgia tem dois itens: Procedimentos Cirúrgicos (<span class="mono">/cirurgia/procedimentos</span>) e Prestadores Cirúrgicos (<span class="mono">/cirurgia/prestadores</span>).</td><td>Escolher o item</td><td>Abre a lista.</td></tr>
@@ -1480,7 +1481,7 @@ pre.jr-code{margin:0;padding:14px 16px;border-radius:12px;background:#0F1B2D;col
           <tr><td>Dica da Home “Importe seu catálogo de OPME por planilha”</td><td>Não existe importação nem catálogo de OPME na tela de Cirurgia.</td><td><b>Pendente:</b> a dica ainda aparece na Home e aponta para a tela de Cirurgia. Decidir se sai ou se vira proposta.</td></tr>
         </tbody></table></div>
 
-      <div class="jr-h"><h3>21 · Integração: monitoramento</h3><span class="jr-tag" style="background:#E6F3F7;color:var(--navy)">Mapeada na Lya em 22/11/2026</span></div>
+      <div class="jr-h"><h3>21 · Integração: monitoramento</h3><span class="jr-tag" style="background:var(--navy-tint);color:var(--navy)">Mapeada na Lya em 22/11/2026</span></div>
       <div class="prose"><p>Mapeado em <span class="mono">app.lyahealth.com.br/integracao-monitoramento</span>, só leitura. A organização de teste não tinha nenhuma requisição, então vi a estrutura, mas não a lista nem os gráficos com dados. O que o protótipo mostra de números é exemplo.</p></div>
       <h3>O que a Lya atual faz</h3><div class="scroll-x"><table class="metrics"><thead><tr><th>Tela · estado</th><th>O que existe na Lya atual</th><th>Ação</th><th>Resultado</th></tr></thead><tbody>
           <tr><td>Menu</td><td>Integração tem um só item: Monitoramento (<span class="mono">/integracao-monitoramento</span>).</td><td>Abrir</td><td>Abre o painel.</td></tr>
@@ -1507,7 +1508,7 @@ pre.jr-code{margin:0;padding:14px 16px;border-radius:12px;background:#0F1B2D;col
           <tr><td>Aba “Agrupamento dos dados”</td><td>Não existe na Lya atual.</td><td>Mantida, com a etiqueta “Proposta”. Depende do back (reconhecer e agrupar os campos que o cliente envia).</td></tr>
         </tbody></table></div>
 <div class="jr-spec"><div class="box"><h4>A confirmar com o back</h4><ul><li>Como a janela Gargalos / Tempos mostra os dados quando há tráfego: montei uma tabela por endpoint com requisições, tempo médio e o mais lento, mas na Lya atual só vi a tela vazia.</li><li>Se os indicadores contam só o período ou também método e status escolhidos (no protótipo contam o período).</li><li>Os textos dos “i” de Motor de integração e Banco do hospital não foram lidos; no protótipo o Motor aparece como “Operacional” e o Banco como “Sem dados”.</li></ul></div></div>
-      <div class="jr-h"><h3>22 · Suporte</h3><span class="jr-tag" style="background:#E6F3F7;color:var(--navy)">Mapeada na Lya em 22/11/2026</span></div>
+      <div class="jr-h"><h3>22 · Suporte</h3><span class="jr-tag" style="background:var(--navy-tint);color:var(--navy)">Mapeada na Lya em 22/11/2026</span></div>
       <div class="prose"><p>Mapeado em <span class="mono">app.lyahealth.com.br/suporte</span>, só leitura. Abri a janela de novo chamado e o painel de um chamado existente apenas para ler; não enviei nada, não respondi e não excluí.</p></div>
       <h3>O que a Lya atual faz</h3><div class="scroll-x"><table class="metrics"><thead><tr><th>Tela · estado</th><th>O que existe na Lya atual</th><th>Ação</th><th>Resultado</th></tr></thead><tbody>
           <tr><td>Cabeçalho</td><td>“Suporte · Gerencie seus chamados e acompanhe o atendimento”. Botão Abrir Chamado.</td><td>Abrir</td><td>Abre a janela de novo chamado.</td></tr>
@@ -1531,7 +1532,7 @@ pre.jr-code{margin:0;padding:14px 16px;border-radius:12px;background:#0F1B2D;col
           <tr><td>Categorias “Sugestão” e “Cobrança”</td><td>A Lya atual tem Erro, Dúvida, Acesso, Lentidão, Outro, Financeiro e Integração.</td><td>Trocadas pelas reais.</td></tr>
         </tbody></table></div>
 <div class="jr-spec"><div class="box"><h4>A confirmar com o back</h4><ul><li>O cartão “Resolvidos” da Lya atual diz “este mês”, mas contou os 3 chamados de julho. No protótipo o cartão conta resolvidos e fechados, e o texto diz isso. Decidir o que o número deve ser.</li><li>Ao abrir um chamado com “Nova resposta”, o protótipo tira a etiqueta (e a contagem de “Aguardando você”). Não vi isso na Lya atual.</li><li>Se dá para responder a um chamado já resolvido ou fechado (no protótipo dá).</li><li>As permissões de editar e deletar chamados existem no catálogo; na Lya atual só vi a lixeira no painel. O protótipo usa a permissão de deletar para mostrar a lixeira e a de responder para mostrar o campo de resposta. Não vi nenhum controle de editar.</li></ul></div></div>
-      <div class="jr-h"><h3>Verificação das telas · Clínico e Inteligência · 08/11/2026</h3><span class="jr-tag" style="background:#E6F3F7;color:var(--navy)">Feita</span></div>
+      <div class="jr-h"><h3>Verificação das telas · Clínico e Inteligência · 08/11/2026</h3><span class="jr-tag" style="background:var(--navy-tint);color:var(--navy)">Feita</span></div>
       <div class="prose"><p><b>Como foi feito:</b> um roteiro automático clicou em cada controle de cada tela (mais de 520 controles, inclusive os diálogos que eles abrem), nos estados do atendimento (início, final e relatório), nos três tipos de Prompt e na tela do agente, e anotou erros de script e cliques sem efeito. Antes, uma varredura do código conferiu que toda ação tem tratamento, todo link aponta para uma tela existente e toda permissão usada está definida. Os cliques sem efeito que sobraram eram diálogos e menus que mudam fora da área comparada; foram conferidos à mão.</p></div>
       <div class="scroll-x"><table class="metrics"><thead><tr><th>Resultado</th><th>O que foi achado</th><th>Situação</th></tr></thead><tbody>
           <tr><td><b>Erros de script</b></td><td>Nenhum, em todas as telas e estados testados.</td><td><span class="tag ok">Sem erro</span></td></tr>
@@ -1552,7 +1553,7 @@ pre.jr-code{margin:0;padding:14px 16px;border-radius:12px;background:#0F1B2D;col
         <p><b>Números iniciais, para calibrar</b> com a telemetria das primeiras semanas (consumo real por atendimento, por especialidade e por tamanho).</p>
       </div>
 
-      <div class="jr-h"><h3>Separar pergunta do atendimento e pergunta geral</h3><span class="jr-tag" style="background:#E6F3F7;color:var(--navy)">No protótipo</span></div>
+      <div class="jr-h"><h3>Separar pergunta do atendimento e pergunta geral</h3><span class="jr-tag" style="background:var(--navy-tint);color:var(--navy)">No protótipo</span></div>
       <div class="jr-spec"><div class="box"><ul>
         <li>No painel do atendimento, o campo tem dois escopos: <b>Sobre o paciente</b> (padrão) e <b>Pergunta geral</b>.</li>
         <li><b>Sobre o paciente:</b> usa os dados do atendimento, fica no registro do atendimento e pode ir ao relatório (“Inserir no relatório”).</li>
@@ -1575,7 +1576,7 @@ pre.jr-code{margin:0;padding:14px 16px;border-radius:12px;background:#0F1B2D;col
         </tbody></table></div>
       <p class="small muted" style="margin:6px 0 0">1 crédito ≈ 10 mil tokens (entrada + saída) do modelo padrão. O valor em reais do crédito acompanha o contrato com o provedor de IA.</p>
 
-      <div class="jr-h"><h3>Limites por tipo de cliente</h3><span class="jr-tag" style="background:#E6F3F7;color:var(--navy)">Aprovados para começar · 29/10/2026</span></div>
+      <div class="jr-h"><h3>Limites por tipo de cliente</h3><span class="jr-tag" style="background:var(--navy-tint);color:var(--navy)">Aprovados para começar · 29/10/2026</span></div>
       <div class="scroll-x"><table class="metrics">
         <thead><tr><th></th><th>B2C Gratuito</th><th>B2C Unlimited (R$ 199/mês)</th><th>B2B Institucional</th></tr></thead>
         <tbody>
@@ -1869,7 +1870,7 @@ POST /v1/uso/checar
         <p>A frase que guia todas as decisões: <b>o atendimento acontece na tela enquanto o médico olha para o paciente.</b> Tudo o que a Lya mostra tem hora, origem e estado. Nada é mágico; tudo é rastreável até o trecho da conversa ou o exame que gerou.</p>
       </div>
       <div class="pillars">
-        <div class="pillar"><span class="k">Sinal ao vivo</span><h4>Lilás é tempo real</h4><p>O lilás passa a significar uma única coisa: informação que acabou de chegar. Ponto pulsando, onda de áudio, destaque que acende e apaga em 0,5 s. Nunca decorativo.</p></div>
+        <div class="pillar"><span class="k">Sinal ao vivo</span><h4>Azul-claro é tempo real</h4><p>O azul-claro de destaque (<span class="mono">#4C8DFF</span>) passa a significar uma única coisa: informação que acabou de chegar. Ponto pulsando, onda de áudio, destaque que acende e apaga em 0,5 s. Nunca decorativo.</p></div>
         <div class="pillar"><span class="k">Rastreabilidade</span><h4>Toda informação tem origem</h4><p>Cada hipótese, alergia ou valor de exame leva um carimbo (“04:12 transcrição”, “Hemograma 12/10”). Clicar leva ao trecho. Atende à lógica da CFM 2.454/2026: o médico revisa e decide.</p></div>
         <div class="pillar"><span class="k">Granularidade</span><h4>O cliente monta a tela</h4><p>Prompts, perfis por especialidade e o novo Studio tornam visível o que hoje é configuração escondida. É o argumento de venda B2B mais forte da Lya.</p></div>
         <div class="pillar"><span class="k">Calma</span><h4>Densidade sem ruído</h4><p>Fundo frio neutro, cards sem sombra pesada, tipografia com números tabulares, vermelho só para risco clínico. A tela pode ficar aberta 8 horas num plantão; por isso tem modo escuro.</p></div>
@@ -1879,7 +1880,7 @@ POST /v1/uso/checar
     <!-- 07 -->
     <section class="s" id="site">
       <div class="s-head"><span class="s-num">12</span><h2>Site novo</h2></div>
-      <div class="prose"><p>O hero troca a ilustração de laptop por um atendimento acontecendo. Abaixo, a prova social vira números legíveis. O azul elétrico de template sai e entra a paleta do protótipo, a mesma do produto: azul para ação e lilás para o que está ao vivo.</p></div>
+      <div class="prose"><p>O hero troca a ilustração de laptop por um atendimento acontecendo. Abaixo, a prova social vira números legíveis. O azul elétrico de template sai e entra a paleta do protótipo, a mesma do produto: azul para ação e azul-claro para o que está ao vivo.</p></div>
 
       <div class="figure">
         <div class="frame site">
@@ -2115,34 +2116,92 @@ POST /v1/uso/checar
     <section class="s" id="ds">
       <div class="s-head"><span class="s-num">17</span><h2>Design system</h2></div>
       <div class="prose">
-        <p>Partimos do design system da tela de atendimento que já existe (vermelho reservado à segurança, sem emoji) e das decisões do protótipo: uma paleta única para site e produto, com <b>azul para ação</b> e <b>lilás só para o que está ao vivo</b> (o verde fica para sucesso); aposentar o azul de template <span class="mono">#1E5EFF</span>; e trocar Nunito + Montserrat por Geist com Geist Mono para dados. A navy e o teal da CTC deixam de ser cores de interface, e o design system da tela de atendimento precisa ser atualizado.</p>
+        <p><b>Vale o que está nesta seção.</b> Os valores de cor e de fonte abaixo foram lidos do protótipo (paleta <b>Azul Lya refinado</b>, fonte <b>Geist</b>), em tema claro e escuro. Se algo no protótipo e no texto divergir, vale o protótipo, e esta seção deve ser corrigida. Cores que foram cogitadas ao longo do projeto <b>não são para usar</b>: estão no fim da seção, em “Histórico”, só como registro.</p>
+        <p>Base: uma paleta única para site e produto, com <b>azul para ação</b> e <b>azul-claro só para o que está ao vivo</b> (o verde fica para sucesso); aposentar o azul de template <span class="mono">#1E5EFF</span>; e trocar Nunito + Montserrat por Geist com Geist Mono para dados. A navy e o teal da CTC deixam de ser cores de interface, e o design system da tela de atendimento atual precisa ser atualizado.</p>
       </div>
 
       <h3>Cor</h3>
-      <div class="palette">
-        <div class="swatch"><div class="c" style="background:#2450E6"></div><div class="i"><b>Azul ação</b><span>#2450E6</span><span>botões, seleção</span></div></div>
-        <div class="swatch"><div class="c" style="background:#1536A8"></div><div class="i"><b>Azul texto</b><span>#1536A8</span><span>links e itens ativos</span></div></div>
-        <div class="swatch"><div class="c" style="background:#7C5CFA"></div><div class="i"><b>Lilás ao vivo</b><span>#7C5CFA</span><span>só tempo real</span></div></div>
-        <div class="swatch"><div class="c" style="background:#6E4FE0"></div><div class="i"><b>Lilás botão</b><span>#6E4FE0</span><span>“Iniciar atendimento”, continuar</span></div></div>
-        <div class="swatch"><div class="c" style="background:#087A5D"></div><div class="i"><b>Verde sucesso</b><span>#087A5D</span><span>enviado, respondido</span></div></div>
-        <div class="swatch"><div class="c" style="background:#0C1A2C"></div><div class="i"><b>Tinta</b><span>#0C1A2C</span><span>texto e faixa escura</span></div></div>
-        <div class="swatch"><div class="c" style="background:#F3F5F9"></div><div class="i"><b>Papel</b><span>#F3F5F9</span><span>fundo neutro</span></div></div>
-        <div class="swatch"><div class="c" style="background:#B8302A"></div><div class="i"><b>Crítico</b><span>#B8302A</span><span>alergia, alerta</span></div></div>
-        <div class="swatch"><div class="c" style="background:#9A5B00"></div><div class="i"><b>Atenção</b><span>#9A5B00</span><span>pendência, valor alterado</span></div></div>
-      </div>
+      <p class="small muted" style="max-width:72ch">Use sempre o token, nunca o valor solto. Cada cor tem um par: o claro e o escuro (o tema escuro troca os valores, não os nomes). <b>Atenção aos nomes:</b> os tokens <span class="mono">--teal</span>, <span class="mono">--lilac</span> e <span class="mono">--purple</span> são nomes herdados de paletas antigas; hoje todos valem <b>azul</b>. O que manda é o valor da tabela, não o nome.</p>
+      <div class="scroll-x"><table class="metrics">
+        <thead><tr><th>Cor</th><th>Token</th><th>Claro</th><th>Escuro</th><th>Onde usar</th></tr></thead>
+        <tbody>
+          <tr><td colspan="5" style="background:var(--surface-2);font-weight:600">Marca e ação</td></tr>
+          <tr><td><b>Azul ação</b></td><td class="mono" style="font-size:11.5px">--btn</td><td><span class="dot" style="background:#2C4FD6"></span><span class="mono">#2C4FD6</span></td><td><span class="dot" style="background:#8FA8FF"></span><span class="mono">#8FA8FF</span></td><td>Botão principal, seleção, interruptor ligado.</td></tr>
+          <tr><td><b>Texto do botão</b></td><td class="mono" style="font-size:11.5px">--on-btn</td><td><span class="dot" style="background:#FFFFFF"></span><span class="mono">#FFFFFF</span></td><td><span class="dot" style="background:#0A1233"></span><span class="mono">#0A1233</span></td><td>Texto sobre o azul de ação.</td></tr>
+          <tr><td><b>Azul texto</b></td><td class="mono" style="font-size:11.5px">--navy</td><td><span class="dot" style="background:#162B73"></span><span class="mono">#162B73</span></td><td><span class="dot" style="background:#BCCBFF"></span><span class="mono">#BCCBFF</span></td><td>Links, itens ativos, títulos de destaque.</td></tr>
+          <tr><td><b>Fundo azul-claro</b></td><td class="mono" style="font-size:11.5px">--navy-tint</td><td><span class="dot" style="background:#EBF1FF"></span><span class="mono">#EBF1FF</span></td><td><span class="dot" style="background:#1A2550"></span><span class="mono">#1A2550</span></td><td>Item selecionado, etiqueta informativa.</td></tr>
+          <tr><td><b>Azul-claro ao vivo</b></td><td class="mono" style="font-size:11.5px">--teal</td><td><span class="dot" style="background:#4C8DFF"></span><span class="mono">#4C8DFF</span></td><td><span class="dot" style="background:#7FB0FF"></span><span class="mono">#7FB0FF</span></td><td>Ponto pulsando, onda de áudio, indicador de escuta. Só tempo real.</td></tr>
+          <tr><td><b>Texto do ao vivo</b></td><td class="mono" style="font-size:11.5px">--teal-ink<br>--lilac · --purple</td><td><span class="dot" style="background:#2C62D0"></span><span class="mono">#2C62D0</span></td><td><span class="dot" style="background:#A9C8FF"></span><span class="mono">#A9C8FF</span></td><td>Texto e ícone sobre o destaque; o que a Lya sugere.</td></tr>
+          <tr><td><b>Fundo do ao vivo</b></td><td class="mono" style="font-size:11.5px">--teal-tint<br>--lilac-tint · --purple-tint</td><td><span class="dot" style="background:#E6EFFF"></span><span class="mono">#E6EFFF</span></td><td><span class="dot" style="background:#16244A"></span><span class="mono">#16244A</span></td><td>Card recém-atualizado, faixa de sugestão.</td></tr>
+          <tr><td><b>Apoio do ao vivo</b></td><td class="mono" style="font-size:11.5px">--lilac-mid</td><td><span class="dot" style="background:#85B0FF"></span><span class="mono">#85B0FF</span></td><td><span class="dot" style="background:#7FB0FF"></span><span class="mono">#7FB0FF</span></td><td>Bordas e traços secundários do destaque.</td></tr>
+          <tr><td><b>Fundo de destaque</b></td><td class="mono" style="font-size:11.5px">--hero</td><td><span class="dot" style="background:#F2F6FF"></span><span class="mono">#F2F6FF</span></td><td><span class="dot" style="background:#121B38"></span><span class="mono">#121B38</span></td><td>Faixas e blocos de abertura.</td></tr>
+          <tr><td colspan="5" style="background:var(--surface-2);font-weight:600">Neutros</td></tr>
+          <tr><td><b>Fundo da página</b></td><td class="mono" style="font-size:11.5px">--bg</td><td><span class="dot" style="background:#FAFAFB"></span><span class="mono">#FAFAFB</span></td><td><span class="dot" style="background:#0A1018"></span><span class="mono">#0A1018</span></td><td>Fundo geral.</td></tr>
+          <tr><td><b>Superfície</b></td><td class="mono" style="font-size:11.5px">--surface</td><td><span class="dot" style="background:#FFFFFF"></span><span class="mono">#FFFFFF</span></td><td><span class="dot" style="background:#111A27"></span><span class="mono">#111A27</span></td><td>Menus, janelas, campos, painéis.</td></tr>
+          <tr><td><b>Superfície 2</b></td><td class="mono" style="font-size:11.5px">--surface-2</td><td><span class="dot" style="background:#EEF0F3"></span><span class="mono">#EEF0F3</span></td><td><span class="dot" style="background:#172231"></span><span class="mono">#172231</span></td><td>Cabeçalho de tabela, controle segmentado, áreas rebaixadas.</td></tr>
+          <tr><td><b>Linha</b></td><td class="mono" style="font-size:11.5px">--line</td><td><span class="dot" style="background:#E4E6EA"></span><span class="mono">#E4E6EA</span></td><td><span class="dot" style="background:#263346"></span><span class="mono">#263346</span></td><td>Divisórias e bordas finas.</td></tr>
+          <tr><td><b>Tinta</b></td><td class="mono" style="font-size:11.5px">--ink</td><td><span class="dot" style="background:#1B2839"></span><span class="mono">#1B2839</span></td><td><span class="dot" style="background:#E7ECF4"></span><span class="mono">#E7ECF4</span></td><td>Texto principal.</td></tr>
+          <tr><td><b>Cinza de apoio</b></td><td class="mono" style="font-size:11.5px">--muted</td><td><span class="dot" style="background:#5C6675"></span><span class="mono">#5C6675</span></td><td><span class="dot" style="background:#9AA8BC"></span><span class="mono">#9AA8BC</span></td><td>Texto secundário e legendas.</td></tr>
+          <tr><td colspan="5" style="background:var(--surface-2);font-weight:600">Estado</td></tr>
+          <tr><td><b>Crítico</b></td><td class="mono" style="font-size:11.5px">--danger</td><td><span class="dot" style="background:#B8302A"></span><span class="mono">#B8302A</span></td><td><span class="dot" style="background:#FF8A80"></span><span class="mono">#FF8A80</span></td><td>Alergia, alerta de segurança, erro.</td></tr>
+          <tr><td><b>Fundo crítico</b></td><td class="mono" style="font-size:11.5px">--danger-tint</td><td><span class="dot" style="background:#FCE6E4"></span><span class="mono">#FCE6E4</span></td><td><span class="dot" style="background:#3A1715"></span><span class="mono">#3A1715</span></td><td>Faixa e etiqueta de alerta.</td></tr>
+          <tr><td><b>Atenção</b></td><td class="mono" style="font-size:11.5px">--warn</td><td><span class="dot" style="background:#9A5B00"></span><span class="mono">#9A5B00</span></td><td><span class="dot" style="background:#F5B54A"></span><span class="mono">#F5B54A</span></td><td>Pendência, valor alterado, dado sensível.</td></tr>
+          <tr><td><b>Fundo de atenção</b></td><td class="mono" style="font-size:11.5px">--warn-tint</td><td><span class="dot" style="background:#FDF0D9"></span><span class="mono">#FDF0D9</span></td><td><span class="dot" style="background:#33250D"></span><span class="mono">#33250D</span></td><td>Faixa e etiqueta de atenção.</td></tr>
+          <tr><td><b>Sucesso</b></td><td class="mono" style="font-size:11.5px">--ok</td><td><span class="dot" style="background:#087A5D"></span><span class="mono">#087A5D</span></td><td><span class="dot" style="background:#4BD9B2"></span><span class="mono">#4BD9B2</span></td><td>Enviado, respondido, sincronizado.</td></tr>
+          <tr><td><b>Fundo de sucesso</b></td><td class="mono" style="font-size:11.5px">--ok-tint</td><td><span class="dot" style="background:#DCF4EB"></span><span class="mono">#DCF4EB</span></td><td><span class="dot" style="background:#0E2E26"></span><span class="mono">#0E2E26</span></td><td>Faixa e etiqueta de sucesso.</td></tr>
+          <tr><td><b>Véu de janela</b></td><td class="mono" style="font-size:11.5px">--scrim</td><td class="mono">rgba(13,27,42,.4)</td><td class="mono">rgba(0,0,0,.6)</td><td>Fundo escurecido atrás de janelas.</td></tr>
+          <tr><td><b>Realce de grifo</b></td><td class="mono" style="font-size:11.5px">--hl</td><td class="mono">#4C8DFF a 16%</td><td class="mono">#7FB0FF a 16%</td><td>Trecho grifado em sincronia com a transcrição.</td></tr>
+          <tr><td><b>Sombra</b></td><td class="mono" style="font-size:11.5px">--shadow</td><td class="mono" style="font-size:11px">0 1px 2px rgba(12,26,44,.06), 0 8px 24px rgba(12,26,44,.06)</td><td class="mono" style="font-size:11px">0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35)</td><td>Menus, janelas e cartões elevados.</td></tr>
+        </tbody></table></div>
+      <p class="small muted" style="margin-top:10px;max-width:72ch"><b>Regras de uso:</b> azul para ação (botão principal, seleção, link). Azul-claro só para o que está ao vivo ou foi sugerido pela Lya, nunca decorativo. Verde só para sucesso (enviado, respondido, sincronizado). Âmbar para pendência e valor alterado. Vermelho reservado à segurança (alergia, alerta, erro). Não há lilás, violeta, turquesa nem coral na interface. Qualquer cor nova entra primeiro como token aqui.</p>
 
       <h3>Tipografia</h3>
+      <p class="small muted" style="max-width:72ch">Duas famílias, nada mais: <b>Geist</b> (texto e títulos) e <b>Geist Mono</b> (dados). Pesos usados: Geist 400, 500, 600 e 700; Geist Mono 400, 500 e 600. Carregar por <span class="mono">https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap</span> (ou hospedar os arquivos). Pilha de reserva: <span class="mono">Geist, ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif</span> e <span class="mono">"Geist Mono", ui-monospace, "SFMono-Regular", Consolas, monospace</span>. Suavização <span class="mono">-webkit-font-smoothing: antialiased</span>. Sem serifa em lugar nenhum.</p>
+      <div class="scroll-x"><table class="metrics">
+        <thead><tr><th>Estilo</th><th>Fonte e peso</th><th>Tamanho / linha</th><th>Espaçamento</th><th>Onde</th></tr></thead>
+        <tbody>
+          <tr><td><b>Título da tela</b> <span class="muted">(h1)</span></td><td>Geist 600</td><td class="mono">24 px / 1,2</td><td class="mono">−0,015 em</td><td>Nome de cada tela (“Bom dia, Dra. Helena”, “Pacientes”).</td></tr>
+          <tr><td><b>Título de documento</b> <span class="muted">(h3)</span></td><td>Geist 600</td><td class="mono">16 px / 1,2</td><td class="mono">−0,015 em</td><td>Título dentro de relatório e documentos.</td></tr>
+          <tr><td><b>Título de cartão</b> <span class="muted">(h3)</span></td><td>Geist 600</td><td class="mono">15 px / 1,2</td><td class="mono">−0,015 em</td><td>Cartões e seções das telas.</td></tr>
+          <tr><td><b>Título de quadro lateral</b></td><td>Geist 600</td><td class="mono">14 px / 1,2</td><td class="mono">−0,015 em</td><td>Quadros do painel lateral do atendimento.</td></tr>
+          <tr><td><b>Texto</b></td><td>Geist 400</td><td class="mono">14 px / 1,5</td><td class="mono">normal</td><td>Texto corrido e itens de lista. Nome do paciente em Geist 700.</td></tr>
+          <tr><td><b>Texto pequeno</b></td><td>Geist 400</td><td class="mono">12,5 px / 1,5</td><td class="mono">normal</td><td>Apoio, legendas, textos em cinza (<span class="mono">--muted</span>).</td></tr>
+          <tr><td><b>Botão</b></td><td>Geist 500</td><td class="mono">13 px</td><td class="mono">+0,005 em</td><td>Todos os botões. Campo seletor do cabeçalho: Geist 600, 12,5 px.</td></tr>
+          <tr><td><b>Dado</b></td><td>Geist Mono 500</td><td class="mono">15 px</td><td class="mono">números tabulares</td><td>Tempo do atendimento, CID, valores e unidades, pressão. Sempre em mono.</td></tr>
+          <tr><td><b>Rótulo de grupo</b></td><td>Geist Mono 400, caixa-alta</td><td class="mono">10,5 px</td><td class="mono">+0,08 em</td><td>Grupos do menu lateral (Clínico, Inteligência…).</td></tr>
+          <tr><td><b>Chip de dado</b></td><td>Geist Mono 400</td><td class="mono">10,5 px</td><td class="mono">normal</td><td>Chips com código, versão ou número.</td></tr>
+          <tr><td><b>Etiqueta</b> <span class="muted">(Novo, Sensível)</span></td><td>Geist Mono 600, caixa-alta</td><td class="mono">9,5 px</td><td class="mono">+0,04 a +0,06 em</td><td>Etiquetas pequenas de estado.</td></tr>
+        </tbody></table></div>
       <div class="type-spec">
-        <div><span class="lbl">Display · Geist 600</span><span style="font-size:36px;font-weight:600;letter-spacing:-.04em;line-height:1.1">O paciente fala.</span></div>
-        <div><span class="lbl">Título · Geist 600 / 20</span><span style="font-size:20px;font-weight:600">Hipóteses diagnósticas</span></div>
-        <div><span class="lbl">Texto · Geist 400 / 15</span><span style="font-size:15px">Diarreia com sangue há três semanas, sem febre.</span></div>
-        <div><span class="lbl">Dados · Geist Mono 500</span><span class="mono" style="font-size:15px;font-weight:500">12:48 · K51.9 · 10,9 g/dL · 148/92</span></div>
+        <div><span class="lbl">Título · Geist 600 / 24</span><span style="font-size:24px;font-weight:600;letter-spacing:-.015em;line-height:1.2">Hipóteses diagnósticas</span></div>
+        <div><span class="lbl">Texto · Geist 400 / 14</span><span style="font-size:14px">Diarreia com sangue há três semanas, sem febre.</span></div>
+        <div><span class="lbl">Dados · Geist Mono 500 / 15</span><span class="mono" style="font-size:15px;font-weight:500">12:48 · K51.9 · 10,9 g/dL · 148/92</span></div>
       </div>
-      <p class="small muted" style="margin-top:10px;max-width:68ch">A mono é o traço de personalidade: tempo, CID, valores e unidades sempre nela, com números tabulares. Concorrentes usam serifa para parecer acolhedores; a Lya usa a mono para parecer exata.</p>
+      <p class="small muted" style="margin-top:10px;max-width:72ch">A mono é o traço de personalidade: tempo, CID, valores e unidades sempre nela, com números tabulares. Concorrentes usam serifa para parecer acolhedores; a Lya usa a mono para parecer exata. <b>Site:</b> ainda não construído; usará as mesmas duas famílias, e os tamanhos de destaque (hero) serão definidos quando a página for desenhada.</p>
 
+      <h3 id="ds-historico">Histórico: cores cogitadas (não usar)</h3>
+      <div class="callout" style="border-left:3px solid var(--warn);background:var(--warn-tint)"><h4>Só registro. Nada daqui vale para o produto.</h4><p>Estas são as cores que foram testadas ou propostas antes de fechar a paleta oficial acima. Ficam guardadas para lembrar do caminho percorrido. <b>Não implemente nenhuma delas.</b> No protótipo, o botão Cores dos Controles ainda deixa compará-las, só para comparação; a que abre por padrão é a Azul Lya refinado.</p></div>
+      <details style="margin-top:12px;max-width:100ch"><summary style="cursor:pointer;font-weight:600">Ver as paletas cogitadas (11)</summary>
+      <div class="scroll-x" style="margin-top:10px"><table class="metrics" style="opacity:.85">
+        <thead><tr><th>Nome</th><th>Cores principais (ação, destaque, apoio)</th><th>Observação</th><th>Situação</th></tr></thead>
+        <tbody>
+          <tr><td>Azul + lilás ao vivo (versão anterior deste guia)</td><td><span class="dot" style="background:#2450E6"></span><span class="dot" style="background:#7C5CFA"></span><span class="dot" style="background:#6E4FE0"></span><span class="mono" style="font-size:11px">#2450E6 · #7C5CFA · #6E4FE0</span></td><td>Azul #2450E6 para ação, lilás #7C5CFA para o ao vivo, botão lilás #6E4FE0, tinta #0C1A2C, papel #F3F5F9. Substituída pela Azul Lya refinado.</td><td><span class="tag">Não usar</span></td></tr>
+          <tr><td>Azul de template (Lya em produção)</td><td><span class="dot" style="background:#1E5EFF"></span><span class="mono" style="font-size:11px">#1E5EFF</span></td><td>Azul elétrico #1E5EFF do site e do app atuais, com Nunito e Montserrat. A aposentar.</td><td><span class="tag">Não usar</span></td></tr>
+          <tr><td>Grafite e verde-água</td><td><span class="dot" style="background:#1F2A3C"></span><span class="dot" style="background:#2A9D8F"></span><span class="dot" style="background:#6B5FB5"></span><span class="mono" style="font-size:11px">#1F2A3C · #2A9D8F · #6B5FB5</span></td><td>Neutra, sem azul: botões grafite, verde-água só no destaque</td><td><span class="tag">Não usar</span></td></tr>
+          <tr><td>Verde-sálvia</td><td><span class="dot" style="background:#2F6F5E"></span><span class="dot" style="background:#3FA58C"></span><span class="dot" style="background:#6F5FD0"></span><span class="mono" style="font-size:11px">#2F6F5E · #3FA58C · #6F5FD0</span></td><td>Suave e calma, sem azul</td><td><span class="tag">Não usar</span></td></tr>
+          <tr><td>Violeta-azulado</td><td><span class="dot" style="background:#5B4FCF"></span><span class="dot" style="background:#7C5CFA"></span><span class="dot" style="background:#7C5CFA"></span><span class="mono" style="font-size:11px">#5B4FCF · #7C5CFA · #7C5CFA</span></td><td>Como estava antes</td><td><span class="tag">Não usar</span></td></tr>
+          <tr><td>Logo da Lya</td><td><span class="dot" style="background:#004694"></span><span class="dot" style="background:#00A3B4"></span><span class="dot" style="background:#007A87"></span><span class="mono" style="font-size:11px">#004694 · #00A3B4 · #007A87</span></td><td>Marinho e turquesa do logo</td><td><span class="tag">Não usar</span></td></tr>
+          <tr><td>Logo + lilás</td><td><span class="dot" style="background:#004694"></span><span class="dot" style="background:#00A3B4"></span><span class="dot" style="background:#6F5FD0"></span><span class="mono" style="font-size:11px">#004694 · #00A3B4 · #6F5FD0</span></td><td>Lilás no que a Lya sugere</td><td><span class="tag">Não usar</span></td></tr>
+          <tr><td>Logo + rosa</td><td><span class="dot" style="background:#004694"></span><span class="dot" style="background:#00A3B4"></span><span class="dot" style="background:#B83F78"></span><span class="mono" style="font-size:11px">#004694 · #00A3B4 · #B83F78</span></td><td>Rosa-quartzo no que a Lya sugere</td><td><span class="tag">Não usar</span></td></tr>
+          <tr><td>Azul-petróleo</td><td><span class="dot" style="background:#0E6E7A"></span><span class="dot" style="background:#14A3A8"></span><span class="dot" style="background:#0B7C80"></span><span class="mono" style="font-size:11px">#0E6E7A · #14A3A8 · #0B7C80</span></td><td>Clínico e calmo</td><td><span class="tag">Não usar</span></td></tr>
+          <tr><td>Azul refinado + lilás</td><td><span class="dot" style="background:#2C4FD6"></span><span class="dot" style="background:#4C8DFF"></span><span class="dot" style="background:#6A5FD3"></span><span class="mono" style="font-size:11px">#2C4FD6 · #4C8DFF · #6A5FD3</span></td><td>Azul refinado, lilás como terciária</td><td><span class="tag">Não usar</span></td></tr>
+          <tr><td>Azul-noite + coral</td><td><span class="dot" style="background:#1F2C5C"></span><span class="dot" style="background:#E8664A"></span><span class="dot" style="background:#B8472D"></span><span class="mono" style="font-size:11px">#1F2C5C · #E8664A · #B8472D</span></td><td>Base sóbria, IA em tom quente</td><td><span class="tag">Não usar</span></td></tr>
+        </tbody></table></div>
+      <p class="small muted" style="margin-top:8px;max-width:72ch">Fontes cogitadas e descartadas: Nunito e Montserrat (produção atual) e qualquer serifa (usada pelos concorrentes). A única família oficial é Geist com Geist Mono.</p>
+      </details>
       <h3>Componentes</h3>
       <div class="comp-list">
-        <div><b>LiveSignal</b><span>Ponto, onda e destaque de 0,5 s. Único uso do lilás ao vivo.</span><span class="new">novo</span></div>
+        <div><b>LiveSignal</b><span>Ponto, onda e destaque de 0,5 s. Único uso do azul-claro ao vivo.</span><span class="new">novo</span></div>
         <div><b>SourceStamp</b><span>Carimbo de origem clicável: minuto, exame ou diretriz.</span><span class="new">novo</span></div>
         <div><b>PromptCard</b><span>Ganha estado “agora”, carimbo e variante crítica.</span><span class="new">revisado</span></div>
         <div><b>TranscriptLine</b><span>Falante, minuto e grifo sincronizado com chips.</span><span class="new">revisado</span></div>
@@ -2276,7 +2335,7 @@ POST /v1/uso/checar
           <span class="lb" style="grid-column:1">7 · Criador e governança</span><span class="b" style="grid-column:13/18"></span>
         </div>
       </div>
-      <p class="small muted" style="margin-top:8px">Lilás marca as entregas que fecham os gaps e as novas do protótipo. Estimativa para um squad com 1 designer, 2 front-end e 1 back-end/IA; ajustar após a fase 1.</p>
+      <p class="small muted" style="margin-top:8px">O destaque azul-claro marca as entregas que fecham os gaps e as novas do protótipo. Estimativa para um squad com 1 designer, 2 front-end e 1 back-end/IA; ajustar após a fase 1.</p>
     </section>
 
     <!-- 14 -->
@@ -2302,7 +2361,7 @@ POST /v1/uso/checar
 
       <h3>Decisões para a equipe</h3>
       <div class="decisions">
-        <div class="decision"><span class="q">1</span><div><h4>Qual paleta unifica site e produto?</h4><p><b>Decidido: azul #2450E6 para ação e lilás #7C5CFA para o que está ao vivo; verde só para sucesso.</b> Substitui as propostas anteriores de navy e teal e de verde ao vivo. Falta atualizar o design system da tela de atendimento.</p></div></div>
+        <div class="decision"><span class="q">1</span><div><h4>Qual paleta unifica site e produto?</h4><p><b>Decidido: Azul Lya refinado, a paleta do protótipo (azul #2C4FD6 para ação, azul-claro #4C8DFF para o que está ao vivo; verde só para sucesso).</b> Substitui todas as propostas anteriores (navy e teal, lilás, verde ao vivo, e as demais listadas em “Histórico” no Design system). O design system da tela de atendimento atual precisa ser atualizado para esses valores.</p></div></div>
         <div class="decision"><span class="q">2</span><div><h4>Reescrever o site fora do template Elstar?</h4><p><b>Recomendação: sim, na fase 2.</b> O repositório carrega dependências de painel (calendário, mapas, kanban, tabelas) que um site institucional não usa. Um site novo e enxuto melhora desempenho e SEO.</p></div></div>
         <div class="decision"><span class="q">3</span><div><h4>Chat com nome próprio ou “Lya”?</h4><p><b>Decidido: “Fale com a Lya”.</b> A Voa precisou criar o Charcot; a Lya já é uma persona com nome. Um segundo nome dilui a marca.</p></div></div>
         <div class="decision"><span class="q">4</span><div><h4>Exames: extração própria ou apenas contexto para o chat?</h4><p><b>Recomendação: extração estruturada.</b> Só contexto iguala a Voa; tabela com referência e tendência alimentando Prompts é o que conversa com o diferencial ao vivo.</p></div></div>

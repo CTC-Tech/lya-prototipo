@@ -74,8 +74,18 @@ body:not(.nav-open):not(.nav-peek) .rail-toggle{justify-content:center;padding:0
 .nav-hd:hover{background:color-mix(in srgb,var(--surface-2) 65%,transparent);color:var(--ink)}
 .nav-hd>svg{flex:none;width:18px;height:18px}
 .nav-hd .ns-ch{margin-left:auto;display:inline-flex;transition:transform .15s}.nav-hd[aria-expanded="true"] .ns-ch{transform:rotate(90deg)}
-.nav-hd.has-on{color:var(--btn)}
-.nav-grp{display:grid;gap:1px;padding:2px 0 4px}.nav-grp[hidden]{display:none}
+.nav-hd.has-on{color:var(--ink)}
+.nav-hd.has-on[aria-expanded="false"] .ns-ch::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--btn);margin-right:8px;align-self:center}
+.nav-grp{display:grid;gap:2px;padding:2px 0 6px}
+.nav-grp a{height:34px;padding:0 12px 0 20px;gap:12px}
+.nv-dot{flex:none;width:5px;height:5px;border-radius:50%;background:color-mix(in srgb,var(--muted) 55%,transparent);transition:background .12s,transform .12s}
+.nav-grp a:hover .nv-dot{background:var(--btn);transform:scale(1.25)}
+.nav-grp a.on .nv-dot{background:var(--btn);transform:scale(1.4)}
+/* retorno visual ao passar o mouse e ao focar: fundo, sombra leve e anel de foco */
+.nav a:hover,.nav-hd:hover,.rt-b:hover{background:var(--surface-2);box-shadow:0 1px 3px rgba(12,26,44,.10),0 0 0 1px color-mix(in srgb,var(--line) 70%,transparent)}
+.nav a.on:hover{background:var(--navy-tint);box-shadow:0 1px 3px rgba(12,26,44,.10),0 0 0 1px color-mix(in srgb,var(--btn) 18%,transparent)}
+.nav a:focus-visible,.nav-hd:focus-visible,.rt-b:focus-visible,.rail-toggle:focus-visible{outline:2px solid color-mix(in srgb,var(--btn) 70%,transparent);outline-offset:1px;box-shadow:none}
+.nav a:active,.nav-hd:active,.rt-b:active{transform:translateY(.5px)}.nav-grp[hidden]{display:none}
 body:not(.nav-open):not(.nav-peek) .nav-hd{justify-content:center;padding:0;margin-top:2px}
 body:not(.nav-open):not(.nav-peek) .nav-hd.has-on{background:var(--navy-tint);color:var(--navy)}
 body:not(.nav-open):not(.nav-peek) .nav-grp{display:none}
@@ -2297,6 +2307,12 @@ input.input,textarea.input,.search{border-radius:12px}
 .composer{border-radius:14px}
 .wk-card,.wk-chatp .wkc,.hp2-seg,.wk-seg,.agpop,.dd-menu,.selpop,.pr-pop{border-color:var(--line-soft)}
 .input:focus,textarea.input:focus,select:focus,.search:focus-within,.composer:focus-within,.ch-comp:focus-within{border-color:color-mix(in srgb,var(--btn) 45%,var(--line-soft));box-shadow:0 0 0 3px color-mix(in srgb,var(--btn) 12%,transparent);outline:none}
+
+/* Retorno visual padrão (UI): ao passar o mouse, fundo + sombra leve; ao focar com o teclado, anel azul */
+.wk-it:hover,.wk-tl:hover,.iconbtn:hover,.hp2-pill:hover,.ch-quick button:hover,.ch-sug button:hover,.wk-seg button:not(.on):hover,.wk-lk:hover{box-shadow:0 1px 4px rgba(12,26,44,.12),0 0 0 1px color-mix(in srgb,var(--line) 75%,transparent)}
+.wk-seg button:not(.on):hover{background:var(--surface)}
+.hp2-go:hover{box-shadow:0 8px 22px rgba(20,50,140,.32);transform:translateY(-1px)}
+.wk-it:focus-visible,.wk-tl:focus-visible,.iconbtn:focus-visible,.hp2-pill:focus-visible,.ch-quick button:focus-visible,.ch-sug button:focus-visible,.wk-seg button:focus-visible,.wk-lk:focus-visible,.hp2-go:focus-visible,.agb:focus-visible{outline:2px solid color-mix(in srgb,var(--btn) 75%,transparent);outline-offset:2px}
 </style>
 
 <button class="skip" type="button" data-act="skip">Pular para o conteúdo</button>
@@ -2413,7 +2429,7 @@ function renderSide(){
     if(!vis.length)return;
     const hasOn=vis.some(([r])=>navOn(r)),op=S.secOpen&&sec in S.secOpen?S.secOpen[sec]:(S.navOpen&&hasOn);
     h+=`<button type="button" class="nav-hd ${hasOn?"has-on":""}" data-act="navsec" data-val="${sec}" aria-expanded="${op}" title="${sec}">${ic(SEC_IC[sec]||"apps")}<span class="nl">${sec}</span><span class="ns-ch nl">${ic("chev","i s")}</span></button><div class="nav-grp" ${op?"":"hidden"}>`;
-    vis.forEach(([r,l,icn,_,nv,count])=>{if(r==="ajuda"){h+=`<a href="https://produtos-ctc.gitbook.io/lya_health/" target="_blank" rel="noopener" title="Ajuda: abre a documentação da Lya">${ic(icn)}<span class="nl">Ajuda</span><span class="n nl">${ic("link","i s")}</span></a>`;return}const on=navOn(r);h+=`<a data-go="${r}" class="${on?"on":""}" href="#${r}" title="${l}" ${on?'aria-current="page"':""}>${ic(icn)}<span class="nl">${l}</span>${count?`<span class="n"><span class="cnt">${count}</span></span>`:nv?`<span class="n">${N()}</span>`:""}</a>`});
+    vis.forEach(([r,l,icn,_,nv,count])=>{if(r==="ajuda"){h+=`<a href="https://produtos-ctc.gitbook.io/lya_health/" target="_blank" rel="noopener" title="Ajuda: abre a documentação da Lya"><i class="nv-dot" aria-hidden="true"></i><span class="nl">Ajuda</span><span class="n nl">${ic("link","i s")}</span></a>`;return}const on=navOn(r);h+=`<a data-go="${r}" class="${on?"on":""}" href="#${r}" title="${l}" ${on?'aria-current="page"':""}><i class="nv-dot" aria-hidden="true"></i><span class="nl">${l}</span>${count?`<span class="n"><span class="cnt">${count}</span></span>`:nv?`<span class="n">${N()}</span>`:""}</a>`});
     h+=`</div>`;
   });
   const hidden=NAV.flatMap(x=>x[1]).filter(i=>i[3]&&!can(i[3])).length;

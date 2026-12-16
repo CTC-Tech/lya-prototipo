@@ -6755,7 +6755,6 @@ function wkRowsHtml(){
 function wkListHtml(){
   if(S.wkList===false)return "";
   return `<aside class="wk-list" id="wk-list" aria-label="Atendimentos"><div class="wk-lh"><b>Atendimentos</b><span class="sp" style="flex:1"></span><button class="iconbtn sm" data-act="wk-list" aria-label="Ocultar a lista" title="Ocultar a lista">${ic("panell","i s")}</button></div>
-   ${can("at_criar")?`<button class="btn p wk-new" data-go="inicio">${ic("plus","i s")}Novo atendimento</button>`:""}
    <label class="search wk-s">${ic("search","i s")}<input id="wk-q" aria-label="Buscar paciente" placeholder="Buscar paciente" value="${(S.wkq||"").replace(/"/g,"&quot;")}"></label>
    <div class="wk-rows" id="wk-rows">${wkRowsHtml()}</div>
    <button class="wk-more" data-go="historico">${ic("hist","i s")}Ver histórico completo</button></aside>`;

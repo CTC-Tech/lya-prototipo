@@ -2118,15 +2118,15 @@ pre.int-json{max-height:min(calc(var(--vh100)*0.52),420px);overflow:auto}
 .rt-b:hover{background:var(--surface-2);color:var(--ink)}
 .rt-b>svg{flex:none}
 .rt-b>b{flex:none;width:20px;text-align:center;font:600 13px var(--f-sans)}
-.rt-b .nb-dot{position:absolute;left:24px;top:2px}
+.rt-b .nb-dot{position:absolute;left:24px;right:auto;top:2px}
 .rt-b .avatar{flex:none;width:22px;height:22px;font-size:10px}
 .rt-user{margin-top:2px}
 .side-foot{position:sticky;bottom:0;background:var(--surface);z-index:2}
-body.nav-open .rail-tools{grid-template-columns:repeat(4,1fr)}
-body.nav-open .rt-b:not(.rt-user){justify-content:center;padding:0}
-body.nav-open .rt-b:not(.rt-user) .nl{display:none}
-body.nav-open .rt-user{grid-column:1/-1}
-body.nav-open .rt-b .nb-dot{left:auto;right:calc(50% - 20px)}
+:is(body.nav-open,body.nav-peek) .rail-tools{grid-template-columns:repeat(4,1fr)}
+:is(body.nav-open,body.nav-peek) .rt-b:not(.rt-user){justify-content:center;padding:0}
+:is(body.nav-open,body.nav-peek) .rt-b:not(.rt-user) .nl{display:none}
+:is(body.nav-open,body.nav-peek) .rt-user{grid-column:1/-1}
+:is(body.nav-open,body.nav-peek) .rt-b .nb-dot{left:auto;right:calc(50% - 20px)}
 body.wk-on .main{height:var(--vh100);overflow:hidden}
 body.wk-on .content{flex:1;min-height:0;display:flex;flex-direction:column;padding:0;max-width:none;margin:0;overflow:hidden}
 body.wk-on .content>.banner,body.wk-on .content>.jr-w,body.wk-on .content>.jr-c{flex:none;margin:12px 16px 0}
@@ -2169,13 +2169,26 @@ body.wk-on .content>.banner,body.wk-on .content>.jr-w,body.wk-on .content>.jr-c{
 .wk .ctabs button.on{background:var(--surface);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
 .wk .ctabs .crt{align-self:center;margin-left:6px;border-radius:9px;padding:6px 11px}
 .wk .cmain{flex:1;min-height:0;overflow:auto;margin-top:10px;border-radius:14px;position:relative}
-.wk-home{flex:1;min-height:0;overflow:auto;display:grid;gap:14px;align-content:start;padding:6px 2px 10px}
-.wk-hello h1{font-size:26px;letter-spacing:-.02em;margin-top:2px}
-.wk .hp2.wk-hp{padding:20px 22px;border-radius:18px;gap:14px}
-.wk-empty{display:grid;justify-items:center;text-align:center;gap:10px;padding:26px 12px 12px;border-top:1px dashed var(--line)}
-.wk-empty>b{font-size:20px;letter-spacing:-.015em}
-.wk-empty>.muted{max-width:520px;font-size:14px}
-.wk-bigmic{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--navy-tint);color:var(--btn)}.wk-bigmic svg{width:26px;height:26px}
+.wk-home{flex:1;min-height:0;overflow:auto;display:grid;gap:10px;align-content:start;padding:4px 2px 10px}
+.wk-main.idle .wk-home{flex:none;overflow:visible}
+.wk-main.idle .wk-dock{padding-top:2px}
+.wk-pt{display:inline-flex;align-items:center;gap:8px}.wk-pt b{font-weight:600}
+.wk-lk{border:0;background:transparent;color:var(--btn);font:600 13px var(--f-sans);cursor:pointer;padding:2px 4px;border-radius:6px}.wk-lk:hover{background:var(--navy-tint)}
+.wk-hello h1{font-size:20px;letter-spacing:-.015em;margin-top:0}
+.wk-hello{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.wk .hp2-av{width:44px;height:44px;border-radius:14px;font-size:15px;box-shadow:none}
+.wk .hp2-live{width:12px;height:12px;border-width:2px;right:-2px;bottom:-2px}
+.wk .hp2-who{gap:12px}
+.wk .hp2-name{font-size:18px;margin:0;gap:8px}.wk .hp2-name span{font-size:14px}
+.wk .hp2-meta{margin-top:3px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}.wk .hp2-tag{margin:0;line-height:1.5;padding:0 8px}
+.wk .hp2-tag.src{background:var(--ok-tint);color:var(--ok)}
+.wk .hp2-go{height:42px;font-size:14px;padding:0 22px 0 5px;gap:10px;box-shadow:0 6px 16px rgba(20,50,140,.22)}
+.wk .hp2-mic{width:32px;height:32px}
+.wk .hp2.wk-hp{padding:14px 18px;border-radius:16px;gap:10px}
+.wk-empty{display:grid;justify-items:center;text-align:center;gap:8px;padding:14px 8px 4px;border-top:1px dashed var(--line)}
+.wk-empty>b{font-size:16px;letter-spacing:-.01em}
+.wk-empty>.muted{max-width:480px;font-size:13px}
+.wk-bigmic{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--navy-tint);color:var(--btn)}.wk-bigmic svg{width:19px;height:19px}
 .wk-dock{flex:none;padding-top:10px}
 .wk-dock .hask.dock{margin:0}
 body.wk-on #c-side .side-card.chs,body.wk-on #c-side .side-card.chs.wk-chs{height:auto;min-height:0;max-height:min(46vh,420px);padding:10px 12px;border-radius:18px;box-shadow:0 8px 28px rgba(12,26,44,.10);overflow:hidden;gap:6px}
@@ -2438,7 +2451,7 @@ function homePrep(mode,parts){
   else if(b2c){top=`<div class="hp2-who"><div class="hp2-av soft">${ic("mic")}</div><div><span class="hp2-eye">Consultório Dra. Helena Duarte</span><b class="hp2-name">Pronto para o próximo atendimento?</b></div></div>`;extra=`<div class="hp2-pick">${patientRow()}</div>`}
   else if(mode==="vazio")top=`<div class="hp2-who"><div class="hp2-av soft">${ic("user")}</div><div><span class="hp2-eye">Sem atendimento aberto</span><b class="hp2-name">Comece um novo atendimento</b><span class="hp2-meta">Busque o paciente ou cadastre um novo. O resto já está pronto.</span></div></div><div class="hp2-links"><button data-act="prep" data-k="ptm" data-val="busca">${ic("search","i s")}Buscar paciente</button><button data-act="reg-new">${ic("plus","i s")}Cadastrar paciente</button></div>`;
   else{const sel=PREP_PTS.find(x=>x[0]===(p.ptn||"Paulo Mendes"));const pm=sel[0]==="Paulo Mendes";
-   top=`<div class="hp2-who"><div class="hp2-av">${sel[1]}<i class="hp2-live" aria-hidden="true"></i></div><div><b class="hp2-name">${sel[0]}<span>${sel[2].split(" · ")[0]}</span></b>${pm?'<span class="hp2-meta"><span class="hp2-tag">Retorno</span></span>':""}</div></div><div class="hp2-links">${langBtn("home")}<button data-act="prep" data-k="ptm" data-val="busca">${ic("search","i s")}Trocar paciente</button></div>`}
+   top=`<div class="hp2-who"><div class="hp2-av">${sel[1]}<i class="hp2-live" aria-hidden="true"></i></div><div><b class="hp2-name">${sel[0]}<span>${sel[2].split(" · ")[0]}</span></b>${pm||(parts&&!b2c)?`<span class="hp2-meta">${pm?'<span class="hp2-tag">Retorno</span>':""}${parts&&!b2c?'<span class="hp2-tag src">Do prontuário</span>':""}</span>`:""}</div></div>${parts?"":`<div class="hp2-links">${langBtn("home")}<button data-act="prep" data-k="ptm" data-val="busca">${ic("search","i s")}Trocar paciente</button></div>`}`}
   if(parts)return {top,extra,files};
   return `<section class="hp2" aria-label="Preparar atendimento">
    <div class="hp2-top">${top}</div>${extra}
@@ -6618,7 +6631,7 @@ function railTools(){
    <button class="rt-b rt-user ubtn" data-act="umenu" aria-haspopup="menu" aria-expanded="${!!S.umenu}" title="Dra. Helena Duarte · seu perfil" aria-label="Dra. Helena Duarte · seu perfil"><span class="avatar foto" aria-hidden="true"></span><span class="nl">Dra. Helena Duarte</span></button>
   </div>`;
 }
-const wkTg=k=>k==="l"?`<button class="iconbtn sm wk-tg l" data-act="wk-list" aria-label="${S.wkList===false?"Mostrar":"Ocultar"} a lista de atendimentos" aria-pressed="${S.wkList!==false}" title="Lista de atendimentos">${ic("panell","i s")}</button>`:`<button class="iconbtn sm wk-tg i" data-act="wk-info" aria-label="${S.wkInfo===false?"Mostrar":"Ocultar"} o painel da sessão" aria-pressed="${S.wkInfo!==false}" title="Painel da sessão">${ic("panel","i s")}</button>`;
+const wkTg=k=>k==="l"?`<button class="iconbtn sm wk-tg l" data-act="wk-list" aria-label="${S.wkList===false?"Mostrar":"Ocultar"} a lista de atendimentos" aria-pressed="${S.wkList!==false}" title="Lista de atendimentos">${ic("panell","i s")}</button>`:`<button class="iconbtn sm wk-tg i" data-act="wk-info" aria-label="${S.wkInfo===false?"Mostrar":"Ocultar"} o painel do atendimento" aria-pressed="${S.wkInfo!==false}" title="Painel do atendimento">${ic("panel","i s")}</button>`;
 const wkIni=n=>n==="Sem cadastro"?"SC":n.split(" ").map(w=>w[0]).join("").slice(0,2).toUpperCase();
 function wkRowsHtml(){
   const q=(S.wkq||"").trim().toLowerCase(),all=can("at_org");
@@ -6645,7 +6658,9 @@ function wkInfoBody(){
   const c=S.c,idle=S.route==="inicio"||!c,p=S.prep;let h="";
   if(idle){
     const files=p.files||[];
-    h+=`<section class="wk-card" aria-label="Sessão"><h3>Sessão</h3>
+    const sel=PREP_PTS.find(x=>x[0]===(p.ptn||"Paulo Mendes"))||PREP_PTS[0];
+    h+=`<section class="wk-card" aria-label="Atendimento"><h3>Atendimento</h3>
+     <div class="wk-r"><span class="wk-l">${ic("user","i s")}Paciente</span><span class="wk-v wk-pt"><b>${p.ptm==="busca"?"Escolhendo…":sel[0]}</b>${p.ptm==="busca"?"":`<button class="wk-lk" data-act="prep" data-k="ptm" data-val="busca">Trocar</button>`}</span></div>
      <div class="wk-r col"><span class="wk-l">${ic("layers","i s")}Agente</span>${agSel()}</div>
      <div class="wk-r col"><span class="wk-l">${ic(p.mod==="Telemedicina"?"video":"user","i s")}Modalidade</span><div class="hp2-seg wk-seg" role="group" aria-label="Modalidade">${["Presencial","Telemedicina"].map(x=>`<button class="${p.mod===x?"on":""}" aria-pressed="${p.mod===x}" data-act="prep" data-k="mod" data-val="${x}">${x}</button>`).join("")}</div></div>
      <div class="wk-r col"><span class="wk-l">${ic("mic","i s")}Microfone</span>${micSel()}</div>
@@ -6661,7 +6676,7 @@ function wkInfoBody(){
   }
   c.startAt=c.startAt||hhmm();
   const hist=c.hist;
-  h+=`<section class="wk-card" aria-label="Sessão"><h3>Sessão</h3>
+  h+=`<section class="wk-card" aria-label="Atendimento"><h3>Atendimento</h3>
     ${wkRow("layers","Agente",`${c.ag||S.prep.as||PT.asst}`)}
     ${wkRow(c.tele?"video":"user","Modalidade",c.tele?`Telemedicina · ${c.tele.plat}`:"Presencial")}
     ${wkRow("clock",hist?"Quando":"Início",hist?hist.when.replace(" "," · "):"Hoje, às "+c.startAt)}
@@ -6679,13 +6694,13 @@ function wkInfoBody(){
 function wkInfoHtml(){
   if(S.wkInfo===false)return "";
   const h=wkInfoBody();
-  return `<aside class="wk-info" id="wk-info" aria-label="Sessão e ferramentas"><div id="wk-info-b" class="wk-info-b">${h}</div></aside>`;
+  return `<aside class="wk-info" id="wk-info" aria-label="Atendimento e ferramentas"><div id="wk-info-b" class="wk-info-b">${h}</div></aside>`;
 }
 function wkHome(){
   const parts=homePrep(S.emptyDay?"vazio":"",true),p=S.prep,tele=p.mod==="Telemedicina";
   const files=parts.files;
   return `<div class="consult2 wk ${S.wkList===false?"nolist":""} ${S.wkInfo===false?"noinfo":""}">${wkListHtml()}
-   <section class="wk-main"><div class="wk-top">${wkTg("l")}<span class="sp" style="flex:1"></span>${wkTg("i")}</div>
+   <section class="wk-main idle"><div class="wk-top">${wkTg("l")}<span class="sp" style="flex:1"></span>${wkTg("i")}</div>
     <div class="wk-home" id="c-main">
      <div class="wk-hello"><span class="muted small">Quinta-feira, 26 de outubro</span><h1>Bom dia, Dra. Helena</h1></div>
      <section class="hp2 wk-hp" aria-label="Preparar atendimento"><div class="hp2-top">${parts.top}</div>${parts.extra}

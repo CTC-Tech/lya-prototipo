@@ -2183,7 +2183,7 @@ body.wk-on .content>.banner,body.wk-on .content>.jr-w,body.wk-on .content>.jr-c{
 .wk-pt{display:inline-flex;align-items:center;gap:8px}.wk-pt b{font-weight:600}
 .wk-lk{border:0;background:transparent;color:var(--btn);font:600 13px var(--f-sans);cursor:pointer;padding:2px 4px;border-radius:6px}.wk-lk:hover{background:var(--navy-tint)}
 .wk-hello h1{font-size:20px;letter-spacing:-.015em;margin-top:0}
-.wk-hello{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.wk-hello{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px}
 .wk .hp2-av{width:44px;height:44px;border-radius:14px;font-size:15px;box-shadow:none}
 .wk .hp2-live{width:12px;height:12px;border-width:2px;right:-2px;bottom:-2px}
 .wk .hp2-who{gap:12px}
@@ -2200,7 +2200,7 @@ body.wk-on .content>.banner,body.wk-on .content>.jr-w,body.wk-on .content>.jr-c{
 .wk .hp2-who>div{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .wk .hp2-tag{background:transparent;border:1px solid var(--line);color:var(--muted);font-size:11.5px;font-weight:500;padding:0 8px}
 .wk .hp2-tag.src{background:transparent;color:var(--muted)}
-.wk-hello{padding:4px 0 0}
+.wk-hello{padding:14px 0 0}
 .wk-empty{display:grid;justify-items:center;text-align:center;gap:8px;padding:28px 8px 12px;border-top:0}
 .wk-empty>b{font-size:16px;letter-spacing:-.01em}
 .wk-empty>.muted{max-width:480px;font-size:13px}
@@ -6729,7 +6729,7 @@ function wkHome(){
   return `<div class="consult2 wk ${S.wkList===false?"nolist":""} ${S.wkInfo===false?"noinfo":""}">${wkListHtml()}
    <section class="wk-main idle"><div class="wk-top">${wkTg("l")}<span class="sp" style="flex:1"></span>${wkTg("i")}</div>
     <div class="wk-home" id="c-main">
-     <div class="wk-hello"><span class="muted small">Quinta-feira, 26 de outubro</span><h1>Bom dia, Dra. Helena</h1></div>
+     <div class="wk-hello"><h1>Bom dia, Dra. Helena</h1><span class="muted small">Quinta-feira, 26 de outubro</span></div>
      <section class="hp2 wk-hp" aria-label="Preparar atendimento">${showTop?`<div class="hp2-top">${parts.top}</div>${parts.extra}`:""}
       ${files.length?`<div class="hp2-files">${files.map((f,i)=>`<span class="hp2-file">${ic("file","i s")}${f.n}<small>${f.st==="lendo"?"lendo…":f.res}</small><button data-act="prep-unfile" data-val="${i}" aria-label="Remover ${f.n}">${ic("x","i s")}</button></span>`).join("")}</div>`:""}
       ${tele?`<div class="hp2-tele">${ic("video","i s")}<span><b>Telemedicina:</b> abra a chamada numa aba do navegador. Ao iniciar, a Lya pede para compartilhar o áudio dela e você continua na Lya.</span></div>`:""}

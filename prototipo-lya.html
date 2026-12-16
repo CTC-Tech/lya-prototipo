@@ -6812,7 +6812,7 @@ function wkListHtml(){
    <button class="wk-more" data-go="historico">${ic("hist","i s")}Ver histórico completo</button></aside>`;
 }
 const wkRow=(icn,l,v)=>`<div class="wk-r"><span class="wk-l">${ic(icn,"i s")}${l}</span><span class="wk-v">${v}</span></div>`;
-const wkTool=(icn,l,attr)=>`<button class="wk-tl" ${attr}>${ic(icn,"i s")}<span>${l}</span>${ic("chev","i s chev")}</button>`;
+const wkTool=(icn,l,attr)=>`<button class="wk-tl" ${attr}>${ic(icn,"i s")}<span>${l}</span></button>`;
 /* Trocar paciente: abre por cima do cartão Atendimento, igual ao Agente, Microfone e Idioma (nada empurra a tela) */
 function ptPop(sel){
   if(S.prep.ptm!=="busca"||isB2C())return "";
@@ -6837,7 +6837,7 @@ function wkInfoBody(){
      ${wkRow("clock","Data","Hoje, às "+hhmm())}</section>`;
     const tools=[];
     if(can("sa_list"))tools.push(wkTool("gauge","Calculadoras",'data-go="calculadoras"'));
-    if(can("at_exam")&&anexOnP())tools.push(`<label class="wk-tl" tabindex="0" title="PDF ou imagem. A Lya lê e organiza em Dados Clínicos." onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.querySelector('input').click()}">${ic("clip","i s")}<span>${files.length?"Anexos · "+files.length:"Anexar arquivo"}</span>${ic("chev","i s chev")}<input type="file" id="prep-file" accept=".pdf,image/*" multiple hidden></label>${files.length?`<div class="wk-files">${files.map((f,k)=>`<span class="wk-file" title="${f.n}">${ic("file","i s")}<b>${f.n}</b><button data-act="prep-unfile" data-val="${k}" aria-label="Remover ${f.n}">${ic("x","i s")}</button></span>`).join("")}</div>`:""}`);
+    if(can("at_exam")&&anexOnP())tools.push(`<label class="wk-tl" tabindex="0" title="PDF ou imagem. A Lya lê e organiza em Dados Clínicos." onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.querySelector('input').click()}">${ic("clip","i s")}<span>${files.length?"Anexos · "+files.length:"Anexar arquivo"}</span><input type="file" id="prep-file" accept=".pdf,image/*" multiple hidden></label>${files.length?`<div class="wk-files">${files.map((f,k)=>`<span class="wk-file" title="${f.n}">${ic("file","i s")}<b>${f.n}</b><button data-act="prep-unfile" data-val="${k}" aria-label="Remover ${f.n}">${ic("x","i s")}</button></span>`).join("")}</div>`:""}`);
     if(tools.length)h+=`<section class="wk-card" aria-label="Ferramentas"><h3>Ferramentas</h3>${tools.join("")}</section>`;
     if(typeof newsCard==="function"){const n=newsCard();if(n)h+=`<div class="wk-news">${n}</div>`}
     return h;

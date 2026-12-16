@@ -2148,6 +2148,9 @@ pre.int-json{max-height:min(calc(var(--vh100)*0.52),420px);overflow:auto}
 .rt-b .nb-dot{position:absolute;left:24px;right:auto;top:2px}
 .rt-b .avatar{flex:none;width:22px;height:22px;font-size:10px}
 .rt-user{margin-top:2px}
+.rt-ai{flex:none;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;background:color-mix(in srgb,var(--btn) 14%,transparent);color:var(--btn)}
+.rt-app{color:var(--ink)}
+.rt-app:hover .rt-ai{background:color-mix(in srgb,var(--btn) 22%,transparent)}
 .rt-prefs{display:flex}
 .rt-pf{display:none!important}
 body:not(.nav-open):not(.nav-peek) .rt-b{justify-content:center;padding:0}
@@ -6123,10 +6126,10 @@ function renderOverlay(){
   if(S.notif){const r=S.notif;h+=`<div class="scrim clear" data-act="notif"></div><div class="dd-menu notif-p" role="dialog" aria-label="Notificações" style="left:${r.x}px;${r.b!=null?`bottom:${r.b}px;top:auto`:`top:${r.y}px`}"><div class="nf-h"><b>Notificações</b>${notifUnread()?`<button class="btn q sm" data-act="notif-read">Marcar todas como lidas</button>`:""}</div>${NOTIFS.map((n,k)=>`<button class="nf-o ${n[4]&&!S.notifRead?"new":""}" data-act="notif-go" data-val="${k}">${ic(n[0],"i s")}<span><span>${n[1]}</span><small>${n[2]}</small></span></button>`).join("")}</div>`}
   if(S.ulang)h+=`<div class="scrim clear" data-act="uilang-x"></div><div class="dd-menu umenu" role="menu" aria-label="Idioma da plataforma" style="left:${S.ulang.x}px;${S.ulang.b!=null?`bottom:${S.ulang.b}px;top:auto`:`top:${S.ulang.y}px`}"><div class="ul-h">Idioma da plataforma</div>${UILANG.map(l=>`<button role="menuitemradio" aria-checked="${l[0]===uiL()[0]}" data-act="uilang-set" data-val="${l[0]}"><span class="ul-c">${l[2]}</span>${l[1]}${l[0]===uiL()[0]?`<span style="margin-left:auto;color:var(--btn)">${ic("check","i s")}</span>`:""}</button>`).join("")}<p class="ul-f">Muda só os textos da plataforma. A transcrição segue o idioma do atendimento.</p></div>`;
   if(S.uprefs){const dk=isDark();h+=`<div class="scrim clear" data-act="uprefs-x"></div><div class="dd-menu umenu" role="menu" aria-label="Preferências" style="left:${S.uprefs.x}px;bottom:${S.uprefs.b}px;top:auto;width:230px"><div class="ul-h">Preferências</div>
+   <button role="menuitem" data-act="uprefs-go" data-val="pref">${ic("sliders","i s")}Minhas preferências</button>
    <button role="menuitem" data-act="uprefs-go" data-val="tema">${ic(dk?"sun":"moon","i s")}${dk?"Tema claro":"Tema escuro"}</button>
    <button role="menuitem" data-act="uprefs-go" data-val="lang">${ic("lang","i s")}Idioma · ${uiL()[2]}</button>
-   <button role="menuitem" data-act="uprefs-go" data-val="size"><b style="width:16px;text-align:center;font-size:12px">Tt</b>Tamanho da interface</button>
-   ${S.appInst?"":`<button role="menuitem" data-act="uprefs-go" data-val="app">${ic("down","i s")}Instalar App</button>`}</div>`}
+   <button role="menuitem" data-act="uprefs-go" data-val="size"><b style="width:16px;text-align:center;font-size:12px">Tt</b>Tamanho da interface</button></div>`}
   if(S.usize)h+=`<div class="scrim clear" data-act="usize-x"></div><div class="dd-menu umenu" role="menu" aria-label="Tamanho da interface" style="left:${S.usize.x}px;${S.usize.b!=null?`bottom:${S.usize.b}px;top:auto`:`top:${S.usize.y}px`};width:220px"><div class="ul-h">Tamanho da interface</div>${USIZE.map((z,i)=>`<button role="menuitemradio" aria-checked="${z[0]===(S.zoom||"p")}" data-act="usize-set" data-val="${z[0]}"><span class="ul-c" style="font-size:${10+i*2}px">A</span>${z[1]}${z[0]===(S.zoom||"p")?`<span style="margin-left:auto;color:var(--btn)">${ic("check","i s")}</span>`:""}</button>`).join("")}</div>`;
   if(S.umenu)h+=`<div class="scrim clear" data-act="umenu-x"></div><div class="dd-menu umenu" role="menu" style="left:${S.umenu.x}px;${S.umenu.b!=null?`bottom:${S.umenu.b}px;top:auto`:`top:${S.umenu.y}px`}"><div class="um-h"><span class="avatar foto" aria-hidden="true"></span><span><b>Dra. Helena Duarte</b><small>CRM 123456/SP · ${prof(S.role).name}</small></span></div><button role="menuitem" data-act="conta" data-val="perfil">${ic("user","i s")}Meu perfil</button><button role="menuitem" data-act="conta" data-val="pref">${ic("sliders","i s")}Minhas preferências</button>${isB2C()?`<button role="menuitem" data-act="conta" data-val="fat">${ic("doc","i s")}Faturamento</button>`:""}<button role="menuitem" data-act="nw-open">${ic("bell","i s")}O que há de novo</button><button role="menuitem" data-act="go-login">${ic("x","i s")}Sair</button></div>`;
   if(S.toast){const T=S.toast;h+=`<div class="toast ${T.type}" role="${T.type==="err"?"alert":"status"}"><span class="t-ic">${ic({ok:"check",warn:"alert",err:"x",info:"help"}[T.type],"i s")}</span><div class="t-tx"><b>${T.title}</b>${T.detail?`<span>${T.detail}</span>`:""}</div>${T.action?`<button class="t-a" ${T.action.go?`data-go="${T.action.go}"`:`data-act="${T.action.act}" data-val="${T.action.val||""}"`}>${T.action.label}</button>`:""}<button class="t-x" data-act="toast-x" aria-label="Fechar aviso">${ic("x","i s")}</button></div>`}
@@ -6359,7 +6362,7 @@ document.addEventListener("click",e=>{
    case"usize-x":S.usize=null;renderOverlay();renderTop();break;
    case"uprefs":{S.uprefs=S.uprefs?null:(popPos(a,230)||{x:80,b:60});S.notif=S.ulang=S.usize=S.umenu=null;render();break}
    case"uprefs-x":S.uprefs=null;render();break;
-   case"uprefs-go":{const pp=S.uprefs;S.uprefs=null;if(v==="tema"){render();document.querySelector('.rt-pf[data-act="theme"]')?.click();break}
+   case"uprefs-go":{const pp=S.uprefs;S.uprefs=null;if(v==="pref"){S.tab.conta="pref";render();go("conta");break}if(v==="tema"){render();document.querySelector('.rt-pf[data-act="theme"]')?.click();break}
     if(v==="lang")S.ulang={x:pp.x,y:0,b:pp.b};else if(v==="size")S.usize={x:pp.x,y:0,b:pp.b};else{S.drawer="appinst"}
     render();break}
    case"usize-set":{S.zoom=v;S.usize=null;const z=USIZE.find(x=>x[0]===v);applyScale();renderOverlay();renderTop();toast(`Tamanho da interface: ${z[1]}`);break}
@@ -6774,12 +6777,12 @@ function popPos(a,w){if(!a||!a.closest||!a.closest(".side"))return null;const r=
 function railTools(){
   const n=notifUnread(),dk=isDark();
   return `<div class="rail-tools" role="group" aria-label="Preferências e conta">
+   ${S.appInst?"":`<button class="rt-b rt-app" data-act="app-install" aria-haspopup="dialog" title="Instale o app da Lya: abre com um clique, em janela própria, e vai direto ao atendimento." aria-label="Instalar App"><span class="rt-ai" aria-hidden="true">${ic("down","i s")}</span><span class="nl">Instalar App</span></button>`}
    <button class="rt-b nbell" data-act="notif" aria-haspopup="dialog" aria-expanded="${!!S.notif}" title="Notificações" aria-label="Notificações${n?`: ${n} novas`:""}">${ic("bell")}${n?`<span class="nb-dot">${n}</span>`:""}<span class="nl">Notificações</span></button>
    <button class="rt-b rt-prefs" data-act="uprefs" aria-haspopup="menu" aria-expanded="${!!S.uprefs}" title="Preferências: tema, idioma, tamanho" aria-label="Preferências">${ic("sliders")}<span class="nl">Preferências</span></button>
    <button class="rt-b rt-pf" data-act="theme" title="Tema claro ou escuro" aria-label="Alternar tema">${ic(dk?"sun":"moon")}<span class="nl">${dk?"Tema claro":"Tema escuro"}</span></button>
    <button class="rt-b rt-pf ulang" data-act="uilang" aria-haspopup="menu" aria-expanded="${!!S.ulang}" title="Idioma da plataforma" aria-label="Idioma da plataforma: ${uiL()[1]}">${ic("lang")}<span class="nl">Idioma · ${uiL()[2]}</span></button>
    <button class="rt-b rt-pf tsize" data-act="usize" aria-haspopup="menu" aria-expanded="${!!S.usize}" title="Tamanho da interface" aria-label="Tamanho da interface"><b>Tt</b><span class="nl">Tamanho da interface</span></button>
-   ${S.appInst?"":`<button class="rt-b rt-pf" data-act="app-install" aria-haspopup="dialog" title="Instale o app da Lya: abre com um clique, em janela própria, e vai direto ao atendimento." aria-label="Instalar App">${ic("down")}<span class="nl">Instalar App</span></button>`}
    <button class="rt-b rt-user ubtn" data-act="umenu" aria-haspopup="menu" aria-expanded="${!!S.umenu}" title="Dra. Helena Duarte · seu perfil" aria-label="Dra. Helena Duarte · seu perfil"><span class="avatar foto" aria-hidden="true"></span><span class="nl">Dra. Helena Duarte</span></button>
   </div>`;
 }

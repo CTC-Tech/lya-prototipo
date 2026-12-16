@@ -6749,7 +6749,7 @@ function wkRowsHtml(){
   let last="";
   rows.forEach(([h,i])=>{const d=h[3].split(" ")[0],g=d==="26/10"?"Hoje":d==="25/10"?"Ontem":"Anteriores";if(g!==last){out+=`<div class="wk-g">${g}</div>`;last=g}
    const sel=S.c&&S.c.hist&&S.route==="relatorio"&&S.histSel===i;
-   out+=`<button class="wk-it ${sel?"on":""}" data-act="hist-ver" data-val="${i}" ${sel?'aria-current="true"':""}><span class="wk-av ${h[0]==="Sem cadastro"?"anon":""}">${wkIni(h[0])}</span><span class="wk-it-t"><b>${h[0]}</b><small>${h[1]}</small></span><span class="wk-it-m"><time>${g==="Anteriores"?d:h[3].split(" ")[1]}</time><i class="${h[5]}" title="${h[4]}" aria-label="${h[4]}"></i></span></button>`});
+   out+=`<button class="wk-it ${sel?"on":""}" data-act="hist-ver" data-val="${i}" ${sel?'aria-current="true"':""}><span class="wk-av ${h[0]==="Sem cadastro"?"anon":""}">${wkIni(h[0])}</span><span class="wk-it-t"><b>${h[0]}</b><small>${h[1]}</small></span><span class="wk-it-m"><time>${g==="Anteriores"?d:h[3].split(" ")[1]}</time></span></button>`});
   return out||`<p class="wk-none">Nenhum atendimento encontrado.</p>`;
 }
 function wkListHtml(){

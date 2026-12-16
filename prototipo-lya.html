@@ -5162,7 +5162,7 @@ function renderFab(){
   const side=inSideChat(),clin=isClinRoute();
   if(!clin&&S.lyaMode!=="help")S.lyaMode="help";
   const mode=S.lyaMode||"clin";
-  const noBtn=S.chatOpen||side||["chat","inicio"].includes(S.route);
+  const noBtn=S.chatOpen||side||S.route==="chat"||(S.route==="inicio"&&(wkSideChat()||!canChat()));
   const btn=noBtn?"":`<button class="fab2 ${clin?"":"help"}" data-act="fab" title="${clin?"Fale com a Lya (Ctrl + J)":"Ajuda da Lya: dúvidas e chamados"}">${ic(clin?"spark":"help","i s")}<span>Lya</span></button>`;
   let panel="";
   if(S.chatOpen){
@@ -6487,7 +6487,7 @@ case"pd-notif":S.notifRead=v==="1";render();break;
    case"chat-unfile":{const [id,k]=v.split("|");S.chatFiles[id].splice(+k,1);id==="home-in"||id==="full-in"?render():chatRefresh();break}
    case"chat-dict":{const id=v;if(S.dict){S.dict=null;id==="home-in"||id==="full-in"?render():chatRefresh();break}S.dict=id;id==="home-in"||id==="full-in"?render():chatRefresh();toast("Ouvindo a pergunta… fale normalmente");setTimeout(()=>{if(S.dict!==id)return;S.dict=null;const {inC}=chatCtx();const txt=inC?"Quais exames faltam para fechar o diagnóstico?":"Qual a dose de amoxicilina para sinusite em adulto?";id==="home-in"||id==="full-in"?render():chatRefresh();const ta=document.getElementById(id);if(ta){ta.value=txt;ta.focus()}toast("Ditado pronto. Revise e envie.")},1800);break}
    case"chat-act":S.chatDocs=null;S.chatPlus=false;S.chatFontes=false;toast(v);chatRefresh();break;
-   case"fab":if(inSideChat()){const i=document.getElementById("chat-in");if(i)i.focus();break}S.lyaMode=isClinRoute()?"clin":"help";S.chatOpen=!S.chatOpen;renderFab();renderTop();if(S.chatOpen)setTimeout(()=>{const i=document.getElementById("chat-in");if(i)i.focus()},60);break;
+   case"fab":if(S.route==="inicio"&&wkOn()&&canChat()){homeChatGo();break}if(inSideChat()){const i=document.getElementById("chat-in");if(i)i.focus();break}S.lyaMode=isClinRoute()?"clin":"help";S.chatOpen=!S.chatOpen;renderFab();renderTop();if(S.chatOpen)setTimeout(()=>{const i=document.getElementById("chat-in");if(i)i.focus()},60);break;
    case"fab-x":S.chatOpen=false;renderFab();renderTop();break;
    case"help-open":S.lyaMode="help";S.chatOpen=true;renderFab();setTimeout(()=>{const i=document.getElementById("help-in");if(i)i.focus()},60);break;
    case"lya-mode":S.lyaMode=v;renderFab();setTimeout(()=>{const i=document.getElementById(v==="help"?"help-in":"chat-in");if(i)i.focus()},40);break;

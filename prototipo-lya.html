@@ -5323,7 +5323,9 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
 document.addEventListener("focusout",e=>{const k=e.target.dataset&&e.target.dataset.uw;if(k&&S.uw){S.uw.t[k]=1;uwPaint()}});
 document.addEventListener("toggle",e=>{const k=e.target.dataset&&e.target.dataset.uwopen;if(k&&S.uw){S.uw.open[k]=e.target.open}},true);
 document.addEventListener("focusin",e=>{if(!e.target.closest('[role=dialog][aria-modal="true"]'))KB_LAST=kbDesc(e.target);if(e.target.closest&&e.target.closest("#side"))document.body.classList.add("nav-peek")});
-document.addEventListener("focusout",e=>{if(S.navPin)return;if(!e.relatedTarget||!e.relatedTarget.closest||!e.relatedTarget.closest("#side"))document.body.classList.remove("nav-peek")});
+/* Modal aberto a partir do rodapé do menu (Preferências, Notificações, perfil, idioma, tamanho): o menu fica aberto até a pessoa escolher ou fechar. */
+function railPop(){return !!(S.uprefs||S.notif||S.ulang||S.usize||S.umenu)}
+document.addEventListener("focusout",e=>{if(S.navPin||railPop())return;if(!e.relatedTarget||!e.relatedTarget.closest||!e.relatedTarget.closest("#side"))document.body.classList.remove("nav-peek")});
 document.addEventListener("keydown",e=>{const t=e.target;
  if((e.key==="Enter"||e.key===" ")&&t.dataset&&t.dataset.kb){e.preventDefault();t.click();return}
  if(e.key==="Tab"){const m=[...document.querySelectorAll('[role=dialog][aria-modal="true"]')].pop();if(m){const f=kbFocusable(m);if(f.length){const a=document.activeElement,first=f[0],last=f[f.length-1];if(e.shiftKey&&(a===first||!m.contains(a))){e.preventDefault();last.focus()}else if(!e.shiftKey&&(a===last||!m.contains(a))){e.preventDefault();first.focus()}}else{e.preventDefault()}}return}
@@ -7043,7 +7045,10 @@ function runGen(){
   const wide=()=>matchMedia("(min-width:981px)").matches;
   let tIn,tOut;
   const open=()=>{if(!S.navOpen&&wide())document.body.classList.add("nav-peek")};
-  const close=()=>{if(S.navPin)return;document.body.classList.remove("nav-peek")};
+  const close=()=>{if(S.navPin||railPop())return;document.body.classList.remove("nav-peek")};
+  /* ao fechar o modal, o menu recolhe sozinho se o mouse já não estiver nele */
+  const release=()=>setTimeout(()=>{if(S.navOpen||S.navPin||railPop()||side.matches(":hover")||side.contains(document.activeElement)&&document.activeElement!==document.body)return;document.body.classList.remove("nav-peek")},60);
+  document.addEventListener("click",release);document.addEventListener("keydown",e=>{if(e.key==="Escape")release()});
   const unpin=re=>{S.navPin=false;if(!S.navOpen)S.secOpen=undefined;document.body.classList.remove("nav-peek");if(re===true)renderSide()};
   side.addEventListener("mouseenter",()=>{clearTimeout(tOut);tIn=setTimeout(open,140)});
   side.addEventListener("mouseleave",()=>{clearTimeout(tIn);tOut=setTimeout(close,260)});
@@ -7056,6 +7061,8 @@ function runGen(){
     const link=e.target.closest("[data-go],[data-act]");
     /* clicar num tópico (Clínico, Inteligência…) só abre ou fecha o grupo: o menu fica aberto até escolher uma tela, clicar fora ou apertar Esc */
     if(link&&link.dataset.act==="navsec"){clearTimeout(tIn);S.navPin=true;open();return}
+    /* botões do rodapé que abrem um modal (Preferências, notificações, perfil): o menu fica aberto até escolher ou fechar */
+    if(link&&["uprefs","notif","umenu","uilang","usize"].includes(link.dataset.act)){clearTimeout(tIn);open();return}
     if(link){unpin(false);return}
     // clique em área vazia só abre; fechar fica para sair com o mouse, Esc ou escolher um item
     clearTimeout(tIn);open();

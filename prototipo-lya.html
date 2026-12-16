@@ -2252,6 +2252,12 @@ body.wk-on #c-side .side-card.chs.wk-chs{overflow:visible}
 .rec-st{font-size:12.5px;font-weight:600}
 .recp{width:28px;height:28px;border-radius:50%;border:0;background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 0 0 1px var(--line);flex:none}
 .recp:hover{box-shadow:0 0 0 1px var(--btn);color:var(--btn)}
+.wk.wkchat{grid-template-columns:256px minmax(0,1fr) 380px}.wk.wkchat.nolist{grid-template-columns:minmax(0,1fr) 380px}
+.wk-chatp{display:flex;flex-direction:column;overflow:hidden}
+.wk-chatp .wkc{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px}
+.wk-chatp .ch-body{flex:1;min-height:0;overflow:auto}
+.wk-chatp .ch-comp{margin:0;flex:none}
+@media (max-width:1280px){.wk.wkchat,.wk.wkchat.nolist{grid-template-columns:minmax(0,1fr) 340px}}
 @media (max-width:1280px){.wk{grid-template-columns:minmax(0,1fr) 280px}.wk.noinfo{grid-template-columns:minmax(0,1fr)}.wk-list{display:none}.wk-tg.l{display:none}}
 @media (max-width:980px){
  body.wk-on .main{height:auto;overflow:visible}
@@ -5188,13 +5194,13 @@ const chatConv=()=>`<div class="chatpage"><aside class="card chat-list"><button 
    ${[["Mesalazina x corticoide na RCU","Paulo Mendes",1],["Margem para lesão pigmentada","Fernando Oliveira"],["Atestado para academia","Sem paciente"]].map((c,k)=>`<button class="chat-it ${(S.chatConv==null?c[2]:S.chatConv===k)?"on":""}" data-act="chat-load" data-val="${k}"><b>${c[0]}</b><small>${c[1]}</small></button>`).join("")}</aside>
   <section class="card chfull">${S.chatMsgs.length?`<div class="ch-body" id="ch-body">${chatThread()}</div>${chatComposer()}`:chatLanding()}</section></div>`;
 
-function chatRefresh(){if(S.route==="chat")render();else if(inSideChat()&&canChat()){refreshConsult(["side"]);const b=document.getElementById("ch-body");if(b)b.scrollTop=b.scrollHeight}else renderFab();setTimeout(()=>{const i=document.getElementById("chat-in");if(i)i.focus()},40)}
+function chatRefresh(){if(S.route==="chat")render();else if(wkSideChat()){render();const b=document.getElementById("ch-body");if(b)b.scrollTop=b.scrollHeight}else if(inSideChat()&&canChat()){refreshConsult(["side"]);const b=document.getElementById("ch-body");if(b)b.scrollTop=b.scrollHeight}else renderFab();setTimeout(()=>{const i=document.getElementById("chat-in");if(i)i.focus()},40)}
 /* painel lateral: a lista de alertas fecha ao escolher um item, ao clicar fora ou com Esc */
 function sgPanelClose(){if(S.c&&S.c.sgPanel){S.c.sgPanel=false;const sg=document.getElementById("c-sg");if(sg)sg.innerHTML=sgBar()}}
 document.addEventListener("click",e=>{if(!(S.c&&S.c.sgPanel))return;const t=e.target;if(t.closest&&t.closest(".sgl .sgp"))setTimeout(sgPanelClose,0);else if(!(t.closest&&t.closest("#c-sg")))sgPanelClose()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&S.c&&S.c.sgPanel){sgPanelClose();const b=document.querySelector(".sgi");if(b)b.focus()}});
 document.addEventListener("keydown",e=>{if(e.target.id==="help-in"&&e.key==="Enter"&&e.target.value.trim()){e.preventDefault();helpAsk(e.target.value);renderFab();setTimeout(()=>{const n=document.getElementById("help-in");if(n)n.focus()},40)}});
-document.addEventListener("keydown",e=>{if((e.target.id==="chat-in"||e.target.id==="home-in"||e.target.id==="full-in")&&e.key==="Enter"&&!e.shiftKey){e.preventDefault();if(e.target.value.trim()){chatAsk(e.target.value,e.target.id);e.target.value="";if(e.target.id==="home-in"){S.chatOpen=false;S.tab.chatv="conv";go("chat")}else chatRefresh()}}});
+document.addEventListener("keydown",e=>{if((e.target.id==="chat-in"||e.target.id==="home-in"||e.target.id==="full-in")&&e.key==="Enter"&&!e.shiftKey){e.preventDefault();if(e.target.value.trim()){chatAsk(e.target.value,e.target.id);e.target.value="";if(e.target.id==="home-in")homeChatGo();else chatRefresh()}}});
 /* ---------- render ---------- */
 /* Teclado (TAB): tudo o que se clica recebe foco, tem nome e responde a Enter e Espaço; o foco vai para o título ao trocar de tela;
    diálogos prendem o foco e devolvem ao botão de origem; Esc fecha menus; setas andam entre abas e opções; a lateral abre ao receber foco. */
@@ -6376,8 +6382,8 @@ case"pd-notif":S.notifRead=v==="1";render();break;
    case"c-side":S.c.side=v;if(!S.c.panel){S.c.panel=true;render()}else refreshConsult(["side"]);renderFab();break;
    case"c-renew":S.sgOpen=null;renderOverlay();S.c.ins[v]=true;refreshConsult(["side"]);toast(v.startsWith("Receita")?"Renovação da mesalazina incluída no relatório e na receita":"Colonoscopia incluída no pedido de exames");break;
    case"c-bring":S.c.brought=S.c.brought||{};S.c.brought[v]=true;if(S.route==="anterior")render();else refreshConsult(["side","main"]);toast(S.c.repOk||S.c.phase!=="live"?"Trazido para o relatório. Confira na aba Relatório.":"Guardado. Entra no relatório quando você gerar.");break;
-   case"c-ask":if(canChat()){if(inSideChat()){}else if(S.route!=="chat")S.chatOpen=true;chatAsk(v||"");chatRefresh()}break;
-   case"chat-send":{const id=v||"chat-in",i=document.getElementById(id);if(i&&i.value.trim()){chatAsk(i.value,id);i.value="";if(id==="home-in"){S.chatOpen=false;S.tab.chatv="conv";go("chat")}else chatRefresh()}break}
+   case"c-ask":if(canChat()){if(inSideChat()||wkSideChat()){}else if(S.route!=="chat")S.chatOpen=true;chatAsk(v||"");chatRefresh()}break;
+   case"chat-send":{const id=v||"chat-in",i=document.getElementById(id);if(i&&i.value.trim()){chatAsk(i.value,id);i.value="";if(id==="home-in")homeChatGo();else chatRefresh()}break}
    case"chat-scope":S.chatScope=v;chatRefresh();break;
    case"chat-new":S.chatMsgs=[];S.cite=null;chatRefresh();break;
    case"cite-open":{const [id,ks]=v.split("|");S.cite=S.cite&&S.cite.id===id?null:{id,k:ks.split(","),pg:0};chatRefresh();break}
@@ -6488,11 +6494,12 @@ case"pd-notif":S.notifRead=v==="1";render();break;
    case"ver-view":S.c.verView[S.c.tab]=v;refreshConsult(["main"]);break;
    case"ver-doc":S.verDoc=v;render();break;
    case"ver-mode":S.verMode=v;render();break;
-   case"home-ask":{chatAsk(v,"home-in");S.chatOpen=false;S.tab.chatv="conv";go("chat");break}
+   case"home-ask":{chatAsk(v,"home-in");homeChatGo();break}
    case"wk-list":S.wkList=(S.wkList===false);render();break;
-   case"wk-info":S.wkInfo=(S.wkInfo===false);render();break;
+   case"wk-info":if(S.wkSide==="chat"){S.wkSide=null;S.wkInfo=true}else S.wkInfo=(S.wkInfo===false);render();break;
+   case"wk-chat-x":S.wkSide=null;S.wkInfo=true;render();break;
    case"wk-chatmin":S.chatMin=!S.chatMin;refreshConsult(["side"]);break;
-   case"hp-start":S.ptSel=null;if(useBlocked("at")){S.drawer="useat";renderOverlay();break}if(S.micOff){S.drawer="mic";renderOverlay();break}if(!isB2C()&&agcOf(S.prep.as).flux){S.cirEdit=false;S.cir=cirNew();S.drawer="cir";renderOverlay();break}if(S.prep.mod==="Telemedicina"){S.tele={plat:"Google Meet",tab:null,audio:true};S.drawer="tele";renderOverlay()}else go("atendimento");break;
+   case"hp-start":S.wkSide=null;S.ptSel=null;if(useBlocked("at")){S.drawer="useat";renderOverlay();break}if(S.micOff){S.drawer="mic";renderOverlay();break}if(!isB2C()&&agcOf(S.prep.as).flux){S.cirEdit=false;S.cir=cirNew();S.drawer="cir";renderOverlay();break}if(S.prep.mod==="Telemedicina"){S.tele={plat:"Google Meet",tab:null,audio:true};S.drawer="tele";renderOverlay()}else go("atendimento");break;
    case"tele-plat":S.tele.plat=v;S.tele.tab=null;S.tele.err=null;renderOverlay();break;
    case"tele-tab":S.tele.tab=v;S.tele.err=null;renderOverlay();break;
    case"tele-audio":S.tele.audio=!S.tele.audio;S.tele.err=null;renderOverlay();break;
@@ -6718,7 +6725,20 @@ function wkInfoBody(){
   if(tl.length)h+=`<section class="wk-card" aria-label="Ferramentas"><h3>Ferramentas</h3>${tl.join("")}</section>`;
   return h;
 }
+const wkSideChat=()=>S.wkSide==="chat"&&S.route==="inicio"&&wkOn();
+function homeChatGo(){
+  if(wkOn()&&S.route==="inicio"){S.wkSide="chat";render();const b=document.getElementById("ch-body");if(b)b.scrollTop=b.scrollHeight;setTimeout(()=>{const i=document.getElementById("chat-in");if(i)i.focus()},40)}
+  else{S.chatOpen=false;S.tab.chatv="conv";go("chat")}
+}
+/* ao começar a digitar na caixa da Home, o painel da direita recolhe e a conversa abre ao lado, sem sair do atendimento */
+document.addEventListener("input",e=>{const t=e.target;if(t&&t.id==="home-in"&&t.value&&t.value!=="/"&&wkOn()&&S.route==="inicio"&&canChat()){const v=t.value;S.wkSide="chat";render();const i=document.getElementById("chat-in");if(i){i.value=v;i.focus();i.setSelectionRange(v.length,v.length)}}});
+function wkChatPanel(){
+  const has=S.chatMsgs.length>0;
+  return `<aside class="wk-info wk-chatp" id="wk-info" aria-label="Fale com a Lya"><div class="wkc"><div class="chs-h"><b class="chs-t">${ic("spark","i s")}Fale com a Lya</b><span class="sp" style="flex:1"></span>${has?`<button class="iconbtn sm" data-act="chat-new" aria-label="Nova conversa" title="Nova conversa">${ic("edit","i s")}</button>`:""}<button class="iconbtn sm" data-act="wk-chat-x" aria-label="Fechar a conversa e voltar ao painel do atendimento" title="Fechar a conversa">${ic("x","i s")}</button></div>
+   <div class="ch-body" id="ch-body">${chatThread()}</div>${chatComposer()}</div></aside>`;
+}
 function wkInfoHtml(){
+  if(wkSideChat())return wkChatPanel();
   if(S.wkInfo===false)return "";
   const h=wkInfoBody();
   return `<aside class="wk-info" id="wk-info" aria-label="Atendimento e ferramentas"><div id="wk-info-b" class="wk-info-b">${h}</div></aside>`;
@@ -6726,7 +6746,7 @@ function wkInfoHtml(){
 function wkHome(){
   const parts=homePrep(S.emptyDay?"vazio":"",true),p=S.prep,tele=p.mod==="Telemedicina",showTop=isB2C()||S.emptyDay||p.ptm==="busca";
   const files=parts.files;
-  return `<div class="consult2 wk ${S.wkList===false?"nolist":""} ${S.wkInfo===false?"noinfo":""}">${wkListHtml()}
+  return `<div class="consult2 wk ${S.wkList===false?"nolist":""} ${S.wkInfo===false&&!wkSideChat()?"noinfo":""} ${wkSideChat()?"wkchat":""}">${wkListHtml()}
    <section class="wk-main idle"><div class="wk-top">${wkTg("l")}<span class="sp" style="flex:1"></span>${wkTg("i")}</div>
     <div class="wk-home" id="c-main">
      <div class="wk-hello"><h1>Bom dia, Dra. Helena</h1><span class="muted small">Quinta-feira, 26 de outubro</span></div>
@@ -6737,7 +6757,7 @@ function wkHome(){
        <button class="hp2-go" data-act="hp-start"><span class="hp2-mic">${ic(tele?"screen":"mic")}</span>${tele?"Compartilhar e iniciar":"Iniciar atendimento"}</button>
        ${tele?`<span class="small muted">Só a aba escolhida é compartilhada · o vídeo não é usado</span>`:""}</div></section>
     </div>
-    ${canChat()?`<div class="wk-dock" id="home-dock">${homeAsk()}</div>`:""}</section>
+    ${canChat()&&!wkSideChat()?`<div class="wk-dock" id="home-dock">${homeAsk()}</div>`:""}</section>
    ${wkInfoHtml()}</div>`;
 }
 /* atualiza a coluna da direita com o atendimento correndo (alertas novos), sem mexer no que o médico está clicando */

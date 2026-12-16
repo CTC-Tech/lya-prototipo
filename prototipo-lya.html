@@ -2289,10 +2289,19 @@ body.wk-on #c-side .side-card.chs.wk-chs{overflow:visible}
 .wk-chatp .ch-comp{margin:0;flex:none}
 @media (max-width:1280px){.wk.wkchat,.wk.wkchat.nolist{grid-template-columns:minmax(0,1fr) 340px}}
 @media (max-width:1280px){.wk{grid-template-columns:minmax(0,1fr) 280px}.wk.noinfo{grid-template-columns:minmax(0,1fr)}.wk-list{display:none}.wk-tg.l{display:none}}
+/* Início centralizado na área de trabalho: com um painel recolhido, o conteúdo se desloca o suficiente para ficar no centro da tela e não da coluna do meio (limitado para nunca encostar no painel aberto) */
+.wk{--wkL:256px;--wkR:296px}
+.wk.wkchat{--wkR:380px}
+.wk.nolist{--wkL:0px}
+.wk.noinfo{--wkR:0px}
+@media (max-width:1280px){.wk{--wkL:0px;--wkR:280px}.wk.wkchat{--wkR:340px}.wk.noinfo{--wkR:0px}}
+.wk-main.idle{container-type:inline-size}
+.wk-main.idle :is(.wk-home,.wk-dock){position:relative;left:calc(min(max(0px,calc((var(--wkR) - var(--wkL))/2)),max(0px,calc((100cqw - 720px)/2 - 8px))) - min(max(0px,calc((var(--wkL) - var(--wkR))/2)),max(0px,calc((100cqw - 720px)/2 - 8px))))}
 @media (max-width:980px){
  body.wk-on .main{height:auto;overflow:visible}
  body.wk-on .content{overflow:visible;display:block;padding:0 0 calc(80px + env(safe-area-inset-bottom,0px))}
  .wk,.wk.noinfo,.wk.nolist{display:block}
+ .wk-main.idle :is(.wk-home,.wk-dock){left:0}
  .wk-main{padding:0 12px}.wk .cmain{overflow:visible;max-height:none}.wk-home{overflow:visible}
  .wk-info{overflow:visible;padding:12px}
  .wk-tg{display:none}

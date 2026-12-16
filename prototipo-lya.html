@@ -77,6 +77,7 @@ body:not(.nav-open):not(.nav-peek) .rail-toggle{justify-content:center;padding:0
 .nav-hd.has-on{color:var(--ink)}
 .nav-hd.has-on[aria-expanded="false"] .ns-ch::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--btn);margin-right:8px;align-self:center}
 .nav-direct{display:grid;gap:2px;margin-top:6px;padding-top:8px;border-top:1px solid var(--line)}
+.nav-flat{display:grid;gap:2px;margin-top:0;padding-top:0;margin-bottom:6px;padding-bottom:8px;border-top:0;border-bottom:1px solid var(--line)}
 .nav-grp{display:grid;gap:2px;padding:2px 0 6px}
 .nav-grp a{height:34px;padding:0 12px 0 20px;gap:12px}
 .nv-dot{flex:none;width:5px;height:5px;border-radius:50%;background:color-mix(in srgb,var(--muted) 55%,transparent);transition:background .12s,transform .12s}
@@ -2406,9 +2407,8 @@ const N=()=>"";
 const NAV=[
  ["Clínico",[["inicio","Iniciar atendimento","mic",null],["pacientes","Pacientes","user",null],["historico","Histórico","doc",null],["chat","Fale com a Lya","msg","at_chat",1]]],
  ["Inteligência",[["smartapps","Prompts","apps","sa_list"],["assistentes","Agentes","layers","as_list"],["fluxos","Fluxos","link","fx_list"],["calculadoras","Calculadoras","gauge","sa_list"],["conhecimento","Base de conhecimento","file","sa_list",1],["tabelas","Tabelas clínicas","flask","ex_list"],["cirurgia","Cirurgia","scalpel","cp_list"]]],
- ["Governança",[["usuarios","Usuários","users","us_list"],["perfis","Perfis e permissões","shield","us_perm"],["grupos","Grupos","users","gr_list"],["governanca","Mapa de acesso","grid","aud_view",1],["auditoria","Auditoria","logs","aud_view",1]]],
- ["Operação",[["relatorios","Relatórios","chart","rel_view"],["integracao","Integração","plug","int_view"]]],
- ["Organização",[["configuracoes","Configurações","sliders","cfg"],["suporte","Suporte","msg","sup_open"],["ajuda","Ajuda","help",null]]]
+ ["Governança",[["usuarios","Usuários","users","us_list"],["perfis","Perfis e permissões","shield","us_perm"],["grupos","Grupos","users","gr_list"],["governanca","Mapa de acesso","grid","aud_view",1],["auditoria","Auditoria","logs","aud_view",1],["configuracoes","Configurações","sliders","cfg"]]],
+ ["Operação",[["relatorios","Relatórios","chart","rel_view"],["integracao","Integração","plug","int_view"]]]
 ];
 const GUARD={cadastro:"at_criar",questionario:null,planos:null,preparar:"at_criar",chat:"at_chat",conhecimento:"sa_list",atendimento:"at_criar",relatorio:null,smartapps:"sa_list","smartapp-novo":"sa_criar",smartapp:"sa_ver",assistentes:"as_list",assistente:"as_ver",fluxos:"fx_list",fluxo:"fx_ver",usuarios:"us_list",usuario:"us_list","usuario-novo":"us_criar","perfil-novo":"us_perm","grupo-novo":"gr_criar",perfis:"us_perm",perfil:"us_perm",grupos:"gr_list",grupo:"gr_ver",governanca:"aud_view",auditoria:"aud_view",relatorios:"rel_view",integracao:"int_view",cirurgia:"cp_list",tabelas:"ex_list",suporte:"sup_open",configuracoes:"cfg",calculadoras:"sa_list"};
 const TITLES={tabelas:"Tabelas clínicas",fluxos:"Fluxos",fluxo:"Fluxo","perfil-novo":"Adicionar novo perfil","grupo-novo":"Adicionar novo grupo",perfil:"Edição de perfil",grupo:"Editar grupo","usuario-novo":"Adicionar novo usuário",usuario:"Editar usuário",login:"Entrar",versoes:"Versões dos documentos",conta:"Minha conta",cadastro:"Novo paciente",questionario:"Questionário do paciente",planos:"Planos",preparar:"Preparar atendimento",chat:"Fale com a Lya",conhecimento:"Base de conhecimento",inicio:"Iniciar atendimento",atendimento:"Atendimento",relatorio:"Relatório clínico",historico:"Histórico",pacientes:"Pacientes",paciente:"Paciente",smartapps:"Prompts","smartapp-novo":"Novo Prompt",smartapp:"Editar Prompt",assistentes:"Agentes",assistente:"Agente",usuarios:"Usuários",usuario:"Usuário",perfis:"Perfis e permissões",perfil:"Perfil",grupos:"Grupos",grupo:"Grupo",governanca:"Mapa de acesso",auditoria:"Auditoria",relatorios:"Relatórios",integracao:"Integração",cirurgia:"Cirurgia",configuracoes:"Configurações",suporte:"Suporte",ajuda:"Ajuda"};
@@ -2431,7 +2431,9 @@ function toast(t,o){o=o||{};const msg=String(t==null?"":t);let title=msg,detail=
  const ms=type==="err"?12000:Math.max(type==="warn"?6500:4500,(title+detail).length*65);toast._t=setTimeout(()=>{S.toast=null;renderOverlay()},ms)}
 
 /* ---------- shell ---------- */
-const SEC_IC={"Clínico":"steth","Inteligência":"spark","Governança":"shield","Operação":"chart","Organização":"apps"};
+const SEC_IC={"Clínico":"steth","Inteligência":"spark","Governança":"shield","Operação":"chart"};
+/* Clínico não é tópico recolhível: as telas do dia a dia (iniciar atendimento, pacientes, histórico, Fale com a Lya) são ícones diretos no topo do menu */
+const NAV_FLAT=["Clínico"];
 const navOn=r=>S.route===r||(r!=="inicio"&&r!=="relatorios"&&S.route.startsWith(r.replace(/s$/,"")))||(r==="historico"&&S.route==="relatorio")||(r==="pacientes"&&["cadastro","questionario"].includes(S.route));
 /* Suporte e Ajuda não ficam dentro de um tópico: aparecem para todo perfil (inclusive o médico, que não tem Configurações) e abrem a tela direto */
 const NAV_DIRECT=["suporte","ajuda"];
@@ -2448,6 +2450,7 @@ function renderSide(){
   NAV.forEach(([sec,items])=>{
     const vis=items.filter(i=>(!i[3]||can(i[3]))&&(i[0]!=="chat"||S.orgChat)&&!NAV_DIRECT.includes(i[0]));
     if(!vis.length)return;
+    if(NAV_FLAT.includes(sec)){h+=`<div class="nav-flat" role="group" aria-label="${sec}">${vis.map(([r,l,icn,_,nv,count])=>{const on=navOn(r);return `<a data-go="${r}" class="${on?"on":""}" href="#${r}" title="${l}" ${on?'aria-current="page"':""}>${ic(icn)}<span class="nl">${l}</span></a>`}).join("")}</div>`;return}
     const hasOn=vis.some(([r])=>navOn(r)),op=S.secOpen&&sec in S.secOpen?S.secOpen[sec]:(S.navOpen&&hasOn);
     h+=`<button type="button" class="nav-hd ${hasOn?"has-on":""}" data-act="navsec" data-val="${sec}" aria-expanded="${op}" title="${sec}">${ic(SEC_IC[sec]||"apps")}<span class="nl">${sec}</span><span class="ns-ch nl">${ic("chev","i s")}</span></button><div class="nav-grp" ${op?"":"hidden"}>`;
     vis.forEach(([r,l,icn,_,nv,count])=>{if(r==="ajuda"){h+=`<a href="https://produtos-ctc.gitbook.io/lya_health/" target="_blank" rel="noopener" title="Ajuda: abre a documentação da Lya"><i class="nv-dot" aria-hidden="true"></i><span class="nl">Ajuda</span><span class="n nl">${ic("link","i s")}</span></a>`;return}const on=navOn(r);h+=`<a data-go="${r}" class="${on?"on":""}" href="#${r}" title="${l}" ${on?'aria-current="page"':""}><i class="nv-dot" aria-hidden="true"></i><span class="nl">${l}</span>${count?`<span class="n"><span class="cnt">${count}</span></span>`:nv?`<span class="n">${N()}</span>`:""}</a>`});

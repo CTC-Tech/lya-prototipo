@@ -2148,17 +2148,12 @@ pre.int-json{max-height:min(calc(var(--vh100)*0.52),420px);overflow:auto}
 .rt-b .nb-dot{position:absolute;left:24px;right:auto;top:2px}
 .rt-b .avatar{flex:none;width:22px;height:22px;font-size:10px}
 .rt-user{margin-top:2px}
-.rt-prefs{display:none}
-body:not(.nav-open):not(.nav-peek) .rt-prefs{display:flex}
-body:not(.nav-open):not(.nav-peek) .rt-pf{display:none}
+.rt-prefs{display:flex}
+.rt-pf{display:none!important}
 body:not(.nav-open):not(.nav-peek) .rt-b{justify-content:center;padding:0}
 body:not(.nav-open):not(.nav-peek) .rt-b .nb-dot{left:auto;right:calc(50% - 19px)}
 .side-foot{position:sticky;bottom:0;background:var(--surface);z-index:2}
-:is(body.nav-open,body.nav-peek) .rail-tools{grid-template-columns:repeat(4,1fr)}
-:is(body.nav-open,body.nav-peek) .rt-b:not(.rt-user){justify-content:center;padding:0}
-:is(body.nav-open,body.nav-peek) .rt-b:not(.rt-user) .nl{display:none}
-:is(body.nav-open,body.nav-peek) .rt-user{grid-column:1/-1}
-:is(body.nav-open,body.nav-peek) .rt-b .nb-dot{left:auto;right:calc(50% - 20px)}
+:is(body.nav-open,body.nav-peek) .rt-b .nb-dot{left:24px;right:auto}
 body.wk-on .main{height:var(--vh100);overflow:hidden}
 body.wk-on .content{flex:1;min-height:0;display:flex;flex-direction:column;padding:0;max-width:none;margin:0;overflow:hidden}
 body.wk-on .content>.banner,body.wk-on .content>.jr-w,body.wk-on .content>.jr-c{flex:none;margin:12px 16px 0}
@@ -2349,7 +2344,10 @@ input.input,textarea.input,.search{border-radius:12px}
 .wk-info .ptbtn:hover .ptk,.wk-info .ptbtn:focus-visible .ptk{max-width:64px;opacity:1}
 .wk-info .ptbtn:focus-visible{outline:2px solid var(--btn);outline-offset:1px}
 /* cartão sem título repetido; o botão de recolher fica ancorado no próprio cartão (some do miolo enquanto o painel está aberto) */
-.wk-ch{display:flex;justify-content:flex-end;margin:-6px -6px -4px}
+.wk-ch{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-6px -6px -4px}
+.wk-org{display:flex;align-items:center;gap:8px;min-width:0;padding-left:6px}
+.wk-org .orglogo{width:22px;height:22px;border-radius:6px;font-size:10px}
+.wk-org b{font-size:13px;font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .wk:not(.noinfo):not(.wkchat) .wk-top .wk-tg.i{display:none}
 .wk:not(.nolist):not(.noinfo):not(.wkchat) .wk-top{display:none}
 .wk-none{display:grid;gap:4px;margin:18px 8px;text-align:center;color:var(--muted);font-size:12.5px;line-height:1.45}.wk-none b{color:var(--ink);font-size:13px}
@@ -2486,7 +2484,7 @@ function renderSide(){
   });
   h+=navDirect();
   const hidden=NAV.flatMap(x=>x[1]).filter(i=>i[3]&&!can(i[3])).length;
-  h+=`</nav><div class="side-foot" style="margin-top:auto">${railTools()}${isB2C()?`<div class="plan-mini txt"><span>Plano <b>Gratuito</b> · ${PLAN.used}/${PLAN.limit}</span>${planMeter()}<button class="btn p sm" data-go="planos">Upgrade</button></div><button class="rail-up" data-go="planos" title="Plano Gratuito: ${PLAN.used} de ${PLAN.limit} atendimentos. Fazer upgrade">${ic("bolt","i s")}</button>`:""}${orgId()}
+  h+=`</nav><div class="side-foot" style="margin-top:auto">${railTools()}${isB2C()?`<div class="plan-mini txt"><span>Plano <b>Gratuito</b> · ${PLAN.used}/${PLAN.limit}</span>${planMeter()}<button class="btn p sm" data-go="planos">Upgrade</button></div><button class="rail-up" data-go="planos" title="Plano Gratuito: ${PLAN.used} de ${PLAN.limit} atendimentos. Fazer upgrade">${ic("bolt","i s")}</button>`:""}
    ${S.appInst?"":`<button class="side-app" data-act="app-install" type="button">${ic("down","i s")}<span class="nl">Instalar App</span></button>`}
    ${MEDICO?"":`<button class="side-pd" data-act="pdock-m" type="button">${ic("sliders","i s")}<span class="nl">Controles do protótipo</span></button>`}
    <button class="rail-toggle" data-act="rail" aria-expanded="${open}" title="${open?"Recolher menu":"Expandir menu"}">${ic(open?"chevl":"chev")}<span class="nl">${open?"Recolher menu":"Expandir menu"}</span></button></div>`;
@@ -6766,7 +6764,7 @@ function railTools(){
   const n=notifUnread(),dk=isDark();
   return `<div class="rail-tools" role="group" aria-label="Preferências e conta">
    <button class="rt-b nbell" data-act="notif" aria-haspopup="dialog" aria-expanded="${!!S.notif}" title="Notificações" aria-label="Notificações${n?`: ${n} novas`:""}">${ic("bell")}${n?`<span class="nb-dot">${n}</span>`:""}<span class="nl">Notificações</span></button>
-   <button class="rt-b rt-prefs" data-act="uprefs" aria-haspopup="menu" aria-expanded="${!!S.uprefs}" title="Preferências: tema, idioma, tamanho" aria-label="Preferências">${ic("sliders")}</button>
+   <button class="rt-b rt-prefs" data-act="uprefs" aria-haspopup="menu" aria-expanded="${!!S.uprefs}" title="Preferências: tema, idioma, tamanho" aria-label="Preferências">${ic("sliders")}<span class="nl">Preferências</span></button>
    <button class="rt-b rt-pf" data-act="theme" title="Tema claro ou escuro" aria-label="Alternar tema">${ic(dk?"sun":"moon")}<span class="nl">${dk?"Tema claro":"Tema escuro"}</span></button>
    <button class="rt-b rt-pf ulang" data-act="uilang" aria-haspopup="menu" aria-expanded="${!!S.ulang}" title="Idioma da plataforma" aria-label="Idioma da plataforma: ${uiL()[1]}">${ic("lang")}<span class="nl">Idioma · ${uiL()[2]}</span></button>
    <button class="rt-b rt-pf tsize" data-act="usize" aria-haspopup="menu" aria-expanded="${!!S.usize}" title="Tamanho da interface" aria-label="Tamanho da interface"><b>Tt</b><span class="nl">Tamanho da interface</span></button>
@@ -6808,12 +6806,13 @@ function ptPop(sel){
    <label class="search" style="max-width:none">${ic("search","i s")}<input id="pt-q" aria-label="Buscar paciente" placeholder="Nome, CPF ou prontuário"></label>
    <div class="ptpick" role="listbox" aria-label="Pacientes"><span class="small muted">Atendimentos abertos</span>${PREP_PTS.slice(0,3).map(x=>pickBtn(x,sel)).join("")}<span class="small muted">Outros pacientes</span>${PREP_PTS.slice(3).map(x=>pickBtn(x,sel)).join("")}</div></div>`;
 }
+function wkOrg(){const b2c=isB2C(),n=b2c?"Dra. Helena Duarte":"Hospital Aurora";return `<span class="wk-org" title="${b2c?"Consultório ":""}${n}">${b2c?B2C_LOGO:ORG_LOGO}<b>${n}</b></span>`}
 function wkInfoBody(){
   const c=S.c,idle=S.route==="inicio"||!c,p=S.prep;let h="";
   if(idle){
     const files=p.files||[];
     const sel=PREP_PTS.find(x=>x[0]===(p.ptn||"Paulo Mendes"))||PREP_PTS[0];
-    h+=`<section class="wk-card" aria-label="Atendimento"><div class="wk-ch">${wkTg("i")}</div>
+    h+=`<section class="wk-card" aria-label="Atendimento"><div class="wk-ch">${wkOrg()}${wkTg("i")}</div>
      <div class="wk-r"><span class="wk-l">${ic("user","i s")}Paciente</span>${p.ptm==="busca"?`<span class="wk-v wk-pt"><b>Escolhendo…</b></span>`:`<button class="wk-v wk-pt ptbtn" data-act="prep" data-k="ptm" data-val="busca" title="${sel[0]} · clique para trocar de paciente" aria-label="Paciente: ${sel[0]}. Trocar de paciente"><b>${ptShort(sel[0])}</b><span class="ptk">Trocar</span></button>`}</div>
      ${ptPop(sel)}
      <div class="wk-r col"><span class="wk-l">${ic("layers","i s")}Agente</span>${agSel()}</div>
@@ -6831,7 +6830,7 @@ function wkInfoBody(){
   }
   c.startAt=c.startAt||hhmm();
   const hist=c.hist;
-  h+=`<section class="wk-card" aria-label="Atendimento"><div class="wk-ch">${wkTg("i")}</div>
+  h+=`<section class="wk-card" aria-label="Atendimento"><div class="wk-ch">${wkOrg()}${wkTg("i")}</div>
     ${wkRow("layers","Agente",`${c.ag||S.prep.as||PT.asst}`)}
     ${wkRow(c.tele?"video":"user","Modalidade",c.tele?`Telemedicina · ${c.tele.plat}`:"Presencial")}
     ${wkRow("clock",hist?"Quando":"Início",hist?hist.when.replace(" "," · "):"Hoje, às "+c.startAt)}

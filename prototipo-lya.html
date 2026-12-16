@@ -3359,7 +3359,7 @@ function refreshConsult(parts){setTimeout(fitMain,0);
 V.atendimento=()=>{if(!S.c)newConsult("live");return consultView()};
 V.relatorio=()=>{if(S.histPending){S.histPending=false;histSnap()}if(!S.c)newConsult("rev");return consultView()};
 /* Histórico: o atendimento como ficou ao encerrar (somente leitura) + versões IA x final de cada documento */
-function histSnap(){const h=HIST[S.histSel||0]||HIST[0];newConsult("rev");const c=S.c;if(h[0]!==PT.nome){const ag={"Ana Ribeiro":"61 anos","Clara Souza":"7 anos","Marcos Lima":"48 anos"}[h[0]];PT=Object.assign({},PT,{nome:h[0],ini:h[0]==="Sem cadastro"?"SC":h[0].split(" ").map(w=>w[0]).join("").slice(0,2),idade:ag||PT.idade})}c.ag=h[1];Object.assign(c,{phase:h[4]==="Erro de envio"?"rev":"sent",send:h[4]==="Erro de envio"?"fail":null,closed:true,repOk:true,t:C_END,tab:"nota",hist:{who:h[2],when:h[3],end:"09:48"},
+function histSnap(){const h=HIST[S.histSel||0]||HIST[0];newConsult("rev");const c=S.c;if(h[0]!==PT.nome){const ag={"Ana Ribeiro":"61 anos","Clara Souza":"7 anos","Marcos Lima":"48 anos","Fernando Oliveira":"31 anos"}[h[0]];PT=Object.assign({},PT,{nome:h[0],ini:h[0]==="Sem cadastro"?"SC":h[0].split(" ").map(w=>w[0]).join("").slice(0,2),idade:ag||PT.idade})}c.ag=h[1];Object.assign(c,{phase:h[4]==="Erro de envio"?"rev":"sent",send:h[4]==="Erro de envio"?"fail":null,closed:true,repOk:true,t:C_END,tab:"nota",hist:{who:h[2],when:h[3],end:"09:48"},
  notes:"Paciente preocupado com a piora. Reforçar adesão à mesalazina e explicar sinais de alarme. Rever peso no retorno.",notesRep:true,docs:["atestado","orient"],
  files:[{n:"Hemograma_12-10.pdf",kb:"220 KB",st:"ok",res:"3 alterados de 18"},{n:"Calprotectina_12-10.pdf",kb:"140 KB",st:"ok",res:"640 µg/g · alto"}],verView:{}});C_REV.forEach(r=>c.res[r[0]]=true)}
 function verDocOf(k){return VERS.find(d=>d.k===k)}
@@ -3392,12 +3392,14 @@ const GEN={r:7,n(m){this.r=(this.r*9301+49297)%233280;return Math.floor(this.r/2
  dt(h){const d=new Date(2026,9,26,10,0);d.setMinutes(d.getMinutes()-h*60);const z=x=>String(x).padStart(2,"0");return z(d.getDate())+"/"+z(d.getMonth()+1)+" "+z(d.getHours())+":"+z(d.getMinutes())}};
 const HIST=[["Paulo Mendes","Clínica Médica","Dra. Helena Duarte","26/10 09:21","Para revisar","warn",0,2],["Ana Ribeiro","Cardiologia","Dr. Rafael Nunes","25/10 16:02","Integrado","ok",1,1],["Sem cadastro","Pronto-socorro","Dr. Rafael Nunes","25/10 14:40","Integrado","ok",1,0],["Marcos Lima","Urologia","Dra. Júlia Prado","25/10 11:12","Não sumarizado","line",1,0],["Clara Souza","Pediatria","Enf. Tiago Rocha","24/10 18:30","Erro de envio","red",3,1],["Beatriz Lopes","Clínica Médica","Dra. Helena Duarte","24/10 15:20","Integrado","ok",2,0],["Sem cadastro","Clínica Médica","Dra. Helena Duarte","24/10 10:05","Integrado","ok",7,2],["Rogério Alves","Gastroenterologia","Dra. Helena Duarte","20/10 08:40","Erro de envio","red",6,0]];
 (function(){const ag=["Clínica Médica","Cardiologia","Pronto-socorro","Urologia","Pediatria","Gastroenterologia","Centro cirúrgico"],pr=["Dra. Helena Duarte","Dr. Rafael Nunes","Dra. Júlia Prado","Enf. Tiago Rocha"],st=[["Integrado","ok"],["Integrado","ok"],["Integrado","ok"],["Para revisar","warn"],["Erro de envio","red"],["Não sumarizado","line"]],pool=["Paulo Mendes","Ana Ribeiro","Marcos Lima","Clara Souza","Beatriz Lopes","Rogério Alves","Sem cadastro"];
- for(let k=0;k<118;k++){const d=2+Math.floor(k/4.2),x=GEN.pick(st),dd=new Date(2026,9,26-d,8+GEN.n(10),GEN.n(60)),z=v=>String(v).padStart(2,"0");HIST.push([GEN.pick(pool),GEN.pick(ag),GEN.pick(pr),z(dd.getDate())+"/"+z(dd.getMonth()+1)+" "+z(dd.getHours())+":"+z(dd.getMinutes()),x[0],x[1],Math.min(29,d),x[0]==="Integrado"&&GEN.n(4)===0?1:0])}})();
+ for(let k=0;k<118;k++){const d=2+Math.floor(k/4.2),x=GEN.pick(st),dd=new Date(2026,9,26-d,8+GEN.n(10),GEN.n(60)),z=v=>String(v).padStart(2,"0");HIST.push([GEN.pick(pool),GEN.pick(ag),GEN.pick(pr),z(dd.getDate())+"/"+z(dd.getMonth()+1)+" "+z(dd.getHours())+":"+z(dd.getMinutes()),x[0],x[1],Math.min(29,d),x[0]==="Integrado"&&GEN.n(4)===0?1:0])}
+ /* Consultório (B2C): atendimentos próprios, só dos pacientes dele */
+ [["Fernando Oliveira","26/10 08:40","Para revisar","warn",0,0],["Ana Ribeiro","25/10 16:02","Integrado","ok",1,1],["Clara Souza","24/10 18:30","Integrado","ok",2,0],["Sem cadastro","23/10 10:15","Integrado","ok",3,0],["Marcos Lima","02/10 09:10","Integrado","ok",24,0]].forEach(x=>HIST.push([x[0],"Dermatologia","Dra. Helena Duarte",x[1],x[2],x[3],x[4],x[5],"b2c"]))})();
 /* Histórico: abas por status, busca e filtros que funcionam, ação conforme o status, escopo por permissão e exportação registrada.
    HIST: [paciente, agente, profissional, data, status, cor, dias atrás, documentos editados] */
 const HTABS=[["all","Todos"],["Para revisar","Para revisar"],["Integrado","Integrados"],["Erro de envio","Com erro de envio"],["Não sumarizado","Não sumarizados"]];
 function histRows(){const org=can("at_org"),f=S.hf||{},q=(f.q||"").toLowerCase(),per={hoje:0,"7":7,"30":30}[f.per||"30"];
- return HIST.map((r,i)=>({r,i})).filter(({r})=>(org||r[2]==="Dra. Helena Duarte")&&r[6]<=per&&(!q||(r[0]+" "+r[1]).toLowerCase().includes(q))&&(!f.ag||r[1]===f.ag)&&(!f.prof||r[2]===f.prof)&&(!f.ed||r[7]>0))}
+ return HIST.map((r,i)=>({r,i})).filter(({r})=>(isB2C()?!!r[8]:!r[8])&&(org||r[2]==="Dra. Helena Duarte")&&r[6]<=per&&(!q||(r[0]+" "+r[1]).toLowerCase().includes(q))&&(!f.ag||r[1]===f.ag)&&(!f.prof||r[2]===f.prof)&&(!f.ed||r[7]>0))}
 V.historico=()=>{
   const org=can("at_org"),f=S.hf||(S.hf={tab:"all",per:"30"}),base=histRows(),rows=base.filter(({r})=>f.tab==="all"||r[4]===f.tab);pgSig("hist",JSON.stringify([f,org]));
   const cnt=k=>k==="all"?base.length:base.filter(({r})=>r[4]===k).length;
@@ -6820,7 +6822,10 @@ const wkIni=n=>n==="Sem cadastro"?"SC":n.split(" ").map(w=>w[0]).join("").slice(
 const WK_MAX=8;
 function wkRowsHtml(){
   const q=(S.wkq||"").trim().toLowerCase(),all=can("at_org"),sc=S.wkN||"many";
-  let rows=HIST.map((h,i)=>[h,i]).filter(([h])=>(all||h[2]==="Dra. Helena Duarte")&&(!q||h[0].toLowerCase().includes(q)));
+  /* Consultório: só os pacientes que ele cadastrou (mais recentes primeiro). Hospital: os atendimentos da organização. */
+  let rows=HIST.map((h,i)=>[h,i]);
+  if(isB2C()){const k=h=>{const m=h[3].match(/(\d+)\/(\d+) (\d+):(\d+)/);return (+m[2])*1e6+(+m[1])*1e4+(+m[3])*100+(+m[4])};rows=rows.filter(([h])=>h[8]==="b2c"&&(!q||h[0].toLowerCase().includes(q))).sort((a,b)=>k(b[0])-k(a[0]))}
+  else rows=rows.filter(([h])=>!h[8]&&(all||h[2]==="Dra. Helena Duarte")&&(!q||h[0].toLowerCase().includes(q)));
   const total=rows.length;
   if(!q)rows=sc==="none"?[]:rows.slice(0,sc==="few"?2:WK_MAX);
   let out="";const c=S.c;

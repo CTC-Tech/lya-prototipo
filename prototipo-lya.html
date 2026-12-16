@@ -6825,7 +6825,7 @@ function homeChatGo(){
   else{S.chatOpen=false;S.tab.chatv="conv";go("chat")}
 }
 /* ao começar a digitar na caixa da Home, o painel da direita recolhe e a conversa abre ao lado, sem sair do atendimento */
-document.addEventListener("input",e=>{const t=e.target;if(t&&t.id==="home-in"&&t.value&&t.value!=="/"&&wkOn()&&S.route==="inicio"&&canChat()){const v=t.value;S.wkSide="chat";render();const i=document.getElementById("chat-in");if(i){i.value=v;i.focus();i.setSelectionRange(v.length,v.length)}}});
+/* o chat só abre ao lado depois que a pergunta é enviada (Enter ou seta); enquanto digita, a Home não muda */
 function wkChatPanel(){
   const has=S.chatMsgs.length>0;
   return `<aside class="wk-info wk-chatp" id="wk-info" aria-label="Fale com a Lya"><div class="wkc"><div class="chs-h"><b class="chs-t">${ic("spark","i s")}Fale com a Lya</b><span class="sp" style="flex:1"></span>${has?`<button class="iconbtn sm" data-act="chat-new" aria-label="Nova conversa" title="Nova conversa">${ic("edit","i s")}</button>`:""}<button class="iconbtn sm" data-act="wk-chat-x" aria-label="Fechar a conversa e voltar ao painel do atendimento" title="Fechar a conversa">${ic("x","i s")}</button></div>

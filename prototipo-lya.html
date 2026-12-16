@@ -2411,7 +2411,7 @@ function renderSide(){
   NAV.forEach(([sec,items])=>{
     const vis=items.filter(i=>(!i[3]||can(i[3]))&&(i[0]!=="chat"||S.orgChat));
     if(!vis.length)return;
-    const hasOn=vis.some(([r])=>navOn(r)),op=S.secOpen&&sec in S.secOpen?S.secOpen[sec]:hasOn;
+    const hasOn=vis.some(([r])=>navOn(r)),op=S.secOpen&&sec in S.secOpen?S.secOpen[sec]:(S.navOpen&&hasOn);
     h+=`<button type="button" class="nav-hd ${hasOn?"has-on":""}" data-act="navsec" data-val="${sec}" aria-expanded="${op}" title="${sec}">${ic(SEC_IC[sec]||"apps")}<span class="nl">${sec}</span><span class="ns-ch nl">${ic("chev","i s")}</span></button><div class="nav-grp" ${op?"":"hidden"}>`;
     vis.forEach(([r,l,icn,_,nv,count])=>{if(r==="ajuda"){h+=`<a href="https://produtos-ctc.gitbook.io/lya_health/" target="_blank" rel="noopener" title="Ajuda: abre a documentação da Lya">${ic(icn)}<span class="nl">Ajuda</span><span class="n nl">${ic("link","i s")}</span></a>`;return}const on=navOn(r);h+=`<a data-go="${r}" class="${on?"on":""}" href="#${r}" title="${l}" ${on?'aria-current="page"':""}>${ic(icn)}<span class="nl">${l}</span>${count?`<span class="n"><span class="cnt">${count}</span></span>`:nv?`<span class="n">${N()}</span>`:""}</a>`});
     h+=`</div>`;
@@ -5251,7 +5251,7 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
 document.addEventListener("focusout",e=>{const k=e.target.dataset&&e.target.dataset.uw;if(k&&S.uw){S.uw.t[k]=1;uwPaint()}});
 document.addEventListener("toggle",e=>{const k=e.target.dataset&&e.target.dataset.uwopen;if(k&&S.uw){S.uw.open[k]=e.target.open}},true);
 document.addEventListener("focusin",e=>{if(!e.target.closest('[role=dialog][aria-modal="true"]'))KB_LAST=kbDesc(e.target);if(e.target.closest&&e.target.closest("#side"))document.body.classList.add("nav-peek")});
-document.addEventListener("focusout",e=>{if(!e.relatedTarget||!e.relatedTarget.closest||!e.relatedTarget.closest("#side"))document.body.classList.remove("nav-peek")});
+document.addEventListener("focusout",e=>{if(S.navPin)return;if(!e.relatedTarget||!e.relatedTarget.closest||!e.relatedTarget.closest("#side"))document.body.classList.remove("nav-peek")});
 document.addEventListener("keydown",e=>{const t=e.target;
  if((e.key==="Enter"||e.key===" ")&&t.dataset&&t.dataset.kb){e.preventDefault();t.click();return}
  if(e.key==="Tab"){const m=[...document.querySelectorAll('[role=dialog][aria-modal="true"]')].pop();if(m){const f=kbFocusable(m);if(f.length){const a=document.activeElement,first=f[0],last=f[f.length-1];if(e.shiftKey&&(a===first||!m.contains(a))){e.preventDefault();last.focus()}else if(!e.shiftKey&&(a===last||!m.contains(a))){e.preventDefault();first.focus()}}else{e.preventDefault()}}return}
@@ -6957,19 +6957,25 @@ function runGen(){
   const wide=()=>matchMedia("(min-width:981px)").matches;
   let tIn,tOut;
   const open=()=>{if(!S.navOpen&&wide())document.body.classList.add("nav-peek")};
-  const close=()=>document.body.classList.remove("nav-peek");
+  const close=()=>{if(S.navPin)return;document.body.classList.remove("nav-peek")};
+  const unpin=re=>{S.navPin=false;if(!S.navOpen)S.secOpen=undefined;document.body.classList.remove("nav-peek");if(re===true)renderSide()};
   side.addEventListener("mouseenter",()=>{clearTimeout(tOut);tIn=setTimeout(open,140)});
   side.addEventListener("mouseleave",()=>{clearTimeout(tIn);tOut=setTimeout(close,260)});
   side.addEventListener("focusin",open);
   side.addEventListener("focusout",e=>{if(!side.contains(e.relatedTarget))close()});
+  let sideClick=null;
   side.addEventListener("click",e=>{
+    sideClick=e;
     if(S.navOpen||!wide())return;
     const link=e.target.closest("[data-go],[data-act]");
-    if(link){close();return}
+    /* clicar num tópico (Clínico, Inteligência…) só abre ou fecha o grupo: o menu fica aberto até escolher uma tela, clicar fora ou apertar Esc */
+    if(link&&link.dataset.act==="navsec"){clearTimeout(tIn);S.navPin=true;open();return}
+    if(link){unpin(false);return}
     // clique em área vazia só abre; fechar fica para sair com o mouse, Esc ou escolher um item
     clearTimeout(tIn);open();
   },true);
-  document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&S.navPin)unpin(true)});
+  document.addEventListener("click",e=>{if(S.navPin&&e!==sideClick&&!side.contains(e.target))unpin(true)});
 })();
 /* ---------- início ---------- */
 try{const th=localStorage.getItem("lya-theme");if(th)document.documentElement.setAttribute("data-theme",th);S.navOpen=localStorage.getItem("lya-nav")==="1"}catch(_){}

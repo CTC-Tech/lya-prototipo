@@ -2313,6 +2313,10 @@ input.input,textarea.input,.search{border-radius:12px}
 .wk-seg button:not(.on):hover{background:var(--surface)}
 .hp2-go:hover{box-shadow:0 8px 22px rgba(20,50,140,.32);transform:translateY(-1px)}
 .wk-it:focus-visible,.wk-tl:focus-visible,.iconbtn:focus-visible,.hp2-pill:focus-visible,.ch-quick button:focus-visible,.ch-sug button:focus-visible,.wk-seg button:focus-visible,.wk-lk:focus-visible,.hp2-go:focus-visible,.agb:focus-visible{outline:2px solid color-mix(in srgb,var(--btn) 75%,transparent);outline-offset:2px}
+
+/* Cartão Atendimento: sem ícone repetido dentro dos seletores (o ícone já está no rótulo da linha) */
+.wk-info .agb>svg:not(.chev-d),.wk-info .langb>svg{display:none}
+.wk-info .langb{padding:0 14px}
 </style>
 
 <button class="skip" type="button" data-act="skip">Pular para o conteúdo</button>
@@ -2692,7 +2696,8 @@ function applyScale(){const z=uiScale();const root=document.documentElement;
  if(typeof fitMain==="function")fitMain()}
 let _scT=0;addEventListener("resize",()=>{clearTimeout(_scT);_scT=setTimeout(applyScale,120)});
 function langBtn(where){
-  const L=S.lang||(S.lang={in:"pt",out:"pt"}),code=k=>k==="auto"?"Auto":k.toUpperCase(),lbl=L.in===L.out?code(L.in):`${code(L.in)} → ${code(L.out)}`;
+  const L=S.lang||(S.lang={in:"pt",out:"pt"}),code=k=>k==="auto"?"Auto":k.toUpperCase(),nm=k=>k==="auto"?"Automático":((LANGS.find(x=>x[0]===k)||[k,k.toUpperCase()])[1]).replace(/\s*\(.*\)$/,""),
+    lbl=where==="info"?(L.in===L.out?nm(L.in):`${nm(L.in)} → ${nm(L.out)}`):(L.in===L.out?code(L.in):`${code(L.in)} → ${code(L.out)}`);
   const opt=(sel,list)=>list.map(x=>`<option value="${x[0]}" ${sel===x[0]?"selected":""}>${x[1]}</option>`).join("");
   const pop=S.langOpen===where?`<div class="langpop" role="dialog" aria-label="Idioma do atendimento"><div class="lp-h"><b>Idioma do atendimento</b><button class="iconbtn sm" data-act="lang-tg" data-val="${where}" aria-label="Fechar">${ic("x","i s")}</button></div>
     <label class="lp-f"><b>Entrada</b><span>Usado na transcrição, no ditado e nos áudios enviados.</span><select class="input" data-lang="in">${opt(L.in,[["auto","Detectar automaticamente"],...LANGS])}</select></label>

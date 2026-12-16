@@ -2178,9 +2178,11 @@ body.wk-on .content>.banner,body.wk-on .content>.jr-w,body.wk-on .content>.jr-c{
 .wk-main.idle .wk-home{flex:none;overflow:visible}
 .wk-main.idle .wk-home,.wk-main.idle .wk-dock{width:100%;max-width:720px;margin-inline:auto;flex:none}
 .wk-main.idle .wk-home{margin-top:0;overflow:visible}
-.wk-main.idle .wk-empty{padding-top:10px;padding-bottom:6px}
+.wk-main.idle .wk-empty{padding:0 0 4px;gap:6px}
+.wk-main.idle .wk-empty>b{margin-top:12px}
+.wk-main.idle .wk-hello{margin-bottom:34px}
+.wk-main.idle .wk-dock{padding-top:40px}
 .wk-main.idle .wk-home{padding-bottom:6px}
-.wk-main.idle .wk-dock{padding-top:2px}
 .wk-pt{display:inline-flex;align-items:center;gap:8px}.wk-pt b{font-weight:600}
 .wk-lk{border:0;background:transparent;color:var(--btn);font:600 13px var(--f-sans);cursor:pointer;padding:2px 4px;border-radius:6px}.wk-lk:hover{background:var(--navy-tint)}
 .wk-hello h1{font-size:20px;letter-spacing:-.015em;margin-top:0}
@@ -6763,8 +6765,9 @@ function wkHome(){
      <section class="hp2 wk-hp" aria-label="Preparar atendimento">${showTop?`<div class="hp2-top">${parts.top}</div>${parts.extra}`:""}
       ${files.length?`<div class="hp2-files">${files.map((f,i)=>`<span class="hp2-file">${ic("file","i s")}${f.n}<small>${f.st==="lendo"?"lendo…":f.res}</small><button data-act="prep-unfile" data-val="${i}" aria-label="Remover ${f.n}">${ic("x","i s")}</button></span>`).join("")}</div>`:""}
       ${tele?`<div class="hp2-tele">${ic("video","i s")}<span><b>Telemedicina:</b> abra a chamada numa aba do navegador. Ao iniciar, a Lya pede para compartilhar o áudio dela e você continua na Lya.</span></div>`:""}
-      <div class="wk-empty"><b>Pronto para começar</b><span class="muted">Confira o agente, a modalidade e o microfone ao lado. A Lya escuta, escreve e sugere; nada vai para o prontuário sem a sua revisão.</span>
+      <div class="wk-empty">
        <button class="hp2-go" data-act="hp-start"><span class="hp2-mic">${ic(tele?"screen":"mic")}</span>${tele?"Compartilhar e iniciar":"Iniciar atendimento"}</button>
+       <b>Pronto para começar</b><span class="muted">Confira o agente, a modalidade e o microfone ao lado. A Lya escuta, escreve e sugere; nada vai para o prontuário sem a sua revisão.</span>
        ${tele?`<span class="small muted">Só a aba escolhida é compartilhada · o vídeo não é usado</span>`:""}</div></section>
     </div>
     ${canChat()&&!wkSideChat()?`<div class="wk-dock" id="home-dock">${homeAsk()}</div>`:""}</section>

@@ -2181,7 +2181,7 @@ body.wk-on .content>.banner,body.wk-on .content>.jr-w,body.wk-on .content>.jr-c{
 .wk-main.idle .wk-empty{padding:0 0 4px;gap:6px}
 .wk-main.idle .wk-empty>b{margin-top:12px}
 .wk-main.idle .wk-hello{margin-bottom:34px}
-.wk-main.idle .wk-dock{padding-top:40px}
+.wk-main.idle .wk-dock{padding-top:0}
 .wk-main.idle .wk-home{padding-bottom:6px}
 .wk-pt{display:inline-flex;align-items:center;gap:8px}.wk-pt b{font-weight:600}
 .wk-lk{border:0;background:transparent;color:var(--btn);font:600 13px var(--f-sans);cursor:pointer;padding:2px 4px;border-radius:6px}.wk-lk:hover{background:var(--navy-tint)}
@@ -5953,7 +5953,7 @@ function render(){
   document.getElementById("view").innerHTML=(S.route==="chat"&&!S.orgChat)?orgChatOff():(g&&!can(g))?noAccess(g):fn();renderBar();
   renderFab();
   renderOverlay();
-  fitSplit();tabsFit();stackTables();
+  fitSplit();tabsFit();stackTables();wkAlign();
 }
 document.addEventListener("dragover",e=>{const z=e.target.closest&&e.target.closest(".sp-dz");if(z){e.preventDefault();z.classList.add("over")}});
 document.addEventListener("dragleave",e=>{const z=e.target.closest&&e.target.closest(".sp-dz");if(z)z.classList.remove("over")});
@@ -6737,6 +6737,15 @@ function wkInfoBody(){
   if(tl.length)h+=`<section class="wk-card" aria-label="Ferramentas"><h3>Ferramentas</h3>${tl.join("")}</section>`;
   return h;
 }
+/* Home: o campo de chat fica na altura do cartão "Ferramentas" da direita, para as duas coisas se lerem como um conjunto */
+function wkAlign(){
+  const d=document.getElementById("home-dock");if(!d)return;
+  d.style.marginTop="0px";
+  const t=document.querySelector('.wk-info .wk-card[aria-label="Ferramentas"]');
+  const gap=t?t.getBoundingClientRect().top-d.getBoundingClientRect().top:0;
+  d.style.marginTop=Math.max(0,Math.round(gap))+"px";
+}
+addEventListener("resize",()=>{try{wkAlign()}catch(_){}});
 const wkSideChat=()=>S.wkSide==="chat"&&S.route==="inicio"&&wkOn();
 function homeChatGo(){
   if(wkOn()&&S.route==="inicio"){S.wkSide="chat";render();const b=document.getElementById("ch-body");if(b)b.scrollTop=b.scrollHeight;setTimeout(()=>{const i=document.getElementById("chat-in");if(i)i.focus()},40)}

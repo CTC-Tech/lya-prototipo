@@ -1271,6 +1271,7 @@ body.r-inicio .home.one{margin-bottom:auto;padding-bottom:40px}
 .hp2-seg button{border:0;background:transparent;border-radius:999px;padding:7px 14px;font:500 13px var(--f-sans);color:var(--muted);cursor:pointer}
 .hp2-seg button.on{background:var(--surface);color:var(--navy);box-shadow:0 1px 3px rgba(12,26,44,.12)}
 .ptbtn.empty b{color:var(--muted);font-weight:500}
+.pt-nomatch{display:grid;gap:2px;padding:10px 4px;text-align:center}.pt-nomatch[hidden]{display:none}.pt-nomatch b{font-size:13px}
 .pt-acts{display:flex;gap:8px;flex-wrap:wrap}
 .wk-first{display:grid;justify-items:center;text-align:center;gap:10px;padding:0 8px 4px}
 .wk-first-t{font-size:17px;letter-spacing:-.01em;color:var(--ink)}
@@ -4660,7 +4661,7 @@ function ptPop(){
    <p class="hint">${b2c?"Sem integração: a Lya capta nascimento, peso e altura quando são ditos no atendimento. Confira, porque a fala pode ser mal entendida (ex.: “set” por “sete”).":"Recebido da integração com o prontuário às 09:28."}</p>
    ${b2c?`<div style="display:flex;gap:8px"><button class="btn p sm" data-act="c-ptok">Confirmar dados</button><button class="btn g sm">Editar</button></div>`:""}</div>`;
 }
-// B2B: paciente vem do atendimento aberto no sistema do hospital; "Trocar paciente" busca nos atendimentos abertos e no prontuário; "Atender sem cadastro" é encaixe sem prontuário
+// B2B: paciente vem do atendimento aberto no sistema do hospital; "Trocar paciente" busca nos atendimentos abertos e no prontuário; "Atender sem cadastro" é atendimento sem prontuário
 const PREP_PTS=[["Paulo Mendes","PM","54 anos · Unimed","Atendimento aberto 09:20 · último atendimento 12/08"],["Luiza Campos","LC","61 anos · Bradesco Saúde","Atendimento aberto 09:45 · retorno dislipidemia"],["Rafael Nunes","RN","38 anos · Particular","Atendimento aberto 10:05 · primeiro atendimento"],["Marina Lopes","ML","45 anos · Unimed","Prontuário 448120 · último atendimento 03/09"],["Catarina da Silva Gouveia Salles","CS","41 anos · Amil","Prontuário 517904 · último atendimento 21/07"],["Mariana Teles","MT","29 anos · SulAmérica","Prontuário 502377 · sem atendimentos na Lya"]];
 function ptRowB2B(){
   const p=S.prep,mode=p.ptm||"ag",sel=PREP_PTS.find(x=>x[0]===(p.ptn||"Paulo Mendes"));
@@ -4679,7 +4680,7 @@ function ptRowB2B(){
    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn g sm" data-act="prep" data-k="ptm" data-val="ag">Cancelar</button></div></div></div>`;
   return `<div class="prow2"><span class="pl">Paciente</span><div class="pv">${row}<button class="btn g" data-act="prep" data-k="ptm" data-val="busca" title="Buscar outro paciente nos atendimentos abertos ou no prontuário">${ic("search","i s")}Trocar paciente</button></div></div>`;
 }
-document.addEventListener("input",e=>{if(e.target.id!=="pt-q")return;const q=e.target.value.trim().toLowerCase();document.querySelectorAll(".ptopt").forEach(b=>b.hidden=q&&!b.textContent.toLowerCase().includes(q))});
+document.addEventListener("input",e=>{if(e.target.id!=="pt-q")return;const q=e.target.value.trim().toLowerCase();let n=0;document.querySelectorAll(".ptopt").forEach(b=>{b.hidden=!!q&&!b.textContent.toLowerCase().includes(q);if(!b.hidden)n++});const pop=e.target.closest(".ptpop,.selpop,.dlg");if(pop){const m=pop.querySelector(".pt-nomatch");if(m){m.hidden=!(q&&!n);const t=m.querySelector("b");if(t)t.textContent='Nenhum paciente encontrado para "'+e.target.value.trim()+'"'}pop.querySelectorAll('[data-act="pk"]').forEach(b=>{b.classList.toggle("p",!!q&&!n);b.classList.toggle("g",!(q&&!n))})}});
 const pickBtn=(x,sel)=>{const on=!!sel&&x[0]===sel[0];return `<button class="ptopt ${on?"on":""}" role="option" aria-selected="${on}" data-act="prep-pt" data-val="${x[0]}"><span class="avatar">${x[1]}</span><span><b title="${x[0]}">${ptShort(x[0])}</b> <span class="muted">· ${x[2]}</span><small>${x[3]}</small></span>${on?ic("check","i s"):""}</button>`};
 function patientRow(){
   if(!isB2C())return ptRowB2B();
@@ -6207,7 +6208,7 @@ document.addEventListener("click",e=>{
    case"consent":S.consent=!S.consent;render();break;
    case"prep-unfile":S.prep.files.splice(+v,1);if(S.c&&document.getElementById("c-main"))refreshConsult(["main"]);else render();break;
    case"prep":S.prep[k]=v;render();if(v==="busca")setTimeout(()=>{const q=document.getElementById("pt-q");if(q)q.focus()},0);break;
-   case"pk":S.prep.pk=v;S.prep.ptm="ag";render();toast(v==="sem"?"Atendimento sem cadastro. A Lya pede o nome antes do relatório.":"Paciente escolhido");break;
+   case"pk":S.prep.pk=v;S.prep.ptm="ag";if(v==="sem"){hpStart();toast("Atendimento sem cadastro. A Lya pede o nome antes do relatório.");break}render();toast("Paciente escolhido");break;
    case"prep-pt":S.prep.ptn=v;S.prep.ptm="ag";S.prep.pk="pick";render();toast("Paciente trocado para "+v);break;
    case"reg-new":resetReg();go("cadastro");break;
    case"reg-tpl":S.reg.tpl=v;render();break;
@@ -6650,7 +6651,7 @@ case"pd-notif":S.notifRead=v==="1";render();break;
    case"wk-info":if(S.wkSide==="chat"){S.wkSide=null;S.wkInfo=true}else S.wkInfo=(S.wkInfo===false);render();break;
    case"wk-chat-x":S.wkSide=null;S.wkInfo=true;render();break;
    case"wk-chatmin":S.chatMin=!S.chatMin;refreshConsult(["side"]);break;
-   case"hp-start":S.wkSide=null;S.ptSel=S.prep.pk==="sem"?["Paciente sem cadastro"]:S.prep.pk==="reg"?[S.prep.pkName]:isB2C()?[curPt()[0]]:null;if(useBlocked("at")){S.drawer="useat";renderOverlay();break}if(S.micOff){S.drawer="mic";renderOverlay();break}if(cxFlux()){S.cirEdit=false;S.cir=cirNew();S.drawer="cir";renderOverlay();break}if(S.prep.mod==="Telemedicina"){S.tele={plat:"Google Meet",tab:null,audio:true};S.drawer="tele";renderOverlay()}else go("atendimento");break;
+   case"hp-start":hpStart();break;
    case"tele-plat":S.tele.plat=v;S.tele.tab=null;S.tele.err=null;renderOverlay();break;
    case"tele-tab":S.tele.tab=v;S.tele.err=null;renderOverlay();break;
    case"tele-audio":S.tele.audio=!S.tele.audio;S.tele.err=null;renderOverlay();break;
@@ -6850,15 +6851,15 @@ function ptPop(sel){
   if(S.prep.ptm!=="busca")return "";
   if(isB2C()&&!S.emptyDay){return `<div class="selpop ptpop" role="dialog" aria-label="Trocar paciente"><div class="lp-h"><b>Trocar paciente</b><button class="iconbtn sm" data-act="prep" data-k="ptm" data-val="ag" aria-label="Fechar">${ic("x","i s")}</button></div>
    <label class="search" style="max-width:none">${ic("search","i s")}<input id="pt-q" aria-label="Buscar paciente" placeholder="Nome do paciente"></label>
-   <div class="ptpick" role="listbox" aria-label="Pacientes"><span class="small muted">Pacientes do consultório</span>${b2cPts().map(x=>pickBtn(x,sel)).join("")}</div>
+   <div class="ptpick" role="listbox" aria-label="Pacientes"><span class="small muted">Pacientes do consultório</span>${b2cPts().map(x=>pickBtn(x,sel)).join("")}<div class="pt-nomatch" hidden><b></b><span class="small muted">Se o paciente ainda não está no sistema, você pode atender sem cadastro e vincular depois.</span></div></div>
    <div class="pt-acts"><button class="btn p sm" data-act="reg-new">${ic("plus","i s")}Cadastrar paciente</button><button class="btn g sm" data-act="pk" data-val="sem">Atender sem cadastro</button></div></div>`}
   if(S.emptyDay){const b2c=isB2C();return `<div class="selpop ptpop" role="dialog" aria-label="Escolher paciente"><div class="lp-h"><b>Escolher paciente</b><button class="iconbtn sm" data-act="prep" data-k="ptm" data-val="ag" aria-label="Fechar">${ic("x","i s")}</button></div>
    ${b2c?"":`<label class="search" style="max-width:none">${ic("search","i s")}<input id="pt-q" aria-label="Buscar paciente" placeholder="Nome, CPF ou prontuário"></label>`}
-   <div class="ptpick" role="listbox" aria-label="Pacientes">${b2c?`<span class="small muted">Nenhum paciente cadastrado ainda.</span>`:`<span class="small muted">Nenhum atendimento aberto</span><span class="small muted">Prontuário do hospital</span>${PREP_PTS.slice(3).map(x=>pickBtn(x,null)).join("")}`}</div>
+   <div class="ptpick" role="listbox" aria-label="Pacientes">${b2c?`<span class="small muted">Nenhum paciente cadastrado ainda.</span>`:`<span class="small muted">Nenhum atendimento aberto</span><span class="small muted">Prontuário do hospital</span>${PREP_PTS.slice(3).map(x=>pickBtn(x,null)).join("")}`}<div class="pt-nomatch" hidden><b></b><span class="small muted">Se o paciente ainda não está no sistema, você pode atender sem cadastro e vincular depois.</span></div></div>
    <div class="pt-acts">${b2c?`<button class="btn p sm" data-act="reg-new">${ic("plus","i s")}Cadastrar paciente</button>`:""}<button class="btn g sm" data-act="pk" data-val="sem">Atender sem cadastro</button></div></div>`}
   return `<div class="selpop ptpop" role="dialog" aria-label="Trocar paciente"><div class="lp-h"><b>Trocar paciente</b><button class="iconbtn sm" data-act="prep" data-k="ptm" data-val="ag" aria-label="Fechar">${ic("x","i s")}</button></div>
    <label class="search" style="max-width:none">${ic("search","i s")}<input id="pt-q" aria-label="Buscar paciente" placeholder="Nome, CPF ou prontuário"></label>
-   <div class="ptpick" role="listbox" aria-label="Pacientes"><span class="small muted">Atendimentos abertos</span>${PREP_PTS.slice(0,3).map(x=>pickBtn(x,sel)).join("")}<span class="small muted">Outros pacientes</span>${PREP_PTS.slice(3).map(x=>pickBtn(x,sel)).join("")}</div></div>`;
+   <div class="ptpick" role="listbox" aria-label="Pacientes"><span class="small muted">Atendimentos abertos</span>${PREP_PTS.slice(0,3).map(x=>pickBtn(x,sel)).join("")}<span class="small muted">Outros pacientes</span>${PREP_PTS.slice(3).map(x=>pickBtn(x,sel)).join("")}<div class="pt-nomatch" hidden><b></b><span class="small muted">Se o paciente ainda não está no sistema, você pode atender sem cadastro e vincular depois.</span></div></div><div class="pt-acts"><button class="btn g sm" data-act="pk" data-val="sem">Atender sem cadastro</button></div></div>`;
 }
 /* Sem nenhum paciente: o médico ainda não tem paciente na lista. Ele escolhe/cadastra um (ou segue sem cadastro) antes de iniciar. pk: sem | reg | pick */
 const ptNone=()=>!!S.emptyDay&&!S.prep.pk;
@@ -6866,11 +6867,13 @@ function ptLabel(){const p=S.prep;if(p.pk==="sem")return "Sem cadastro";if(p.pk=
 /* Consultório (B2C): os pacientes são os cadastrados por ele (Pacientes). Hospital (B2B): vêm do prontuário. */
 const b2cPts=()=>S.pts.map(r=>[r.nome,r.nome.split(" ").map(w=>w[0]).join("").slice(0,2).toUpperCase(),r.nasc&&r.nasc!=="—"?"Nasc. "+r.nasc:"Sem data de nascimento",r.ult==="—"?"Cadastrado agora · sem atendimentos":r.ult==="Hoje"?"Último atendimento hoje":"Último atendimento "+r.ult]);
 function curPt(){const p=S.prep;if(isB2C()){const l=b2cPts();return l.find(x=>x[0]===p.ptn)||l[0]}return PREP_PTS.find(x=>x[0]===(p.ptn||"Paulo Mendes"))||PREP_PTS[0]}
+/* Iniciar o atendimento a partir do cartão da Home (também usado por "Atender sem cadastro", que já entra no atendimento com o microfone ligado) */
+function hpStart(){S.wkSide=null;S.ptSel=S.prep.pk==="sem"?["Paciente sem cadastro"]:S.prep.pk==="reg"?[S.prep.pkName]:isB2C()?[curPt()[0]]:null;if(useBlocked("at")){S.drawer="useat";renderOverlay();return}if(S.micOff){S.drawer="mic";renderOverlay();return}if(cxFlux()){S.cirEdit=false;S.cir=cirNew();S.drawer="cir";renderOverlay();return}if(S.prep.mod==="Telemedicina"){S.tele={plat:"Google Meet",tab:null,audio:true};S.drawer="tele";renderOverlay()}else go("atendimento")}
 function firstHtml(){const b2c=isB2C();
  return `<div class="wk-first"><b class="wk-first-t">Vamos começar pelo primeiro paciente</b>
   <span class="muted">${b2c?"Você ainda não tem pacientes. Cadastre o primeiro, com questionário pré-atendimento, ou comece sem identificar.":"Nenhum atendimento aberto no momento. Busque o paciente no prontuário do hospital ou comece sem cadastro."}</span>
   <div class="wk-first-a">${b2c?`<button class="hp2-go" data-act="reg-new"><span class="hp2-mic">${ic("plus")}</span>Cadastrar paciente</button>`:`<button class="hp2-go" data-act="prep" data-k="ptm" data-val="busca"><span class="hp2-mic">${ic("search")}</span>Buscar paciente</button>`}
-   <button class="btn g" data-act="pk" data-val="sem">${b2c?"Atender sem cadastro":"Atender sem cadastro (encaixe)"}</button></div>
+   <button class="btn g" data-act="pk" data-val="sem">${b2c?"Atender sem cadastro":"Atender sem cadastro"}</button></div>
   <ol class="wk-steps"><li><b>1</b><span>${b2c?"Cadastre o paciente":"Escolha o paciente"}</span></li><li><b>2</b><span>Confira agente, modalidade e microfone</span></li><li><b>3</b><span>Inicie: a Lya escuta e escreve</span></li></ol></div>`}
 function wkOrg(){const b2c=isB2C(),n=b2c?"Dra. Helena Duarte":"Hospital Aurora";return `<span class="wk-org" title="${b2c?"Consultório ":""}${n}">${b2c?B2C_LOGO:ORG_LOGO}<b>${n}</b></span>`}
 function wkInfoBody(){

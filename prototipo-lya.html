@@ -1270,6 +1270,12 @@ body.r-inicio .home.one{margin-bottom:auto;padding-bottom:40px}
 .hp2-seg{display:inline-flex;padding:4px;border-radius:999px;background:color-mix(in srgb,var(--surface-2) 80%,transparent);border:1px solid var(--line)}
 .hp2-seg button{border:0;background:transparent;border-radius:999px;padding:7px 14px;font:500 13px var(--f-sans);color:var(--muted);cursor:pointer}
 .hp2-seg button.on{background:var(--surface);color:var(--navy);box-shadow:0 1px 3px rgba(12,26,44,.12)}
+.wk-files{display:grid;gap:4px;margin:-2px 0 2px}
+.wk-file{display:flex;align-items:center;gap:6px;padding:4px 4px 4px 8px;border-radius:8px;background:var(--navy-tint);font-size:12.5px;color:var(--navy);min-width:0}
+.wk-file b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0}
+.wk-file button{border:0;background:transparent;cursor:pointer;color:var(--muted);display:grid;place-items:center;padding:3px;border-radius:50%}
+.wk-file button:hover{background:rgba(15,23,42,.08);color:var(--ink)}
+.wk-file button:focus-visible{outline:2px solid var(--navy);outline-offset:1px}
 .hp2-files{display:flex;gap:6px;flex-wrap:wrap;margin-top:-8px}
 .hp2-file{display:inline-flex;align-items:center;gap:6px;padding:5px 6px 5px 10px;border-radius:999px;background:var(--navy-tint);font-size:12.5px;color:var(--navy)}
 .hp2-file small{color:var(--muted);font-size:11.5px}
@@ -5110,7 +5116,7 @@ function barNotices(){const B=barS(),o=[],b2=isB2C(),adm=!b2&&can("org_edit"),sc
  if(sc==="uso"&&ok("uso")){const u=Math.round(pl.at*(b2?.9:.9));o.push({id:"uso",lv:"warn",t:"Uso perto do limite",m:b2?`Você usou ${u.toLocaleString("pt-BR")} de ${pl.at.toLocaleString("pt-BR")} atendimentos do plano ${pl.n} em outubro. Renova em 01/11.`:`A franquia da organização chegou a 90% (${u.toLocaleString("pt-BR")} de ${pl.at.toLocaleString("pt-BR")} atendimentos). Renova em 01/11.`,a:b2?{l:"Ver planos",go:"planos"}:adm?{l:"Uso e limites",act:"go-uso"}:null,x:true})}
  if(sc==="esg"&&ok("esg"))o.push({id:"esg",lv:"crit",t:"Limite do mês atingido",m:b2?`Os ${pl.at} atendimentos do plano ${pl.n} acabaram. Renova em 01/11, ou mude de plano para continuar agora.`:`A franquia de atendimentos da organização acabou neste mês. ${adm?"Amplie a franquia ou libere excedente.":"O gestor já foi avisado."}`,a:b2?{l:"Ver planos",go:"planos"}:adm?{l:"Uso e limites",act:"go-uso"}:null,x:false});
  if(sc==="ren"&&ok("ren"))o.push({id:"ren",lv:"info",t:"Renovação de créditos",m:"Seus créditos renovam em 01/11, em 7 dias. O que sobrar não acumula para o mês seguinte.",a:b2?{l:"Ver plano",go:"planos"}:adm?{l:"Uso e limites",act:"go-uso"}:null,x:true});
- if(S.route==="inicio"&&!S.tipOk&&can("at_criar")&&!(S.jr&&S.jr.on))o.push({id:"prim",lv:"info",t:"Primeira vez por aqui?",m:"Conheça o passo a passo para iniciar seu atendimento.",a:{l:"Ver o passo a passo",act:"jr-open"},x:true});
+ if(S.route==="inicio"&&S.tipOn&&can("at_criar")&&!(S.jr&&S.jr.on))o.push({id:"prim",lv:"info",t:"Primeira vez por aqui?",m:"Conheça o passo a passo para iniciar seu atendimento.",a:{l:"Ver o passo a passo",act:"jr-open"},x:true});
  const M=B.man;if(M.pub&&(M.aud!=="gestores"||adm))o.push(manNotice());
  const ord={crit:0,warn:1,info:2};return o.filter(n=>!B.dis[n.id]||!n.x).sort((a,b)=>ord[a.lv]-ord[b.lv])}
 function barItem(n,i,tot){const a=n.a,ab=a?`<button class="sb-btn" ${a.go?`data-go="${a.go}"`:`data-act="${a.act}"${a.msg?` data-msg="${a.msg}"`:""}`}>${a.l}${a.ext?ic("link","i s"):""}</button>`:"";
@@ -5170,7 +5176,7 @@ function protoDock(){
    ${sec("quem","Quem está usando",
      f("Ver como",`<select data-act="viewas" aria-label="Ver como">${VIEWAS.map(v=>`<option value="${v}" ${v===S.role?"selected":""}>${prof(v).name}</option>`).join("")}</select>`,b2c?"Médico particular: é o cliente e controla o plano.":"Hospital: o perfil define menu, permissões e telas.")
      +(b2c?f("Plano",seg("pd-plan",S.b2cPlan||"free",[["free","Gratuito"],["pro","Unlimited"]])):"")
-     +f("Função agente",seg("pd-fn",fnOn()?"1":"0",[["1","Habilitada"],["0","Não configurada"]]),"Só existe e só é cobrada nas organizações que a configuram. Sem ela, some de Prompts, do editor e dos agentes.")+f("Uso do plano",seg("pd-use",S.useLvl||"ok",[["ok","Normal"],["near","Perto do limite"],["out","Esgotado"]]),"Mostra os avisos e as travas de uso.")+f("Faixa de aviso",seg("pd-bar",(barS().scen==="nenhum"&&!S.tipOk&&S.route==="inicio")?"prim":barS().scen,[["nenhum","Nenhum"],["prim","Primeira visita"],["deploy","Deploy"],["agora","Atualizando"],["pag","Pagamento pendente"],["susp","Acesso suspenso"],["uso","Uso 90%"],["esg","Esgotado"],["ren","Renovação"]]),"Faixa fixa no topo do app, acima do cabeçalho. O aviso da plataforma é escrito em Configurações › Avisos (administrador).")+(can("as_edit")&&!can("sa_rt")?f("Contrato",seg("pd-ctr",S.contractRT===false?"0":"1",[["1","Tempo real habilitado"],["0","Sem tempo real"]]),"O administrador da organização só usa Prompts e Funções agente de tempo real se o contrato habilitar."):""),true)}
+     +f("Função agente",seg("pd-fn",fnOn()?"1":"0",[["1","Habilitada"],["0","Não configurada"]]),"Só existe e só é cobrada nas organizações que a configuram. Sem ela, some de Prompts, do editor e dos agentes.")+f("Uso do plano",seg("pd-use",S.useLvl||"ok",[["ok","Normal"],["near","Perto do limite"],["out","Esgotado"]]),"Mostra os avisos e as travas de uso.")+f("Faixa de aviso",seg("pd-bar",(barS().scen==="nenhum"&&S.tipOn&&S.route==="inicio")?"prim":barS().scen,[["nenhum","Nenhum"],["prim","Primeira visita"],["deploy","Deploy"],["agora","Atualizando"],["pag","Pagamento pendente"],["susp","Acesso suspenso"],["uso","Uso 90%"],["esg","Esgotado"],["ren","Renovação"]]),"Faixa fixa no topo do app, acima do cabeçalho. O aviso da plataforma é escrito em Configurações › Avisos (administrador).")+(can("as_edit")&&!can("sa_rt")?f("Contrato",seg("pd-ctr",S.contractRT===false?"0":"1",[["1","Tempo real habilitado"],["0","Sem tempo real"]]),"O administrador da organização só usa Prompts e Funções agente de tempo real se o contrato habilitar."):""),true)}
    ${sec("cen",`Cenário · ${TITLES[S.route]||"esta tela"}`,cen,true)}
    ${sec("nav","Navegar",
      f("Ir para a tela",`<select data-pdgo aria-label="Ir para a tela">${PD_GO.filter(r=>(r!=="planos"||b2c)&&(!GUARD[r]||can(GUARD[r]))).map(r=>`<option value="${r}" ${r===S.route?"selected":""}>${TITLES[r]}</option>`).join("")}</select>`)
@@ -6359,8 +6365,8 @@ document.addEventListener("click",e=>{
    case"ag-pick":S.prep.as=v;S.agOpen=false;render();toast("Agente: "+v);break;
    case"pal":applyPal(v);renderFab();toast("Cores: "+PALS[v][0]);break;
    case"pd-use":S.useLvl=v;S.useExtra={};render();break;
-   case"pd-bar":{const B=barS();if(v==="prim"){B.scen="nenhum";S.tipOk=false}else{B.scen=v;if(v==="nenhum")S.tipOk=true}B.dis={};B.i=0;render();break}
-   case"bar-x":{const B=barS();B.dis[v]=1;B.i=0;if(v==="prim")S.tipOk=true;renderBar();break}
+   case"pd-bar":{const B=barS();if(v==="prim"){B.scen="nenhum";S.tipOn=true}else{B.scen=v;if(v==="nenhum")S.tipOn=false}B.dis={};B.i=0;render();break}
+   case"bar-x":{const B=barS();B.dis[v]=1;B.i=0;if(v==="prim")S.tipOn=false;renderBar();break}
    case"bar-next":{barS().i++;renderBar();break}
    case"bar-auto":{const B=barS();B.auto[v]=!B.auto[v];render();break}
    case"bar-set":{const M=barS().man,f=a.dataset.f;M[f]=v;if(f==="tipo"){M.msg=BAR_TYPES[v][1];M.lvl=BAR_TYPES[v][2]}render();break}
@@ -6447,7 +6453,7 @@ case"pd-notif":S.notifRead=v==="1";render();break;
   case"jr-exit":{jrSt().flow=null;if(S.c&&S.c.teste)S.c=null;go("inicio");break}
   case"jr-fin":{jrSt().flow=null;if(S.c&&S.c.teste)S.c=null;go("inicio");toast("Pronto. Agora é com um paciente de verdade.");break}
   case"jr-fin-stay":jrSt().flow=null;jrPlace();break;
-  case"jr-open":S.tipOk=true;jrOpen();break;
+  case"jr-open":S.tipOn=false;S.tipOk=true;jrOpen();break;
   case"tip-ok":S.tipOk=true;render();break;
   case"tut-start":tutStart();break;
   case"tut-next":{const T=S.tut;if(!T)break;if(T.i>=T.st.length-1){S.tut=null;tutPlace()}else{T.i++;tutPlace()}break}
@@ -6814,7 +6820,7 @@ function wkInfoBody(){
      <div class="wk-r col"><span class="wk-l">${ic(p.mod==="Telemedicina"?"video":"user","i s")}Modalidade</span><div class="hp2-seg wk-seg" role="group" aria-label="Modalidade">${["Presencial","Telemedicina"].map(x=>`<button class="${p.mod===x?"on":""}" aria-pressed="${p.mod===x}" data-act="prep" data-k="mod" data-val="${x}">${x}</button>`).join("")}</div></div>
      <div class="wk-r col"><span class="wk-l">${ic("mic","i s")}Microfone</span>${micSel()}</div>
      <div class="wk-r"><span class="wk-l">${ic("lang","i s")}Idioma</span>${langBtn("info")}</div>
-     ${can("at_exam")&&anexOnP()?`<div class="wk-r"><span class="wk-l">${ic("clip","i s")}Anexos</span><label class="hp2-pill act wk-att" title="PDF ou imagem. A Lya lê e organiza em Dados Clínicos."><span>${files.length?files.length+(files.length>1?" anexos":" anexo"):"Anexar arquivo"}</span><input type="file" id="prep-file" accept=".pdf,image/*" multiple hidden></label></div>`:""}
+     ${can("at_exam")&&anexOnP()?`<div class="wk-r"><span class="wk-l">${ic("clip","i s")}Anexos</span><label class="hp2-pill act wk-att" title="PDF ou imagem. A Lya lê e organiza em Dados Clínicos."><span>${files.length?files.length+(files.length>1?" anexos":" anexo"):"Anexar arquivo"}</span><input type="file" id="prep-file" accept=".pdf,image/*" multiple hidden></label></div>${files.length?`<div class="wk-files">${files.map((f,i)=>`<span class="wk-file" title="${f.n}">${ic("file","i s")}<b>${f.n}</b><button data-act="prep-unfile" data-val="${i}" aria-label="Remover ${f.n}">${ic("x","i s")}</button></span>`).join("")}</div>`:""}`:""}
      ${wkRow("clock","Data","Hoje, às "+hhmm())}</section>`;
     const tools=[];
     if(can("sa_list"))tools.push(wkTool("gauge","Calculadoras",'data-go="calculadoras"'));
@@ -6869,7 +6875,6 @@ function wkHome(){
     <div class="wk-home" id="c-main">
      <div class="wk-hello"><h1>Bom dia, Dra. Helena</h1><span class="muted small">Quinta-feira, 26 de outubro</span></div>
      <section class="hp2 wk-hp" aria-label="Preparar atendimento">${showTop?`<div class="hp2-top">${parts.top}</div>${parts.extra}`:""}
-      ${files.length?`<div class="hp2-files">${files.map((f,i)=>`<span class="hp2-file">${ic("file","i s")}${f.n}<small>${f.st==="lendo"?"lendo…":f.res}</small><button data-act="prep-unfile" data-val="${i}" aria-label="Remover ${f.n}">${ic("x","i s")}</button></span>`).join("")}</div>`:""}
       <div class="wk-empty">
        <button class="hp2-go" data-act="hp-start"><span class="hp2-mic">${ic(tele?"screen":"mic")}</span>${tele?"Compartilhar e iniciar":"Iniciar atendimento"}</button>
        <b>Pronto para começar</b><span class="muted">Confira o agente, a modalidade e o microfone ao lado. A Lya escuta, escreve e sugere; nada vai para o prontuário sem a sua revisão.</span>

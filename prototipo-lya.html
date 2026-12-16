@@ -6834,11 +6834,10 @@ function wkInfoBody(){
      <div class="wk-r col"><span class="wk-l">${ic("mic","i s")}Microfone</span>${micSel()}</div>
      <div class="wk-r col"><span class="wk-l">${ic("doc","i s")}Estilo do texto</span><div class="hp2-seg wk-seg" role="group" aria-label="Estilo do texto">${["Conciso","Detalhado"].map(x=>`<button class="${(p.txt||"Conciso")===x?"on":""}" aria-pressed="${(p.txt||"Conciso")===x}" data-act="prep" data-k="txt" data-val="${x}">${x}</button>`).join("")}</div></div>
      <div class="wk-r"><span class="wk-l">${ic("lang","i s")}Idioma</span>${langBtn("info")}</div>
-     ${can("at_exam")&&anexOnP()?`<div class="wk-r"><span class="wk-l">${ic("clip","i s")}Anexos</span><label class="hp2-pill act wk-att" title="PDF ou imagem. A Lya lê e organiza em Dados Clínicos."><span>${files.length?files.length+(files.length>1?" anexos":" anexo"):"Anexar arquivo"}</span><input type="file" id="prep-file" accept=".pdf,image/*" multiple hidden></label></div>${files.length?`<div class="wk-files">${files.map((f,i)=>`<span class="wk-file" title="${f.n}">${ic("file","i s")}<b>${f.n}</b><button data-act="prep-unfile" data-val="${i}" aria-label="Remover ${f.n}">${ic("x","i s")}</button></span>`).join("")}</div>`:""}`:""}
      ${wkRow("clock","Data","Hoje, às "+hhmm())}</section>`;
     const tools=[];
     if(can("sa_list"))tools.push(wkTool("gauge","Calculadoras",'data-go="calculadoras"'));
-    if(canChat())tools.push(wkTool("flask","Verificação de medicação",'data-act="home-ask" data-val="Checar interações entre medicamentos"'));
+    if(can("at_exam")&&anexOnP())tools.push(`<label class="wk-tl" tabindex="0" title="PDF ou imagem. A Lya lê e organiza em Dados Clínicos." onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.querySelector('input').click()}">${ic("clip","i s")}<span>${files.length?"Anexos · "+files.length:"Anexar arquivo"}</span>${ic("chev","i s chev")}<input type="file" id="prep-file" accept=".pdf,image/*" multiple hidden></label>${files.length?`<div class="wk-files">${files.map((f,k)=>`<span class="wk-file" title="${f.n}">${ic("file","i s")}<b>${f.n}</b><button data-act="prep-unfile" data-val="${k}" aria-label="Remover ${f.n}">${ic("x","i s")}</button></span>`).join("")}</div>`:""}`);
     if(tools.length)h+=`<section class="wk-card" aria-label="Ferramentas"><h3>Ferramentas</h3>${tools.join("")}</section>`;
     if(typeof newsCard==="function"){const n=newsCard();if(n)h+=`<div class="wk-news">${n}</div>`}
     return h;
@@ -6855,7 +6854,6 @@ function wkInfoBody(){
   if(sg)h+=`<section class="wk-card wk-al" aria-label="Alertas e sugestões"><h3>${ic("spark","i s")}${c.phase==="rev"?"Antes de enviar":"Alertas e sugestões"}</h3>${sg}</section>`;
   const tl=[];
   if(!hist&&agcOf(c.ag).calc!==false)tl.push(wkTool("gauge","Calculadoras",'data-act="c-tab" data-val="calc"'));
-  if(!hist&&canChat())tl.push(wkTool("flask","Verificação de medicação",'data-act="c-ask" data-val="Checar interações"'));
   if(!hist&&canChat())tl.push(wkTool("chart","Escore de gravidade",'data-act="c-ask" data-val="Calcular escore de risco"'));
   if(tl.length)h+=`<section class="wk-card" aria-label="Ferramentas"><h3>Ferramentas</h3>${tl.join("")}</section>`;
   return h;

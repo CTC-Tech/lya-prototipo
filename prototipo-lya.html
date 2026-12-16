@@ -2333,6 +2333,8 @@ input.input,textarea.input,.search{border-radius:12px}
 .wk-info .ptpop .lp-h{display:flex;align-items:center;justify-content:space-between}
 .wk-info .ptpop .ptpick{display:grid;gap:4px;border:0;padding:0}
 .wk-info .ptpop .ptopt b{font-size:13.5px}.wk-info .ptpop .ptopt small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* aviso de primeira visita: uma linha só, faixa baixa */
+.banner.tip1{flex-wrap:nowrap;padding:8px 12px;margin-bottom:0;font-size:13.5px}.banner.tip1 .sp{flex:1 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
 
 <button class="skip" type="button" data-act="skip">Pular para o conteúdo</button>
@@ -5139,6 +5141,7 @@ function protoDock(){
   let cen="";
   if(!b2c&&["inicio","atendimento","relatorio","pacientes"].includes(S.route))cen+=f("Tipo de atendimento",seg("pd-case",agcOf(S.prep.as).flux?"cir":"clin",[["clin","Clínico"],["cir","Cirúrgico"]]),"Cirúrgico: agente Ortopedia · Cirurgia, com aviso, procedimentos e equipe antes de iniciar, OPME e descrição cirúrgica.");
   if(S.route==="inicio"){
+   cen+=f("Aviso de primeira visita",seg("pd-tip",S.tipOk?"0":"1",[["0","Escondido"],["1","Mostrar"]]),"Faixa azul no alto da Home, só no primeiro atendimento. Também some ao tocar em Entendi.");
    cen+=f("Paciente",seg("pd-empty",S.emptyDay?"1":"0",[["0","Com paciente"],["1","Sem paciente"]]),b2c?"Sem paciente: ninguém escolhido ainda; a Lya pede o nome antes do relatório.":"Sem paciente: nenhum paciente na espera nem atendimento aberto.");
    cen+=f("Microfone",seg("pd-mic",S.micOff?"1":"0",[["0","Com sinal"],["1","Sem sinal"]]),"Sem sinal: aviso e botão de iniciar bloqueado.");
   }
@@ -6353,6 +6356,7 @@ document.addEventListener("click",e=>{
    case"pd-plan":S.b2cPlan=v;S.useExtra={};render();break;
    case"go-uso":S.tab.cfg="uso";go("configuracoes");break;
    case"pd-mic":S.micOff=v==="1";render();break;
+  case"pd-tip":S.tipOk=v==="0";render();break;
    case"pd-empty":S.emptyDay=v==="1";if(S.prep)S.prep.pt=null;render();break;
 case"pd-case":S.prep.as=v==="cir"?"Ortopedia · Cirurgia":"Clínica Médica";if(S.route==="atendimento"||S.route==="relatorio"){S.c=null;go("inicio")}else render();toast(v==="cir"?"Atendimento cirúrgico: clique em Iniciar atendimento":"Atendimento clínico");break;
 case"pd-ctr":S.contractRT=v==="1";render();break;case"pd-rt":S.rtn=+v;render();toast(v==="1"?"Em tempo real com 1 Smart App (o check-list)":`Em tempo real com ${v} Smart Apps`);break;
@@ -7046,7 +7050,7 @@ if(MEDICO){S.role="medico";S.route="login";S.login={step:"cred"}}
 try{const m=(location.search+"&"+location.hash.replace("#","&")).match(/[&?]rt=(\d)/);const q=m?+m[1]:0;if([1,2,3,4].includes(q))S.rtn=q}catch(e){}
 applyScale();
 /* Ajuda na 1ª visita: dica curta e dispensável no Início, só para quem inicia atendimentos e fora do guia de primeiro uso. */
-(function(){const _v=V.inicio;V.inicio=()=>{const tip=(!S.tipOk&&can("at_criar")&&!(S.jr&&S.jr.on))?`<div class="banner info tip1" role="region" aria-label="Primeira visita">${ic("spark","i s")}<span class="sp"><b>Primeira vez por aqui?</b> Escolha o paciente, confira o agente e toque em Iniciar atendimento. A Lya escuta, escreve e sugere; nada vai para o prontuário sem a sua revisão.</span><button class="btn g sm" data-act="jr-open">Ver o passo a passo</button><button class="btn p sm" data-act="tip-ok">Entendi</button></div>`:"";return tip+_v()}})();
+(function(){const _v=V.inicio;V.inicio=()=>{const tip=(!S.tipOk&&can("at_criar")&&!(S.jr&&S.jr.on))?`<div class="banner info tip1" role="region" aria-label="Primeira visita">${ic("spark","i s")}<span class="sp"><b>Primeira vez por aqui?</b> Conheça o passo a passo para iniciar seu atendimento.</span><button class="btn g sm" data-act="jr-open">Ver o passo a passo</button><button class="btn p sm" data-act="tip-ok">Entendi</button></div>`:"";return tip+_v()}})();
 /* Atendimento em andamento sobrevive a recarregar a página (ex.: nova versão publicada):
    volta o mesmo caso, agente e progresso, em vez de abrir um atendimento clínico novo. */
 function cSave(){try{if(!S.c||!["atendimento","relatorio"].includes(S.route))return;const k=Object.keys(CASES).find(x=>CASES[x]===CS);sessionStorage.setItem("lya-c",JSON.stringify({k,c:S.c,as:S.prep.as,mod:S.prep.mod,route:S.route,pt:PT}))}catch(_){}}

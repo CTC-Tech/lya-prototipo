@@ -2327,6 +2327,12 @@ input.input,textarea.input,.search{border-radius:12px}
 .wk-tele>svg{flex:none;margin-top:3px;color:var(--navy)}
 .wk-tele small{display:block;margin-top:2px;font-size:12px;color:var(--muted)}
 .wk-tele.ghost{visibility:hidden}
+
+/* Trocar paciente por cima do cartão, no mesmo padrão dos outros seletores */
+.wk-info .ptpop{position:fixed;left:auto;right:calc(max(var(--wkw,0px),0px) + 24px);width:360px;max-width:calc(100vw - 40px);top:88px;z-index:70;display:grid;gap:10px;padding:14px;border-radius:16px;background:var(--surface);border:1px solid var(--line);box-shadow:0 18px 44px rgba(12,26,44,.18);max-height:min(420px,calc(100vh - 140px));overflow:auto}
+.wk-info .ptpop .lp-h{display:flex;align-items:center;justify-content:space-between}
+.wk-info .ptpop .ptpick{display:grid;gap:4px;border:0;padding:0}
+.wk-info .ptpop .ptopt b{font-size:13.5px}.wk-info .ptpop .ptopt small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
 
 <button class="skip" type="button" data-act="skip">Pular para o conteúdo</button>
@@ -6097,7 +6103,8 @@ function renderOverlay(){
 
 /* ---------- eventos ---------- */
 const langRefresh=()=>{if(S.route==="atendimento"&&S.c)refreshConsult(["head"]);else render()};
-document.addEventListener("click",e=>{if(e.target.closest(".selpop"))return;if(S.langOpen&&!e.target.closest(".langw")){S.langOpen=null;langRefresh()}if(S.agOpen&&!e.target.closest(".agw:not(.micw)")){S.agOpen=false;render()}if(S.micOpen&&!e.target.closest(".micw")){S.micOpen=false;render()}},true);
+document.addEventListener("click",e=>{if(e.target.closest(".selpop"))return;if(S.langOpen&&!e.target.closest(".langw")){S.langOpen=null;langRefresh()}if(S.agOpen&&!e.target.closest(".agw:not(.micw)")){S.agOpen=false;render()}if(S.micOpen&&!e.target.closest(".micw")){S.micOpen=false;render()}if(S.prep.ptm==="busca"&&S.route==="inicio"&&wkOn()&&!e.target.closest(".ptpop")&&!e.target.closest(".wk-lk")){S.prep.ptm="ag";render()}},true);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&S.prep&&S.prep.ptm==="busca"&&S.route==="inicio"&&wkOn()){S.prep.ptm="ag";render()}});
 document.addEventListener("input",e=>{if(["home-in","full-in","chat-in"].includes(e.target.id)&&e.target.value==="/"){e.target.value="";S.chatPr=e.target.id;e.target.id==="chat-in"?chatRefresh():render();return}if(["lg-np","lg-nc","lg-rc"].includes(e.target.id)){if(S.login&&S.login.step==="su1p")suCheck();else lgCheck();return}if(["su-e"].includes(e.target.id)){suCheck();return}if(e.target.dataset&&e.target.dataset.uw&&S.uw&&e.target.tagName==="INPUT"){const k=e.target.dataset.uw;let v=e.target.value;if(k==="cpf")v=mskCpf(v);else if(k==="tel")v=mskTel(v);else if(k==="nasc")v=mskDat(v);else if(k==="cep")v=mskCep(v);else if(k==="nome")v=v.replace(/[^A-Za-zÀ-ÖØ-öø-ÿ'’\- ]/g,"").replace(/^\s+/,"").replace(/ {2,}/g," ").slice(0,100);else if(k==="email")v=v.replace(/\s/g,"").slice(0,254);else if(k==="pront")v=v.replace(/[^A-Za-z0-9._\-]/g,"").slice(0,50);else if(k==="reg")v=v.replace(/\D/g,"").slice(0,10);else if(k==="num")v=v.replace(/[^A-Za-z0-9\/]/g,"").slice(0,8);if(v!==e.target.value)e.target.value=v;S.uw.d[k]=v;uwPaint();return}
  if(e.target.id==="rate-t"){rateOf(rateKey()).t=e.target.value;return}if(e.target.dataset&&e.target.dataset.co&&S.co&&e.target.tagName==="INPUT"){const k=e.target.dataset.co;let v=e.target.value;if(k==="doc")v=mskDoc(v);else if(k==="tel")v=mskTel(v);else if(k==="cep")v=mskCep(v);if(v!==e.target.value)e.target.value=v;S.co.d[k]=v;if(k==="rod"){const c=document.getElementById("co-rodc");if(c)c.textContent=v.length+"/120";const pv=document.querySelector(".co-df");if(pv&&S.co.tab==="docu")render()}coPaint();return}
  if(e.target.id==="pe-q"&&S.pe){S.pe.q=e.target.value;const pos=e.target.selectionStart;render();const n=document.getElementById("pe-q");if(n){n.focus();n.setSelectionRange(pos,pos)}return}
@@ -6764,6 +6771,13 @@ function wkListHtml(){
 }
 const wkRow=(icn,l,v)=>`<div class="wk-r"><span class="wk-l">${ic(icn,"i s")}${l}</span><span class="wk-v">${v}</span></div>`;
 const wkTool=(icn,l,attr)=>`<button class="wk-tl" ${attr}>${ic(icn,"i s")}<span>${l}</span>${ic("chev","i s chev")}</button>`;
+/* Trocar paciente: abre por cima do cartão Atendimento, igual ao Agente, Microfone e Idioma (nada empurra a tela) */
+function ptPop(sel){
+  if(S.prep.ptm!=="busca"||isB2C())return "";
+  return `<div class="selpop ptpop" role="dialog" aria-label="Trocar paciente"><div class="lp-h"><b>Trocar paciente</b><button class="iconbtn sm" data-act="prep" data-k="ptm" data-val="ag" aria-label="Fechar">${ic("x","i s")}</button></div>
+   <label class="search" style="max-width:none">${ic("search","i s")}<input id="pt-q" aria-label="Buscar paciente" placeholder="Nome, CPF ou prontuário"></label>
+   <div class="ptpick" role="listbox" aria-label="Pacientes"><span class="small muted">Atendimentos abertos</span>${PREP_PTS.slice(0,3).map(x=>pickBtn(x,sel)).join("")}<span class="small muted">Outros pacientes</span>${PREP_PTS.slice(3).map(x=>pickBtn(x,sel)).join("")}</div></div>`;
+}
 function wkInfoBody(){
   const c=S.c,idle=S.route==="inicio"||!c,p=S.prep;let h="";
   if(idle){
@@ -6771,6 +6785,7 @@ function wkInfoBody(){
     const sel=PREP_PTS.find(x=>x[0]===(p.ptn||"Paulo Mendes"))||PREP_PTS[0];
     h+=`<section class="wk-card" aria-label="Atendimento"><h3>Atendimento</h3>
      <div class="wk-r"><span class="wk-l">${ic("user","i s")}Paciente</span><span class="wk-v wk-pt"><b>${p.ptm==="busca"?"Escolhendo…":sel[0]}</b>${p.ptm==="busca"?"":`<button class="wk-lk" data-act="prep" data-k="ptm" data-val="busca">Trocar</button>`}</span></div>
+     ${ptPop(sel)}
      <div class="wk-r col"><span class="wk-l">${ic("layers","i s")}Agente</span>${agSel()}</div>
      <div class="wk-r col"><span class="wk-l">${ic(p.mod==="Telemedicina"?"video":"user","i s")}Modalidade</span><div class="hp2-seg wk-seg" role="group" aria-label="Modalidade">${["Presencial","Telemedicina"].map(x=>`<button class="${p.mod===x?"on":""}" aria-pressed="${p.mod===x}" data-act="prep" data-k="mod" data-val="${x}">${x}</button>`).join("")}</div></div>
      <div class="wk-r col"><span class="wk-l">${ic("mic","i s")}Microfone</span>${micSel()}</div>
@@ -6823,7 +6838,7 @@ function wkInfoHtml(){
   return `<aside class="wk-info ${S.route==="inicio"?"idlei":""}" id="wk-info" aria-label="Atendimento e ferramentas"><div id="wk-info-b" class="wk-info-b">${h}</div></aside>`;
 }
 function wkHome(){
-  const parts=homePrep(S.emptyDay?"vazio":"",true),p=S.prep,tele=p.mod==="Telemedicina",showTop=isB2C()||S.emptyDay||p.ptm==="busca";
+  const parts=homePrep(S.emptyDay?"vazio":"",true),p=S.prep,tele=p.mod==="Telemedicina",showTop=isB2C()||S.emptyDay;
   const files=parts.files;
   return `<div class="consult2 wk ${S.wkList===false?"nolist":""} ${S.wkInfo===false&&!wkSideChat()?"noinfo":""} ${wkSideChat()?"wkchat":""}">${wkListHtml()}
    <section class="wk-main idle"><div class="wk-top">${wkTg("l")}<span class="sp" style="flex:1"></span>${wkTg("i")}</div>

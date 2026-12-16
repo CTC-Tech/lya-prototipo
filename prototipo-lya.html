@@ -70,6 +70,15 @@ body:not(.nav-open):not(.nav-peek) .nav a .n .cnt{background:var(--btn)}
 body:not(.nav-open):not(.nav-peek) .rail-toggle{justify-content:center;padding:0}
 .mark{width:26px;height:26px;border-radius:7px;background:conic-gradient(from 45deg,var(--teal),var(--btn),var(--teal));position:relative;flex:none}
 .mark::after{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--surface)}
+.nav-hd{display:flex;align-items:center;gap:11px;width:100%;height:38px;padding:0 12px;margin-top:4px;border:0;background:transparent;border-radius:9px;color:var(--muted);font:600 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;white-space:nowrap;text-align:left}
+.nav-hd:hover{background:color-mix(in srgb,var(--surface-2) 65%,transparent);color:var(--ink)}
+.nav-hd>svg{flex:none;width:18px;height:18px}
+.nav-hd .ns-ch{margin-left:auto;display:inline-flex;transition:transform .15s}.nav-hd[aria-expanded="true"] .ns-ch{transform:rotate(90deg)}
+.nav-hd.has-on{color:var(--btn)}
+.nav-grp{display:grid;gap:1px;padding:2px 0 4px}.nav-grp[hidden]{display:none}
+body:not(.nav-open):not(.nav-peek) .nav-hd{justify-content:center;padding:0;margin-top:2px}
+body:not(.nav-open):not(.nav-peek) .nav-hd.has-on{background:var(--navy-tint);color:var(--navy)}
+body:not(.nav-open):not(.nav-peek) .nav-grp{display:none}
 .nav-sec{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:12px 12px 4px;white-space:nowrap}
 .nav a{position:relative;display:flex;align-items:center;gap:11px;height:36px;padding:0 12px;border-radius:9px;color:var(--ink);text-decoration:none;font-size:13.5px;cursor:pointer;transition:background .12s,color .12s}
 .nav a svg{flex:none;color:var(--muted);transition:color .12s}
@@ -2182,6 +2191,12 @@ body.wk-on .content>.banner,body.wk-on .content>.jr-w,body.wk-on .content>.jr-c{
 .wk-main.idle .wk-empty>b{margin-top:12px}
 .wk-main.idle .wk-hello{margin-bottom:34px}
 .wk-main.idle .wk-dock{padding-top:0}
+/* tela de 13 polegadas (1440x900): o miolo ocupa a altura toda; saudação e botão descem para o meio, chat e Ferramentas descem juntos para a base */
+.wk-main.idle .wk-home{flex:1 1 auto;min-height:0;overflow:auto;display:flex;flex-direction:column;justify-content:center;gap:0;padding:0 2px}
+.wk-main.idle .wk-hello{margin-bottom:30px}
+.wk-main.idle .wk-dock{padding-bottom:0}
+.wk-info.idlei .wk-info-b{display:flex;flex-direction:column;min-height:100%}
+.wk-info.idlei .wk-card[aria-label="Ferramentas"]{margin-top:auto}
 .wk-main.idle .wk-home{padding-bottom:6px}
 .wk-pt{display:inline-flex;align-items:center;gap:8px}.wk-pt b{font-weight:600}
 .wk-lk{border:0;background:transparent;color:var(--btn);font:600 13px var(--f-sans);cursor:pointer;padding:2px 4px;border-radius:6px}.wk-lk:hover{background:var(--navy-tint)}
@@ -2387,6 +2402,8 @@ function toast(t,o){o=o||{};const msg=String(t==null?"":t);let title=msg,detail=
  const ms=type==="err"?12000:Math.max(type==="warn"?6500:4500,(title+detail).length*65);toast._t=setTimeout(()=>{S.toast=null;renderOverlay()},ms)}
 
 /* ---------- shell ---------- */
+const SEC_IC={"Clínico":"steth","Inteligência":"spark","Governança":"shield","Operação":"chart","Organização":"apps"};
+const navOn=r=>S.route===r||(r!=="inicio"&&r!=="relatorios"&&S.route.startsWith(r.replace(/s$/,"")))||(r==="historico"&&S.route==="relatorio")||(r==="pacientes"&&["cadastro","questionario"].includes(S.route));
 function renderSide(){
   const open=S.navOpen;
   let h=`<a class="brand" href="#inicio" data-go="inicio" title="Lya Health · Início"><img class="logo-sym" src="assets/lya-simbolo.png" alt="Lya Health" width="30" height="30"><img class="logo-full lt" src="assets/lya-logo.png" alt="Lya Health" height="24"><img class="logo-full dk" src="assets/lya-logo-branco.png" alt="Lya Health" height="24"></a>`;
@@ -2394,8 +2411,10 @@ function renderSide(){
   NAV.forEach(([sec,items])=>{
     const vis=items.filter(i=>(!i[3]||can(i[3]))&&(i[0]!=="chat"||S.orgChat));
     if(!vis.length)return;
-    h+=`<div class="nav-sec">${sec}</div>`;
-    vis.forEach(([r,l,icn,_,nv,count])=>{if(r==="ajuda"){h+=`<a href="https://produtos-ctc.gitbook.io/lya_health/" target="_blank" rel="noopener" title="Ajuda: abre a documentação da Lya">${ic(icn)}<span class="nl">Ajuda</span><span class="n nl">${ic("link","i s")}</span></a>`;return}const on=S.route===r||(r!=="inicio"&&r!=="relatorios"&&S.route.startsWith(r.replace(/s$/,"")))||(r==="historico"&&S.route==="relatorio")||(r==="pacientes"&&["cadastro","questionario"].includes(S.route));h+=`<a data-go="${r}" class="${on?"on":""}" href="#${r}" title="${l}" ${on?'aria-current="page"':""}>${ic(icn)}<span class="nl">${l}</span>${count?`<span class="n"><span class="cnt">${count}</span></span>`:nv?`<span class="n">${N()}</span>`:""}</a>`});
+    const hasOn=vis.some(([r])=>navOn(r)),op=S.secOpen&&sec in S.secOpen?S.secOpen[sec]:hasOn;
+    h+=`<button type="button" class="nav-hd ${hasOn?"has-on":""}" data-act="navsec" data-val="${sec}" aria-expanded="${op}" title="${sec}">${ic(SEC_IC[sec]||"apps")}<span class="nl">${sec}</span><span class="ns-ch nl">${ic("chev","i s")}</span></button><div class="nav-grp" ${op?"":"hidden"}>`;
+    vis.forEach(([r,l,icn,_,nv,count])=>{if(r==="ajuda"){h+=`<a href="https://produtos-ctc.gitbook.io/lya_health/" target="_blank" rel="noopener" title="Ajuda: abre a documentação da Lya">${ic(icn)}<span class="nl">Ajuda</span><span class="n nl">${ic("link","i s")}</span></a>`;return}const on=navOn(r);h+=`<a data-go="${r}" class="${on?"on":""}" href="#${r}" title="${l}" ${on?'aria-current="page"':""}>${ic(icn)}<span class="nl">${l}</span>${count?`<span class="n"><span class="cnt">${count}</span></span>`:nv?`<span class="n">${N()}</span>`:""}</a>`});
+    h+=`</div>`;
   });
   const hidden=NAV.flatMap(x=>x[1]).filter(i=>i[3]&&!can(i[3])).length;
   h+=`</nav><div class="side-foot" style="margin-top:auto">${railTools()}${isB2C()?`<div class="plan-mini txt"><span>Plano <b>Gratuito</b> · ${PLAN.used}/${PLAN.limit}</span>${planMeter()}<button class="btn p sm" data-go="planos">Upgrade</button></div><button class="rail-up" data-go="planos" title="Plano Gratuito: ${PLAN.used} de ${PLAN.limit} atendimentos. Fazer upgrade">${ic("bolt","i s")}</button>`:""}${orgId()}
@@ -6066,6 +6085,7 @@ document.addEventListener("click",e=>{
   if(a.disabled)return;
   switch(act){
    case"menu":S.menu=!S.menu;renderOverlay();break;
+   case"navsec":{S.secOpen=S.secOpen||{};const cur=a.getAttribute("aria-expanded")==="true";S.secOpen[v]=!cur;renderSide();break}
    case"rail":S.navOpen=!S.navOpen;try{localStorage.setItem("lya-nav",S.navOpen?"1":"0")}catch(_){}renderSide();break;
    case"consent":S.consent=!S.consent;render();break;
    case"prep-unfile":S.prep.files.splice(+v,1);if(S.c&&document.getElementById("c-main"))refreshConsult(["main"]);else render();break;
@@ -6738,13 +6758,7 @@ function wkInfoBody(){
   return h;
 }
 /* Home: o campo de chat fica na altura do cartão "Ferramentas" da direita, para as duas coisas se lerem como um conjunto */
-function wkAlign(){
-  const d=document.getElementById("home-dock");if(!d)return;
-  d.style.marginTop="0px";
-  const t=document.querySelector('.wk-info .wk-card[aria-label="Ferramentas"]');
-  const gap=t?t.getBoundingClientRect().top-d.getBoundingClientRect().top:0;
-  d.style.marginTop=Math.max(0,Math.round(gap))+"px";
-}
+function wkAlign(){const d=document.getElementById("home-dock");if(d)d.style.marginTop=""}
 addEventListener("resize",()=>{try{wkAlign()}catch(_){}});
 const wkSideChat=()=>S.wkSide==="chat"&&S.route==="inicio"&&wkOn();
 function homeChatGo(){
@@ -6762,7 +6776,7 @@ function wkInfoHtml(){
   if(wkSideChat())return wkChatPanel();
   if(S.wkInfo===false)return "";
   const h=wkInfoBody();
-  return `<aside class="wk-info" id="wk-info" aria-label="Atendimento e ferramentas"><div id="wk-info-b" class="wk-info-b">${h}</div></aside>`;
+  return `<aside class="wk-info ${S.route==="inicio"?"idlei":""}" id="wk-info" aria-label="Atendimento e ferramentas"><div id="wk-info-b" class="wk-info-b">${h}</div></aside>`;
 }
 function wkHome(){
   const parts=homePrep(S.emptyDay?"vazio":"",true),p=S.prep,tele=p.mod==="Telemedicina",showTop=isB2C()||S.emptyDay||p.ptm==="busca";

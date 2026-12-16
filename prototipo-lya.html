@@ -76,6 +76,7 @@ body:not(.nav-open):not(.nav-peek) .rail-toggle{justify-content:center;padding:0
 .nav-hd .ns-ch{margin-left:auto;display:inline-flex;transition:transform .15s}.nav-hd[aria-expanded="true"] .ns-ch{transform:rotate(90deg)}
 .nav-hd.has-on{color:var(--ink)}
 .nav-hd.has-on[aria-expanded="false"] .ns-ch::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--btn);margin-right:8px;align-self:center}
+.nav-direct{display:grid;gap:2px;margin-top:6px;padding-top:8px;border-top:1px solid var(--line)}
 .nav-grp{display:grid;gap:2px;padding:2px 0 6px}
 .nav-grp a{height:34px;padding:0 12px 0 20px;gap:12px}
 .nv-dot{flex:none;width:5px;height:5px;border-radius:50%;background:color-mix(in srgb,var(--muted) 55%,transparent);transition:background .12s,transform .12s}
@@ -2420,18 +2421,27 @@ function toast(t,o){o=o||{};const msg=String(t==null?"":t);let title=msg,detail=
 /* ---------- shell ---------- */
 const SEC_IC={"Clínico":"steth","Inteligência":"spark","Governança":"shield","Operação":"chart","Organização":"apps"};
 const navOn=r=>S.route===r||(r!=="inicio"&&r!=="relatorios"&&S.route.startsWith(r.replace(/s$/,"")))||(r==="historico"&&S.route==="relatorio")||(r==="pacientes"&&["cadastro","questionario"].includes(S.route));
+/* Suporte e Ajuda não ficam dentro de um tópico: aparecem para todo perfil (inclusive o médico, que não tem Configurações) e abrem a tela direto */
+const NAV_DIRECT=["suporte","ajuda"];
+function navDirect(){
+  const rows=[];
+  if(can("sup_open"))rows.push(`<a data-go="suporte" class="${navOn("suporte")?"on":""}" href="#suporte" title="Suporte" ${navOn("suporte")?'aria-current="page"':""}>${ic("msg")}<span class="nl">Suporte</span></a>`);
+  rows.push(`<a href="https://produtos-ctc.gitbook.io/lya_health/" target="_blank" rel="noopener" title="Ajuda: abre a documentação da Lya">${ic("help")}<span class="nl">Ajuda</span><span class="n nl">${ic("link","i s")}</span></a>`);
+  return `<div class="nav-direct" role="group" aria-label="Suporte e ajuda">${rows.join("")}</div>`;
+}
 function renderSide(){
   const open=S.navOpen;
   let h=`<a class="brand" href="#inicio" data-go="inicio" title="Lya Health · Início"><img class="logo-sym" src="assets/lya-simbolo.png" alt="Lya Health" width="30" height="30"><img class="logo-full lt" src="assets/lya-logo.png" alt="Lya Health" height="24"><img class="logo-full dk" src="assets/lya-logo-branco.png" alt="Lya Health" height="24"></a>`;
   h+=`<nav class="nav">`;
   NAV.forEach(([sec,items])=>{
-    const vis=items.filter(i=>(!i[3]||can(i[3]))&&(i[0]!=="chat"||S.orgChat));
+    const vis=items.filter(i=>(!i[3]||can(i[3]))&&(i[0]!=="chat"||S.orgChat)&&!NAV_DIRECT.includes(i[0]));
     if(!vis.length)return;
     const hasOn=vis.some(([r])=>navOn(r)),op=S.secOpen&&sec in S.secOpen?S.secOpen[sec]:(S.navOpen&&hasOn);
     h+=`<button type="button" class="nav-hd ${hasOn?"has-on":""}" data-act="navsec" data-val="${sec}" aria-expanded="${op}" title="${sec}">${ic(SEC_IC[sec]||"apps")}<span class="nl">${sec}</span><span class="ns-ch nl">${ic("chev","i s")}</span></button><div class="nav-grp" ${op?"":"hidden"}>`;
     vis.forEach(([r,l,icn,_,nv,count])=>{if(r==="ajuda"){h+=`<a href="https://produtos-ctc.gitbook.io/lya_health/" target="_blank" rel="noopener" title="Ajuda: abre a documentação da Lya"><i class="nv-dot" aria-hidden="true"></i><span class="nl">Ajuda</span><span class="n nl">${ic("link","i s")}</span></a>`;return}const on=navOn(r);h+=`<a data-go="${r}" class="${on?"on":""}" href="#${r}" title="${l}" ${on?'aria-current="page"':""}><i class="nv-dot" aria-hidden="true"></i><span class="nl">${l}</span>${count?`<span class="n"><span class="cnt">${count}</span></span>`:nv?`<span class="n">${N()}</span>`:""}</a>`});
     h+=`</div>`;
   });
+  h+=navDirect();
   const hidden=NAV.flatMap(x=>x[1]).filter(i=>i[3]&&!can(i[3])).length;
   h+=`</nav><div class="side-foot" style="margin-top:auto">${railTools()}${isB2C()?`<div class="plan-mini txt"><span>Plano <b>Gratuito</b> · ${PLAN.used}/${PLAN.limit}</span>${planMeter()}<button class="btn p sm" data-go="planos">Upgrade</button></div><button class="rail-up" data-go="planos" title="Plano Gratuito: ${PLAN.used} de ${PLAN.limit} atendimentos. Fazer upgrade">${ic("bolt","i s")}</button>`:""}${orgId()}
    ${S.appInst?"":`<button class="side-app" data-act="app-install" type="button">${ic("down","i s")}<span class="nl">Instalar App</span></button>`}
@@ -6704,7 +6714,6 @@ function railTools(){
   const n=notifUnread(),dk=isDark();
   return `<div class="rail-tools" role="group" aria-label="Preferências e conta">
    <button class="rt-b nbell" data-act="notif" aria-haspopup="dialog" aria-expanded="${!!S.notif}" title="Notificações" aria-label="Notificações${n?`: ${n} novas`:""}">${ic("bell")}${n?`<span class="nb-dot">${n}</span>`:""}<span class="nl">Notificações</span></button>
-   <button class="rt-b" data-act="help-open" title="Ajuda: dúvidas e chamados" aria-label="Ajuda da Lya">${ic("help")}<span class="nl">Ajuda e chamados</span></button>
    <button class="rt-b rt-prefs" data-act="uprefs" aria-haspopup="menu" aria-expanded="${!!S.uprefs}" title="Preferências: tema, idioma, tamanho" aria-label="Preferências">${ic("sliders")}</button>
    <button class="rt-b rt-pf" data-act="theme" title="Tema claro ou escuro" aria-label="Alternar tema">${ic(dk?"sun":"moon")}<span class="nl">${dk?"Tema claro":"Tema escuro"}</span></button>
    <button class="rt-b rt-pf ulang" data-act="uilang" aria-haspopup="menu" aria-expanded="${!!S.ulang}" title="Idioma da plataforma" aria-label="Idioma da plataforma: ${uiL()[1]}">${ic("lang")}<span class="nl">Idioma · ${uiL()[2]}</span></button>

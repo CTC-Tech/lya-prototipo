@@ -3250,7 +3250,7 @@ function tbSec(k){const c=S.c,L=tbOf(c)[k],cf=TB_CFG[k],ed=c.phase!=="gen",rev=L
  return `<div class="ns done tb" data-tb="${k}"><span class="nd" aria-hidden="true"></span><div>${sum}${body}${ed?`<div class="tb-act"><button class="btn g sm" data-act="tb-add" data-val="${k}">${ic("plus","i s")}${cf.add}</button></div>`:""}${p?tbPick(k,p):""}</div></div>`}
 /* Relatório montado pelos itens do momento "Relatório" do agente (até 3 Prompts e 2 Agentes), na ordem configurada.
    Cada bloco recebe a saída de um item do back-end: data-rep-item traz o nome e o tipo para o front encaixar a resposta. */
-function repBlocks(first){const c=S.c,items=agcOf(c.ag||S.prep.as).rep;if(!items.length)return first;
+function repBlocks(first){const c=S.c,all=agcOf(c.ag||S.prep.as).rep,items=c.cir?all:all.slice(0,1);if(!items.length)return first;
  const gen=c.phase==="gen",skel=`<div class="ns todo"><span class="nd" aria-hidden="true"></span><div><span class="skel"></span></div></div>`;
  const body=(n,t,k)=>k===0?first:gen?skel:t==="fluxo"?fxRep(n):t==="agente"&&n==="OPME codificado"?opmeSec(true):repOut(n);
  const nav=items.length>1?`<nav class="rep-nav" aria-label="Partes do relatório">${items.map((x,k)=>`<button data-act="rep-jump" data-val="${k}">${x[0]}</button>`).join("")}</nav>`:"";
@@ -7095,7 +7095,7 @@ function doSend(){const c=S.c;if(!c)return;const pl=pendList();
 /* Integração: o médico pode só integrar (atendimento segue aberto, dá para complementar e integrar de novo) ou encerrar e integrar.
    Mostra cada item enviado, o resultado e os dados enviados (JSON). Nada se perde numa falha: o relatório fica salvo na Lya. */
 const intClock=n=>{const m=9*60+47+(n-1)*11;return String(Math.floor(m/60)).padStart(2,"0")+"h"+String(m%60).padStart(2,"0")+"min"};
-function intItems(c){const it=agcOf(c.ag||S.prep.as).rep;const rel=c.cir?["Descrição cirúrgica","OPME codificado"]:(it.length?it.map(x=>x[0]):["Relatório clínico"]);const doc=["Prescrição (Memed)",...(c.docs||[]).map(docName)];return [["Relatório",rel],["Documentos e prescrição",doc]]}
+function intItems(c){const it=agcOf(c.ag||S.prep.as).rep;const rel=c.cir?["Descrição cirúrgica","OPME codificado"]:(c.repDoc?[docName(c.repDoc)]:it.length?[it[0][0]]:["Relatório clínico"]);const doc=["Prescrição (Memed)",...(c.docs||[]).map(docName)];return [["Relatório",rel],["Documentos e prescrição",doc]]}
 function runInt(c){const n=(c.integN||0)+1;c.send="sending";c.intRes={st:"sending",n};S.drawer="intres";cLog(isB2C()?"Assinatura do relatório iniciada":"Integração ao prontuário iniciada (envio "+n+")");refreshConsult(["head","main"]);renderOverlay();
  setTimeout(()=>{if(!S.c||S.c!==c)return;
   if(S.intFail&&!isB2C()&&!c.failedOnce){c.failedOnce=true;c.send="fail";c.intRes={st:"fail",n};cLog("Falha no envio ao prontuário: tempo esgotado (sistema do hospital)");refreshConsult(["head","main","side"]);if(S.drawer==="intres")renderOverlay();else toast("Não foi possível integrar. O relatório está salvo na Lya.");return}

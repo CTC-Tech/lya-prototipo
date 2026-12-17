@@ -3255,7 +3255,7 @@ function capStrip(t){
 const TRI={fluxo:"Asma",disc:"SatO₂ baixa (91%) e pico de fluxo muito baixo",
  vit:[["PA","mmHg","128×82",0],["FC","bpm","122",1],["FR","irpm","30",1],["SatO₂","","91%",1],["Tax","°C","36,9",0],["Pico fluxo","","35%",1]]};
 function triagemCard(t){
-  return `<div class="sa a-alg a-tri"><div class="sa-h tri-h"><b>${ic("shield","i s")}Triagem de risco do paciente</b></div>
+  return `<div class="sa a-alg a-tri"><div class="sa-h tri-h"><b>Triagem de risco do paciente</b></div>
    <div class="tri-kv"><div><small>Fluxograma</small><b>${TRI.fluxo}</b></div><div><small>Discriminador</small><b>${TRI.disc}</b></div></div>
    <div class="tri-vit" aria-label="Sinais vitais da triagem">${TRI.vit.map(v=>`<span class="${v[3]?"alt":""}"><small>${v[0]}${v[1]?` · ${v[1]}`:""}</small><b>${v[2]}</b></span>`).join("")}</div></div>`;
 }

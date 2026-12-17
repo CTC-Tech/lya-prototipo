@@ -1521,7 +1521,7 @@ body.r-atendimento,body.r-relatorio{overflow-x:clip}
 /* login */
 body.r-login .side,body.r-login .top,body.r-login .main::after{display:none!important}
 .login{position:fixed;inset:0;z-index:70;display:grid;grid-template-columns:minmax(0,1fr) clamp(440px,40%,800px);background:var(--bg)} /* foto 60% · login 40% (mín. 440 px para o formulário) */
-.lg-brand{grid-area:1/1/2/2;position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:28px;padding:40px 56px 40px 48px;color:#fff;background:transparent;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 20px),transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 20px),transparent 100%)} /* tela delimitada: foto à esquerda, borda quase seca (20 px de transição) */
+.lg-brand{grid-area:1/1/2/2;position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:28px;padding:40px 56px 40px 48px;color:#fff;background:transparent;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 6px),transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 6px),transparent 100%)} /* tela delimitada: foto à esquerda, borda quase seca (6 px de transição) */
 .lg-brand::before,.lg-brand::after{content:"";position:absolute;inset:0}
 .lg-brand::before{z-index:-2;background:url("assets/login-consulta.jpg") 50% 50%/cover no-repeat}
 .login::before{display:none}

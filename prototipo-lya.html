@@ -169,6 +169,7 @@ body.hide-novo .novo{display:none}
 .kpi .d{font-size:12px;margin-top:4px}
 .banner{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);margin-bottom:16px}
 .banner.warn{border-color:var(--warn);background:var(--warn-tint);color:var(--warn)}
+.banner.err{border-color:var(--danger);background:var(--danger-tint);color:var(--danger)}
 .banner.info{background:var(--navy-tint);border-color:transparent;color:var(--navy)}
 .banner .sp{flex:1;min-width:200px}
 .avatar{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:600 11px var(--f-sans);background:var(--navy-tint);color:var(--navy);flex:none}
@@ -2350,7 +2351,14 @@ body.wk-on #c-side .side-card.chs.wk-chs{padding:8px 12px 6px;gap:4px}
 .rec-tele{padding:0 5px 0 4px;height:auto;background:transparent}
 .recbar .timer,.rec-tele .timer{font-size:14px;color:var(--ink)}
 .recbar .wave{height:16px}
-.net-v{display:inline-flex;align-items:center;gap:6px;color:var(--ok)}
+.net-v{display:inline-flex;align-items:center;gap:7px;color:var(--ok);font-weight:500;line-height:1}
+.net-v .sig{height:14px;align-items:flex-end}
+.net-v.warn{color:var(--warn)}.net-v.bad{color:var(--danger)}
+.sig.warn i:not(.off){background:var(--warn)}.sig.bad i:not(.off){background:var(--danger)}
+.recbar.nw{background:var(--warn-tint);color:var(--warn)}.recbar.nb{background:var(--danger-tint);color:var(--danger)}
+#c-net .net-al{margin:0 0 8px}
+.hp2-netwarn{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;font-weight:500;padding:8px 10px;border-radius:10px;background:var(--warn-tint);color:var(--warn)}.hp2-netwarn.bad{background:var(--danger-tint);color:var(--danger)}
+.hp2-pill.net-p{cursor:default}
 .netbar{display:inline-flex;align-items:center;gap:4px;height:38px;padding:0 3px 0 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);flex:none}
 .netbar .net{display:inline-flex;align-items:center;color:var(--ok)}
 .netbar .btn{border:0;background:transparent;height:30px;box-shadow:none}
@@ -2653,6 +2661,11 @@ const AGENTS=[["Centro cirúrgico",["Ortopedia · Cirurgia"]],["Especialidades",
  ["Multiprofissional",["Enfermagem · triagem","Enfermagem · evolução","Fisioterapia","Psicologia","Nutrição","Fonoaudiologia"]]];
 const agNorm=x=>x.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 function agList(q){const n=agNorm(q||"");let out="",tot=0;AGENTS.forEach(([g,l])=>{if(g==="Centro cirúrgico"&&(isB2C()||MEDICO))return;const f=l.filter(x=>agNorm(x).includes(n)&&!(MEDICO&&/cirurg/.test(agNorm(x))));if(!f.length)return;tot+=f.length;out+=`<div class="ag-g">${g}</div>`+f.map(x=>`<button type="button" role="option" class="ag-o ${S.prep.as===x?"on":""}" aria-selected="${S.prep.as===x}" data-act="ag-pick" data-val="${x}">${x}${S.prep.as===x?ic("check","i s"):""}</button>`).join("")});return out||`<p class="ag-none">Nenhum agente com “${q}”.</p>`}
+/* Conexão com a internet: boa, instável ou sem conexão. Na prática vem do navegador (latência, perda de pacotes e queda do envio de áudio). */
+const NET={good:["Boa",4,"ok","Conexão com a internet: boa"],mid:["Instável",2,"warn","Conexão instável. O áudio pode atrasar; a Lya guarda o que ouviu."],bad:["Sem conexão",1,"bad","Sem conexão. A gravação continua neste computador e é enviada quando a internet voltar."]};
+const netK=()=>NET[S.net]?S.net:"good";
+const netVal=()=>{const n=NET[netK()];return `<span class="net-v ${n[2]}" title="${n[3]}"><span class="sig ${n[2]}" aria-hidden="true">${[1,2,3,4,5].map(i=>`<i class="${i<=n[1]?"":"off"}"></i>`).join("")}</span>${n[0]}</span>`};
+const netAlert=()=>{const c=S.c,k=netK();if(k==="good"||!c||c.phase!=="live"||c.hist||c.closed)return "";const n=NET[k];return `<div class="banner ${k==="bad"?"err":"warn"} net-al" role="alert">${ic("alert","i s")}<span class="sp"><b>${k==="bad"?"Sem conexão.":"Conexão instável."}</b> ${k==="bad"?"A gravação continua neste computador e é enviada quando a internet voltar.":"O áudio pode atrasar. A Lya guarda o que ouviu e acompanha até estabilizar."}</span></div>`};
 const MICS=[["Jabra Speak 510","USB",4],["Microfone interno","Notebook",2],["AirPods Pro","Bluetooth",3]];
 const sigBars=(n,bad)=>`<span class="sig ${bad?"bad":"ok"}" aria-hidden="true">${[1,2,3,4,5].map(i=>`<i class="${i<=n?"":"off"}"></i>`).join("")}</span>`;
 function micSel(){const cur=S.prep.mic||MICS[0][0],m=MICS.find(x=>x[0]===cur)||MICS[0],bad=!!S.micOff;
@@ -2679,6 +2692,7 @@ function homePrep(mode,parts){
     <div class="hp2-seg" role="group" aria-label="Modalidade">${["Presencial","Telemedicina"].map(x=>`<button class="${p.mod===x?"on":""}" aria-pressed="${p.mod===x}" data-act="prep" data-k="mod" data-val="${x}">${x}</button>`).join("")}</div>
     ${can("at_exam")&&anexOnP()?`<label class="hp2-pill act" title="PDF ou imagem. A Lya lê e organiza em Dados Clínicos.">${ic("clip","i s")}<span>${files.length?files.length+(files.length>1?" anexos":" anexo"):"Anexar arquivo"}</span><input type="file" id="prep-file" accept=".pdf,image/*" multiple hidden></label>`:""}
     ${micSel()}
+    <span class="hp2-pill net-p">${netVal()}</span>
    </div>
    ${files.length?`<div class="hp2-files">${files.map((f,i)=>`<span class="hp2-file">${ic("file","i s")}${f.n}<small>${f.st==="lendo"?"lendo…":f.res}</small><button data-act="prep-unfile" data-val="${i}" aria-label="Remover ${f.n}">${ic("x","i s")}</button></span>`).join("")}</div>`:""}
    ${p.mod==="Telemedicina"?`<div class="hp2-tele">${ic("video","i s")}<span><b>Telemedicina:</b> abra a chamada numa aba do navegador. Ao iniciar, a Lya pede para compartilhar o áudio dela e você continua na Lya.</span></div>`:""}
@@ -2879,7 +2893,7 @@ function teleDlg(){const t=S.tele||{};const ready=t.tab&&t.audio;
 function cHead(){
   const c=S.c;let ctl="";const W=wkOn();
   if(c.phase==="live"&&W){const tm=`<span class="timer ${c.paused?"muted":""}" id="c-timer">${mmss(c.t)}</span><button class="recp" data-act="c-pause" aria-label="${c.paused?"Continuar":"Pausar"}" title="${c.paused?"Continuar":"Pausar"}">${ic(c.paused?"play":"pause","i s")}</button>`;
-   ctl=`${c.tele?`<span class="rec-tele">${teleChip()}${tm}</span>`:`<span class="recbar ${c.paused?"paused":""}" title="Microfone: ${S.prep.mic||MICS[0][0]}">${ic("mic","i s")}${c.paused?`<span class="rec-st">Pausado</span>`:`<span class="wave" aria-hidden="true">${"<i></i>".repeat(5)}</span>`}${tm}</span>`}<button class="btn g" data-act="c-enc">Encerrar atendimento</button>`}
+   ctl=`${c.tele?`<span class="rec-tele">${teleChip()}${tm}</span>`:`<span class="recbar ${c.paused?"paused":""} ${netK()==="mid"?"nw":netK()==="bad"?"nb":""}" title="Microfone: ${S.prep.mic||MICS[0][0]}">${ic("mic","i s")}${c.paused?`<span class="rec-st">Pausado</span>`:`<span class="wave" aria-hidden="true">${"<i></i>".repeat(5)}</span>`}${tm}</span>`}<button class="btn g" data-act="c-enc">Encerrar atendimento</button>`}
   else if(c.phase==="live")ctl=`${c.tele?teleChip():`<span class="dev" title="Jabra Speak">${ic("mic","i s")}<span class="dev-n">Jabra Speak</span><span class="sig" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span>`}${langBtn("head")}${c.paused?`<span class="chip warn">${ic("pause","i s")}Pausado</span>`:`<span class="wave" aria-hidden="true">${"<i></i>".repeat(5)}</span>`}<span class="timer ${c.paused?"muted":""}" id="c-timer">${mmss(c.t)}</span><button class="btn ${c.paused?"live":"g"}" data-act="c-pause">${c.paused?ic("play","i s")+"Continuar":ic("pause","i s")+"Pausar"}</button><button class="btn p" data-act="c-fin" title="Gera o relatório com o que foi ouvido até agora. O atendimento continua aberto.">${ic("doc","i s")}Gerar relatório</button><button class="btn g" data-act="c-enc">Encerrar atendimento</button>`;
   else if(c.phase==="gen")ctl=`<span class="pill navy"><span class="spin"></span>${W?(c.regen?"Gerando de novo":"Gerando o documento"):C_GEN[Math.min(c.gen,4)]}</span>`;
   else if(c.phase==="rev"){const pend=C_REV.filter(r=>!c.res[r[0]]).length;ctl=c.send==="sending"?`<span class="pill navy"><span class="spin"></span>${isB2C()?"Assinando o relatório…":"Assinando e enviando ao sistema do hospital…"}</span>`:c.send==="fail"?`<span class="chip danger">${ic("alert","i s")}Falha no envio</span><button class="btn p" data-act="c-send">${ic("hist","i s")}Tentar de novo</button>`:c.closed?`<span class="chip line">${ic("lock","i s")}Atendimento encerrado · ${mmss(c.t)}</span>${can("at_criar")?`<button class="btn p" data-act="c-send" title="${pend?"Há pendências para resolver antes":"Assina com seu certificado e envia ao prontuário"}">${ic(isB2C()?"check":"link","i s")}${isB2C()?"Assinar e finalizar":c.intDone?"Integrar de novo":"Assinar e enviar ao prontuário"}${pend?` <span class="cnt">${pend}</span>`:""}</button>`:""}`:W?`<span class="recbar paused" title="Documento gerado. O atendimento continua aberto.">${ic("mic","i s")}<span class="rec-st">Documento gerado</span><span class="timer muted">${mmss(c.t)}</span>${can("at_criar")?`<button class="recp" data-act="c-resume" aria-label="Retomar atendimento" title="Retomar atendimento">${ic("play","i s")}</button>`:""}</span>${can("at_criar")?`<button class="btn g" data-act="c-enc">Encerrar atendimento</button>`:""}`:`<span class="chip line">Documento gerado · ${mmss(c.t)}</span>${can("at_criar")?`<button class="btn g" data-act="c-resume">${ic("mic","i s")}Retomar atendimento</button><button class="btn p" data-act="c-enc">Encerrar atendimento</button>`:""}`}
@@ -3405,7 +3419,7 @@ function saGridRcu(){
 function consultView(){
   if(!wkOn())return consultViewOld();
   return `<div class="consult2 wk ${wkListOff()?"nolist":""} ${S.wkInfo===false&&!atSideK()?"noinfo":""} ${atSideK()?"wkchat":""}">${wkListHtml()}
-   <section class="wk-main"><div class="chead" id="c-head">${cHead()}</div><div id="c-sg">${sgBar()}</div><div class="ctabs" id="c-tabs" role="tablist">${cTabs()}</div><div class="card cmain" id="c-main">${cMain()}</div>${canChat()&&atSideK()!=="chat"?`<div class="wk-dock" id="c-side">${cSide()}</div>`:""}</section>
+   <section class="wk-main"><div class="chead" id="c-head">${cHead()}</div><div id="c-net">${netAlert()}</div><div id="c-sg">${sgBar()}</div><div class="ctabs" id="c-tabs" role="tablist">${cTabs()}</div><div class="card cmain" id="c-main">${cMain()}</div>${canChat()&&atSideK()!=="chat"?`<div class="wk-dock" id="c-side">${cSide()}</div>`:""}</section>
    ${wkInfoHtml()}<div id="c-slide">${slideHtml()}</div></div>`;
 }
 function consultViewOld(){
@@ -3433,6 +3447,7 @@ function refreshConsult(parts){setTimeout(fitMain,0);
   if(parts.includes("main")){const snap=flipSnap();set("c-main",cMain());flipPlay(snap)}
   if(parts.includes("side")){set("c-side",cSide());fitSplit()}
   {const sg=document.getElementById("c-sg");if(sg)sg.innerHTML=sgBar()}
+  {const nt=document.getElementById("c-net");if(nt)nt.innerHTML=netAlert()}
   if(wkOn()&&(parts.includes("head")||parts.includes("side")||parts.includes("info"))){const i=document.getElementById("wk-info-b");if(i){const h=wkInfoBody();i._h=h.replace(/(id="c-timer2">)[^<]*/,"$1");i.innerHTML=h}const rw=document.getElementById("wk-rows");if(rw)rw.innerHTML=wkRowsHtml()}
 }
 V.atendimento=()=>{if(!S.c)newConsult("live");return consultView()};
@@ -5292,6 +5307,7 @@ function protoDock(){
    cen+=f("Lista de atendimentos",seg("pd-wkn",S.wkN||"many",[["many","Vários"],["few","Poucos"],["none","Nenhum"]]),"Vários: os 8 mais recentes, o resto pela busca. Poucos: 2 atendimentos. Nenhum: lista vazia com orientação.");
    cen+=f("Paciente",seg("pd-empty",S.emptyDay?"1":"0",[["0","Com pacientes"],["1","Sem nenhum paciente"]]),b2c?"Sem nenhum paciente: o médico começa cadastrando o primeiro ou atendendo sem cadastro.":"Sem nenhum paciente: nada aberto. O médico cadastra um paciente ou atende sem cadastro.");
    cen+=f("Microfone",seg("pd-mic",S.micOff?"1":"0",[["0","Com sinal"],["1","Sem sinal"]]),"Sem sinal: aviso e botão de iniciar bloqueado.");
+   cen+=f("Conexão com a internet",seg("pd-net",netK(),[["good","Boa"],["mid","Instável"],["bad","Sem conexão"]]),"Instável ou sem conexão: alerta no topo do atendimento, cápsula de gravação muda de cor e aviso na tela inicial.");
   }
   if(S.route==="atendimento"||S.route==="inicio")cen+=f("Lya no painel lateral (extensão)",`<button class="btn g sm" data-act="lat-open" data-val="meet">Chamada de vídeo</button> <button class="btn g sm" data-act="lat-open" data-val="ehr">Prontuário</button>`,"Simula a extensão do Chrome: uma tela de fundo falsa com a Lya numa coluna ao lado, só com o tempo real; ao gerar o relatório, abre em tela inteira. Esc fecha.");
   if(S.route==="atendimento"&&!b2c&&!agcOf(S.prep.as).flux)cen+=f("Smart Apps em tempo real",seg("pd-rt",String(rtN()),[["1","1 Smart App"],["2","2 Smart Apps"],["3","3 Smart Apps"],["4","4 Smart Apps"]]),"Quantos Smart Apps aparecem na aba Em tempo real, contando o check-list. Link: acrescente rt=1, rt=2, rt=3 ou rt=4 ao endereço.");
@@ -6521,6 +6537,7 @@ document.addEventListener("click",e=>{
    case"pd-plan":S.b2cPlan=v;S.useExtra={};render();break;
    case"go-uso":S.tab.cfg="uso";go("configuracoes");break;
    case"pd-mic":S.micOff=v==="1";render();break;
+   case"pd-net":S.net=v;render();break;
   case"pd-wkn":S.wkN=v;render();break;
    case"pd-logo":S.orgNoLogo=v==="0";render();break;
    case"org-logo":S.orgNoLogo=v==="0";render();toast(S.orgNoLogo?"Logo removido · aparecem as iniciais":"Logo enviado",{type:"info"});break;
@@ -6993,6 +7010,7 @@ function wkInfoBody(){
      <div class="wk-r col"><span class="wk-l">${ic("layers","i s")}Agente</span>${agSel()}</div>
      <div class="wk-r col"><span class="wk-l">${ic(p.mod==="Telemedicina"?"video":"user","i s")}Modalidade</span><div class="hp2-seg wk-seg" role="group" aria-label="Modalidade">${["Presencial","Telemedicina"].map(x=>`<button class="${p.mod===x?"on":""}" aria-pressed="${p.mod===x}" data-act="prep" data-k="mod" data-val="${x}">${x}</button>`).join("")}</div></div>
      <div class="wk-r col"><span class="wk-l">${ic("mic","i s")}Microfone</span>${micSel()}</div>
+     <div class="wk-r"><span class="wk-l">${ic("link","i s")}Conexão</span><span class="wk-v">${netVal()}</span></div>${netK()!=="good"?`<div class="hp2-netwarn ${netK()}">${ic("alert","i s")}${NET[netK()][3]}</div>`:""}
      <div class="wk-r col"><span class="wk-l">${ic("doc","i s")}Estilo do texto</span><div class="hp2-seg wk-seg" role="group" aria-label="Estilo do texto">${["Conciso","Detalhado"].map(x=>`<button class="${(p.txt||"Conciso")===x?"on":""}" aria-pressed="${(p.txt||"Conciso")===x}" data-act="prep" data-k="txt" data-val="${x}">${x}</button>`).join("")}</div></div>
      <div class="wk-r"><span class="wk-l">${ic("lang","i s")}Idioma</span>${langBtn("info")}</div>
      ${wkRow("clock","Data","Hoje, às "+hhmm())}</section>`;
@@ -7010,7 +7028,7 @@ function wkInfoBody(){
     ${wkRow(c.tele?"video":"user","Modalidade",c.tele?`Telemedicina · ${c.tele.plat}`:"Presencial")}
     ${wkRow("clock",hist?"Quando":"Início",hist?hist.when.replace(" "," · "):"Hoje, às "+c.startAt)}
     ${wkRow("hist","Duração",`<span class="mono" id="c-timer2">${mmss(c.t)}</span>`)}
-    ${hist||c.closed?"":wkRow("link","Conexão",`<span class="net-v" title="Conexão com a internet: boa"><span class="sig" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Boa</span>`)}
+    ${hist||c.closed?"":wkRow("link","Conexão",netVal())}
     ${hist?"":`<div class="wk-r"><span class="wk-l">${ic("lang","i s")}Idioma</span>${langBtn("info")}</div>`}</section>`;
   if(!hist&&CS.prev&&!c.cir)h+=`<section class="wk-card" aria-label="Último atendimento"><button class="wk-tl wk-last" data-act="at-side" data-val="ult">${ic("hist","i s")}<span>Resumo do último atendimento</span><span class="cnt" title="Itens em aberto">${CS.prev.aberto.length}</span></button></section>`;
   const tl=[];

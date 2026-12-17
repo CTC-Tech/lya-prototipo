@@ -2884,6 +2884,10 @@ function cHead(){
    os complementares entram pelo "+", só os que estiverem liberados para o perfil. */
 const MEMED_IC=`<svg class="memed" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#5B5BE8"/><path d="M6.5 17V12.2a3.2 3.2 0 0 1 5.5-2.2 3.2 3.2 0 0 1 5.5 2.2V17" fill="none" stroke="#F2F1F5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const DOCS=[["atestado","Atestado médico","file"],["exames","Solicitação de exames","flask"],["encam","Encaminhamento","link"],["orient","Orientações ao paciente","msg"],["parecer","Parecer técnico","doc"],["relt","Relatório técnico","doc"],["conv","Relatório para convênio","file"],["aud","Relatório de auditoria","list"],["decl","Declaração de comparecimento","check"]];
+DOCS.push(["amb","Consulta ambulatorial","doc"],["adm","Admissão","doc"],["admuti","Admissão UTI","doc"],["evint","Evolução de internação","doc"],["evuti","Evolução de UTI","doc"]);
+/* O "+" do atendimento lista os documentos que os agentes (Smart Apps) do cliente produzem. Não há mais divisão entre relatório e documentos complementares. */
+const DOC_AG=["amb","adm","admuti","evint","evuti"];
+const docsLeft=()=>{const c=S.c||{};return myDocs().filter(k=>DOC_AG.includes(k)&&k!==c.repDoc&&!(c.docs||[]).includes(k))};
 const docName=k=>(DOCS.find(d=>d[0]===k)||[k,k])[1];
 // por padrão todo perfil tem todos os documentos; a organização pode restringir em Perfis
 S.profDocs=Object.fromEntries(["admin","gestor","medico","enf","qa","ti","b2c"].map(k=>[k,DOCS.map(d=>d[0])]));
@@ -2891,10 +2895,10 @@ const myDocs=()=>S.profDocs[S.role]||[];
 function cTabs(){
   const c=S.c,rep=c.repOk||c.phase!=="live";
   const t=[["apps",`Em tempo real${c.phase==="live"?' <span class="ldot"></span>':' <span class="cnt">5</span>'}`],...(agcOf(c.ag).dc===false?[]:[["ctx","Dados Clínicos"]]),["trans","Transcrição"],["notas",`Minhas notas${c.notes||(c.hist?c.files:S.prep.files||[]).length?' <span class="dotn"></span>':""}`]];
-  if(rep){t.push(["nota",`${ic("doc","i s")}${c.cir&&agcOf(c.ag).rep[0]?agcOf(c.ag).rep[0][0]:"Relatório"}`],...(agcOf(c.ag).memed===false&&agcOf(c.ag).mevo===false?[]:[["receita",`${MEMED_IC}Prescrição`]]));(c.docs||[]).forEach(k=>t.push([k,c.hist?docName(k):`${docName(k)}<span class="tx" role="button" aria-label="Remover ${docName(k)}" data-act="c-undoc" data-val="${k}">${ic("x","i s")}</span>`]))}
+  if(rep){t.push(["nota",`${ic("doc","i s")}${c.repDoc?docName(c.repDoc):c.cir&&agcOf(c.ag).rep[0]?agcOf(c.ag).rep[0][0]:"Relatório"}`],...(agcOf(c.ag).memed===false&&agcOf(c.ag).mevo===false?[]:[["receita",`${MEMED_IC}Prescrição`]]));(c.docs||[]).forEach(k=>t.push([k,c.hist?docName(k):`${docName(k)}<span class="tx" role="button" aria-label="Remover ${docName(k)}" data-act="c-undoc" data-val="${k}">${ic("x","i s")}</span>`]))}
   if(c.hist)t.forEach(x=>{const d=verDocOf(x[0]);if(d&&vChanged(d))x[1]+=' <span class="ed-dot" title="Editado pelo profissional"></span>'});
   const left=myDocs().filter(k=>!(c.docs||[]).includes(k));
-  const PLUSBTN=c.phase==="live"&&!rep?`<button class="crt plus" data-act="c-docmenu" aria-haspopup="menu" title="Gerar relatório" aria-label="Gerar relatório">${ic("plus","i s")}</button>`:rep&&can("at_criar")&&!c.hist?`<button class="crt plus" data-act="c-docmenu" aria-haspopup="menu" title="${left.length?"Criar documento":"Nenhum outro documento liberado para o seu perfil"}" aria-label="Criar documento" ${left.length?"":"disabled"}>${ic("plus","i s")}</button>`:"";
+  const PLUSBTN=c.phase==="live"&&!rep?`<button class="crt plus" data-act="c-docmenu" aria-haspopup="menu" title="Documentos" aria-label="Gerar documento">${ic("plus","i s")}</button>`:rep&&can("at_criar")&&!c.hist?`<button class="crt plus" data-act="c-docmenu" aria-haspopup="menu" title="${docsLeft().length?"Documentos":"Nenhum outro documento liberado para o seu perfil"}" aria-label="Gerar documento" ${docsLeft().length?"":"disabled"}>${ic("plus","i s")}</button>`:"";
   return `<button class="ct-ar l" data-act="ct-scroll" data-val="-1" aria-label="Abas anteriores" title="Abas anteriores">${ic("chevl","i s")}</button><div class="ct-scroll">${t.map(([k,l])=>`<button class="${c.tab===k?"on":""}" data-act="c-tab" data-val="${k}">${l}</button>`).join("")}${PLUSBTN}</div><button class="ct-ar r" data-act="ct-scroll" data-val="1" aria-label="Próximas abas" title="Próximas abas">${ic("chev","i s")}</button>`;
 }
 
@@ -6239,7 +6243,7 @@ function renderOverlay(){
    <ul class="mic-l"><li>${ic("plug","i s")}O microfone está conectado e ligado.</li><li>${ic("lock","i s")}O navegador tem permissão para usar o microfone (cadeado na barra de endereço).</li><li>${ic("mic","i s")}O microfone certo está escolhido.</li></ul>
    <div class="field"><label for="mic-s">Microfone</label><select id="mic-s" class="input"><option>Jabra Speak 510</option><option>Microfone interno</option></select></div>
    <div class="dlg-a"><button class="btn q" data-act="close">Cancelar</button><button class="btn p" data-act="mic-test">${ic("mic","i s")}Testar de novo</button></div></div>`;
-  if(S.docMenu&&S.c){const left=myDocs().filter(k=>!(S.c.docs||[]).includes(k));h+=`<div class="scrim clear" data-act="c-docmenu-x"></div><div class="dd-menu docmenu" role="menu" style="left:${S.docMenu.x}px;top:${S.docMenu.y}px">${S.c.phase==="live"&&!(S.c.repOk)?`<span class="dm-h">Gerar relatório</span>${agcOf(S.c.ag).rep.map(r=>`<button role="menuitem" data-act="c-fin" data-val="${r[0]}">${ic("doc","i s")}${r[0]}</button>`).join("")}<span class="dm-f">A Lya usa o que foi ouvido até agora. O atendimento continua aberto.</span>`:`<span class="dm-h">Documentos complementares</span>${left.map(k=>{const d=DOCS.find(x=>x[0]===k);return `<button role="menuitem" data-act="c-doc" data-val="${k}">${ic(d[2],"i s")}${d[1]}</button>`}).join("")}`}</div>`}
+  if(S.docMenu&&S.c){const first=S.c.phase==="live"&&!(S.c.repOk);h+=`<div class="scrim clear" data-act="c-docmenu-x"></div><div class="dd-menu docmenu" role="menu" style="left:${S.docMenu.x}px;top:${S.docMenu.y}px"><span class="dm-h">Documentos</span>${docsLeft().map(k=>{const d=DOCS.find(x=>x[0]===k);return `<button role="menuitem" data-act="${first?"c-fin":"c-doc"}" data-val="${k}">${ic(d[2],"i s")}${d[1]}</button>`}).join("")}${first?`<span class="dm-f">A Lya usa o que foi ouvido até agora. O atendimento continua aberto.</span>`:""}</div>`}
 
   if(S.cfgOpen)h+=calcCfgDrawer();
   if(S.sgOpen)h+=sgPop();
@@ -6611,7 +6615,7 @@ case"pd-notif":S.notifRead=v==="1";render();break;
    case"c-docmenu-x":S.docMenu=null;renderOverlay();break;
    case"c-doc":jrSt().ck.doc=1;S.docMenu=null;S.c.docs=[...(S.c.docs||[]),v];S.c.tab=v;renderOverlay();refreshConsult(["tabs","main"]);toast(docName(v)+" gerado a partir do relatório");break;
    case"c-speed":S.c.speed=+v;refreshConsult(["head"]);renderFab();break;
-   case"c-fin":{if(S.docMenu){S.docMenu=null;renderOverlay()}const heard=C_LINES.filter(l=>l[0]<=S.c.t).length;if(S.c.phase==="live"&&heard<3){S.drawer=heard?"few":"none";renderOverlay();break}if(document.documentElement.classList.contains("painel")){try{parent.postMessage({lya:"full",to:"relatorio"},"*")}catch(e){}toast("Abrindo o relatório em tela inteira");break}runGen();break}
+   case"c-fin":{if(v&&S.c.phase==="live"&&DOC_AG.includes(v))S.c.repDoc=v;if(S.docMenu){S.docMenu=null;renderOverlay()}const heard=C_LINES.filter(l=>l[0]<=S.c.t).length;if(S.c.phase==="live"&&heard<3){S.drawer=heard?"few":"none";renderOverlay();break}if(document.documentElement.classList.contains("painel")){try{parent.postMessage({lya:"full",to:"relatorio"},"*")}catch(e){}toast("Abrindo o relatório em tela inteira");break}runGen();break}
    case"few-go":S.drawer=null;renderOverlay();runGen();break;
    case"c-enc":S.drawer="encerrar";renderOverlay();break;
    case"int-mode":S.intMode=v;renderOverlay();break;
@@ -7294,7 +7298,7 @@ const JR_STEPS=[
  {k:"p5",ph:"prep",sel:".hp2-go",t:"Iniciar",x:"A escuta começa quando você clicar aqui.",act:1},
  {k:"l3",ph:"live",sel:'#c-tabs [data-val="apps"]',t:"Fale naturalmente",x:"Converse como em qualquer consulta. A Lya escuta e monta estes cartões em tempo real: alertas, hipóteses e check-list. Você decide o que usar."},
  {k:"l1",ph:"live",sel:'#c-tabs [data-val="trans"]',t:"Quer ver a transcrição?",x:"Se quiser conferir o que foi dito, abra a aba Transcrição. O que você escrever em Minhas notas também entra no relatório."},
- {k:"l4",ph:"live",sel:'#c-tabs .crt',t:"Terminou a consulta?",x:"Clique no + ao lado de Minhas notas e escolha o relatório. Você pode pausar e voltar quando quiser.",act:1},
+ {k:"l4",ph:"live",sel:'#c-tabs .crt',t:"Terminou a consulta?",x:"Clique no + ao lado de Minhas notas e escolha o documento. Você pode pausar e voltar quando quiser.",act:1},
  {k:"r1",ph:"rev",sel:".nbar",t:"Relatório pronto",x:"Os trechos em amarelo pedem a sua atenção. Clique no lápis de qualquer seção para editar."},
  {k:"d1",ph:"rev",sel:".crt",t:"Documentos",x:"Antes de encerrar, gere os documentos complementares: atestado, encaminhamento e pedido de exames. Gere, edite, baixe em PDF ou imprima.",opt:1},
  {k:"d2",ph:"rev",sel:'#c-tabs [data-val="receita"]',t:"Prescrição",x:"Ainda antes de encerrar, emita a prescrição pela Memed ou Mevo. Ela é enviada ao paciente por e-mail ou SMS.",opt:1},

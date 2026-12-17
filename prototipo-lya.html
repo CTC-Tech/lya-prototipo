@@ -1801,7 +1801,7 @@ body.r-atendimento #c-side .chs .ch-body,body.r-relatorio #c-side .chs .ch-body{
 .nf-o:hover{background:var(--surface-2)}.nf-o>svg{color:var(--btn);flex:none;margin-top:2px}.nf-o>span{display:grid;gap:2px;font-size:13px}.nf-o small{color:var(--muted);font-size:11.5px}
 .nf-o.new{background:var(--navy-tint)}
 .gd-l{margin:0;padding-left:18px;display:grid;gap:4px;font-size:13.5px}
-.input.err{border-color:var(--danger);box-shadow:0 0 0 3px var(--danger-tint)}
+.input.err,.input[aria-invalid="true"]{border-color:var(--danger);box-shadow:0 0 0 3px var(--danger-tint)}
 .iconbtn.rec{color:#fff;background:var(--danger);animation:recp 1s ease-in-out infinite}
 /* selects no padrão do combo de agente: campo arredondado com a mesma seta e lista em cartão arredondado */
 select{-webkit-appearance:none;appearance:none;border-radius:12px;padding-right:36px!important;cursor:pointer;background-color:var(--surface);background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%)!important;background-position:calc(100% - 18px) 52%,calc(100% - 13px) 52%!important;background-size:5px 5px,5px 5px!important;background-repeat:no-repeat!important}
@@ -4843,32 +4843,42 @@ const QT={
  cardio:{nome:"Cardiologia",min:5,q:[
   ["Motivo do atendimento","Texto curto",1],["Dor no peito, falta de ar ou palpitação?","Múltipla escolha",1],["Pressão arterial medida em casa","Números",1],["Diabetes, colesterol ou hipertensão","Múltipla escolha",1],["Doença do coração na família","Sim/não + parentesco",1],["Medicamentos em uso","Lista",1],["Alergias a medicamentos","Sim/não + quais",1],["Tabagismo e atividade física","Opções",1],["Peso e altura","Números",1]]}
 };
-function resetReg(){S.reg={step:1,tpl:"derm",canal:"whats",off:{},nome:"",nasc:"",tel:"",email:"",cpf:"",peso:"",alt:"",motivo:"Mancha escura no braço"}}
+function resetReg(){S.reg={step:1,tpl:"derm",canal:"whats",off:{},nome:"",nasc:"",tel:"",email:"",cpf:"",peso:"",alt:"",motivo:"Mancha escura no braço",t:{},show:false,err:""}}
+/* Validação do cadastro do paciente: só o nome é obrigatório; o que for preenchido precisa estar no formato certo */
+function regErr(r){const e={},n=nomeErr(r.nome);if(n)e.nome=n.replace("do usuário","do paciente");
+ if(r.nasc){if(!dataOk(r.nasc)){e.nasc=/^\d{2}\/\d{2}\/\d{4}$/.test(r.nasc)?"Essa data não existe ou está no futuro. Confira dia, mês e ano.":"Data incompleta. Use dia/mês/ano, por exemplo 25/03/1985."}else{const a=+r.nasc.slice(6);if(new Date().getFullYear()-a>120)e.nasc="Confira o ano de nascimento."}}
+ if(r.tel){const t=telErr(r.tel);if(t)e.tel=t}
+ if(r.email){const m=emailErr(r.email.trim());if(m)e.email=m}
+ if(r.cpf){const d=r.cpf.replace(/\D/g,"");if(d.length!==11)e.cpf="CPF incompleto. São 11 números.";else if(!cpfOk(r.cpf))e.cpf="CPF inválido. Confira os 11 números."}
+ if(r.motivo&&r.motivo.length>200)e.motivo="O motivo pode ter até 200 caracteres.";
+ return e}
+const RG_ID={nome:"rg-n",nasc:"rg-d",tel:"rg-t",email:"rg-e",cpf:"rg-c",motivo:"rg-m"};
+function regPaint(){const r=S.reg;if(!r||r.step!==1)return;const E=regErr(r);document.querySelectorAll("[data-rge]").forEach(el=>{const k=el.dataset.rge,m=(r.show||r.t[k])&&E[k],i=document.getElementById(RG_ID[k]);el.textContent=m||"";el.hidden=!m;if(i){if(m)i.setAttribute("aria-invalid","true");else i.removeAttribute("aria-invalid")}})}
 resetReg();
 function regSteps(){const st=[["Dados do paciente",1],["Questionário",2],["Envio",3]];return `<ol class="wiz" aria-label="Etapas do cadastro">${st.map(([l,n])=>`<li class="${S.reg.step>n?"done":S.reg.step===n?"cur":""}"><span class="pn">${S.reg.step>n?"✓":n}</span>${l}</li>`).join("")}</ol>`}
 V.cadastro=()=>{
   const r=S.reg,t=QT[r.tpl];
   let body="";
   if(r.step===1)body=`<div class="grid g2">
-    <div class="field"><label for="rg-n">Nome completo</label><input id="rg-n" class="input" data-reg="nome" value="${r.nome}" placeholder="Ex.: Fernando Oliveira"></div>
-    <div class="field"><label for="rg-d">Data de nascimento</label><input id="rg-d" class="input" data-reg="nasc" value="${r.nasc}" placeholder="dd/mm/aaaa"></div>
-    <div class="field"><label for="rg-t">Celular (WhatsApp)</label><input id="rg-t" class="input" data-reg="tel" value="${r.tel}" placeholder="(00) 00000-0000"><span class="hint">Usado para enviar o questionário e documentos.</span></div>
-    <div class="field"><label for="rg-e">E-mail <span class="muted">· opcional</span></label><input id="rg-e" class="input" data-reg="email" value="${r.email}" placeholder="nome@email.com"></div>
-    <div class="field"><label for="rg-c">CPF <span class="muted">· necessário para prescrever na Memed</span></label><input id="rg-c" class="input" data-reg="cpf" value="${r.cpf}" placeholder="000.000.000-00"></div>
-    <div class="field"><label for="rg-m">Motivo do atendimento <span class="muted">· opcional</span></label><input id="rg-m" class="input" data-reg="motivo" value="${r.motivo}"><span class="hint">A Lya usa para sugerir o questionário.</span></div></div>
+    <div class="field"><label for="rg-n">Nome completo</label><input id="rg-n" class="input" data-reg="nome" value="${cxEsc(r.nome)}" placeholder="Ex.: Fernando Oliveira" maxlength="100" autocomplete="off" aria-describedby="rg-e-nome"><span class="hint err" id="rg-e-nome" data-rge="nome" role="alert" hidden></span></div>
+    <div class="field"><label for="rg-d">Data de nascimento</label><input id="rg-d" class="input" data-reg="nasc" value="${cxEsc(r.nasc)}" placeholder="dd/mm/aaaa" inputmode="numeric" maxlength="10" autocomplete="off" aria-describedby="rg-e-nasc"><span class="hint err" id="rg-e-nasc" data-rge="nasc" role="alert" hidden></span></div>
+    <div class="field"><label for="rg-t">Celular (WhatsApp)</label><input id="rg-t" class="input" data-reg="tel" value="${cxEsc(r.tel)}" placeholder="(00) 00000-0000" inputmode="tel" maxlength="15" autocomplete="off" aria-describedby="rg-e-tel"><span class="hint">Usado para enviar o questionário e documentos.</span><span class="hint err" id="rg-e-tel" data-rge="tel" role="alert" hidden></span></div>
+    <div class="field"><label for="rg-e">E-mail <span class="muted">· opcional</span></label><input id="rg-e" class="input" data-reg="email" value="${cxEsc(r.email)}" placeholder="nome@email.com" inputmode="email" maxlength="254" autocomplete="off" aria-describedby="rg-e-email"><span class="hint err" id="rg-e-email" data-rge="email" role="alert" hidden></span></div>
+    <div class="field"><label for="rg-c">CPF <span class="muted">· necessário para prescrever na Memed</span></label><input id="rg-c" class="input" data-reg="cpf" value="${cxEsc(r.cpf)}" placeholder="000.000.000-00" inputmode="numeric" maxlength="14" autocomplete="off" aria-describedby="rg-e-cpf"><span class="hint err" id="rg-e-cpf" data-rge="cpf" role="alert" hidden></span></div>
+    <div class="field"><label for="rg-m">Motivo do atendimento <span class="muted">· opcional</span></label><input id="rg-m" class="input" data-reg="motivo" value="${cxEsc(r.motivo)}" maxlength="220" autocomplete="off" aria-describedby="rg-e-motivo"><span class="hint">A Lya usa para sugerir o questionário.</span><span class="hint err" id="rg-e-motivo" data-rge="motivo" role="alert" hidden></span></div></div>
     <div class="banner info" style="margin:0">${ic("spark")}<span class="sp small">Peso e altura podem ficar para o questionário ou para o atendimento. Só o nome é obrigatório.</span></div>`;
   else if(r.step===2){const on=t.q.filter((q,i)=>!r.off[r.tpl+i]).length;
    body=`<div class="field"><span class="lbl">Modelo de questionário</span><div class="pv">${Object.entries(QT).map(([k,v])=>`<button class="optb ${r.tpl===k?"on":""}" data-act="reg-tpl" data-val="${k}">${v.nome}${k==="derm"?' <span class="chip teal" style="margin-left:6px">sugerido pelo motivo</span>':""}</button>`).join("")}<button class="optb" data-act="toast" data-msg="Abre a biblioteca de questionários">Outros modelos…</button></div></div>
     <div class="card-h" style="margin:6px 0 0"><h3 style="font-size:14px">${on} perguntas · cerca de ${t.min} minutos para responder</h3><button class="btn q sm" data-act="toast" data-msg="Pergunta adicionada ao questionário">${ic("plus","i s")}Adicionar pergunta</button></div>
     <div class="qlist">${t.q.map((q,i)=>`<div class="qrow ${r.off[r.tpl+i]?"off":""}"><span class="mono small muted">${String(i+1).padStart(2,"0")}</span><div style="flex:1;min-width:0"><b>${q[0]}</b><small>${q[1]}</small></div>${sw(!r.off[r.tpl+i],"reg-q",`data-val="${r.tpl+i}"`)}</div>`).join("")}
      <div class="qrow fixed"><span class="mono small muted">✓</span><div style="flex:1"><b>Consentimento LGPD</b><small>Sempre incluído: autoriza o uso das respostas no atendimento</small></div><span class="chip line">obrigatório</span></div></div>`}
-  else body=`<div class="field"><span class="lbl">Como o paciente vai responder</span><div class="opts">${[["whats","Enviar por WhatsApp",`Link seguro para ${r.tel||"o celular informado"}. Vale por 72 h.`,"msg"],["email","Enviar por e-mail",`Para ${r.email||"o e-mail informado"}.`,"send"],["agora","Preencher agora","No tablet ou celular da recepção, com o paciente presente.","user"],["consulta","Durante o atendimento","A Lya faz as perguntas que faltarem como sugestão ao vivo.","mic"]].map(([k,l,d,ii])=>`<button class="opt ${r.canal===k?"on":""}" data-act="reg-canal" data-val="${k}"><b>${ic(ii,"i s")}${l}</b><span>${d}</span></button>`).join("")}</div></div>
+  else body=`<div class="field"><span class="lbl">Como o paciente vai responder</span><div class="opts">${[["whats","Enviar por WhatsApp",`Link seguro para ${r.tel||"o celular informado"}. Vale por 72 h.`,"msg"],["email","Enviar por e-mail",`Para ${r.email||"o e-mail informado"}.`,"send"],["agora","Preencher agora","No tablet ou celular da recepção, com o paciente presente.","user"],["consulta","Durante o atendimento","A Lya faz as perguntas que faltarem como sugestão ao vivo.","mic"]].map(([k,l,d,ii])=>`<button class="opt ${r.canal===k?"on":""}" data-act="reg-canal" data-val="${k}"><b>${ic(ii,"i s")}${l}</b><span>${d}</span></button>`).join("")}</div>${r.err?`<div class="banner warn" role="alert" style="margin:10px 0 0">${ic("alert")}<span class="sp small">${r.err}</span><button class="btn g sm" data-act="reg-fix">Voltar aos dados</button></div>`:""}</div>
     <div class="grid g2"><div class="card grid" style="gap:8px;background:var(--bg)"><span class="lbl">Mensagem</span><p class="small">Olá, ${r.nome||"Fernando"}! A Dra. Helena Duarte pediu que você responda algumas perguntas antes do atendimento. Leva cerca de ${t.min} minutos: <span class="mono" style="color:var(--navy)">lya.health/q/7FX2</span></p></div>
      <div class="card grid" style="gap:8px"><span class="lbl">Resumo</span><span class="small">${r.nome||"Paciente sem nome"} · ${t.nome} · ${t.q.filter((q,i)=>!r.off[r.tpl+i]).length} perguntas</span><span class="small muted">As respostas aparecem em Dados Clínicos e alimentam os Prompts do atendimento.</span><button class="btn g sm" style="justify-self:start" data-act="reg-preview">${ic("eye","i s")}Ver como o paciente vê</button></div></div>`;
-  const next=r.step===1?`<button class="btn p" data-act="reg-next" ${r.nome.trim()?"":"disabled"}>Continuar</button>`:r.step===2?`<button class="btn p" data-act="reg-next">Continuar</button>`:`<button class="btn p" data-act="reg-save">${r.canal==="agora"?"Cadastrar e abrir questionário":r.canal==="consulta"?"Cadastrar paciente":"Cadastrar e enviar"}</button>`;
+  const next=r.step===1?`<button class="btn p" data-act="reg-next">Continuar</button>`:r.step===2?`<button class="btn p" data-act="reg-next">Continuar</button>`:`<button class="btn p" data-act="reg-save">${r.canal==="agora"?"Cadastrar e abrir questionário":r.canal==="consulta"?"Cadastrar paciente":"Cadastrar e enviar"}</button>`;
   return `<div class="crumbbar"><a href="#pacientes" data-go="pacientes">${ic("chevl","i s")}Pacientes</a><span class="muted">/</span><b>Novo paciente</b></div>
    <div class="prep card reg"><div><h1 style="font-size:24px">Novo paciente</h1><p class="muted" style="margin-top:6px">Cadastre e envie o questionário pré-atendimento. O paciente responde antes de chegar.</p></div>${regSteps()}<div class="grid" style="gap:14px">${body}</div>
-   <div class="pfoot">${r.step>1?`<button class="btn g" data-act="reg-back">Voltar</button>`:`<button class="btn g" data-go="pacientes">Cancelar</button>`}<span class="sp" style="flex:1"></span>${r.step===1&&!r.nome.trim()?'<span class="small" style="color:var(--warn)">Informe o nome para continuar</span>':""}${next}</div></div>`;
+   <div class="pfoot">${r.step>1?`<button class="btn g" data-act="reg-back">Voltar</button>`:`<button class="btn g" data-go="pacientes">Cancelar</button>`}<span class="sp" style="flex:1"></span>${next}</div></div>`;
 };
 /* visão do paciente: questionário no celular */
 V.questionario=()=>{
@@ -5360,6 +5370,7 @@ function kbModal(){const m=[...document.querySelectorAll('[role=dialog][aria-mod
  else if(kbOp){const o=kbOp;kbOp=null;kbRestore(o)}}
 new MutationObserver(()=>{clearTimeout(kbT);kbT=setTimeout(()=>{kbFix();kbModal()},16)}).observe(document.body,{childList:true,subtree:true});
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("button,a,[data-act],[data-go]");if(t&&!t.closest('[role=dialog][aria-modal="true"]'))KB_LAST=kbDesc(t)},true);
+document.addEventListener("focusout",e=>{const rk=e.target.dataset&&e.target.dataset.reg;if(rk&&S.reg&&S.reg.t){S.reg.t[rk]=1;regPaint()}});
 document.addEventListener("focusout",e=>{const k=e.target.dataset&&e.target.dataset.uw;if(k&&S.uw){S.uw.t[k]=1;uwPaint()}});
 document.addEventListener("toggle",e=>{const k=e.target.dataset&&e.target.dataset.uwopen;if(k&&S.uw){S.uw.open[k]=e.target.open}},true);
 document.addEventListener("focusin",e=>{if(!e.target.closest('[role=dialog][aria-modal="true"]'))KB_LAST=kbDesc(e.target);if(e.target.closest&&e.target.closest("#side"))document.body.classList.add("nav-peek")});
@@ -6059,6 +6070,7 @@ I18N_RULES.push([/^Paciente trocado para (.+)$/,"Patient changed to {1}","Pacien
 I18N_RULES.push([/^Data, procedimentos e equipe carregados do aviso (.+)$/,"Date, procedures and team loaded from notice {1}","Fecha, procedimientos y equipo cargados del aviso {1}"]);
 I18N_RULES.push([/^(.+) está em mais de um papel\. Cada profissional só pode aparecer uma vez\.$/,"{1} is in more than one role. Each professional can only appear once.","{1} está en más de un rol. Cada profesional solo puede aparecer una vez."]);
 })();
+(function(){const R=[["Informe o nome completo do paciente.","Enter the patient's full name.","Indica el nombre completo del paciente."],["Essa data não existe ou está no futuro. Confira dia, mês e ano.","This date doesn't exist or is in the future. Check day, month and year.","Esa fecha no existe o está en el futuro. Revisa día, mes y año."],["Data incompleta. Use dia/mês/ano, por exemplo 25/03/1985.","Incomplete date. Use day/month/year, for example 25/03/1985.","Fecha incompleta. Usa día/mes/año, por ejemplo 25/03/1985."],["CPF incompleto. São 11 números.","Incomplete CPF. It has 11 digits.","CPF incompleto. Son 11 números."],["O motivo pode ter até 200 caracteres.","The reason can have up to 200 characters.","El motivo puede tener hasta 200 caracteres."],["Para enviar por WhatsApp, informe o celular do paciente nos dados.","To send by WhatsApp, enter the patient's mobile number in the details.","Para enviar por WhatsApp, indica el celular del paciente en los datos."],["Para enviar por e-mail, informe o e-mail do paciente nos dados.","To send by email, enter the patient's email in the details.","Para enviar por correo, indica el correo del paciente en los datos."],["Voltar aos dados","Back to details","Volver a los datos"]];R.forEach(r=>{I18N.en[r[0]]=r[1];I18N.es[r[0]]=r[2]})})();
 const I18N_NUM=/\d+(?:[.,]\d+)?/g,I18N_MISS=new Set();const I18N_DONE=new WeakMap(),I18N_DA=new WeakMap();
 function tx(str){const lg=S.ui||"pt";if(lg==="pt"||!str||typeof str!=="string")return str;const m=str.match(/^(\s*)([\s\S]*?)(\s*)$/),core=m[2].replace(/\s+/g," ");if(!core)return str;const D=I18N[lg];
  let t=D[core];if(t!=null)return m[1]+t+m[3];
@@ -6223,11 +6235,12 @@ document.addEventListener("click",e=>{
    case"reg-new":resetReg();go("cadastro");break;
    case"reg-tpl":S.reg.tpl=v;render();break;
    case"reg-q":S.reg.off[v]=!S.reg.off[v];render();break;
-   case"reg-canal":S.reg.canal=v;render();break;
-   case"reg-next":S.reg.step++;render();break;
+   case"reg-canal":S.reg.canal=v;S.reg.err="";render();break;
+   case"reg-next":{const r=S.reg;if(r.step===1){r.nome=r.nome.trim().replace(/\s+/g," ");r.email=r.email.trim();const E=regErr(r),bad=Object.keys(E);if(bad.length){r.show=true;regPaint();const el=document.getElementById(RG_ID[bad[0]]);if(el)el.focus();break}r.err=""}r.step++;render();break}
+   case"reg-fix":{const r=S.reg;r.step=1;r.show=true;r.err="";render();regPaint();const E=regErr(r),k=Object.keys(E)[0]||(r.canal==="email"?"email":"tel"),el=document.getElementById(RG_ID[k]);if(el)el.focus();break}
    case"reg-back":S.reg.step--;render();break;
    case"reg-preview":S.qp={i:0};go("questionario");break;
-   case"reg-save":{const r=S.reg;S.pts.unshift({nome:r.nome,nasc:r.nasc||"—",pa:r.peso?r.peso+" kg":"—",ult:"—",q:r.canal==="whats"||r.canal==="email"?"env":r.canal==="agora"?"agora":"none",qd:"26/10",alert:"",novo:true});if(r.canal==="agora"){S.qp={i:0};toast("Paciente cadastrado. Entregue o tablet ao paciente.");go("questionario")}else{toast(r.canal==="consulta"?"Paciente cadastrado":"Paciente cadastrado e questionário enviado por "+(r.canal==="whats"?"WhatsApp":"e-mail"));r.step=0;if(S.emptyDay){S.prep.pk="reg";S.prep.pkName=r.nome||"Paciente novo";S.prep.ptm="ag";go("inicio")}else go("pacientes")}break}
+   case"reg-save":{const r=S.reg;if(r.canal==="whats"&&!r.tel){r.err="Para enviar por WhatsApp, informe o celular do paciente nos dados.";render();break}if(r.canal==="email"&&!r.email){r.err="Para enviar por e-mail, informe o e-mail do paciente nos dados.";render();break}r.err="";S.pts.unshift({nome:r.nome,nasc:r.nasc||"—",pa:r.peso?r.peso+" kg":"—",ult:"—",q:r.canal==="whats"||r.canal==="email"?"env":r.canal==="agora"?"agora":"none",qd:"26/10",alert:"",novo:true});if(r.canal==="agora"){S.qp={i:0};toast("Paciente cadastrado. Entregue o tablet ao paciente.");go("questionario")}else{toast(r.canal==="consulta"?"Paciente cadastrado":"Paciente cadastrado e questionário enviado por "+(r.canal==="whats"?"WhatsApp":"e-mail"));r.step=0;if(S.emptyDay){S.prep.pk="reg";S.prep.pkName=r.nome||"Paciente novo";S.prep.ptm="ag";go("inicio")}else go("pacientes")}break}
    case"qp-next":S.qp.i++;render();break;
    case"qp-prev":S.qp.i=Math.max(0,S.qp.i-1);render();break;
    case"qp-done":{const n=S.pts.find(x=>x.novo);if(n){n.q="resp";n.qd="26/10"}S.reg.step=0;toast("Respostas recebidas. Já estão em Dados Clínicos.");go("pacientes");break}
@@ -6792,7 +6805,7 @@ document.addEventListener("change",e=>{
 });
 document.addEventListener("input",e=>{
   if(S.route==="smartapp"&&S.sa){const d=e.target.dataset;if(d&&(d.sa||d.sef||d.sachat||d.sefn||e.target.id==="sa-instr")&&!S.sa.dirty){S.sa.dirty=true;seStatus()}}
-  if(e.target.dataset.reg){S.reg[e.target.dataset.reg]=e.target.value;const b=document.querySelector('[data-act="reg-next"]');if(b&&S.reg.step===1)b.disabled=!S.reg.nome.trim();return}
+  if(e.target.dataset.reg){const k=e.target.dataset.reg;let v=e.target.value;if(k==="nome")v=v.replace(/[^A-Za-zÀ-ÖØ-öø-ÿ'’\- ]/g,"").replace(/^\s+/,"").replace(/ {2,}/g," ").slice(0,100);else if(k==="nasc")v=mskDat(v);else if(k==="tel")v=mskTel(v);else if(k==="cpf")v=mskCpf(v);else if(k==="email")v=v.replace(/\s/g,"").slice(0,254);if(v!==e.target.value)e.target.value=v;S.reg[k]=v;S.reg.err="";regPaint();return}
   if(e.target.dataset.sachat){S.sa.chat[e.target.dataset.sachat]=e.target.value;return}
   if(e.target.id==="se-intent"){S.sa.intent=e.target.value;return}
   if(e.target.id==="se-ttxt"){S.sa.test.txt=e.target.value;return}

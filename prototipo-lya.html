@@ -2341,7 +2341,10 @@ body.wk-on #c-side .side-card.chs.wk-chs{overflow:visible}
 .wk.wkchat{--wkRw:max(340px,30vw)}
 .wk.wkchat #c-head .wk-tg.i{display:none}
 /* Em tempo real sem barra de rolagem no notebook: margens e espaços mais justos */
-.wk .sagrid.rt{margin:8px 16px;gap:6px;min-height:calc(100% - 16px);align-content:stretch}.wk .sagrid.rt .sa{padding-block:6px;gap:3px}.wk .sagrid.rt .a-tri{gap:5px}
+.wk .sagrid.rt{margin:8px 16px;gap:6px;min-height:calc(100% - 16px);align-content:stretch}
+/* Com o painel lateral aberto: cartões empilhados em uma coluna, no tamanho do conteúdo */
+.wk.wkchat .sagrid.rt{grid-template-columns:minmax(0,1fr);grid-template-areas:"alg" "qx" "hip" "chk";min-height:0;align-content:start}
+.wk.wkchat .sagrid.rt .a-chk .chk3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px;min-height:0;max-height:none;overflow:visible}.wk.wkchat .sagrid.rt .a-chk .chk3 li{height:26px}.wk.wkchat .sagrid.rt .a-chk .chk3 li.ok:first-of-type,.wk.wkchat .sagrid.rt .a-chk .chk3 li.ok{border-top:0;margin-top:0}.wk .sagrid.rt .sa{padding-block:6px;gap:3px}.wk .sagrid.rt .a-tri{gap:5px}
 .tri-kv b,.tri-vit b{line-height:1.2}.tri-vit small{line-height:1.2}
 .a-tri{display:grid;gap:6px;align-content:start}.sagrid.rt .a-tri{padding:7px 12px 8px}.a-tri .tri-h{margin:0}
 .tri-kv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:14px}.tri-kv small{display:block;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:0}.tri-kv b{font-size:13.5px;font-weight:600;color:var(--ink);line-height:1.3}

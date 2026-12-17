@@ -3043,7 +3043,7 @@ function cSide(){
   if(!canChat())return "";
   const W=wkOn(),has=S.chatMsgs.length>0;
   const head=W?`<div class="chs-h"><b class="chs-t">${ic("spark","i s")}Fale com a Lya</b><span class="sp" style="flex:1"></span><button class="iconbtn sm" data-act="chat-new" aria-label="Nova conversa" title="Nova conversa">${ic("edit","i s")}</button><button class="iconbtn sm" data-act="wk-chatmin" aria-label="${S.chatMin?"Mostrar a conversa":"Recolher a conversa"}" aria-pressed="${!!S.chatMin}" title="${S.chatMin?"Mostrar a conversa":"Recolher a conversa"}">${ic(S.chatMin?"up":"down","i s")}</button></div>`:`<div class="chs-h"><b class="chs-t">${ic("spark","i s")}Fale com a Lya</b><button class="iconbtn sm" data-act="side-hide" aria-label="Ocultar painel" title="Ocultar Fale com a Lya">${ic("panel","i s")}</button></div>`;
-  const quick=(has||W)?`<div class="ch-quick">${chatQuick().map(q=>`<button data-act="c-ask" data-val="${q[2]}">${ic(q[0],"i s")}${q[1]}</button>`).join("")}</div>`:"";
+  const quick="";
   if(W)return `<div class="side-card chs wk-chs empty">${has?`<div class="ch-quick show"><button data-act="at-side" data-val="chat">${ic("up","i s")}Mostrar a conversa (${S.chatMsgs.length})</button></div>`:quick}${chatComposer()}</div>`;
   return `<div class="side-card chs">${head}<div class="ch-body" id="ch-body">${chatThread()}</div>${quick}${chatComposer()}</div>`;
 }

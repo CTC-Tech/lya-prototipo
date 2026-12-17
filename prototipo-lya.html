@@ -2746,7 +2746,9 @@ const MEDFIX={rcu:[["Mesalasina 800","MESALAZINA 800",91],["Loperamina 2 MG","LO
 function useCase(k){CS=CASES[k];CS.meds=MEDFIX[k]||[];C_LINES=CS.lines;C_SECS=CS.secs;C_END=CS.end;C_INS=CS.ins;C_REV=CS.rev;PT=CS.pt}
 useCase("rcu");
 const C_GEN=["Juntando a transcrição completa","Conferindo fatos críticos: doses, alergias e valores","Organizando no modelo do agente","Montando a prescrição e os documentos","Separando o que você precisa conferir"];
-function newConsult(phase){S.chatMsgs=[];S.cite=null;S.citeRefs=null;useCase(isB2C()?"derm":"rcu");S.c={phase,t:phase==="live"?0:C_END,tab:phase==="live"?"apps":"nota",speed:1,res:{},gen:0,panel:true,ins:{},showEmpty:false,closed:phase!=="live",ev:phase==="live"?[[0,"Atendimento iniciado · Jabra Speak"]]:[]};if(phase==="live"&&S.teleCfg){S.c.tele=S.teleCfg;S.c.ev.push([0,"Telemedicina · áudio da aba compartilhado ("+S.teleCfg.plat+")"]);S.teleCfg=null}if(phase==="live"&&S.cirNext){const x=S.cirNext;S.cirNext=null;useCase("cir");S.c.cir=x.cir;S.c.ag=x.ag;S.c.ev.push([0,`Fluxo cirúrgico · ${x.cir.aviso} · ${x.cir.proc.length} procedimento(s) · equipe confirmada`])}if(phase==="live"&&S.ptSel&&S.ptSel[0]!==PT.nome)PT=Object.assign({},PT,{nome:S.ptSel[0],ini:S.ptSel[0].split(" ").map(w=>w[0]).join("").slice(0,2),idade:S.ptSel[1]});}
+/* Lista de atendimentos: na Home segue a escolha da pessoa (S.wkList); na tela de atendimento ao vivo abre recolhida, para dar espaço à conversa (S.wkListC) */
+function wkListOff(){return S.route==="atendimento"?S.wkListC!==true:S.wkList===false}
+function newConsult(phase){if(phase==="live")S.wkListC=false;S.chatMsgs=[];S.cite=null;S.citeRefs=null;useCase(isB2C()?"derm":"rcu");S.c={phase,t:phase==="live"?0:C_END,tab:phase==="live"?"apps":"nota",speed:1,res:{},gen:0,panel:true,ins:{},showEmpty:false,closed:phase!=="live",ev:phase==="live"?[[0,"Atendimento iniciado · Jabra Speak"]]:[]};if(phase==="live"&&S.teleCfg){S.c.tele=S.teleCfg;S.c.ev.push([0,"Telemedicina · áudio da aba compartilhado ("+S.teleCfg.plat+")"]);S.teleCfg=null}if(phase==="live"&&S.cirNext){const x=S.cirNext;S.cirNext=null;useCase("cir");S.c.cir=x.cir;S.c.ag=x.ag;S.c.ev.push([0,`Fluxo cirúrgico · ${x.cir.aviso} · ${x.cir.proc.length} procedimento(s) · equipe confirmada`])}if(phase==="live"&&S.ptSel&&S.ptSel[0]!==PT.nome)PT=Object.assign({},PT,{nome:S.ptSel[0],ini:S.ptSel[0].split(" ").map(w=>w[0]).join("").slice(0,2),idade:S.ptSel[1]});}
 const cLog=(t)=>{if(S.c)S.c.ev.push([S.c.t,t])};
 const mmss=t=>String(Math.floor(t/60)).padStart(2,"0")+":"+String(Math.floor(t%60)).padStart(2,"0");
 const capd=()=>!isB2C()||S.c.t>=PT.cap||S.c.phase!=="live";
@@ -3327,7 +3329,7 @@ function saGridRcu(){
 }
 function consultView(){
   if(!wkOn())return consultViewOld();
-  return `<div class="consult2 wk ${S.wkList===false?"nolist":""} ${S.wkInfo===false?"noinfo":""}">${wkListHtml()}
+  return `<div class="consult2 wk ${wkListOff()?"nolist":""} ${S.wkInfo===false?"noinfo":""}">${wkListHtml()}
    <section class="wk-main"><div class="chead" id="c-head">${cHead()}</div><div class="ctabs" id="c-tabs" role="tablist">${cTabs()}</div><div class="card cmain" id="c-main">${cMain()}</div>${canChat()?`<div class="wk-dock" id="c-side">${cSide()}</div>`:""}</section>
    ${wkInfoHtml()}<div id="c-slide">${slideHtml()}</div></div>`;
 }
@@ -6670,7 +6672,7 @@ case"pd-notif":S.notifRead=v==="1";render();break;
    case"ver-doc":S.verDoc=v;render();break;
    case"ver-mode":S.verMode=v;render();break;
    case"home-ask":{chatAsk(v,"home-in");homeChatGo();break}
-   case"wk-list":S.wkList=(S.wkList===false);render();break;
+   case"wk-list":if(S.route==="atendimento")S.wkListC=wkListOff();else S.wkList=wkListOff();render();break;
    case"wk-info":if(S.wkSide==="chat"){S.wkSide=null;S.wkInfo=true}else S.wkInfo=(S.wkInfo===false);render();break;
    case"wk-chat-x":S.wkSide=null;S.wkInfo=true;render();break;
    case"wk-chatmin":S.chatMin=!S.chatMin;refreshConsult(["side"]);break;
@@ -6839,7 +6841,7 @@ function railTools(){
    <button class="rt-b rt-user ubtn" data-act="umenu" aria-haspopup="menu" aria-expanded="${!!S.umenu}" title="Dra. Helena Duarte · seu perfil" aria-label="Dra. Helena Duarte · seu perfil"><span class="avatar foto" aria-hidden="true"></span><span class="nl">Dra. Helena Duarte</span></button>
   </div>`;
 }
-const wkTg=k=>k==="l"?`<button class="iconbtn sm wk-tg l" data-act="wk-list" aria-label="${S.wkList===false?"Mostrar":"Ocultar"} a lista de atendimentos" aria-pressed="${S.wkList!==false}" title="Lista de atendimentos">${ic("panell","i s")}</button>`:`<button class="iconbtn sm wk-tg i" data-act="wk-info" aria-label="${S.wkInfo===false?"Mostrar":"Ocultar"} o painel do atendimento" aria-pressed="${S.wkInfo!==false}" title="Painel do atendimento">${ic("panel","i s")}</button>`;
+const wkTg=k=>k==="l"?`<button class="iconbtn sm wk-tg l" data-act="wk-list" aria-label="${wkListOff()?"Mostrar":"Ocultar"} a lista de atendimentos" aria-pressed="${!wkListOff()}" title="Lista de atendimentos">${ic("panell","i s")}</button>`:`<button class="iconbtn sm wk-tg i" data-act="wk-info" aria-label="${S.wkInfo===false?"Mostrar":"Ocultar"} o painel do atendimento" aria-pressed="${S.wkInfo!==false}" title="Painel do atendimento">${ic("panel","i s")}</button>`;
 const wkIni=n=>n==="Sem cadastro"?"SC":n.split(" ").map(w=>w[0]).join("").slice(0,2).toUpperCase();
 /* Lista lateral: sem busca, mostra só os mais recentes (cabe na tela do notebook sem rolar); com busca, procura em todos os pacientes */
 const WK_MAX=8;
@@ -6861,7 +6863,7 @@ function wkRowsHtml(){
   return out;
 }
 function wkListHtml(){
-  if(S.wkList===false)return "";
+  if(wkListOff())return "";
   return `<aside class="wk-list" id="wk-list" aria-label="Atendimentos"><div class="wk-lh"><b>Atendimentos</b><span class="sp" style="flex:1"></span><button class="iconbtn sm" data-act="wk-list" aria-label="Ocultar a lista" title="Ocultar a lista">${ic("panell","i s")}</button></div>
    <label class="search wk-s">${ic("search","i s")}<input id="wk-q" aria-label="Buscar paciente" placeholder="Buscar paciente" value="${(S.wkq||"").replace(/"/g,"&quot;")}"></label>
    <div class="wk-rows" id="wk-rows">${wkRowsHtml()}</div>
@@ -6960,7 +6962,7 @@ function wkInfoHtml(){
 function wkHome(){
   const parts=homePrep(S.emptyDay?"vazio":"",true),p=S.prep,tele=p.mod==="Telemedicina",showTop=false,none=ptNone();
   const files=parts.files;
-  return `<div class="consult2 wk ${S.wkList===false?"nolist":""} ${S.wkInfo===false&&!wkSideChat()?"noinfo":""} ${wkSideChat()?"wkchat":""}">${wkListHtml()}
+  return `<div class="consult2 wk ${wkListOff()?"nolist":""} ${S.wkInfo===false&&!wkSideChat()?"noinfo":""} ${wkSideChat()?"wkchat":""}">${wkListHtml()}
    <section class="wk-main idle"><div class="wk-top">${wkTg("l")}<span class="sp" style="flex:1"></span>${wkTg("i")}</div>
     <div class="wk-home" id="c-main">
      <div class="wk-hello"><h1>Bom dia, Dra. Helena</h1><span class="muted small">Quinta-feira, 26 de outubro</span></div>

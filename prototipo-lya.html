@@ -2272,7 +2272,7 @@ body.wk-on #c-side .side-card.chs,body.wk-on #c-side .side-card.chs.wk-chs{heigh
 body.wk-on #c-side .side-card.chs.wk-chs{overflow:visible}
 .wk-thread{position:absolute;left:0;right:0;bottom:calc(100% + 8px);display:flex;flex-direction:column;gap:6px;max-height:min(52vh,460px);padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 40px rgba(12,26,44,.18);z-index:4}
 .wk-thread .ch-body{flex:1;min-height:0;overflow:auto;padding:2px}
-.wk-chs.has .ch-quick{display:none}
+.wk-chs .ch-quick.show{display:flex}
 .wk-chs .ch-comp{margin:0}
 .wk-chs .ch-quick{display:flex;gap:6px;overflow-x:auto;padding:0 0 2px;flex:none}
 .wk-chs .ch-quick button{flex:none;white-space:nowrap}
@@ -2294,6 +2294,7 @@ body.wk-on #c-side .side-card.chs.wk-chs{overflow:visible}
 .wk-info .langpop{left:10px;right:10px;width:auto;transform:none;top:auto}
 .wk-seg{display:flex;width:100%}.wk-seg button{flex:1;padding:7px 8px}
 .wk-att{width:auto!important}
+.wk-last>span:nth-of-type(1){flex:1;min-width:0}.wk-last .cnt{flex:none;margin-left:auto}
 .wk-tl{display:flex;align-items:center;gap:10px;width:100%;min-height:36px;padding:0 4px;border:0;background:transparent;border-radius:8px;font:500 13.5px var(--f-sans);color:var(--ink);cursor:pointer;text-align:left}
 .wk-tl:hover{background:var(--surface-2)}.wk-tl>svg:first-child{color:var(--muted)}.wk-tl>span{flex:1}.wk-tl .chev{color:var(--muted);width:14px;height:14px}
 .wk-al .sg-l{display:none}
@@ -2312,6 +2313,8 @@ body.wk-on #c-side .side-card.chs.wk-chs{overflow:visible}
 .recp{width:28px;height:28px;border-radius:50%;border:0;background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 0 0 1px var(--line);flex:none}
 .recp:hover{box-shadow:0 0 0 1px var(--btn);color:var(--btn)}
 .wk.wkchat{grid-template-columns:256px minmax(0,1fr) 380px}.wk.wkchat.nolist{grid-template-columns:minmax(0,1fr) 380px}
+.tri{list-style:none;margin:0;padding:0;display:grid;gap:8px}.tri-r{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px}
+.wk-toolp .at-sp-b{flex:1;min-height:0;overflow:auto}.wk-toolp .ctab-calc{grid-template-columns:minmax(0,1fr);height:auto;min-height:0}.wk-toolp .ctab-calc:has(>.ct-det)>.calc{display:none}.wk-toolp .ct-det{overflow:auto}.wk-toolp .desde-g{grid-template-columns:minmax(0,1fr);gap:12px}
 .wk-chatp{display:flex;flex-direction:column;overflow:hidden}
 .wk-chatp .wkc{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px}
 .wk-chatp .ch-body{flex:1;min-height:0;overflow:auto}
@@ -2748,7 +2751,7 @@ useCase("rcu");
 const C_GEN=["Juntando a transcrição completa","Conferindo fatos críticos: doses, alergias e valores","Organizando no modelo do agente","Montando a prescrição e os documentos","Separando o que você precisa conferir"];
 /* Lista de atendimentos: na Home segue a escolha da pessoa (S.wkList); na tela de atendimento ao vivo abre recolhida, para dar espaço à conversa (S.wkListC) */
 function wkListOff(){return S.route==="atendimento"?S.wkListC!==true:S.wkList===false}
-function newConsult(phase){if(phase==="live")S.wkListC=false;S.chatMsgs=[];S.cite=null;S.citeRefs=null;useCase(isB2C()?"derm":"rcu");S.c={phase,t:phase==="live"?0:C_END,tab:phase==="live"?"apps":"nota",speed:1,res:{},gen:0,panel:true,ins:{},showEmpty:false,closed:phase!=="live",ev:phase==="live"?[[0,"Atendimento iniciado · Jabra Speak"]]:[]};if(phase==="live"&&S.teleCfg){S.c.tele=S.teleCfg;S.c.ev.push([0,"Telemedicina · áudio da aba compartilhado ("+S.teleCfg.plat+")"]);S.teleCfg=null}if(phase==="live"&&S.cirNext){const x=S.cirNext;S.cirNext=null;useCase("cir");S.c.cir=x.cir;S.c.ag=x.ag;S.c.ev.push([0,`Fluxo cirúrgico · ${x.cir.aviso} · ${x.cir.proc.length} procedimento(s) · equipe confirmada`])}if(phase==="live"&&S.ptSel&&S.ptSel[0]!==PT.nome)PT=Object.assign({},PT,{nome:S.ptSel[0],ini:S.ptSel[0].split(" ").map(w=>w[0]).join("").slice(0,2),idade:S.ptSel[1]});}
+function newConsult(phase){S.atSide=null;if(phase==="live")S.wkListC=false;S.chatMsgs=[];S.cite=null;S.citeRefs=null;useCase(isB2C()?"derm":"rcu");S.c={phase,t:phase==="live"?0:C_END,tab:phase==="live"?"apps":"nota",speed:1,res:{},gen:0,panel:true,ins:{},showEmpty:false,closed:phase!=="live",ev:phase==="live"?[[0,"Atendimento iniciado · Jabra Speak"]]:[]};if(phase==="live"&&S.teleCfg){S.c.tele=S.teleCfg;S.c.ev.push([0,"Telemedicina · áudio da aba compartilhado ("+S.teleCfg.plat+")"]);S.teleCfg=null}if(phase==="live"&&S.cirNext){const x=S.cirNext;S.cirNext=null;useCase("cir");S.c.cir=x.cir;S.c.ag=x.ag;S.c.ev.push([0,`Fluxo cirúrgico · ${x.cir.aviso} · ${x.cir.proc.length} procedimento(s) · equipe confirmada`])}if(phase==="live"&&S.ptSel&&S.ptSel[0]!==PT.nome)PT=Object.assign({},PT,{nome:S.ptSel[0],ini:S.ptSel[0].split(" ").map(w=>w[0]).join("").slice(0,2),idade:S.ptSel[1]});}
 const cLog=(t)=>{if(S.c)S.c.ev.push([S.c.t,t])};
 const mmss=t=>String(Math.floor(t/60)).padStart(2,"0")+":"+String(Math.floor(t%60)).padStart(2,"0");
 const capd=()=>!isB2C()||S.c.t>=PT.cap||S.c.phase!=="live";
@@ -2836,7 +2839,7 @@ S.profDocs=Object.fromEntries(["admin","gestor","medico","enf","qa","ti","b2c"].
 const myDocs=()=>S.profDocs[S.role]||[];
 function cTabs(){
   const c=S.c,rep=c.repOk||c.phase!=="live";
-  const t=[["apps",`Em tempo real${c.phase==="live"?' <span class="ldot"></span>':' <span class="cnt">5</span>'}`],...(CS.prev&&!c.cir?[["ult",`Último atendimento <span class="cnt" title="Itens em aberto">${CS.prev.aberto.length}</span>`]]:[]),...(agcOf(c.ag).dc===false?[]:[["ctx","Dados Clínicos"]]),["trans","Transcrição"],...(agcOf(c.ag).calc===false?[]:[["calc","Calculadoras"]]),["notas",`Minhas notas${c.notes||(c.hist?c.files:S.prep.files||[]).length?' <span class="dotn"></span>':""}`]];
+  const t=[["apps",`Em tempo real${c.phase==="live"?' <span class="ldot"></span>':' <span class="cnt">5</span>'}`],...(agcOf(c.ag).dc===false?[]:[["ctx","Dados Clínicos"]]),["trans","Transcrição"],["notas",`Minhas notas${c.notes||(c.hist?c.files:S.prep.files||[]).length?' <span class="dotn"></span>':""}`]];
   if(rep){t.push(["nota",`${ic("doc","i s")}${c.cir&&agcOf(c.ag).rep[0]?agcOf(c.ag).rep[0][0]:"Relatório"}`],...(agcOf(c.ag).memed===false&&agcOf(c.ag).mevo===false?[]:[["receita",`${MEMED_IC}Prescrição`]]));(c.docs||[]).forEach(k=>t.push([k,c.hist?docName(k):`${docName(k)}<span class="tx" role="button" aria-label="Remover ${docName(k)}" data-act="c-undoc" data-val="${k}">${ic("x","i s")}</span>`]))}
   if(c.hist)t.forEach(x=>{const d=verDocOf(x[0]);if(d&&vChanged(d))x[1]+=' <span class="ed-dot" title="Editado pelo profissional"></span>'});
   const left=myDocs().filter(k=>!(c.docs||[]).includes(k));
@@ -3000,7 +3003,7 @@ const asPanel=h=>h.replace(/^<div class="scrim"[^>]*><\/div>/,"").replace('class
 function slideHtml(){
   if(!S.c)return "";
   if(S.c.pOpen)return asPanel(protoDrawer());
-  if(S.calcOpen&&S.c.tab!=="calc")return asPanel(calcDrawer());
+  if(S.calcOpen&&S.c.tab!=="calc"&&atSideK()!=="calc")return asPanel(calcDrawer());
   if(S.logOpen)return `<div class="side-card spanel"><div class="dh"><h3>Registro de controle</h3><button class="iconbtn" data-act="sg-logx" aria-label="Fechar">${ic("x")}</button></div><div class="db">${logCard()}</div></div>`;
   return "";
 }
@@ -3009,12 +3012,12 @@ function cSide(){
   const W=wkOn(),has=S.chatMsgs.length>0;
   const head=W?`<div class="chs-h"><b class="chs-t">${ic("spark","i s")}Fale com a Lya</b><span class="sp" style="flex:1"></span><button class="iconbtn sm" data-act="chat-new" aria-label="Nova conversa" title="Nova conversa">${ic("edit","i s")}</button><button class="iconbtn sm" data-act="wk-chatmin" aria-label="${S.chatMin?"Mostrar a conversa":"Recolher a conversa"}" aria-pressed="${!!S.chatMin}" title="${S.chatMin?"Mostrar a conversa":"Recolher a conversa"}">${ic(S.chatMin?"up":"down","i s")}</button></div>`:`<div class="chs-h"><b class="chs-t">${ic("spark","i s")}Fale com a Lya</b><button class="iconbtn sm" data-act="side-hide" aria-label="Ocultar painel" title="Ocultar Fale com a Lya">${ic("panel","i s")}</button></div>`;
   const quick=(has||W)?`<div class="ch-quick">${chatQuick().map(q=>`<button data-act="c-ask" data-val="${q[2]}">${ic(q[0],"i s")}${q[1]}</button>`).join("")}</div>`:"";
-  if(W)return `<div class="side-card chs wk-chs ${has?(S.chatMin?"min":"has"):"empty"}">${has&&!S.chatMin?`<div class="wk-thread">${head}<div class="ch-body" id="ch-body">${chatThread()}</div></div>`:""}${has&&S.chatMin?`<div class="ch-quick"><button data-act="wk-chatmin">${ic("up","i s")}Mostrar a conversa (${S.chatMsgs.length})</button><button data-act="chat-new">${ic("edit","i s")}Nova conversa</button></div>`:quick}${chatComposer()}</div>`;
+  if(W)return `<div class="side-card chs wk-chs empty">${has?`<div class="ch-quick show"><button data-act="at-side" data-val="chat">${ic("up","i s")}Mostrar a conversa (${S.chatMsgs.length})</button></div>`:quick}${chatComposer()}</div>`;
   return `<div class="side-card chs">${head}<div class="ch-body" id="ch-body">${chatThread()}</div>${quick}${chatComposer()}</div>`;
 }
 const CHAT_QUICK_REV=[["list","Revisar pendências","O que falta conferir no relatório?"],["msg","Explicar ao paciente","Explique o plano ao paciente em linguagem simples"],["file","Orientações ao paciente","Gerar orientações ao paciente"],["alert","Checar a prescrição","Checar interações da prescrição"]];
 const chatQuick=()=>S.c&&S.c.phase!=="live"&&inSideChat()?CHAT_QUICK_REV:CHAT_QUICK;
-const CHAT_QUICK=[["doc","Resumir até agora","Resuma até agora"],["list","Perguntas que faltam","Que perguntas ainda faltam?"],["alert","Interações e alergias","Checar interações"],["gauge","Escore de gravidade","Calcular escore de risco"]];
+const CHAT_QUICK=[["doc","Resumir até agora","Resuma até agora"],["list","Perguntas que faltam","Que perguntas ainda faltam?"],["alert","Interações e alergias","Checar interações"]];
 
 /* Calculadoras clínicas (do wireframe v7): IMC e BSA prontas com peso e altura do cadastro;
    as de escore ficam com dados parciais ou aguardando até a fala trazer o que falta. O resultado entra no relatório. */
@@ -3055,7 +3058,7 @@ function calcTab(){
   if(k){const h=calcDrawer().replace(/^<div class="scrim"[^>]*><\/div><div class="drawer"[^>]*>/,"").replace(/<\/div>$/,"");det=`<div class="ct-det">${h}</div>`}
   return `<div class="ctab-calc">${calcList()}${det}</div>`;
 }
-const calcRefresh=()=>{if(S.c&&S.c.tab==="calc")refreshConsult(["main"]);else sideFit()};
+const calcRefresh=()=>{if(atSideK()==="calc")atSideRefresh();else if(S.c&&S.c.tab==="calc")refreshConsult(["main"]);else sideFit()};
 function calcDrawer(){
   const k=S.calcOpen,D=calcDefs(),d=D[k];if(!d)return "";const wh=ptWH(),v=S.calcV||{w:wh.w,h:wh.h};
   let res="";
@@ -3239,6 +3242,13 @@ function capStrip(t){
   const it=(l,v,at)=>`<span class="cs-i ${t>=at?"in":""}"><small>${l}</small><b>${t>=at?v:'<span class="muted">aguardando</span>'}</b>${t>=at&&at?evT(at):""}</span>`;
   return `<div class="sa capstrip ${t>=3?"flash-soft":""}"><span class="cs-t">${ic("user","i s")}Captado da fala</span>${it("Nascimento","01/07/1995 · 31 anos",3)}${it("Peso","55 kg",8)}${it("Altura","1,70 m",8)}${t>=8?`<span class="cs-a"><button class="btn p sm" data-act="c-ptok" data-val="cap">Confirmar</button><button class="btn g sm" data-act="c-pt" title="“Primeiro de set” foi entendido como julho. Confira.">Revisar</button></span>`:'<span class="chip line cs-a">Ouvindo</span>'}</div>`;
 }
+/* Triagem de risco do paciente: no lugar do cartão de Alergias. A alergia segue nos Alertas e sugestões, no topo.
+   Os riscos vêm dos protocolos (Risco de TEP etc.); os dados de exemplo definitivos ainda serão enviados. */
+function triagemCard(t){
+  const P=protoVis(),sev=p=>({"Alto":"red","Moderado":"amber","Baixo":"teal"}[p.lvl[1]]||"line");
+  const rows=P.map(p=>`<li class="tri-r"><span>${p.t}</span><span class="chip ${sev(p)}">${p.lvl[1]}</span></li>`).join("");
+  return `<div class="sa a-alg a-tri"><div class="sa-h"><b>${ic("shield","i s")}Triagem de risco do paciente</b></div>${rows?`<ul class="tri">${rows}</ul>`:`<span class="small muted">Nenhum risco identificado até agora.</span>`}</div>`;
+}
 const rtN=()=>[1,2,3,4].includes(S.rtn)?S.rtn:4;
 const rtKeys=n=>n===1?[]:n===2?["hip"]:n===3?["alg","hip"]:["alg","qx","hip"];
 function saGridDerm(){
@@ -3249,7 +3259,7 @@ function saGridDerm(){
   const nRt=rtN(),keys=rtKeys(nRt),only=(k,h)=>keys.includes(k)?h:"";
   return `<div class="sagrid rt derm n${nRt} ${S.c&&S.c.ptok?"":"hascap"}" style='--areas:${saAreas(keys,!(S.c&&S.c.ptok))}'>${S.c&&S.c.ptok?"":`<div class="a-cap">${capStrip(t)}</div>`}
   ${only("qx",`<div class="sa a-qx"><div class="sa-h"><b>Queixa principal</b>${ts(12)}</div>${t>=8?`<div class="chips">${t>=12?'<span class="chip navy">Lesão pigmentada no antebraço</span>':""}<span class="chip navy">Perda de 15 kg</span>${evT(8)}${t>=12?evT(12):""}</div>`:wt("qx")}</div>`)}
-  ${only("alg",`<div class="sa a-alg"><div class="sa-h"><b>${ic("alert","i s")}Alergias</b>${ts(1)}</div><span class="small muted">Nenhuma alergia relatada até agora. Pergunte antes de prescrever.</span></div>`)}
+  ${only("alg",triagemCard(t))}
   ${only("hip",`<div class="sa a-hip ${t>=19?"crit":""}"><div class="sa-h"><b>Hipóteses diagnósticas</b>${t>=19?'<span class="chip red mono">ABCDE 4/5</span>':ts(19)}</div>${t>=19?hyp2([["Lesão melanocítica a esclarecer","D48.5",70,[17,"questionário 25/10"]],["Perda de peso anormal","R63.4",t>=26?55:45,[8]]],t,`<div class="abc-mini" title="Sinais de alerta da lesão">${abc.map(a=>`<span class="${a[3]?"hit":""}" title="${a[1]}: ${a[2]}"><b>${a[0]}</b>${a[1]}</span>`).join("")}</div>`):wt("hip")}</div>`)}
   <div class="sa a-chk"><div class="sa-h"><b>Check-list do procedimento</b></div>${ck.html}</div></div>`;
 }
@@ -3322,15 +3332,15 @@ function saGridRcu(){
   const nRt=rtN(),keys=rtKeys(nRt);
   const only=(k,h)=>keys.includes(k)?h:"";
   return `<div class="sagrid rt n${nRt}" style='--areas:${saAreas(keys)}'>
-  ${only("alg",`<div class="sa a-alg ${t>=27?"crit":""}"><div class="sa-h"><b>${ic("alert","i s")}Alergias</b>${t>=27?'<span class="chip red mono">CRÍTICO</span>':ts(27)}</div>${t>=27?`<div class="chips"><span class="chip red">Metoclopramida</span></div><span class="evrow">${evT(27,"transcrição")}${evS("confirmada no prontuário")}</span>`:wt("alg")}</div>`)}
+  ${only("alg",triagemCard(t))}
   ${only("qx",`<div class="sa a-qx ${t>=8&&t<14?"flash":""}"><div class="sa-h"><b>Queixa principal</b>${ts(8)}</div>${q.length?`<div class="chips">${q.map(x=>`<span class="chip navy">${x[1]}</span>`).join("")}</div><span class="evrow">${q.map(x=>evT(x[0])).join("")}</span>`:wt("qx")}</div>`)}
   ${only("hip",`<div class="sa a-hip"><div class="sa-h"><b>Hipóteses diagnósticas</b>${ts(20)}</div>${t>=20?hyp2([["Retocolite ulcerativa em atividade","K51.9",t>=36?78:60,[8,18,...(t>=36?[36]:[]),"Hemograma 12/10"]],["Má adesão à mesalazina","Z91.1",62,[18]]],t):wt("hip")}</div>`)}
   <div class="sa a-chk"><div class="sa-h"><b>Check-list</b></div>${ck.html}</div></div>`;
 }
 function consultView(){
   if(!wkOn())return consultViewOld();
-  return `<div class="consult2 wk ${wkListOff()?"nolist":""} ${S.wkInfo===false?"noinfo":""}">${wkListHtml()}
-   <section class="wk-main"><div class="chead" id="c-head">${cHead()}</div><div class="ctabs" id="c-tabs" role="tablist">${cTabs()}</div><div class="card cmain" id="c-main">${cMain()}</div>${canChat()?`<div class="wk-dock" id="c-side">${cSide()}</div>`:""}</section>
+  return `<div class="consult2 wk ${wkListOff()?"nolist":""} ${S.wkInfo===false&&!atSideK()?"noinfo":""} ${atSideK()?"wkchat":""}">${wkListHtml()}
+   <section class="wk-main"><div class="chead" id="c-head">${cHead()}</div><div id="c-sg">${sgBar()}</div><div class="ctabs" id="c-tabs" role="tablist">${cTabs()}</div><div class="card cmain" id="c-main">${cMain()}</div>${canChat()&&atSideK()!=="chat"?`<div class="wk-dock" id="c-side">${cSide()}</div>`:""}</section>
    ${wkInfoHtml()}<div id="c-slide">${slideHtml()}</div></div>`;
 }
 function consultViewOld(){
@@ -5041,7 +5051,7 @@ function citeRefs(i,keys){if(!keys.length)return "";const open=S.citeRefs===i;
 const GERAL_RX=/^(qual|quais|o que|como)\b.*\b(dose|posologia|diretriz|protocolo de|crit[eé]rio|defini[cç][aã]o|tratamento de|indica[cç][aã]o)\b|amoxicilina|dose de|o que [eé]/i;
 const PAC_RX=/\b(paciente|ele|ela|dele|dela|paulo|fernando|este atendimento|até agora|resum|faltam|intera|escore|risco|alergi|atestado|documento|orienta)/i;
 function chatScopeOf(q){const {inC}=chatCtx();if(!inC)return "geral";if(S.chatScope==="geral")return "geral";return GERAL_RX.test(q)&&!PAC_RX.test(q)?"geral":"pac"}
-function chatAsk(q,fid){if(!q||!q.trim())return;S.cite=null;const files=fid&&S.chatFiles&&S.chatFiles[fid]?S.chatFiles[fid].splice(0):[];S.chatPr=null;if(useBlocked("perg")){toast("Limite de perguntas do mês atingido");return}useAdd("perg");if(/chamado|suporte|senha|login|meu plano|pagamento|fatura|como (eu )?(gero|fa[çc]o|crio|configuro|instalo|uso a lya)|n[aã]o (est[aá] )?funciona|erro na (lya|plataforma)/i.test(q)){S.chatMsgs.push({q:q.trim(),a:"Essa é uma dúvida sobre a plataforma, então quem responde é a Ajuda da Lya. Lá eu não levo os dados do paciente.",src:[],help:q.trim()});return}const {inC}=chatCtx();const sc=chatScopeOf(q);const [a,src,ttl]=answerFor(q,inC&&sc==="pac");S.chatMsgs.push({q:q.trim(),a:files.length?`<p class="small muted">${ic("file","i s")} Li ${files.length>1?`${files.length} arquivos`:`o arquivo ${files[0]}`} para responder.</p>`+(/^<(p|ul)/.test(a)?a:`<p>${a}</p>`):a,src,ttl,sc:inC?sc:null,auto:inC&&S.chatScope!=="geral"&&sc==="geral",files});S.chatPlus=false;S.chatFontes=false;S.chatDocs=null}
+function chatAsk(q,fid){if(!q||!q.trim())return;if(atMode())S.atSide="chat";S.cite=null;const files=fid&&S.chatFiles&&S.chatFiles[fid]?S.chatFiles[fid].splice(0):[];S.chatPr=null;if(useBlocked("perg")){toast("Limite de perguntas do mês atingido");return}useAdd("perg");if(/chamado|suporte|senha|login|meu plano|pagamento|fatura|como (eu )?(gero|fa[çc]o|crio|configuro|instalo|uso a lya)|n[aã]o (est[aá] )?funciona|erro na (lya|plataforma)/i.test(q)){S.chatMsgs.push({q:q.trim(),a:"Essa é uma dúvida sobre a plataforma, então quem responde é a Ajuda da Lya. Lá eu não levo os dados do paciente.",src:[],help:q.trim()});return}const {inC}=chatCtx();const sc=chatScopeOf(q);const [a,src,ttl]=answerFor(q,inC&&sc==="pac");S.chatMsgs.push({q:q.trim(),a:files.length?`<p class="small muted">${ic("file","i s")} Li ${files.length>1?`${files.length} arquivos`:`o arquivo ${files[0]}`} para responder.</p>`+(/^<(p|ul)/.test(a)?a:`<p>${a}</p>`):a,src,ttl,sc:inC?sc:null,auto:inC&&S.chatScope!=="geral"&&sc==="geral",files});S.chatPlus=false;S.chatFontes=false;S.chatDocs=null}
 function chatThread(){
   const {inC}=chatCtx();
   if(!S.chatMsgs.length){
@@ -5353,7 +5363,7 @@ const chatConv=()=>`<div class="chatpage"><aside class="card chat-list"><button 
    ${[["Mesalazina x corticoide na RCU","Paulo Mendes",1],["Margem para lesão pigmentada","Fernando Oliveira"],["Atestado para academia","Sem paciente"]].map((c,k)=>`<button class="chat-it ${(S.chatConv==null?c[2]:S.chatConv===k)?"on":""}" data-act="chat-load" data-val="${k}"><b>${c[0]}</b><small>${c[1]}</small></button>`).join("")}</aside>
   <section class="card chfull">${S.chatMsgs.length?`<div class="ch-body" id="ch-body">${chatThread()}</div>${chatComposer()}`:chatLanding()}</section></div>`;
 
-function chatRefresh(){if(S.route==="chat")render();else if(wkSideChat()){render();const b=document.getElementById("ch-body");if(b)b.scrollTop=b.scrollHeight}else if(inSideChat()&&canChat()){refreshConsult(["side"]);const b=document.getElementById("ch-body");if(b)b.scrollTop=b.scrollHeight}else renderFab();setTimeout(()=>{const i=document.getElementById("chat-in");if(i)i.focus()},40)}
+function chatRefresh(){if(S.route==="chat")render();else if(wkSideChat()||atSideK()==="chat"){render();const b=document.getElementById("ch-body");if(b)b.scrollTop=b.scrollHeight}else if(inSideChat()&&canChat()){refreshConsult(["side"]);const b=document.getElementById("ch-body");if(b)b.scrollTop=b.scrollHeight}else renderFab();setTimeout(()=>{const i=document.getElementById("chat-in");if(i)i.focus()},40)}
 /* painel lateral: a lista de alertas fecha ao escolher um item, ao clicar fora ou com Esc */
 function sgPanelClose(){if(S.c&&S.c.sgPanel){S.c.sgPanel=false;const sg=document.getElementById("c-sg");if(sg)sg.innerHTML=sgBar()}}
 document.addEventListener("click",e=>{if(!(S.c&&S.c.sgPanel))return;const t=e.target;if(t.closest&&t.closest(".sgl .sgp"))setTimeout(sgPanelClose,0);else if(!(t.closest&&t.closest("#c-sg")))sgPanelClose()});
@@ -6538,7 +6548,9 @@ case"pd-notif":S.notifRead=v==="1";render();break;
   case"mf-save":{const de=(document.getElementById("mf-de")||{}).value||"",pa=(document.getElementById("mf-pa")||{}).value||"",L=mfRows(),i=+v;if(!de.trim()||!pa.trim()){toast("Informe o que foi ouvido e o medicamento correto");break}if(i===-1)L.push({de:de.trim(),para:pa.trim().toUpperCase(),conf:0,st:"man"});else{L[i].de=de.trim();L[i].para=pa.trim().toUpperCase();L[i].conf=0;L[i].st="man"}S.c.mfe=null;refreshConsult(["main"]);toast("Correção salva");break}
   case"mf-orig":mfRows()[+v].st="orig";refreshConsult(["main"]);toast("Mantido como foi ouvido");break;
   case"mf-del":mfRows().splice(+v,1);refreshConsult(["main"]);toast("Correção tirada");break; case"c-ev":S.c.tab="trans";S.c.hl=+v;refreshConsult(["tabs","main"]);setTimeout(()=>{const l=document.querySelector(".ln2.hl");if(l)l.scrollIntoView({block:"center",behavior:"smooth"})},30);break;
-   case"c-tab":if(e.target.closest("[data-act=c-undoc]"))break;S.c.tab=v;refreshConsult(["tabs","main"]);break;
+   case"c-tab":if(e.target.closest("[data-act=c-undoc]"))break;if((v==="calc"||v==="ult")&&wkOn()){S.atSide=v;render();break}S.c.tab=v;refreshConsult(["tabs","main"]);break;
+   case"at-side":S.atSide=S.atSide===v?null:v;S.calcOpen=null;S.wkInfo=true;render();break;
+   case"at-side-x":S.atSide=null;S.calcOpen=null;S.wkInfo=true;render();break;
    case"pdoc":{const id=(S.editProfile||"gestor"),L=S.profDocs[id]=S.profDocs[id]||[];const ix=L.indexOf(v);ix<0?L.push(v):L.splice(ix,1);render();toast(docName(v)+(ix<0?" liberado":" bloqueado")+" para "+prof(id).name);break}
    case"c-undoc":S.c.docs=S.c.docs.filter(x=>x!==v);if(S.c.tab===v)S.c.tab="nota";refreshConsult(["tabs","main"]);break;
    case"c-docmenu":{const r=a.getBoundingClientRect();S.docMenu={x:Math.min(r.left,innerWidth-270),y:r.bottom+6};renderOverlay();break}
@@ -6679,8 +6691,8 @@ case"pd-notif":S.notifRead=v==="1";render();break;
    case"ver-mode":S.verMode=v;render();break;
    case"home-ask":{chatAsk(v,"home-in");homeChatGo();break}
    case"wk-list":if(S.route==="atendimento")S.wkListC=wkListOff();else S.wkList=wkListOff();render();break;
-   case"wk-info":if(S.wkSide==="chat"){S.wkSide=null;S.wkInfo=true}else S.wkInfo=(S.wkInfo===false);render();break;
-   case"wk-chat-x":S.wkSide=null;S.wkInfo=true;render();break;
+   case"wk-info":if(atSideK()){S.atSide=null;S.wkInfo=true}else if(S.wkSide==="chat"){S.wkSide=null;S.wkInfo=true}else S.wkInfo=(S.wkInfo===false);render();break;
+   case"wk-chat-x":S.wkSide=null;S.atSide=null;S.wkInfo=true;render();break;
    case"wk-chatmin":S.chatMin=!S.chatMin;refreshConsult(["side"]);break;
    case"hp-start":hpStart();break;
    case"tele-plat":S.tele.plat=v;S.tele.tab=null;S.tele.err=null;renderOverlay();break;
@@ -6936,11 +6948,10 @@ function wkInfoBody(){
     ${wkRow("clock",hist?"Quando":"Início",hist?hist.when.replace(" "," · "):"Hoje, às "+c.startAt)}
     ${wkRow("hist","Duração",`<span class="mono" id="c-timer2">${mmss(c.t)}</span>`)}
     ${hist?"":`<div class="wk-r"><span class="wk-l">${ic("lang","i s")}Idioma</span>${langBtn("info")}</div>`}</section>`;
-  const sg=hist?"":sgBar();
-  if(sg)h+=`<section class="wk-card wk-al" aria-label="Alertas e sugestões"><h3>${ic("spark","i s")}${c.phase==="rev"?"Antes de enviar":"Alertas e sugestões"}</h3>${sg}</section>`;
+  if(!hist&&CS.prev&&!c.cir)h+=`<section class="wk-card" aria-label="Último atendimento"><button class="wk-tl wk-last" data-act="at-side" data-val="ult">${ic("hist","i s")}<span>Resumo do último atendimento</span><span class="cnt" title="Itens em aberto">${CS.prev.aberto.length}</span></button></section>`;
   const tl=[];
-  if(!hist&&agcOf(c.ag).calc!==false)tl.push(wkTool("hpulse","Calculadoras",'data-act="c-tab" data-val="calc"'));
-  if(!hist&&canChat())tl.push(wkTool("chart","Escore de gravidade",'data-act="c-ask" data-val="Calcular escore de risco"'));
+  if(!hist&&agcOf(c.ag).calc!==false)tl.push(wkTool("hpulse","Calculadoras",'data-act="at-side" data-val="calc"'));
+  if(!hist&&can("at_exam")&&anexOnC())tl.push(`<label class="wk-tl" tabindex="0" title="PDF ou imagem. A Lya lê e organiza em Dados Clínicos." onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.querySelector('input').click()}">${ic("clip","i s")}<span>${(S.prep.files||[]).length?"Anexos · "+(S.prep.files||[]).length:"Anexar arquivo"}</span><input type="file" id="c-file" accept=".pdf,image/*" multiple hidden></label>`);
   if(tl.length)h+=`<section class="wk-card" aria-label="Ferramentas"><h3>Ferramentas</h3>${tl.join("")}</section>`;
   return h;
 }
@@ -6959,7 +6970,16 @@ function wkChatPanel(){
   return `<aside class="wk-info wk-chatp" id="wk-info" aria-label="Fale com a Lya"><div class="wkc"><div class="chs-h"><b class="chs-t">${ic("spark","i s")}Fale com a Lya</b><span class="sp" style="flex:1"></span>${has?`<button class="iconbtn sm" data-act="chat-new" aria-label="Nova conversa" title="Nova conversa">${ic("edit","i s")}</button>`:""}<button class="iconbtn sm" data-act="wk-chat-x" aria-label="Fechar a conversa e voltar ao painel do atendimento" title="Fechar a conversa">${ic("x","i s")}</button></div>
    <div class="ch-body" id="ch-body">${chatThread()}</div>${chatComposer()}</div></aside>`;
 }
+/* Na tela de atendimento, o painel da direita também abre a conversa com a Lya, o resumo do último atendimento e as calculadoras (S.atSide: chat | ult | calc), na mesma proporção do chat */
+const atMode=()=>wkOn()&&!!S.c&&(S.route==="atendimento"||S.route==="relatorio");
+const atSideK=()=>atMode()&&S.atSide&&(S.atSide!=="ult"||CS.prev)?S.atSide:null;
+const AT_SP={ult:["hist","Último atendimento"],calc:["hpulse","Calculadoras"]};
+const atToolBody=k=>k==="calc"?calcTab():ultHtml();
+function atToolPanel(k){const [i,t]=AT_SP[k];
+  return `<aside class="wk-info wk-chatp wk-toolp" id="wk-info" aria-label="${t}"><div class="wkc"><div class="chs-h"><b class="chs-t">${ic(i,"i s")}${t}</b><span class="sp" style="flex:1"></span><button class="iconbtn sm" data-act="at-side-x" aria-label="Fechar e voltar ao painel do atendimento" title="Fechar">${ic("x","i s")}</button></div><div class="at-sp-b" id="at-sp-b">${atToolBody(k)}</div></div></aside>`}
+function atSideRefresh(){const k=atSideK(),b=document.getElementById("at-sp-b");if(k&&k!=="chat"&&b)b.innerHTML=atToolBody(k);else render()}
 function wkInfoHtml(){
+  {const k=atSideK();if(k==="chat")return wkChatPanel();if(k)return atToolPanel(k)}
   if(wkSideChat())return wkChatPanel();
   if(S.wkInfo===false)return "";
   const h=wkInfoBody();

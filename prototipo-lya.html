@@ -2313,9 +2313,9 @@ body.wk-on #c-side .side-card.chs.wk-chs{overflow:visible}
 .rec-st{font-size:12.5px;font-weight:600}
 .recp{width:28px;height:28px;border-radius:50%;border:0;background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 0 0 1px var(--line);flex:none}
 .recp:hover{box-shadow:0 0 0 1px var(--btn);color:var(--btn)}
-/* painel da direita: 20% da tela (mín. 280 px) no painel do atendimento; 40% (mín. 340 px) quando abre o chat, o último atendimento ou as calculadoras, para a leitura caber */
-.wk.wkchat{--wkRw:max(340px,40vw)}
-.wk.wkchat .tri-vit{grid-template-columns:repeat(3,minmax(0,1fr))}.wk.wkchat .tri-kv{grid-template-columns:minmax(0,1fr)}.wk.wkchat #c-head .wk-tg.i{display:none}
+/* painel da direita: 20% da tela (mín. 280 px) no painel do atendimento; 30% (mín. 340 px) quando abre o chat, o último atendimento ou as calculadoras, para a leitura caber */
+.wk.wkchat{--wkRw:max(340px,30vw)}
+.wk.wkchat #c-head .wk-tg.i{display:none}
 /* Em tempo real sem barra de rolagem no notebook: margens e espaços mais justos */
 .wk .sagrid.rt{margin:8px 16px;gap:6px}.wk .sagrid.rt .sa{padding-block:6px;gap:3px}.wk .sagrid.rt .a-tri{gap:5px}
 .tri-kv b,.tri-vit b{line-height:1.2}.tri-vit small{line-height:1.2}
@@ -3253,7 +3253,7 @@ function capStrip(t){
 /* Triagem de risco do paciente: no lugar do cartão de Alergias (a alergia segue nos Alertas e sugestões, no topo).
    Vem da triagem de enfermagem: classificação de risco (protocolo de Manchester) e sinais vitais. Dados de exemplo enviados pela Erika. */
 const TRI={fluxo:"Asma",disc:"SatO₂ baixa (91%) e pico de fluxo muito baixo",
- vit:[["PA","mmHg","128×82",0],["FC","bpm","122",1],["FR","irpm","30",1],["SatO₂","","91%",1],["Tax","°C","36,9",0],["Pico de fluxo","","35%",1]]};
+ vit:[["PA","mmHg","128×82",0],["FC","bpm","122",1],["FR","irpm","30",1],["SatO₂","","91%",1],["Tax","°C","36,9",0],["Pico fluxo","","35%",1]]};
 function triagemCard(t){
   return `<div class="sa a-alg a-tri"><div class="sa-h tri-h"><b>${ic("shield","i s")}Triagem de risco do paciente</b></div>
    <div class="tri-kv"><div><small>Fluxograma</small><b>${TRI.fluxo}</b></div><div><small>Discriminador</small><b>${TRI.disc}</b></div></div>

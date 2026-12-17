@@ -1740,6 +1740,10 @@ body.flat .lane2,body.flat .sa,body.flat .se-acc{border:0;border-top:1px solid v
 .ch-found em{font-style:normal;white-space:nowrap}
 .ch-found{align-items:flex-start}.ch-found svg{margin-top:2px;flex:none}
 .wk-chatp .ch-sfx{display:none}
+.wk-chatp .ch-empty,.chs .ch-empty{margin:auto 0;padding:0 4px 24px}
+.wk-chatp .ch-sug,.chs .ch-sug{grid-template-columns:minmax(0,1fr);gap:8px;margin-top:14px;max-width:340px}
+.wk-chatp .ch-sug button span,.chs .ch-sug button span{white-space:normal;overflow:visible}
+.wk-chatp .ch-sug button,.chs .ch-sug button{padding:10px 14px}
 .wk-chatp .ch-at p,.wk-chatp .ch-kp{font-size:14px;line-height:1.6}.wk-chatp .ch-kp{gap:8px}
 .wk-chatp .ch-tools{margin-top:8px;gap:4px 2px}
 .wk-chatp .ch-tools .sp{flex:0 0 100%;height:0}
@@ -5085,8 +5089,8 @@ function chatAsk(q,fid){if(!q||!q.trim())return;if(atMode())S.atSide="chat";S.ci
 function chatThread(){
   const {inC}=chatCtx();
   if(!S.chatMsgs.length){
-    const sug=inC&&S.c.phase!=="live"?CHAT_QUICK_REV:inC?[["doc","Resumir até agora","Resuma até agora"],["list","Perguntas que faltam","Que perguntas ainda faltam?"],["alert","Interações e alergias","Checar interações"],["gauge","Escore de gravidade","Calcular escore de risco"]]:[["flask","Dose de medicamento","Dose de amoxicilina para sinusite em adulto?"],["alert","Interações entre medicamentos","Interações entre losartana e ibuprofeno"],["file","Gerar um atestado","Gerar atestado de 3 dias"],["book","Buscar protocolo da instituição","Protocolo de sepse da instituição"]];
-    return `<div class="ch-empty"><span class="ch-logo">${ic("spark")}</span><h2>Olá, Dra. Helena</h2>${inC?`<p class="muted ch-intro">Posso resumir o atendimento, checar interações e alergias e buscar nos protocolos da instituição, sempre mostrando a fonte.</p>`:`<p class="muted">Como posso ajudar hoje?</p>`}
+    const sug=inC&&S.c.phase!=="live"?CHAT_QUICK_REV:inC?[["doc","Resumir até agora","Resuma até agora"],["list","Perguntas que faltam","Que perguntas ainda faltam?"],["alert","Interações e alergias","Checar interações"]]:[["flask","Dose de medicamento","Dose de amoxicilina para sinusite em adulto?"],["alert","Interações entre medicamentos","Interações entre losartana e ibuprofeno"],["file","Gerar um atestado","Gerar atestado de 3 dias"],["book","Buscar protocolo da instituição","Protocolo de sepse da instituição"]];
+    return `<div class="ch-empty"><span class="ch-logo">${ic("spark")}</span><h2>Olá, Dra. Helena</h2>${inC?`<p class="muted ch-intro">Como posso ajudar neste atendimento?</p>`:`<p class="muted">Como posso ajudar hoje?</p>`}
      <div class="ch-sug">${sug.map(s=>`<button data-act="c-ask" data-val="${s[2]}">${ic(s[0]==="book"?"doc":s[0],"i s")}<span>${s[1]}</span></button>`).join("")}</div></div>`;
   }
   return S.chatMsgs.map((m,i)=>`<div class="ch-u">${m.files&&m.files.length?`<div class="ch-files r">${m.files.map(f=>`<span class="ch-file">${ic("file","i s")}${f}</span>`).join("")}</div>`:""}<p>${m.q}</p></div>

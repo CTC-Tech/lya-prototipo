@@ -1521,11 +1521,10 @@ body.r-atendimento,body.r-relatorio{overflow-x:clip}
 /* login */
 body.r-login .side,body.r-login .top,body.r-login .main::after{display:none!important}
 .login{position:fixed;inset:0;z-index:70;display:grid;grid-template-columns:minmax(0,1fr) clamp(440px,40%,800px);background:var(--bg)} /* foto 60% · login 40% (mín. 440 px para o formulário) */
-.lg-brand{grid-area:1/1/2/3;position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:28px;padding:40px calc(clamp(440px,40%,800px) + 100px) 40px 48px;color:#fff;-webkit-mask-image:radial-gradient(ellipse 58% 85% at 100% 50%,transparent 0,transparent 72%,rgba(0,0,0,.45) 84%,rgba(0,0,0,.85) 94%,#000 100%);mask-image:radial-gradient(ellipse 58% 85% at 100% 50%,transparent 0,transparent 72%,rgba(0,0,0,.45) 84%,rgba(0,0,0,.85) 94%,#000 100%);background:transparent}
-.lg-brand::before,.lg-brand::after{content:"";position:absolute;top:0;bottom:0;left:calc(var(--vh100)*-0.26);width:min(100%,calc(var(--vh100)*1.5));-webkit-mask-image:linear-gradient(90deg,#000 0,#000 90%,transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 90%,transparent 100%)}
+.lg-brand{grid-area:1/1/2/2;position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:28px;padding:40px 56px 40px 48px;color:#fff;background:transparent;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 20px),transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 20px),transparent 100%)} /* tela delimitada: foto à esquerda, borda quase seca (20 px de transição) */
+.lg-brand::before,.lg-brand::after{content:"";position:absolute;inset:0}
 .lg-brand::before{z-index:-2;background:url("assets/login-consulta.jpg") 50% 50%/cover no-repeat}
-/* a mesma foto, desfocada e clareada, continua atrás do login: a foto nítida se dissolve nela e não no fundo liso */
-.login::before{content:"";position:absolute;top:-6%;bottom:-6%;left:calc(var(--vh100)*-0.26);width:min(100%,calc(var(--vh100)*1.5));z-index:0;background:linear-gradient(color-mix(in srgb,var(--bg) 56%,transparent),color-mix(in srgb,var(--bg) 56%,transparent)),url("assets/login-consulta.jpg") 50% 50%/cover no-repeat;filter:blur(44px) saturate(1);-webkit-mask-image:linear-gradient(90deg,#000 0,#000 80%,transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 80%,transparent 100%);pointer-events:none}
+.login::before{display:none}
 .lg-brand::after{z-index:-1;background:linear-gradient(180deg,rgba(8,20,60,0) 0%,rgba(8,20,60,.04) 38%,rgba(8,20,60,.55) 72%,rgba(8,20,60,.82) 100%)}
 .lg-brand>*{position:relative}
 .lg-brand>div{margin-bottom:72px}

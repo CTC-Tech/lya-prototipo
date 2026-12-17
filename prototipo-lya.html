@@ -3360,7 +3360,7 @@ function dadosClinicos(){
   const top=[["alert","Alergia",'<b class="dang">Metoclopramida</b> · reação cutânea'],["hist","Diagnóstico",'Retocolite ulcerativa <span class="mono muted">K51.9</span>'],["list","Medicação",'Mesalazina 800 mg · <b class="warn-t">suspensa há 15 dias</b>'],["flask","Exames 12/10",'<b>3 alterados</b> de 18']];
   const area=a=>{const gs=a.grupos.filter(g=>D[g.k]),vaz=a.grupos.filter(g=>!D[g.k]);if(!gs.length)return "";
    return `<section class="dx-area"><h3>${ic(a.icon,"i s")}${a.area}<span class="small muted">${gs.length} de ${a.grupos.length} grupos com dados</span></h3><div class="dxlist">${gs.map(g=>dcBlock(g.icon,g.t,D[g.k].src,D[g.k].body(),D[g.k].n,a.area==="Dados cirúrgicos"||D[g.k].closed,D[g.k].sum)).join("")}</div>${vaz.length?`<p class="small muted dx-vaz">Sem dados nesta integração: ${vaz.map(g=>g.t).join(", ")}.</p>`:""}</section>`};
-  return `<div class="dx-head"><span class="small muted">${ic("link","i s")} Do sistema do hospital às 09:28 · organizado em grupos fixos, qualquer que seja o formato enviado</span></div>
+  return `
   <div class="dxs" aria-label="Resumo do paciente">${top.map(t=>`<div><span class="dxs-l">${ic(t[0],"i s")}${t[1]}</span><span class="dxs-v">${t[2]}</span></div>`).join("")}</div>
   ${S.c&&S.c.cir?cirDx():""}
   ${DX_SCHEMA.map(area).join("")}

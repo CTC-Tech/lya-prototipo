@@ -3315,7 +3315,7 @@ function saGridDerm(){
 // o relógio do atendimento redesenha a aba; S.dxOpen guarda o que o médico abriu ou fechou
 const dxIsOpen=(t,closed)=>t in S.dxOpen?S.dxOpen[t]:!closed;
 document.addEventListener("toggle",e=>{const d=e.target;if(d.matches&&d.matches("details.dx,details.ig"))S.dxOpen[d.dataset.k]=d.open},true);
-function dcBlock(icon,title,src,body,count,closed,sum){return `<details class="dx" data-k="${title}" ${dxIsOpen(title,closed)?"open":""}><summary><span class="ico">${ic(icon,"i s")}</span><span class="dx-t"><b>${title}</b>${sum?`<small>${sum}</small>`:""}</span>${count?`<span class="badge">${count}</span>`:""}<span class="dx-meta">${src}</span>${ic("chev","i s dx-chev")}</summary><div class="dx-b">${body}</div></details>`}
+function dcBlock(icon,title,src,body,count,closed,sum){return `<details class="dx" data-k="${title}" ${dxIsOpen(title,closed)?"open":""}><summary><span class="ico">${ic(icon,"i s")}</span><span class="dx-t"><b>${title}</b>${sum?`<small>${sum}</small>`:""}</span><span class="dx-meta">${src}</span>${ic("chev","i s dx-chev")}</summary><div class="dx-b">${body}</div></details>`}
 const kv=rows=>`<dl class="kv">${rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join("")}</dl>`;
 const dxNotes=()=>`<details class="dx" data-k="notas" ${dxIsOpen("notas")?"open":""}><summary><span class="ico">${ic("edit","i s")}</span><span class="dx-t"><b>Minhas notas</b><small>Entram no contexto do relatório.</small></span>${ic("chev","i s dx-chev")}</summary><div class="dx-b"><textarea class="input" aria-label="Minhas notas" placeholder="Anote o que não é dito em voz alta"></textarea></div></details>`;
 /* Estrutura de agrupamento: não sabemos o que cada cliente envia, então todo dado recebido

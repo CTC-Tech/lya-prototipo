@@ -2338,6 +2338,10 @@ body.wk-on #c-side .side-card.chs.wk-chs{padding:8px 12px 6px;gap:4px}
 .wk-att{width:auto!important}
 .wk-last>span:nth-of-type(1){flex:1;min-width:0}.wk-last .cnt{flex:none;margin-left:auto}
 .wk-tl{display:flex;align-items:center;gap:10px;width:100%;min-height:36px;padding:0 4px;border:0;background:transparent;border-radius:8px;font:500 13.5px var(--f-sans);color:var(--ink);cursor:pointer;text-align:left}
+.wk-att{display:inline-flex;align-items:center;gap:5px;flex:none;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;line-height:1.4}
+.wk-att.ok{background:var(--ok-tint);color:var(--ok)}.wk-att.rd{background:var(--navy-tint);color:var(--navy)}.wk-att .spin{width:11px;height:11px}.wk-att svg{width:12px;height:12px}
+.wk-fl{list-style:none;margin:0 0 6px;padding:0 4px 0 38px;display:grid;gap:3px}
+.wk-fl li{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--muted)}.wk-fl .wk-fn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}.wk-fl small{flex:none}.wk-fl li.lendo small{color:var(--navy)}
 .wk-tl:hover{background:var(--surface-2)}.wk-tl>svg:first-child{color:var(--muted)}.wk-tl>span{flex:1}.wk-tl .chev{color:var(--muted);width:14px;height:14px}
 .wk-al .sg-l{display:none}
 .wk-main #c-sg:not(:empty){padding:0 4px 12px}.wk-main #c-sg .sgbar{padding:0}
@@ -6900,8 +6904,8 @@ document.addEventListener("change",e=>{
   if(e.target.dataset.lang){const L=S.lang;L[e.target.dataset.lang]=e.target.value;const n=x=>x==="auto"?"detecção automática":(LANGS.find(y=>y[0]===x)||[])[1];langRefresh();toast(e.target.dataset.lang==="in"?"Entrada: "+n(L.in):"Saída: "+n(L.out));return}
   if(e.target.id==="prep-file"||e.target.id==="c-file"){const fs=[...e.target.files];if(!fs.length)return;S.prep.files=S.prep.files||[];
    fs.forEach(f=>{const it={n:f.name,kb:f.size>1048576?(f.size/1048576).toFixed(1).replace(".",",")+" MB":Math.max(1,Math.round(f.size/1024))+" KB",st:"lendo",res:""};S.prep.files.push(it);
-    setTimeout(()=>{it.st="ok";it.res=/hemo|lab|sangue|exame|bioq/i.test(f.name)?"18 resultados extraídos · 3 alterados":/\.(png|jpe?g|heic|webp)$/i.test(f.name)?"Imagem anexada · descrita em Dados Clínicos":"Laudo lido · resumo em Dados Clínicos";if(["preparar","inicio"].includes(S.route))render();else if(S.c&&document.getElementById("c-main"))refreshConsult(["main"]);toast(f.name+" pronto para o atendimento")},1400+Math.random()*800)});
-   if(S.c&&document.getElementById("c-main")&&e.target.id==="c-file")refreshConsult(["main"]);else render();return}
+    setTimeout(()=>{it.st="ok";it.res=/hemo|lab|sangue|exame|bioq/i.test(f.name)?"18 resultados extraídos · 3 alterados":/\.(png|jpe?g|heic|webp)$/i.test(f.name)?"Imagem anexada · descrita em Dados Clínicos":"Laudo lido · resumo em Dados Clínicos";if(["preparar","inicio"].includes(S.route))render();else if(S.c&&document.getElementById("c-main"))refreshConsult(["main","info"]);toast(f.name+" pronto para o atendimento")},1400+Math.random()*800)});
+   if(S.c&&document.getElementById("c-main")&&e.target.id==="c-file")refreshConsult(["main","info"]);else render();return}
   if(e.target.dataset.act==="viewas"){S.role=e.target.value;render();toast("Vendo a Lya como "+prof(S.role).name)}
   if(e.target.dataset.act==="prep-as"){S.prep.as=e.target.value}
   if(e.target.dataset.act==="cfg-sec"){S.cfgSec=e.target.value;render()}
@@ -7040,7 +7044,7 @@ function wkInfoBody(){
   if(!hist&&CS.prev&&!c.cir)h+=`<section class="wk-card" aria-label="Último atendimento"><button class="wk-tl wk-last" data-act="at-side" data-val="ult">${ic("hist","i s")}<span>Resumo do último atendimento</span><span class="cnt" title="Itens em aberto">${CS.prev.aberto.length}</span></button></section>`;
   const tl=[];
   if(!hist&&agcOf(c.ag).calc!==false)tl.push(wkTool("hpulse","Calculadoras",'data-act="at-side" data-val="calc"'));
-  if(!hist&&can("at_exam")&&anexOnC())tl.push(`<label class="wk-tl" tabindex="0" title="PDF ou imagem. A Lya lê e organiza em Dados Clínicos." onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.querySelector('input').click()}">${ic("clip","i s")}<span>${(S.prep.files||[]).length?"Anexos · "+(S.prep.files||[]).length:"Anexar arquivo"}</span><input type="file" id="c-file" accept=".pdf,image/*" multiple hidden></label>`);
+  if(!hist&&can("at_exam")&&anexOnC())tl.push(`<label class="wk-tl" tabindex="0" title="PDF ou imagem. A Lya lê e organiza em Dados Clínicos." onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.querySelector('input').click()}">${ic("clip","i s")}<span>${(S.prep.files||[]).length?"Anexos":"Anexar arquivo"}</span>${(()=>{const fl=S.prep.files||[];if(!fl.length)return "";const rd=fl.some(f=>f.st==="lendo");return `<span class="wk-att ${rd?"rd":"ok"}" role="status">${rd?'<span class="spin" aria-hidden="true"></span>Lendo':ic("check","i s")+fl.length}</span>`})()}<input type="file" id="c-file" accept=".pdf,image/*" multiple hidden></label>${(()=>{const fl=S.prep.files||[];return fl.length?`<ul class="wk-fl" aria-label="Arquivos anexados">${fl.slice(-3).map(f=>`<li class="${f.st}"><span class="wk-fn" title="${f.n}">${f.n}</span><small>${f.st==="lendo"?"lendo…":"lido"}</small></li>`).join("")}${fl.length>3?`<li class="more">+${fl.length-3} anexos</li>`:""}</ul>`:""})()}`);
   if(tl.length)h+=`<section class="wk-card" aria-label="Ferramentas"><h3>Ferramentas</h3>${tl.join("")}</section>`;
   return h;
 }

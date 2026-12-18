@@ -5338,23 +5338,14 @@ function calcCfgDrawer(){
     <p class="small muted">Referência: ${c.ref||"—"}</p>
     <div style="display:flex;gap:8px"><button class="btn p" data-act="cfg-save">Salvar</button><button class="btn g" data-act="cfg-x">Cancelar</button></div></div></div>`;
 }
-/* Seletor de paletas (só no protótipo): compara a paleta anterior, a do logo e outras opções ao vivo.
+/* Paleta oficial: Azul Lya refinado (as outras que foram testadas ficam só registradas no guia Lya ao vivo, seção Design).
    Cada paleta: [nome, descrição, claro, escuro]; claro/escuro = btn, navy, navy-tint, hero, teal, teal-ink, teal-tint, lilac, lilac-tint, lilac-mid, on-btn */
 const PALS={
- grafite:["Grafite e verde-água","Neutra, sem azul: botões grafite, verde-água só no destaque",["#1F2A3C","#1F2A3C","#ECEFF4","#F1F3F7","#2A9D8F","#1F7A6F","#E3F3F0","#6B5FB5","#F0EEF9","#A79DDB","#FFFFFF"],["#E7ECF4","#E7ECF4","#1B2533","#141C28","#4CC9B9","#7FDDD0","#0E2B28","#BDB3FA","#221E3D","#8C7FE6","#0E1520"]],
- salvia:["Verde-sálvia","Suave e calma, sem azul",["#2F6F5E","#1F4A3F","#E7F2EE","#F0F6F3","#3FA58C","#2A7C68","#E2F4EE","#6F5FD0","#F1EEFC","#A99DF0","#FFFFFF"],["#6CCDB3","#A8E3D2","#10302A","#0D211D","#4CD7BE","#8BE6D3","#0B2E28","#BDB3FA","#221E3D","#8C7FE6","#04201A"]],
- antes:["Violeta-azulado","Como estava antes",["#5B4FCF","#4538A8","#F0EEFC","#F5F3FD","#7C5CFA","#5B3FD0","#EFEAFE","#7C5CFA","#EFEAFE","#A996FF","#FFFFFF"],["#9C90F0","#C4BBF5","#251F45","#1C1830","#A996FF","#BBAAFF","#241D44","#A996FF","#241D44","#8C7FE6","#16122E"]],
- logo:["Logo da Lya","Marinho e turquesa do logo",["#004694","#003A78","#E6F3F7","#EEF7FA","#00A3B4","#007A87","#E0F5F5","#007A87","#E0F5F5","#00C3C4","#FFFFFF"],["#5BB8EA","#9ED4F2","#0F2A3E","#0D1E2B","#3FD3D4","#74E2E2","#0B2E33","#74E2E2","#0B2E33","#3FD3D4","#03182A"]],
- lilas:["Logo + lilás","Lilás no que a Lya sugere",["#004694","#003A78","#E6F3F7","#EEF7FA","#00A3B4","#007A87","#E0F5F5","#6F5FD0","#F1EEFC","#A99DF0","#FFFFFF"],["#5BB8EA","#9ED4F2","#0F2A3E","#0D1E2B","#3FD3D4","#74E2E2","#0B2E33","#BDB3FA","#221E3D","#8C7FE6","#03182A"]],
- rosa:["Logo + rosa","Rosa-quartzo no que a Lya sugere",["#004694","#003A78","#E6F3F7","#EEF7FA","#00A3B4","#007A87","#E0F5F5","#B83F78","#FCECF3","#EE9BC0","#FFFFFF"],["#5BB8EA","#9ED4F2","#0F2A3E","#0D1E2B","#3FD3D4","#74E2E2","#0B2E33","#F4A7C9","#3A1A2A","#D9799F","#03182A"]],
- petroleo:["Azul-petróleo","Clínico e calmo",["#0E6E7A","#0B4650","#E4F3F2","#EFF8F7","#14A3A8","#0B7C80","#DDF4F3","#0B7C80","#DDF4F3","#5DCAC4","#FFFFFF"],["#4CC3C8","#9BE0E0","#0D2C30","#0C2124","#4CD7D2","#8BE6E2","#0B2E30","#8BE6E2","#0B2E30","#4CD7D2","#03201F"]],
- azul:["Azul Lya refinado","Azul da marca, mais suave",["#2C4FD6","#162B73","#EBF1FF","#F2F6FF","#4C8DFF","#2C62D0","#E6EFFF","#2C62D0","#E6EFFF","#85B0FF","#FFFFFF"],["#8FA8FF","#BCCBFF","#1A2550","#121B38","#7FB0FF","#A9C8FF","#16244A","#A9C8FF","#16244A","#7FB0FF","#0A1233"]],
- azullilas:["Azul refinado + lilás","Azul refinado, lilás como terciária",["#2C4FD6","#162B73","#EBF1FF","#F2F6FF","#4C8DFF","#2C62D0","#E6EFFF","#6A5FD3","#F2F0FD","#B4ABF3","#FFFFFF"],["#8FA8FF","#BCCBFF","#1A2550","#121B38","#7FB0FF","#A9C8FF","#16244A","#BDB4FA","#231F44","#8C80E8","#0A1233"]],
- coral:["Azul-noite + coral","Base sóbria, IA em tom quente",["#1F2C5C","#1F2C5C","#EEF0F7","#F6F4F2","#E8664A","#B8472D","#FCEEE9","#B8472D","#FCEEE9","#F0997B","#FFFFFF"],["#A9B6E8","#C7D0F2","#1E2644","#1A1A26","#F08A6E","#F5A991","#3A1E17","#F5A991","#3A1E17","#F08A6E","#0E1430"]]
+ azul:["Azul Lya refinado","Azul da marca, mais suave",["#2C4FD6","#162B73","#EBF1FF","#F2F6FF","#4C8DFF","#2C62D0","#E6EFFF","#2C62D0","#E6EFFF","#85B0FF","#FFFFFF"],["#8FA8FF","#BCCBFF","#1A2550","#121B38","#7FB0FF","#A9C8FF","#16244A","#A9C8FF","#16244A","#7FB0FF","#0A1233"]]
 };
 function palVars(v){const k=["btn","navy","navy-tint","hero","teal","teal-ink","teal-tint","lilac","lilac-tint","lilac-mid","on-btn"];const o={};k.forEach((n,i)=>o["--"+n]=v[i]);Object.assign(o,{"--live-btn":v[0],"--on-live":v[10],"--purple":v[7],"--purple-tint":v[8],"--hl":`color-mix(in srgb,${v[4]} 16%,transparent)`});return o}
 /* aplica direto nas variáveis do :root (o link publicado bloqueia <style> criado por script) e reaplica ao trocar claro/escuro */
-function applyPal(id){const P=PALS[id]||PALS.lilas;S.pal=id;const r=document.documentElement;const dark=(r.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))==="dark";
+function applyPal(id){const P=PALS[id]||PALS.azul;S.pal=id;const r=document.documentElement;const dark=(r.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))==="dark";
  Object.entries(palVars(P[dark?3:2])).forEach(([k,v])=>r.style.setProperty(k,v));try{localStorage.setItem("lya-pal",id)}catch(e){}}
 try{new MutationObserver(()=>{if(S.pal)applyPal(S.pal)}).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{if(S.pal)applyPal(S.pal)})}catch(e){}
 /* ---------- Faixa de aviso do sistema (topo do conteúdo, todas as telas) ----------
@@ -5426,7 +5417,7 @@ function protoDock(){
   const seg=(act,cur,opts)=>`<div class="seg">${opts.map(o=>`<button class="${cur===o[0]?"on":""}" data-act="${act}" data-val="${o[0]}">${o[1]}</button>`).join("")}</div>`;
   const f=(l,ctl,d)=>`<div class="pd-f"><span>${l}</span>${ctl}${d?`<small class="pd-d">${d}</small>`:""}</div>`;
   const sec=(k,t,body,open)=>{S.pdSec=S.pdSec||{};const o=S.pdSec[k]==null?open:S.pdSec[k];return `<details class="pd-sec" data-pdsec="${k}" ${o?"open":""}><summary>${t}${ic("chev","i s")}</summary><div class="pd-b">${body}</div></details>`};
-  const b2c=isB2C(),P=PALS[S.pal||"azul"];
+  const b2c=isB2C();
   /* cenário: só o que muda a tela aberta agora */
   let cen="";
   if(!b2c)cen+=f("Logo da instituição",seg("pd-logo",S.orgNoLogo?"0":"1",[["1","Com logo"],["0","Sem logo"]]),"Sem logo: no lugar aparecem as iniciais do nome da instituição, na mesma tile azul clara do consultório.");
@@ -5467,7 +5458,6 @@ function protoDock(){
    ${sec("nav","Navegar",
      f("Ir para a tela",`<select data-pdgo aria-label="Ir para a tela">${PD_GO.filter(r=>(r!=="planos"||b2c)&&(!GUARD[r]||can(GUARD[r]))).map(r=>`<option value="${r}" ${r===S.route?"selected":""}>${TITLES[r]}</option>`).join("")}</select>`)
      +`<button class="btn g sm" style="justify-self:start" data-act="go-login">${ic("user","i s")}Começar pelo login</button><button class="btn g sm" style="justify-self:start" data-act="jr-open">${ic("play","i s")}Simular o primeiro acesso</button><button class="btn g sm" style="justify-self:start" data-act="sess-exp">${ic("lock","i s")}Simular sessão expirada</button>`,false)}
-   ${sec("cor",`Cores <span class="pd-cur"><span class="pal-sw">${[0,4,7].map(i=>`<i style="background:${P[2][i]}"></i>`).join("")}</span>${P[0]}</span>`,`<div class="pal-l">${Object.entries(PALS).map(([k,Q])=>`<button class="pal-o ${(S.pal||"lilas")===k?"on":""}" data-act="pal" data-val="${k}" aria-pressed="${(S.pal||"lilas")===k}"><span class="pal-sw">${[0,4,7].map(i=>`<i style="background:${Q[2][i]}"></i>`).join("")}</span><span class="pal-t"><b>${Q[0]}</b><small>${Q[1]}</small></span></button>`).join("")}</div>`,false)}
   </div>`:""}
    <button class="pd-btn" data-act="pdock" aria-expanded="${!!S.pdock}" title="Controles do protótipo">${ic("sliders","i s")}Protótipo · ${prof(S.role).name}</button></div>`;
 }
@@ -6687,7 +6677,6 @@ document.addEventListener("click",e=>{
    case"mic-tg":S.micOpen=!S.micOpen;S.agOpen=false;render();break;
    case"mic-pick":S.prep.mic=v;S.micOpen=false;if(S.micOff){S.micOff=false;toast(v+" · sinal bom")}else toast("Microfone: "+v);render();break;
    case"ag-pick":S.prep.as=v;S.agOpen=false;render();toast("Agente: "+v);break;
-   case"pal":applyPal(v);renderFab();toast("Cores: "+PALS[v][0]);break;
    case"pd-use":S.useLvl=v;S.useExtra={};render();break;
    case"pd-perf":S.orgPerfil=v;render();break;
    case"pd-csat":S.csat={n:0,t:"",sent:false};S.pdock=false;S.csatOpen=true;render();break;
@@ -7481,7 +7470,7 @@ function runGen(){
 /* ---------- início ---------- */
 try{const th=localStorage.getItem("lya-theme");if(th)document.documentElement.setAttribute("data-theme",th);S.navOpen=localStorage.getItem("lya-nav")==="1"}catch(_){}
 document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="j"&&canChat()){e.preventDefault();if(inSideChat()){const i=document.getElementById("chat-in");if(i)i.focus();return}S.chatOpen=!S.chatOpen;renderFab();renderTop();return}if(e.target.closest("input,textarea,select"))return;if(e.key==="["){S.navOpen=!S.navOpen;renderSide()}});
-try{const qp=new URLSearchParams(location.search).get("pal"),pl=qp&&PALS[qp]?qp:localStorage.getItem("lya-pal");applyPal(pl&&PALS[pl]?pl:"azul")}catch(_){applyPal("azul")}
+applyPal("azul");
 {const h=(location.hash||"").slice(1);if(h&&(V[h]))S.route=h;}
 /* Link para os médicos (?medico=1): começa no login, entra como Médico do hospital (sem escolher organização) e não mostra os controles do protótipo. */
 const MEDICO=(function(){try{return new URLSearchParams(location.search).get("medico")==="1"}catch(e){return false}})();

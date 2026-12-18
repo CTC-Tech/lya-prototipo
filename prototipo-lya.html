@@ -1538,7 +1538,10 @@ body.r-atendimento,body.r-relatorio{overflow-x:clip}
 .vfoot{display:flex;gap:8px;padding:12px 20px;border-top:1px solid var(--line)}
 @media (max-width:900px){.vgrid{grid-template-columns:1fr}.vs2-c{grid-template-columns:1fr}}
 /* histórico: versões dentro das abas de documento */
-.cmain>.verwrap{margin:0!important}.verwrap{display:block;max-height:calc(var(--vh100) - 196px);overflow:auto}.verbar{position:sticky;top:0;z-index:2}.verwrap .vdoc{padding:20px 28px 28px;max-width:none}.verwrap .vdoc h3{margin:0 0 4px}.verwrap .vdoc p{margin:0;line-height:1.6}.verwrap .vdoc h4{margin:18px 0 6px}.verwrap .vdoc>p.small{margin-top:18px;padding-top:12px;border-top:1px solid var(--line)}.verwrap .vleg,.verwrap .vbody{padding-left:28px;padding-right:28px}.verbar{padding:12px 20px}
+.cmain>.verwrap{margin:0!important}.verwrap{display:block;max-height:calc(var(--vh100) - 196px);overflow:auto}
+/* Uma barra de rolagem só: o documento do histórico ocupa a altura do cartão e rola por dentro dele */
+.cmain:has(>.verwrap){display:flex;flex-direction:column;overflow:hidden}
+.cmain>.verwrap{flex:1 1 auto;min-height:0;max-height:none}.verbar{position:sticky;top:0;z-index:2}.verwrap .vdoc{padding:20px 28px 28px;max-width:none}.verwrap .vdoc h3{margin:0 0 4px}.verwrap .vdoc p{margin:0;line-height:1.6}.verwrap .vdoc h4{margin:18px 0 6px}.verwrap .vdoc>p.small{margin-top:18px;padding-top:12px;border-top:1px solid var(--line)}.verwrap .vleg,.verwrap .vbody{padding-left:28px;padding-right:28px}.verbar{padding:12px 20px}
 .verbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--surface-2)}
 .vb-ic{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--navy-tint);color:var(--btn)}
 .verbar b{font-size:14px}

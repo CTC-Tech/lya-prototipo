@@ -1657,6 +1657,21 @@ pre.jr-code{margin:0;padding:14px 16px;border-radius:12px;background:#0F1B2D;col
         <li><b>Em tempo real:</b> diz que os cartões são definidos pela equipe da Lya para o agente. <b>Documentos:</b> o + lista os documentos de cada agente. <b>Conduta:</b> atestado, orientações, encaminhamento e pedido de exames.</li>
         <li>Os passos de reavaliação, alta e internação entram no onboarding quando forem construídos.</li>
       </ul></div></div>
+
+      <div class="jr-h"><h3>Onboarding do médico particular (B2C)</h3><span class="jr-tag" style="background:var(--navy-tint);color:var(--navy)">No protótipo</span></div>
+      <div class="prose"><p>Começa no cadastro: ao criar a conta (Google ou e-mail), o médico cai na Início com a boas-vindas abaixo. É o mesmo tour do hospital, sem prontuário, triagem nem integração.</p></div>
+      <div class="scroll-x"><table class="metrics"><thead><tr><th>Passo</th><th>O que o médico vê</th><th>Observação</th></tr></thead><tbody>
+        <tr><td><b>1 · Conta criada</b></td><td>“Olá, <i>nome</i>.” e o aviso “Você começa no plano Gratuito”.</td><td>O nome vem do cadastro.</td></tr>
+        <tr><td><b>2 · Seu consultório</b></td><td>Botão “Conferir meu consultório”, que abre Minha conta (nome, registro profissional).</td><td>Marca o item no checklist.</td></tr>
+        <tr><td><b>3 · Primeiro atendimento</b></td><td>Atendimento de teste de 3 minutos, com paciente fictício. Não grava e <b>não gasta</b> os 10 atendimentos do mês.</td><td>Mesmas dicas do hospital; o passo da triagem não aparece.</td></tr>
+        <tr><td><b>4 · Relatório e documento</b></td><td>Gerar e editar o relatório, gerar um documento e rever no Histórico.</td><td>Ao fim, o aviso de que o teste não gastou nenhum atendimento.</td></tr>
+      </tbody></table></div>
+      <div class="jr-spec"><div class="box"><ul>
+        <li><b>Checklist “Primeiros passos” do B2C:</b> Conferir os dados do consultório, Fazer um atendimento de teste, Gerar um relatório, Gerar um documento, Rever o atendimento no Histórico. Pode ser dispensado e fica em Ajuda › Primeiros passos.</li>
+        <li><b>Textos que mudam no tour:</b> Paciente (do consultório, cadastrar ou atender sem cadastro), Terminou a consulta? (sem agente de hospital) e Prescrição.</li>
+        <li><b>Texto fixo na boas-vindas:</b> “No plano Gratuito você tem 10 atendimentos por mês durante 3 meses. O atendimento de teste não conta.” Se os números do plano mudarem, o texto muda junto (para o Rafael: ler do plano, não deixar fixo).</li>
+        <li><b>Fica de fora por enquanto:</b> convite para o plano Limitado ao fim do período e e-mails de onboarding. A confirmar com a Erika.</li>
+      </ul></div></div>
     </section>
 
     <section class="s" id="uso">

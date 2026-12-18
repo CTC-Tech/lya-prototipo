@@ -2063,6 +2063,17 @@ select:focus-visible,select.sel-open{outline:none;border-color:var(--btn);box-sh
 .indic b{font-size:18px;font-weight:600}
 .indic small{font-size:11px;color:var(--muted)}
 .gal>button{align-content:start;min-height:156px}.gal>button>span:nth-child(3){display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+/* Novo Prompt: sem cartões. Descrever em um campo suave e modelos em lista leve, por momento */
+.nv-h{background:var(--surface-2);border-radius:14px;padding:16px 20px 14px;display:grid;gap:8px;margin:2px 0 26px;transition:background .15s,box-shadow .15s}.nv-h:focus-within{background:var(--surface);box-shadow:var(--shadow)}
+.nv-h label{font:600 15px var(--f-sans)}.nv-h textarea{border:0;outline:0;background:transparent;resize:none;font:400 14px/1.5 var(--f-sans);color:inherit;width:100%;padding:0}.nv-h textarea::placeholder{color:var(--muted)}
+.nv-a{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.nv-b{display:flex;gap:8px}
+.nv-t{font:600 15px var(--f-sans);margin:0 0 6px}
+.nv-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;align-items:start}@media(max-width:900px){.nv-cols{grid-template-columns:minmax(0,1fr)}}
+.nv-g{margin-bottom:12px}.nv-g h3{font:600 11.5px var(--f-sans);color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:12px 0 4px 10px}
+.nv-r{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;border:0;background:transparent;border-radius:8px;padding:8px 10px;text-align:left;cursor:pointer;font:inherit;color:inherit;transition:background .12s}
+.nv-r:hover,.nv-r:focus-visible{background:var(--surface-2)}.nv-i{color:var(--navy);display:grid;place-items:center}
+.nv-n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}.nv-n b{font-weight:600}.nv-n small{color:var(--muted);font-size:12.5px;margin-left:8px;font-weight:400}.nv-m{font-size:11.5px;color:var(--muted);white-space:nowrap}
+@media(max-height:760px){.nv-h{margin-bottom:16px;padding-top:12px}.nv-r{padding-top:6px;padding-bottom:6px}.nv-g h3{margin-top:8px}}
 .gal-h{margin:16px 0 8px;font:600 12px var(--f-sans);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
 .gal{grid-auto-rows:1fr;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
 .gal button{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:16px;text-align:left;display:grid;gap:8px;cursor:pointer;align-content:start}
@@ -3790,9 +3801,13 @@ function saFrom(x){const k=x.t==="agente"?"ag":x.t==="aviso"?"aviso":x.f==="Chec
  return a}
 V["smartapp-novo"]=()=>ph("Novo Prompt","Comece pelo objetivo. Você ajusta tudo depois, na mesma tela, com prévia ao vivo.",`<button class="btn g" data-go="smartapps">Cancelar</button>`)+`
   ${S.novo?`<div class="banner info">${ic("apps")}<span class="sp"><b>Proposta:</b> substitui o fluxo atual em 2 etapas (“Sobre o Prompt” e “Conteúdo do relatório”) e o Playground separado. A escolha entre Prompt e Agente vira um dos objetivos.</span>${N()}</div>`:""}
-  <div class="howto"><div><span class="hn2">1</span><b>Escolha o objetivo</b><span>O que o card deve fazer no atendimento.</span></div><div><span class="hn2">2</span><b>Configure em 6 passos</b><span>Nome, momento, fontes, instrução, formato e quem usa.</span></div><div><span class="hn2">3</span><b>Teste e publique</b><span>Veja a prévia, teste em atendimentos anonimizados e publique.</span></div></div>
-  <h3 style="font-size:15px;margin:4px 0 12px">1. Qual é o objetivo do Prompt?</h3>
-  ${[["",1]].map(([ti,top])=>{const L=TEMPLATES.filter(t=>(can("sa_rt")||["txt","rel","docu","dup","aviso"].includes(t.k))&&(t.k!=="ag"||fnOn()));return L.length?`<div class="gal">${L.map(t=>{const dis=t.perm&&!can(t.perm);return `<button data-act="sa-tpl" data-val="${t.k}" ${dis?'disabled style="opacity:.55;cursor:not-allowed"':""}><span class="ico ${t.k==="ag"?"teal":""}">${ic(t.i)}</span>${t.k==="txt"?`<span class="chip ok" style="justify-self:start">Recomendado</span>`:""}<b>${t.t} ${dis?ic("lock","i s"):""}</b><span>${t.d}</span>${t.m?`<span class="chips"><span class="chip navy">${t.m}</span><span class="chip line">${t.f}</span></span>`:""}</button>`}).join("")}</div>`:""}).join("")}`;
+  <section class="nv-h" aria-label="Descrever o Prompt"><label for="nv-txt">Descreva o que a Lya deve fazer</label><textarea id="nv-txt" rows="2" placeholder="Ex.: registrar os fatores de risco cardiovascular citados na consulta, com a fala de origem"></textarea><div class="nv-a"><span class="small muted">A Lya monta nome, fontes, instrução e formato. Você revisa e ajusta na tela seguinte, com prévia ao vivo.</span><span class="nv-b"><button class="btn g" data-act="sa-tpl" data-val="txt">${ic("upload","i s")}Subir um PDF</button><button class="btn p" data-act="sa-tpl" data-val="txt">Continuar</button></span></div></section>
+  <h2 class="nv-t">Ou comece de um modelo</h2>
+  ${(()=>{const L=TEMPLATES.filter(t=>t.k!=="txt"&&(can("sa_rt")||["rel","docu","dup","aviso"].includes(t.k))&&(t.k!=="ag"||fnOn()));
+   const row=t=>{const dis=t.perm&&!can(t.perm),meta=t.f||"";return `<button class="nv-r" data-act="sa-tpl" data-val="${t.k}" title="${t.t}: ${t.d}" ${dis?'disabled style="opacity:.55;cursor:not-allowed"':""}><span class="nv-i">${ic(t.i,"i s")}</span><span class="nv-n"><b>${t.t}</b> <small>${t.d}</small></span><span class="nv-m">${dis?ic("lock","i s"):meta}</span></button>`};
+   const grp=(h,ks)=>{const r=L.filter(t=>ks.includes(t.k));return r.length?`<div class="nv-g"><h3>${h}</h3>${r.map(row).join("")}</div>`:""};
+   const a=grp("Relatório e documentos",["rel","docu"])+grp("Outros",["dup","aviso"]),b=grp("Durante o atendimento (tempo real)",["tags","ag","check","risco","ind","tab"]);
+   return `<div class="nv-cols">${a?`<div>${a}</div>`:""}${b?`<div>${b}</div>`:""}</div>`})()}`;
 
 const SA_EX={"Transcrição":"Médico: O senhor fuma? Paciente: Fumo um maço por dia há 20 anos. Médico: Pressão alta? Paciente: Tomo losartana. Meu pai infartou aos 52.","Minhas notas":"Hipertenso em uso de losartana 50 mg. Tabagista ativo.","Paciente":"Masculino, 58 anos, 82 kg, 1,74 m.","Integração":"{\"alergias\":[\"dipirona\"],\"medicacoes\":[\"losartana 50 mg\"]}"};
 function saPay(){const s=S.sa;const on=Object.keys(s.src).filter(k=>s.src[k]);
@@ -7048,7 +7063,7 @@ case"pd-notif":S.notifRead=v==="1";render();break;
    case"tele-stop":S.telePop=false;S.c.tele.share=false;teleSync();cLog("Compartilhamento interrompido · paciente sem áudio");refreshConsult(["head"]);toast("O compartilhamento parou. A Lya não está ouvindo o paciente.");break;
    case"tele-reshare":S.tele={plat:S.c.tele.plat,tab:null,audio:true,re:true,keep:true};S.drawer="tele";renderOverlay();break;
    case"sa-step":S.saStep=+v;render();window.scrollTo(0,0);break;
-   case"sa-tpl":if(v==="dup"){GD.dupprompt.f=[["Prompt de origem","sel",SAS.filter(x=>can("sa_rt")||((x.m!=="Tempo real"&&x.t==="prompt")||x.t==="aviso")).map(x=>x.n)]];S.gd="dupprompt";S.gdErr=false;S.drawer="gdlg";renderOverlay();break}S.saStep=1;S.sa=newSA(v==="txt"?"tags":v);if(v==="txt"){S.sa.fields=[];S.sa.name="";S.sa.instr=""}go("smartapp");break;
+   case"sa-tpl":if(v==="dup"){GD.dupprompt.f=[["Prompt de origem","sel",SAS.filter(x=>can("sa_rt")||((x.m!=="Tempo real"&&x.t==="prompt")||x.t==="aviso")).map(x=>x.n)]];S.gd="dupprompt";S.gdErr=false;S.drawer="gdlg";renderOverlay();break}S.saStep=1;S.sa=newSA(v==="txt"?"tags":v);if(v==="txt"){S.sa.fields=[];S.sa.name="";S.sa.instr=((document.getElementById("nv-txt")||{}).value||"").trim()}go("smartapp");break;
 case"sa-open":S.saStep=1;S.sa=saFrom(SAS[+v]);go("smartapp");break;
 case"sa-type":{const a=S.sa;a.t=v;if(v==="agente"&&!["Tempo real","Relatório"].includes(a.m))a.m="Tempo real";if(v==="aviso"){a.m="Estático";a.f="Texto"}if(v==="prompt"&&["Chat","Estático"].includes(a.m)){a.m="Tempo real";a.f="Tags"}render();break}
 case"sa-toolsel":S.sa.tool=v;render();break;

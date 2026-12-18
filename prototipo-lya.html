@@ -134,7 +134,7 @@ body:not(.nav-open):not(.nav-peek) .nav-grp{display:none}
 .ph .acts{display:flex;gap:8px;flex-wrap:wrap}
 
 /* atoms */
-.btn{display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:10px;border:1px solid transparent;font:500 13px/1 var(--f-sans);letter-spacing:.005em;transition:background .15s,box-shadow .15s,border-color .15s;cursor:pointer;white-space:nowrap;text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:10px;border:1px solid transparent;font:500 12.5px/1 var(--f-sans);letter-spacing:.005em;transition:background .15s,box-shadow .15s,border-color .15s;cursor:pointer;white-space:nowrap;text-decoration:none}
 .btn.p{background:var(--btn);color:var(--on-btn);box-shadow:0 1px 2px rgba(0,70,148,.18)}
 .btn.p:hover:not(:disabled){box-shadow:0 4px 14px rgba(0,70,148,.30)}
 .btn.g:hover:not(:disabled){border-color:var(--muted)}
@@ -182,10 +182,10 @@ body.hide-novo .novo{display:none}
 .field{display:grid;gap:6px;align-content:start}
 .field label,.lbl{font-size:12px;font-weight:600}
 .hint{font-size:12px;color:var(--muted)}
-.input,select.input,textarea.input{width:100%;border:1px solid var(--line);border-radius:8px;padding:9px 11px;background:var(--surface);font:13.5px var(--f-sans);color:var(--ink)}
+.input,select.input,textarea.input{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px 11px;background:var(--surface);font:13px var(--f-sans);color:var(--ink)}
 textarea.input{min-height:96px;resize:vertical;line-height:1.55}
 .search{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:8px;padding:0 10px;background:var(--surface);color:var(--muted);min-width:0}
-.search input{border:0;background:transparent;padding:9px 0;font:13.5px var(--f-sans);color:var(--ink);width:100%;min-width:0}
+.search input{border:0;background:transparent;padding:8px 0;font:13px var(--f-sans);color:var(--ink);width:100%;min-width:0}
 .search input:focus{outline:none}
 .filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
 .filters .search{flex:1;min-width:220px}
@@ -210,10 +210,10 @@ textarea.input{min-height:96px;resize:vertical;line-height:1.55}
 .pac-t .t th,.hist-t .t th{padding:8px 14px}.pac-t .t td,.hist-t .t td{padding:5px 14px}.hist-t .t td{white-space:nowrap}.hist-t .h-ag{max-width:230px;overflow:hidden;text-overflow:ellipsis}@media(max-width:1400px){.hist-t .t th,.hist-t .t td{padding-left:8px;padding-right:8px}}@media(max-height:760px){.hist-t .t td{padding-top:3px;padding-bottom:3px}body.r-historico .content{padding-top:12px;padding-bottom:10px}}.pac-t .avatar,.hist-t .avatar{width:30px;height:30px;font-size:11px}.pac-t .who,.hist-t .who{gap:10px}.pac-t .who b,.hist-t .who b{line-height:1.25}.pac-t .who small{line-height:1.2}.pac-t .btn.sm,.hist-t .btn.sm{min-height:28px;padding:4px 10px}
 body.r-pacientes .content,body.r-historico .content{padding-top:18px;padding-bottom:16px}
 /* Barra de filtros padronizada: busca, selects, segmentado e opção têm a mesma altura e a mesma fonte */
-.filters .search,.filters select.input,.filters .seg{min-height:40px;box-sizing:border-box}
-.filters .search input,.filters select.input{font-size:13.5px}
+.filters .search,.filters select.input,.filters .seg{min-height:36px;box-sizing:border-box}
+.filters .search input,.filters select.input{font-size:13px}.filters .search{height:36px;padding-top:0;padding-bottom:0}.filters .search input{padding:0}
 .filters .search input{padding:0;height:38px}
-.filters .f-opt{display:flex;gap:8px;align-items:center;min-height:40px;font-size:13.5px;color:var(--ink);cursor:pointer}
+.filters .f-opt{display:flex;gap:8px;align-items:center;min-height:36px;font-size:13px;color:var(--ink);cursor:pointer}
 .filters .f-opt input{width:16px;height:16px;margin:0}
 .cell-t{font-size:13px;color:var(--muted);display:inline-flex;gap:6px;align-items:center}.cell-t.on{color:var(--ink);font-weight:600}
 table.t{border-collapse:collapse;width:100%;min-width:720px;font-size:13px}
@@ -779,7 +779,7 @@ body.hide-novo .protobar{display:none}
 .hask-row button:hover{background:var(--surface);color:var(--ink)}
 .hask-row .sp{flex:1}
 .land{max-width:820px;margin:0 auto;padding:36px 20px 28px;display:grid;gap:0}
-.land h1{font-size:28px;font-weight:500;text-align:center;margin-bottom:24px;letter-spacing:-.02em}
+.land h1{font-size:24px;font-weight:500;text-align:center;margin-bottom:24px;letter-spacing:-.02em}
 .land-h{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;margin:30px 4px 12px}
 .land-h svg{color:var(--teal)}
 .land-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
@@ -1880,7 +1880,7 @@ body.r-atendimento #c-side .chs .ch-body,body.r-relatorio #c-side .chs .ch-body{
 .iconbtn.rec{color:#fff;background:var(--danger);animation:recp 1s ease-in-out infinite}
 /* selects no padrão do combo de agente: campo arredondado com a mesma seta e lista em cartão arredondado */
 select{-webkit-appearance:none;appearance:none;border-radius:12px;padding-right:36px!important;cursor:pointer;background-color:var(--surface);background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%)!important;background-position:calc(100% - 18px) 52%,calc(100% - 13px) 52%!important;background-size:5px 5px,5px 5px!important;background-repeat:no-repeat!important}
-select.input{border-radius:12px;min-height:40px}
+select.input{border-radius:12px;min-height:36px}
 select:hover{border-color:color-mix(in srgb,var(--btn) 40%,var(--line))}
 select:focus-visible,select.sel-open{outline:none;border-color:var(--btn);box-shadow:0 0 0 3px var(--navy-tint)}
 .selpop{position:fixed;z-index:200;display:grid;gap:6px;padding:8px;border-radius:16px;background:var(--surface);border:1px solid var(--line);box-shadow:0 18px 44px rgba(12,26,44,.18);align-content:start}
@@ -2067,6 +2067,11 @@ select:focus-visible,select.sel-open{outline:none;border-color:var(--btn);box-sh
 .nv-h{background:var(--surface-2);border-radius:14px;padding:18px 22px 16px;display:grid;gap:10px;margin:16px 0 0;max-width:860px;transition:background .15s,box-shadow .15s}.nv-h:focus-within{background:var(--surface);box-shadow:var(--shadow)}
 .nv-h label{font:600 15px var(--f-sans)}.nv-h textarea{border:0;outline:0;background:transparent;resize:none;font:400 14px/1.5 var(--f-sans);color:inherit;width:100%;padding:0}.nv-h textarea::placeholder{color:var(--muted)}
 .nv-a{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.nv-b{display:flex;gap:8px}
+.nv-ch{display:grid;gap:6px;max-width:760px;margin-top:18px}
+.nv-c{display:grid;grid-template-columns:44px minmax(0,1fr) 20px;gap:16px;align-items:center;width:100%;border:0;background:transparent;border-radius:12px;padding:18px 20px;text-align:left;cursor:pointer;font:inherit;color:inherit;transition:background .12s}
+.nv-c:hover,.nv-c:focus-visible{background:var(--surface-2)}.nv-ci{width:44px;height:44px;border-radius:50%;background:var(--navy-tint);color:var(--navy);display:grid;place-items:center}
+.nv-ct{display:grid;gap:3px}.nv-ct b{font:600 15px var(--f-sans)}.nv-ct small{font-size:13px;color:var(--muted);line-height:1.45}.nv-cg{color:var(--muted)}
+.nv-bk{display:flex;align-items:center;gap:14px;margin:6px 0 4px}.nv-bk h2{font:600 15px var(--f-sans);margin:0}
 .nv-f{display:grid;gap:6px;margin-bottom:4px;justify-items:start}.nv-f label{font:600 13px var(--f-sans)}.nv-h>label{font:600 13px var(--f-sans)}
 .nv-cols{margin-top:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;align-items:start}@media(max-width:900px){.nv-cols{grid-template-columns:minmax(0,1fr)}}
 .nv-g{margin-bottom:12px}.nv-g h3{font:600 11.5px var(--f-sans);color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:12px 0 4px 10px}
@@ -2733,7 +2738,7 @@ V.preparar=()=>{
   const opt=(k,list)=>`<div class="opts2">${list.map(x=>`<button class="optb ${p[k]===x?"on":""}" data-act="prep" data-k="${k}" data-val="${x}">${x}</button>`).join("")}</div>`;
   return `<div class="crumbbar"><a href="#inicio" data-go="inicio">${ic("chevl","i s")}Início</a><span class="muted">/</span><b>Novo atendimento</b></div>
   <div class="prep card">
-   <div><h1 style="font-size:22px">Preparar atendimento</h1><p class="muted" style="margin-top:4px">Confirme os dados ou cadastre o paciente.</p></div>
+   <div><h1>Preparar atendimento</h1><p class="muted" style="margin-top:4px">Confirme os dados ou cadastre o paciente.</p></div>
    ${patientRow()}
    <div class="prow2"><span class="pl">Atendimento</span><div class="pv"><select class="input" style="width:auto;min-width:220px" aria-label="Agente" title="Agente sugerido pela especialidade do atendimento" data-act="prep-as">${["Clínica Médica","Gastroenterologia","Cardiologia","Dermatologia","Pediatria","Pronto-socorro","Centro cirúrgico"].map(x=>`<option ${p.as===x?"selected":""}>${x}</option>`).join("")}</select><div class="seg" role="group" aria-label="Modalidade">${["Presencial","Telemedicina"].map(x=>`<button class="${p.mod===x?"on":""}" aria-pressed="${p.mod===x}" data-act="prep" data-k="mod" data-val="${x}">${x}</button>`).join("")}</div></div></div>
    ${can("at_exam")&&anexOnP()?`<div class="prow2"><span class="pl">Anexos</span><div class="pv col1">${(p.files||[]).map((f,i)=>`<div class="fatt"><span class="ico">${ic("file","i s")}</span><span class="fatt-t"><b>${f.n}</b><small>${f.st==="lendo"?'<span class="spin"></span> Lendo o documento…':`${f.kb} · ${f.res}`}</small></span>${f.st==="ok"?`<span class="chip ok">${ic("check","i s")}Pronto</span>`:""}<button class="iconbtn" data-act="prep-unfile" data-val="${i}" aria-label="Remover ${f.n}">${ic("x","i s")}</button></div>`).join("")}<label class="btn g" style="justify-self:start;cursor:pointer" title="PDF ou imagem, um ou vários. A Lya lê e organiza os resultados em Dados Clínicos.">${ic("upload","i s")}Anexar exame ou laudo<input type="file" id="prep-file" accept=".pdf,image/*" multiple hidden></label></div></div>`:""}
@@ -3799,11 +3804,11 @@ function saFrom(x){const k=x.t==="agente"?"ag":x.t==="aviso"?"aviso":x.f==="Chec
  if(x.n==="Sugestões de OPME"){a.tool="fn";a.fn={n:"Consultar OPME da cirurgia",d:"Lista dos OPME possíveis para a cirurgia, com a quantidade disponível (autorizada ou do cadastro do hospital)",url:"",m:"GET",tok:""};a.instr="Você recebe da integração a lista de OPME possíveis para a cirurgia, cada um com o nome e a quantidade disponível. Mostre essa lista, sem alterar nomes nem quantidades, para o médico marcar o que usou. Quando o médico disser durante a cirurgia que usou um material e a quantidade, marque o item e preencha Usado com o que foi dito. Se ele não disser a quantidade, marque com 1 e deixe para ele ajustar. Marque só o que foi dito ou o que o médico marcou na tela. Nunca marque por dedução, não acrescente material que não esteja na lista, e não codifique nem compare com o disponível: isso é feito no relatório."}
  if(x.n==="OPME codificado")a.instr="Monte a seção de OPME do relatório só com o que o médico marcou ou ditou em Sugestões de OPME. Para cada item identificado na base do hospital, informe código, material, disponível, usado, diferença (usado menos disponível) e status: Conforme quando usado é igual ao disponível, Falta N quando usou N a menos, Excesso N quando usou N a mais. Itens ditados que a base não reconhece vão em OPMEs não identificados, com nome e quantidade. Material especial (enxerto, dreno e similares) vai com nome e quantidade, sem código. Não invente código nem quantidade.";
  return a}
-V["smartapp-novo"]=()=>ph("Novo Prompt","Comece pelo objetivo. Você ajusta tudo depois, na mesma tela, com prévia ao vivo.",`<button class="btn g" data-go="smartapps">Cancelar</button>`)+`
+V["smartapp-novo"]=()=>ph("Novo Prompt","Como você quer começar? Depois você ajusta tudo, com prévia ao vivo.",`<button class="btn g" data-go="smartapps">Cancelar</button>`)+`
   ${S.novo?`<div class="banner info">${ic("apps")}<span class="sp"><b>Proposta:</b> substitui o fluxo atual em 2 etapas (“Sobre o Prompt” e “Conteúdo do relatório”) e o Playground separado. A escolha entre Prompt e Agente vira um dos objetivos.</span>${N()}</div>`:""}
-  ${(()=>{if(!["zero","dup"].includes(S.tab.nvt))delete S.tab.nvt;
-   const rt=can("sa_rt"),okAg=fnOn()&&can("ag_criar");
-   const o=tabs("nvt",rt?[["zero","Criar do zero"],["dup","Duplicar um existente"]]:[["dup","Duplicar um existente"],["zero","Criar do zero"]],rt?"zero":"dup");
+  ${(()=>{const rt=can("sa_rt"),okAg=fnOn()&&can("ag_criar"),st=S.nvs;
+   if(st!=="zero"&&st!=="dup")return `<div class="nv-ch" role="group" aria-label="Como começar"><button class="nv-c" data-act="nv-step" data-val="dup"><span class="nv-ci">${ic("copy","i")}</span><span class="nv-ct"><b>Duplicar um Prompt existente</b><small>Parta de um Prompt pronto (relatório, documento, aviso ou Checklist de tempo real) e ajuste o que precisar. É o caminho mais rápido.</small></span><span class="nv-cg">${ic("chev","i s")}</span></button><button class="nv-c" data-act="nv-step" data-val="zero"><span class="nv-ci">${ic("spark","i")}</span><span class="nv-ct"><b>Criar do zero</b><small>Escolha o que quer criar e descreva com suas palavras, cole um texto ou suba um PDF. A Lya monta e você revisa.</small></span><span class="nv-cg">${ic("chev","i s")}</span></button></div>`;
+   const o={cur:st,html:`<div class="nv-bk"><button class="btn g sm" data-act="nv-step" data-val="">${ic("chevl","i s")}Voltar</button><h2>${st==="zero"?"Criar do zero":"Duplicar um Prompt existente"}</h2></div>`};
    if(o.cur==="zero"){
     const T=[["rel","Relatório"],["docu","Documento sob demanda (atestado, encaminhamento…)"],["check","Checklist de tempo real"],["aviso","Aviso fixo (texto da instituição, sem a Lya)"],...(okAg?[["ag","Função agente"]]:[]),...(rt?[["tags","Extrair informações (tempo real)"],["risco","Risco do paciente (tempo real)"],["ind","Classificar ou pontuar (tempo real)"],["tab","Tabela de dados (tempo real)"]]:[])];
     return o.html+`<section class="nv-h" aria-label="Criar do zero"><div class="field nv-f"><label for="nv-ty">O que você quer criar?</label><select id="nv-ty" class="input" style="width:auto;min-width:300px">${T.map(([k,l])=>`<option value="${k}">${l}</option>`).join("")}</select></div><label for="nv-txt">Descreva o que a Lya deve fazer</label><textarea id="nv-txt" rows="4" placeholder="Ex.: registrar os fatores de risco cardiovascular citados na consulta, com a fala de origem"></textarea><div class="nv-a"><span class="small muted">Escreva, cole um texto ou suba um PDF. A Lya monta o Prompt e você revisa na tela seguinte.</span><span class="nv-b"><button class="btn g" data-act="sa-tpl" data-val="txt">${ic("upload","i s")}Subir um PDF</button><button class="btn p" data-act="sa-tpl" data-val="txt">Continuar</button></span></div></section>`}
@@ -5591,7 +5596,7 @@ const HELP_CTX={
  tabelas:["Tabelas clínicas","Catálogos da organização usados nos pedidos e diagnósticos. Os Prompts com fonte dos itens só sugerem o que existe aqui.",["Exames: cadastre o nome, o código e se é laboratorial.","CIDs: catálogo nacional (DATASUS), somente consulta.","Inative um exame em vez de excluir, para não quebrar os Prompts que o usam."],["O que é a fonte dos itens?","Por que um item fica em amarelo no relatório?"]],
  fluxos:["Fluxos","Um fluxo liga Prompts e Funções agente em sequência: a saída de uma etapa vira a entrada da seguinte.",["Crie o fluxo, valide a ordem e teste no Preview.","Anexe o fluxo ao agente, na Estrutura do atendimento (Inserir → Fluxo).","Só fluxos publicados aparecem para os agentes."],["Quantos fluxos cabem em um agente?","O que acontece se eu excluir um fluxo?"]],
  fluxo:["Editar fluxo","Adicione etapas pela lista, clique numa etapa para ligar e configurar o que a Lya recebe, valide e teste.",["A etapa sem entrada é o início e recebe a transcrição.","Uma etapa pode ramificar: cada ponta vira um resultado final.","O Preview roda com dados de teste e não salva nada."],["Por que não consigo ligar duas etapas?","Como publico o fluxo?"]],
- "smartapp-novo":["Novo Prompt","Escolha por onde começar; o editor abre em seguida.",["“Duplicar um existente” parte de um Prompt pronto e é o caminho mais rápido.","“Criar do zero” pede o tipo e uma descrição ou um PDF.","Aviso fixo não usa a Lya."],["Qual modelo escolho?"]],
+ "smartapp-novo":["Novo Prompt","Escolha por onde começar; o editor abre em seguida.",["“Duplicar um Prompt existente” parte de um Prompt pronto e é o caminho mais rápido.","“Criar do zero” pede o tipo e uma descrição ou um PDF.","Aviso fixo não usa a Lya."],["Qual modelo escolho?"]],
  smartapp:["Editor de Prompt","Nome, instruções, campos de resposta e fontes, com prévia ao vivo.",["Teste com um texto de atendimento antes de publicar.","Publicar só libera sem pendências.","Na Função agente, “Como aparece no atendimento” define se vira cartão ou alerta no topo."],["Como testo meu Prompt?","Como faço um alerta no topo?"]],
  assistentes:["Agentes","Cada agente monta o atendimento de uma equipe ou especialidade.",["Filtre por Prompt, grupo e ordenação.","“Duplicar” e “Excluir” ficam dentro do agente.","Agentes padrão da Lya podem ser copiados e ajustados."],["Como crio um agente?"]],
  assistente:["Agente","Identidade, estrutura do atendimento, recursos e integrações.",["“Estrutura do atendimento” diz o que aparece em tempo real, no relatório e nos documentos.","Desligar Anexos oculta o envio de arquivos na tela inicial, em Minhas notas e em Dados Clínicos.","Memed e Mevo são conectadas no Lya admin; aqui só liga ou desliga."],["Como ligo o Fluxo cirúrgico?","Quantos Prompts cabem em cada momento?"]],
@@ -7069,8 +7074,9 @@ case"pd-notif":S.notifRead=v==="1";render();break;
    case"tele-stop":S.telePop=false;S.c.tele.share=false;teleSync();cLog("Compartilhamento interrompido · paciente sem áudio");refreshConsult(["head"]);toast("O compartilhamento parou. A Lya não está ouvindo o paciente.");break;
    case"tele-reshare":S.tele={plat:S.c.tele.plat,tab:null,audio:true,re:true,keep:true};S.drawer="tele";renderOverlay();break;
    case"sa-step":S.saStep=+v;render();window.scrollTo(0,0);break;
-   case"sa-tpl":if(v==="dup"){GD.dupprompt.f=[["Prompt de origem","sel",SAS.filter(x=>can("sa_rt")||((x.m!=="Tempo real"&&x.t==="prompt")||x.t==="aviso"||(can("sa_chk")&&x.t==="prompt"&&x.f==="Checklist"))).map(x=>x.n)]];S.gd="dupprompt";S.gdErr=false;S.drawer="gdlg";renderOverlay();break}S.saStep=1;if(v==="txt"){const k=(document.getElementById("nv-ty")||{}).value||"rel",tx=((document.getElementById("nv-txt")||{}).value||"").trim();S.sa=newSA(k);if(k!=="aviso"){S.sa.fxDef=null;S.sa.fields=[];S.sa.name="";S.sa.instr="";S.sa.nvType=k;S.sa.nvIntent=tx}}else S.sa=newSA(v);go("smartapp");break;
-   case"nv-dup":{const x=SAS[+v];if(!x)break;S.sa=saFrom(x);S.sa.name="Cópia de "+x.n;S.sa.skipEst=true;S.sa.vis="Rascunho";S.sa.created="agora";S.sa.updated="agora";S.saStep=1;toast("Cópia criada como rascunho");go("smartapp");break}
+   case"sa-tpl":if(v==="dup"){GD.dupprompt.f=[["Prompt de origem","sel",SAS.filter(x=>can("sa_rt")||((x.m!=="Tempo real"&&x.t==="prompt")||x.t==="aviso"||(can("sa_chk")&&x.t==="prompt"&&x.f==="Checklist"))).map(x=>x.n)]];S.gd="dupprompt";S.gdErr=false;S.drawer="gdlg";renderOverlay();break}S.saStep=1;if(v==="txt"){const k=(document.getElementById("nv-ty")||{}).value||"rel",tx=((document.getElementById("nv-txt")||{}).value||"").trim();S.sa=newSA(k);if(k!=="aviso"){S.sa.fxDef=null;S.sa.fields=[];S.sa.name="";S.sa.instr="";S.sa.nvType=k;S.sa.nvIntent=tx}}else S.sa=newSA(v);S.nvs=null;go("smartapp");break;
+   case"nv-step":S.nvs=v||null;render();break;
+   case"nv-dup":{const x=SAS[+v];if(!x)break;S.sa=saFrom(x);S.sa.name="Cópia de "+x.n;S.sa.skipEst=true;S.sa.vis="Rascunho";S.sa.created="agora";S.sa.updated="agora";S.saStep=1;S.nvs=null;toast("Cópia criada como rascunho");go("smartapp");break}
 case"sa-open":S.saStep=1;S.sa=saFrom(SAS[+v]);go("smartapp");break;
 case"sa-type":{const a=S.sa;a.t=v;if(v==="agente"&&!["Tempo real","Relatório"].includes(a.m))a.m="Tempo real";if(v==="aviso"){a.m="Estático";a.f="Texto"}if(v==="prompt"&&["Chat","Estático"].includes(a.m)){a.m="Tempo real";a.f="Tags"}render();break}
 case"sa-toolsel":S.sa.tool=v;render();break;
@@ -7703,7 +7709,7 @@ const TUT={
  integracao:[['[data-act="mon-met"]',"Filtros",0],['[data-act="mon-open"][data-val="st"]',"Status dos serviços",2]],
  suporte:[['[data-act="sp-new"]',"Abrir chamado",0],['[data-act="sp-kp"]',"Filtrar",1]],
  configuracoes:[['[data-act="co-tab"][data-val="docu"]',"Documento",0]],
- "smartapp-novo":[['[data-act="sa-tpl"][data-val="txt"]',"Descrever ou subir",0],['[data-tab="nvt"][data-val="dup"]',"Duplicar um existente",1]],
+ "smartapp-novo":[['[data-act="nv-step"][data-val="dup"]',"Duplicar um existente",0],['[data-act="nv-step"][data-val="zero"]',"Criar do zero",1]],
  smartapp:[["#se-intent","Comece por aqui","Cole um texto ou descreva o que você quer. A Lya estrutura o Prompt para você."],['[data-act="sa-type"][data-val="agente"]',"Tipo do Prompt",2],['[data-act="se-pub"]',"Publicar",1]],
  assistente:[["h3:Identidade","Identidade e acesso","Dê um nome ao agente, diga quando usar e escolha os grupos com acesso."],["h3:Estrutura","Estrutura do atendimento",0],['[data-act="ag-dup"]',"Duplicar","Duplique para criar um agente parecido sem mexer neste."],['[data-act="ag-save"]',"Salvar","As mudanças só valem depois de Salvar."]],
  fluxo:[["#fx-nm","Nome e destino","Dê um nome ao fluxo e escolha onde ele roda: em tempo real ou no relatório."],['[data-act="fx-ptab"]',"Adicionar etapas","Adicione etapas pela lista: Prompts ou Funções agente."],['[data-act="fx-val"]',"Validar","Valide a ordem das etapas antes de publicar."],['[data-act="fx-pn"][data-val="prev"]',"Preview",2],["#fx-st","Rascunho ou publicado","Só fluxos publicados aparecem para os agentes."]],
@@ -7749,7 +7755,7 @@ function tutPlace(){
  const _render=render;render=function(){_render.apply(this,arguments);jrPlace()};
  const _ro=renderOverlay;renderOverlay=function(){_ro.apply(this,arguments);jrPlace()};
  const _rc=refreshConsult;refreshConsult=function(){const r=_rc.apply(this,arguments);jrPlace();return r};
- const _go=go;go=function(r){if(r==="historico"&&S.jr&&S.jr.on)S.jr.ck.hist=1;if(r==="conta"&&S.jr&&S.jr.on)S.jr.ck.cons=1;if(S.tut&&S.tut.r!==r)S.tut=null;if(S.jr&&S.jr.flow==="tour"&&r!=="inicio"&&r!=="atendimento")S.jr.flow=null;return _go.apply(this,arguments)};
+ const _go=go;go=function(r){if(r==="smartapp-novo"&&S.route!=="smartapp-novo")S.nvs=null;if(r==="historico"&&S.jr&&S.jr.on)S.jr.ck.hist=1;if(r==="conta"&&S.jr&&S.jr.on)S.jr.ck.cons=1;if(S.tut&&S.tut.r!==r)S.tut=null;if(S.jr&&S.jr.flow==="tour"&&r!=="inicio"&&r!=="atendimento")S.jr.flow=null;return _go.apply(this,arguments)};
  addEventListener("keydown",e=>{if(e.key==="Escape"&&S.tut){S.tut=null;tutPlace()}});
  const _rg=runGen;runGen=function(){if(S.jr&&S.jr.on&&S.c&&S.c.teste)S.jr.ck.rel=1;return _rg.apply(this,arguments)};
  const _vi=V.inicio;V.inicio=()=>jrBlock()+_vi();

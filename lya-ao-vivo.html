@@ -1603,6 +1603,54 @@ pre.jr-code{margin:0;padding:14px 16px;border-radius:12px;background:#0F1B2D;col
           <tr><td><b>Decisões fechadas</b></td><td>Fluxo cirúrgico liga Dados Clínicos e o mantém ligado. Filtro duplicado da lista de Prompts renomeado para “Onde aparece”. Médico particular (B2C) usa o tempo real, incluído no plano, sem distinção do B2B. Sem adendo depois de encerrar; pausar mantém o atendimento aberto. Ditado reprocessa o relatório inteiro. SSO corporativo fica para o futuro. Novidades da Lya na Home só aparecem se a organização ligar a configuração.</td><td><span class="tag ok">Decidido</span></td></tr>
           <tr><td><b>Limite do protótipo</b></td><td>Os dados são de exemplo. “Último atendimento” de um paciente gerado abre o exemplo; as listas paginam no front, e no produto vêm do servidor.</td><td><span class="tag ok">Conhecido</span></td></tr>
       </tbody></table></div>
+
+      <div class="jr-h" id="estrutura-ps"><h3>Estrutura do atendimento no pronto-socorro · esquema da Erika, 18/12/2026</h3><span class="jr-tag" style="background:var(--navy-tint);color:var(--navy)">Novo</span></div>
+      <div class="prose">
+        <p>Esquema desenhado à mão pela Erika, que reorganiza o atendimento do <b>PS</b> em três blocos: <b>entrada e triagem</b> (enfermagem), <b>atendimento médico</b> e <b>conduta</b> (externa ou interna, com reavaliação). Abaixo, como entendi o desenho, o que o protótipo já tem na <b>Home</b> e na <b>tela de Atendimento</b> e o que ainda é construção. <b>Pontos marcados “a confirmar” são leitura minha da letra.</b></p>
+      </div>
+      <div class="scroll-x"><table class="metrics"><thead><tr><th>Etapa</th><th>Quem faz</th><th>O que acontece</th><th>No protótipo hoje</th></tr></thead><tbody>
+        <tr><td><b>1 · Entrada do paciente</b></td><td>Recepção ou enfermagem</td><td><b>Integrado:</b> o paciente chega do prontuário (PEP). <b>Manual:</b> alguém cria o paciente na Lya. Dos dois jeitos, ele cai na triagem da Lya.</td><td><span class="tag ok">Tem</span> Home com lista e “Atendimento sem cadastro”; cadastro na Lya. Entrada integrada: a lista já aparece pronta (dado de exemplo).</td></tr>
+        <tr><td><b>2 · Triagem na Lya</b></td><td>Enfermagem</td><td>Classificação de risco (Manchester) e sinais vitais. A Lya <b>recupera a informação da triagem</b> e, no fim, <b>envia ao PEP pela integração</b> (a confirmar: envio ao fim da triagem ou só no fim do atendimento).</td><td><span class="tag ok">Tem o cartão</span> “Triagem de risco do paciente” em Em tempo real. <span class="tag warn">A construir</span> a tela de preenchimento da enfermagem.</td></tr>
+        <tr><td><b>3 · Atendimento médico</b></td><td>Médico</td><td><b>Manual:</b> abre pelo cadastro da Lya. <b>Integrado:</b> chama o paciente do PEP. Atendimento na Lya, <b>recuperando os sinais vitais (SSVV) e a triagem da enfermagem</b> sem digitar de novo.</td><td><span class="tag ok">Tem</span> Iniciar atendimento, Em tempo real, Dados Clínicos, Transcrição, Minhas notas.</td></tr>
+        <tr><td><b>4 · Gerar relatório</b></td><td>Médico</td><td>O documento do agente (ex.: Consulta de PS), montado pelos Prompts de relatório. Fecha o atendimento e abre a conduta.</td><td><span class="tag ok">Tem</span> botão + ao lado de Minhas notas; documentos por agente.</td></tr>
+        <tr><td><b>5 · Conduta ① (externa)</b></td><td>Médico</td><td>Paciente vai para casa: <b>medicação, atestado e orientação</b> → <b>sumário de alta</b> → fim do processo.</td><td><span class="tag ok">Tem</span> atestado, orientações, encaminhamento, prescrição. <span class="tag warn">A construir</span> Sumário de alta.</td></tr>
+        <tr><td><b>6 · Conduta ② (interna)</b></td><td>Médico + enfermagem</td><td>Paciente fica no PS: <b>medicação interna</b> e <b>exames</b> → <b>reavaliação</b> → (a) <b>alta externa</b> (medicação, atestado, orientação) ou (b) <b>solicitação de internação</b>.</td><td><span class="tag warn">A construir</span> medicação interna, reavaliação e solicitação de internação. Pedido de exames já existe.</td></tr>
+        <tr><td><b>7 · Fim do processo</b></td><td>Integração</td><td>O que foi feito na Lya volta ao PEP (<b>integração de informações do PEP</b>).</td><td><span class="tag ok">Tem</span> Assinar e enviar ao prontuário.</td></tr>
+      </tbody></table></div>
+
+      <div class="jr-h"><h3>Dois tipos de agente: tempo real e relatório</h3><span class="jr-tag" style="background:var(--navy-tint);color:var(--navy)">No protótipo</span></div>
+      <div class="jr-spec"><div class="box"><ul>
+        <li><b>Agentes de tempo real</b> são os cartões que o médico vê enquanto atende (triagem de risco, alertas, hipóteses, check-list). <b>Só a equipe de produto da CTC cria e edita.</b> É condição para seguir: o cliente <b>não cria</b> Prompt de tempo real nem Função agente. No protótipo isso é a permissão <span class="mono">sa_rt</span> (“Criar Prompts de tempo real e Função agente”), que só o perfil <b>Administrador produto</b> tem; o <b>Administrador da organização</b> não tem. Sem a permissão, o Novo Prompt não oferece nenhum formato de tempo real, a lista fica em leitura e o editor avisa “só o administrador do produto edita”. O cliente só <b>usa</b> os de tempo real que a CTC liberar para o agente dele, se o contrato habilitar.</li>
+        <li><b>Agentes de relatório</b> são os que aparecem na opção de gerar documento (o <b>+</b> ao lado de Minhas notas). <b>O cliente pode criar:</b> Relatório completo, Documento sob demanda, Descrever ou subir um documento, e Aviso fixo. O relatório final é <b>formado por esses Prompts</b>, na ordem do agente (até 3 Prompts e 2 Agentes por momento).</li>
+        <li><b>Quem decide o layout do relatório:</b> o Prompt de relatório define as seções (campos de texto, parâmetro/valor, tabela editável, lista, sim/não). O editor do Prompt mostra ao lado como o campo vira no relatório novo; quando o Prompt é publicado, o documento sai nesse layout.</li>
+      </ul></div></div>
+
+      <div class="jr-h"><h3>Nova categoria: Risco do paciente</h3><span class="jr-tag" style="background:var(--navy-tint);color:var(--navy)">No protótipo</span></div>
+      <div class="prose">
+        <p><b>Minha avaliação:</b> faz sentido uma categoria, mas <b>não um motor novo</b>. Um Smart App de risco é um Prompt de tempo real (formato Indicadores) com uma diferença: cada campo pode vir de <b>três origens</b>. Por isso a categoria é um <b>modelo no Novo Prompt</b> (“Risco do paciente”), um <b>selo na lista</b> e um <b>campo novo em cada campo do Prompt</b>: “Quem preenche”. Assim a CTC monta triagem, risco de sepse, TEP, queda ou lesão por pressão com a mesma peça, e a tela de atendimento não muda.</p>
+      </div>
+      <div class="scroll-x"><table class="metrics"><thead><tr><th>Quem preenche</th><th>Como funciona</th><th>O que o editor pede</th><th>Como aparece no atendimento</th></tr></thead><tbody>
+        <tr><td><b>A Lya, pela conversa</b></td><td>Lê a transcrição e as notas. Igual aos Prompts de hoje.</td><td>Instrução em linguagem natural (obrigatória).</td><td>Valor com a hora do trecho de onde saiu.</td></tr>
+        <tr><td><b>Integração com o prontuário</b></td><td>O dado já existe no PEP (ex.: sinais vitais da triagem). A Lya <b>só mostra</b>, não reescreve.</td><td>Chave do campo no prontuário, por exemplo <span class="mono">sinais_vitais.fc</span> (obrigatória). Sem instrução.</td><td>Valor com a origem “Prontuário”. Se a integração não trouxer o valor, o campo fica para o profissional preencher.</td></tr>
+        <tr><td><b>O profissional preenche à mão</b></td><td>Ex.: enfermagem na triagem, dor de 0 a 10, fluxograma. A Lya <b>não preenche</b>.</td><td>Nada além do tipo e dos limites do campo.</td><td>Campo em branco, “aguardando”, até alguém digitar. Fica com o nome de quem preencheu.</td></tr>
+      </tbody></table></div>
+      <div class="jr-spec"><div class="box"><h4>Regras e pontos para o Rafael</h4><ul>
+        <li>Só a <b>CTC</b> cria Prompt de risco (é tempo real). O cliente escolhe e liga no agente.</li>
+        <li>Um mesmo cartão pode misturar origens: no exemplo da triagem, PA, FC, FR e SatO₂ vêm do prontuário; fluxograma e pico de fluxo, da enfermagem; discriminador, da conversa.</li>
+        <li><b>Conflito:</b> se o prontuário traz um valor e o profissional corrige, vale o <b>último que alguém editou</b>, com a origem e o autor registrados na auditoria. A Lya nunca sobrescreve um campo preenchido à mão (a confirmar).</li>
+        <li><b>Contrato do Prompt</b> (aparece em “Testar, contrato e integração”): cada campo leva <span class="mono">quem_preenche</span> (<span class="mono">lya</span>, <span class="mono">integracao</span> ou <span class="mono">profissional</span>) e, quando integração, <span class="mono">campo_prontuario</span>.</li>
+        <li><b>Prompt de exemplo no catálogo:</b> “Triagem de risco do paciente”, com o selo “Risco do paciente” na lista de Prompts.</li>
+        <li><b>Em aberto:</b> onde a enfermagem preenche (no próprio cartão, editável, ou numa tela de Triagem só para o perfil de enfermagem) e qual permissão controla isso. Sugestão: o cartão editável no atendimento e uma tela de Triagem no mesmo padrão, mesma peça.</li>
+      </ul></div></div>
+
+      <div class="jr-h"><h3>Onboarding do primeiro acesso, atualizado</h3><span class="jr-tag" style="background:var(--navy-tint);color:var(--navy)">No protótipo</span></div>
+      <div class="jr-spec"><div class="box"><ul>
+        <li><b>Boas-vindas:</b> ganhou o caminho do paciente em 5 passos (Entrada, Triagem, Atendimento, Relatório, Conduta), antes dos botões de atendimento de teste e vídeo.</li>
+        <li><b>Passo Paciente:</b> explica que no hospital integrado o paciente vem do prontuário, e que sem integração se cadastra na Lya.</li>
+        <li><b>Novo passo “Triagem de risco”</b> no atendimento (aparece só se o agente tiver o cartão): a enfermagem faz a triagem na Lya ou ela chega do prontuário, e o médico já vê risco e sinais vitais.</li>
+        <li><b>Em tempo real:</b> diz que os cartões são definidos pela equipe da Lya para o agente. <b>Documentos:</b> o + lista os documentos de cada agente. <b>Conduta:</b> atestado, orientações, encaminhamento e pedido de exames.</li>
+        <li>Os passos de reavaliação, alta e internação entram no onboarding quando forem construídos.</li>
+      </ul></div></div>
     </section>
 
     <section class="s" id="uso">

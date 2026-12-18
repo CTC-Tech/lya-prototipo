@@ -1607,7 +1607,7 @@ pre.jr-code{margin:0;padding:14px 16px;border-radius:12px;background:#0F1B2D;col
 
       <div class="jr-h" id="estrutura-lya"><h3>Estrutura da Lya para o Rafa · foco jornada B2B</h3><span class="jr-tag" style="background:var(--navy-tint);color:var(--navy)">Novo</span></div>
       <div class="prose">
-        <p>Esquema da Erika (18/12/2026). A jornada do usuário no hospital tem <b>quatro etapas</b>. <b>As etapas não são fixas</b>: conforme o perfil, o cliente pode mudar (tirar, pular ou reordenar). <i>Leitura da letra, a confirmar.</i></p>
+        <p>Esquema da Erika (18/12/2026). A jornada do usuário no hospital tem <b>quatro etapas</b>. <b>As etapas não são fixas</b>: conforme o perfil, o cliente pode mudar (tirar, pular ou reordenar). <i>Foto confirmada pela Erika como a correta; só a leitura de “sumário” e de “performance” segue a confirmar.</i></p>
       </div>
       <div class="scroll-x"><table class="metrics"><thead><tr><th>Etapa</th><th>O que acontece</th><th>No protótipo hoje</th></tr></thead><tbody>
         <tr><td><b>1 · Usuário sai do PEP do hospital</b></td><td>A pessoa abre a Lya a partir do prontuário, já com o paciente da integração. Sem integração, abre a Lya direto.</td><td><span class="tag ok">Tem</span> Entrada pelo login e pela Home; paciente da lista (exemplo).</td></tr>
@@ -1617,7 +1617,7 @@ pre.jr-code{margin:0;padding:14px 16px;border-radius:12px;background:#0F1B2D;col
       </tbody></table></div>
       <div class="jr-spec"><div class="box"><h4>Para o Rafa</h4><ul>
         <li><b>Etapas configuráveis por perfil:</b> cada perfil (ou organização) liga, desliga e ordena as etapas. Nada disso fica fixo no código. Hoje o protótipo mostra o caminho completo; a configuração por perfil é <b>requisito</b>, ainda sem tela de administração.</li>
-        <li><b>O agente existe para o tempo real</b> e é <b>isolado do relatório</b>. Primeiro desenhamos o agente e os cartões de tempo real. <b>Depois</b> vêm os relatórios, que são os Smart Apps (Prompts de relatório).</li>
+        <li><b>O agente existe para o tempo real</b> e é <b>isolado do sumário</b> (no esquema está “sumário”; entendo como o relatório final, que é outra peça). Primeiro desenhamos o agente e os cartões de tempo real. <b>Depois</b> vêm os relatórios, que são os Smart Apps (Prompts de relatório).</li>
         <li><b>Descrever os dois com clareza:</b> Tempo real e Relatório (abaixo).</li>
         <li><b>Performance</b> (anotação circulada): acompanhar o desempenho do <b>agente</b> e dos <b>documentos</b> (tempo de resposta e de geração). A medição de latência e de custo por agente e por documento entra no que o back deve registrar desde o início. <i>A confirmar o que a Erika quis medir.</i></li>
       </ul></div></div>

@@ -1643,16 +1643,16 @@ pre.jr-code{margin:0;padding:14px 16px;border-radius:12px;background:#0F1B2D;col
           <tr><td><b>Perguntas no chat</b></td><td>10 por mês</td><td>600 por mês e 60 por dia <span class="muted">(número a confirmar)</span></td><td>Mesmo padrão para todas as organizações: 400 por licença/mês, compartilhadas <span class="muted">(número a confirmar)</span></td></tr>
           <tr><td><b>Páginas de exame lidas</b></td><td>10 por mês</td><td>200 por mês</td><td>100 por licença/mês</td></tr>
           <tr><td><b>Regenerar relatório</b></td><td>1 por relatório</td><td>3 por relatório</td><td>3 por relatório</td></tr>
-          <tr><td><b>Ao chegar a 100%</b></td><td>Bloqueia novos atendimentos e o chat até renovar; oferece o plano pago</td><td>Chat pausa até renovar e oferece upgrade de plano. Atendimentos acima do uso justo: suporte avalia caso a caso</td><td>Chat pausa até renovar. O gestor toca em “Pedir mais perguntas” e a Lya avalia o pedido (ver abaixo). Sem excedente automático</td></tr>
+          <tr><td><b>Ao chegar a 100%</b></td><td>Bloqueia novos atendimentos e o chat até renovar; oferece o plano pago</td><td>Chat pausa até renovar e oferece upgrade de plano. Atendimentos acima do uso justo: suporte avalia caso a caso</td><td>Chat pausa até renovar. O próprio profissional toca em “Pedir mais perguntas”; a Lya e o gestor do hospital são avisados e a Lya avalia o pedido (ver abaixo). Sem excedente automático</td></tr>
           <tr><td><b>Custo-alvo</b></td><td>≤ 150 créditos/mês por usuário (aquisição)</td><td>Margem positiva até o teto de uso justo</td><td>Franquia precificada por licença + excedente</td></tr>
         </tbody></table></div>
 
       <div class="jr-h"><h3>Decisão de 18/12/2026 · perguntas, planos e pedido de ampliação</h3><span class="jr-tag" style="background:var(--warn-tint,#fff4dc);color:#8a5a00">Para o Rafael · regra de negócio</span></div>
       <p style="margin:10px 0">Só o <b>chat</b> tem franquia de perguntas. A nota e o atendimento nunca param por causa dela. A mesma regra vale para os três tipos de cliente; muda só o que o usuário faz quando a franquia acaba.</p>
-      <div class="tw"><table class="t"><thead><tr><th>Cliente</th><th>O que recebe por mês</th><th>Quando as perguntas acabam</th><th>Quem resolve</th></tr></thead><tbody>
+      <div class="tw"><table class="t"><thead><tr><th>Cliente</th><th>O que recebe por mês</th><th>Quando as perguntas acabam</th><th>Quem pede e quem resolve</th></tr></thead><tbody>
         <tr><td><b>B2C Gratuito</b></td><td>10 atendimentos e 10 perguntas</td><td>O chat pausa até renovar (1º dia do mês). Novos atendimentos também bloqueiam quando os 10 acabam.</td><td>O próprio médico: “Ver planos” e contrata o plano pago.</td></tr>
         <tr><td><b>B2C pago (Unlimited)</b></td><td>Franquia de perguntas que renova todo mês <span class="muted">(número a definir)</span></td><td>O chat pausa até renovar.</td><td>O próprio médico: faz <b>upgrade de plano</b> para ter mais perguntas.</td></tr>
-        <tr><td><b>B2B (hospital)</b></td><td>O mesmo padrão de perguntas por mês para todas as organizações <span class="muted">(número a definir)</span></td><td>O chat pausa até renovar. Sem cobrança automática de excedente.</td><td>O gestor toca em <b>Pedir mais perguntas</b>. A Lya recebe uma notificação, avalia, entra em contato com o hospital, define outro plano e faz o aditivo do contrato.</td></tr>
+        <tr><td><b>B2B (hospital)</b></td><td>O mesmo padrão de perguntas por mês para todas as organizações <span class="muted">(número a definir)</span></td><td>O chat pausa até renovar. Sem cobrança automática de excedente.</td><td>Qualquer profissional toca em <b>Pedir mais perguntas</b>. A Lya recebe uma notificação e o <b>gestor do hospital também é avisado</b>. A Lya avalia, entra em contato com o hospital, define outro plano e faz o aditivo do contrato.</td></tr>
       </tbody></table></div>
 
       <div class="jr-h"><h3>A unidade é pergunta, não token</h3><span class="jr-tag" style="background:var(--navy-tint);color:var(--navy)">Proposta · a confirmar</span></div>
@@ -1665,16 +1665,16 @@ pre.jr-code{margin:0;padding:14px 16px;border-radius:12px;background:#0F1B2D;col
 
       <div class="jr-h"><h3>B2B · fluxo do “Pedir mais perguntas”</h3><span class="jr-tag" style="background:var(--warn-tint,#fff4dc);color:#8a5a00">Para o Rafael · fluxo novo</span></div>
       <div class="tw"><table class="t"><thead><tr><th>Passo</th><th>O que acontece</th><th>O que o back faz</th></tr></thead><tbody>
-        <tr><td><b>1 · Aviso</b></td><td>Aos 80% o gestor vê o aviso âmbar. Aos 100% o chat pausa e aparece o botão <b>Pedir mais perguntas</b>. O profissional que não é gestor lê “O gestor da organização foi avisado”.</td><td>Devolve <span class="mono">franquia_perguntas_esgotada</span> com a política <span class="mono">solicitar_ampliacao</span>.</td></tr>
-        <tr><td><b>2 · Pedido</b></td><td>Uma confirmação curta mostra o uso do mês e tem um campo de observação opcional (por exemplo, quantas perguntas a mais). Ação: Enviar pedido · Cancelar.</td><td>Grava o pedido: organização, quem pediu, uso do mês, observação e data. Só pode haver um pedido aberto por organização.</td></tr>
-        <tr><td><b>3 · Notificação</b></td><td>A tela mostra “Pedido enviado em dd/mm. A Lya entra em contato.” e o botão fica desligado.</td><td>Notifica a equipe Lya <span class="muted">(canal a definir: e-mail ou Slack interno)</span>.</td></tr>
+        <tr><td><b>1 · Aviso</b></td><td>Aos 80% o profissional vê o aviso âmbar no rodapé do chat. Aos 100% o chat pausa e aparece o botão <b>Pedir mais perguntas</b>, para <b>qualquer profissional</b> (não precisa ser gestor).</td><td>Devolve <span class="mono">franquia_perguntas_esgotada</span> com a política <span class="mono">solicitar_ampliacao</span>.</td></tr>
+        <tr><td><b>2 · Pedido</b></td><td>O profissional toca no botão. Uma confirmação curta mostra o uso do mês e tem um campo de observação opcional (por exemplo, quantas perguntas a mais). Ação: Enviar pedido · Cancelar.</td><td>Grava o pedido: organização, profissional que pediu, uso do mês, observação e data. Só pode haver um pedido aberto por organização; se outro profissional tocar, vê que o pedido já foi enviado.</td></tr>
+        <tr><td><b>3 · Notificação</b></td><td>A tela mostra “Pedido enviado em dd/mm. A Lya entra em contato com o gestor do hospital.” e o botão fica desligado para todos da organização.</td><td>Notifica a equipe Lya <span class="muted">(canal a definir: e-mail ou Slack interno)</span> e o <b>gestor do hospital</b> (alerta no app e e-mail), dizendo quem pediu e o uso do mês.</td></tr>
         <tr><td><b>4 · Avaliação</b></td><td>Fora do produto: a Lya avalia, fala com o hospital, define o novo plano e faz o aditivo do contrato.</td><td>Marca o pedido como em atendimento, se houver painel interno.</td></tr>
         <tr><td><b>5 · Liberação</b></td><td>O time Lya ajusta a franquia da organização. O chat volta na hora e o aviso some.</td><td>Campo editável por organização, que vale no lugar do padrão. Fecha o pedido como atendido.</td></tr>
       </tbody></table></div>
       <pre class="jr-code">// pedido de ampliação (B2B)
 POST /v1/organizacoes/{id}/pedidos-ampliacao
-{ "solicitante_id": "helena", "uso_pct": 1.0, "observacao": "mais 300 por mês" }
-→ 201 { "status": "aberto", "criado_em": "2026-12-18" }
+{ "solicitante_id": "helena", "uso_pct": 1.0, "observacao": "mais 300 por mês" }   // qualquer profissional da organização
+→ 201 { "status": "aberto", "criado_em": "2026-12-18", "gestores_notificados": 2 }
 → 409 { "motivo": "ja_existe_pedido_aberto" }
 
 // configuração da organização
@@ -1688,7 +1688,7 @@ POST /v1/organizacoes/{id}/pedidos-ampliacao
           <li><b>Nunca interromper um atendimento em andamento</b> por limite. O limite vale para <b>começar</b> um novo atendimento ou fazer uma nova pergunta.</li>
           <li>Esgotou o chat: o atendimento continua normal; só o chat pausa, com o motivo.</li>
           <li>Duração máxima: aviso antes do fim (“faltam 5 minutos”); ao chegar, a escuta pausa e o médico pode gerar o relatório com o que foi ouvido.</li>
-          <li>B2B: gestor vê o consumo da organização em Configurações › Uso e limites, recebe os avisos (70/90/100%) e, ao chegar a 100%, o botão “Pedir mais perguntas”. A organização não escolhe a política: quem decide a ampliação é a Lya. O profissional que esbarra no limite vê “O gestor da organização foi avisado”.</li>
+          <li>B2B: gestor vê o consumo da organização em Configurações › Uso e limites, recebe os avisos (70/90/100%) e é avisado quando algum profissional pede mais perguntas. Quem pede é o próprio profissional que esbarra no limite, pelo botão “Pedir mais perguntas”. A organização não escolhe a política: quem decide a ampliação é a Lya.</li>
           <li>B2C: o uso do mês fica em Minha conta › Faturamento (atendimentos, perguntas, páginas de exame) e no menu.</li>
         </ul></div>
         <div class="box"><h4>Regras técnicas (o que segura o custo)</h4><ol>
@@ -2322,7 +2322,7 @@ POST /v1/uso/checar
           <tr><td><b>Pagamento pendente</b></td><td>A cobrança da assinatura falhou e a Lya está tentando de novo.</td><td><span class="tag high">Atenção</span></td><td>Regularizar pagamento (abre o portal de pagamento em outra aba)</td><td>Sim</td></tr>
           <tr><td><b>Acesso suspenso</b></td><td>A cobrança não foi regularizada no prazo e o acesso foi suspenso.</td><td><span class="tag crit">Crítico</span></td><td>Regularizar pagamento</td><td>Não</td></tr>
           <tr><td><b>Uso perto do limite</b></td><td>A partir de 70, 80 ou 90% (a organização escolhe) da franquia, dos créditos ou do plano.</td><td><span class="tag high">Atenção</span></td><td>Gestor: Uso e limites. Plano individual: Ver planos.</td><td>Sim</td></tr>
-          <tr><td><b>Limite do mês atingido</b></td><td>Franquia, créditos ou atendimentos acabaram. Some quando renova ou amplia.</td><td><span class="tag crit">Crítico</span></td><td>Pedir mais perguntas (organização) ou Ver planos (conta individual). Quem não é gestor lê “O gestor já foi avisado”.</td><td>Não</td></tr>
+          <tr><td><b>Limite do mês atingido</b></td><td>Franquia, créditos ou atendimentos acabaram. Some quando renova ou amplia.</td><td><span class="tag crit">Crítico</span></td><td>Pedir mais perguntas (organização) ou Ver planos (conta individual). O pedido é feito pelo próprio profissional; o gestor do hospital é avisado.</td><td>Não</td></tr>
           <tr><td><b>Renovação de créditos</b></td><td>7 dias antes de renovar o plano ou os créditos.</td><td><span class="tag med">Informativo</span></td><td>Ver plano ou Uso e limites</td><td>Sim</td></tr>
           <tr><td><b>Período de teste acabando</b></td><td>3 dias antes do fim do teste. Desligado por padrão.</td><td><span class="tag high">Atenção</span></td><td>Ver planos</td><td>Sim</td></tr>
           <tr><td><b>Deploy ou manutenção programada</b></td><td>Escrito à mão, com data de início e fim, antes da atualização (“Hoje às 22:00, por cerca de 10 minutos, a Lya fica indisponível. Conclua os atendimentos antes.”).</td><td><span class="tag high">Atenção</span></td><td>Saiba mais (status dos serviços), opcional</td><td>Sim</td></tr>

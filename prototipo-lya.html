@@ -205,6 +205,9 @@ textarea.input{min-height:96px;resize:vertical;line-height:1.55}
 
 /* tables */
 .tw{position:relative;overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+/* Pacientes: 10 por página cabem na tela sem rolagem (notebook de 13"); com 25 ou 50 a página rola normalmente */
+.pac-t .t th{padding:8px 14px}.pac-t .t td{padding:5px 14px}.pac-t .avatar{width:30px;height:30px;font-size:11px}.pac-t .who{gap:10px}.pac-t .who b{line-height:1.25}.pac-t .who small{line-height:1.2}.pac-t .btn.sm{min-height:28px;padding:4px 10px}
+body.r-pacientes .content{padding-top:18px;padding-bottom:16px}
 table.t{border-collapse:collapse;width:100%;min-width:720px;font-size:13px}
 .t th,.t td{padding:11px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
 .t thead th{font-size:11.5px;font-weight:600;color:var(--muted);background:var(--surface-2);white-space:nowrap}
@@ -3627,7 +3630,7 @@ function pacRows(){const f=S.pcf=S.pcf||{q:"",setor:"",per:"36"},q=(f.q||"").toL
  const r=PACS.filter(x=>x[5]<=lim&&(!q||(x[0]+" "+x[2]+" "+x[3]).toLowerCase().includes(q))&&(!f.setor||x[2].startsWith(f.setor)));pgSig("pac",JSON.stringify(f));return r}
 V.pacientes=()=>ph("Pacientes","Busque pelo nome, setor, ID externo do prontuário ou código de aviso.",can("at_criar")?`<button class="btn g" data-go="atendimento">Atender sem cadastro</button><button class="btn p" data-act="reg-new">${ic("plus","i s")}Novo paciente</button>`:"")+`
   <div class="filters"><label class="search">${ic("search","i s")}<input id="pac-q" aria-label="Buscar paciente" placeholder="Nome, setor ou ID externo" value="${(S.pcf&&S.pcf.q)||""}"></label><select class="input" style="width:auto" aria-label="Setor" data-pcf="setor"><option value="">Todos os setores</option>${["Ala A","Ala B","Ambulatório","Cardiologia","Pediatria","Pronto-socorro","UTI adulto","Urologia"].map(x=>`<option ${(S.pcf&&S.pcf.setor)===x?"selected":""}>${x}</option>`).join("")}</select><div class="seg" role="group" aria-label="Período">${[["hoje","Hoje"],["36","Últimas 36 h"],["todos","Todos"]].map(([k,l])=>`<button class="${((S.pcf&&S.pcf.per)||"36")===k?"on":""}" data-act="pcf" data-k="per" data-val="${k}">${l}</button>`).join("")}</div></div>
-  <div class="tw"><table class="t"><thead><tr><th>Paciente</th><th>Setor</th><th>ID externo</th><th>Último atendimento</th><th style="text-align:right">Ações</th></tr></thead><tbody>
+  <div class="tw pac-t"><table class="t"><thead><tr><th>Paciente</th><th>Setor</th><th>ID externo</th><th>Último atendimento</th><th style="text-align:right">Ações</th></tr></thead><tbody>
   ${pgS("pac",pacRows()).map(r=>`<tr><td><div class="who"><span class="avatar">${r[0].split(" ").map(x=>x[0]).join("")}</span><span><b>${r[0]}</b><small>${r[1]}</small></span></div></td><td>${r[2]}</td><td class="mono">${r[3]}</td><td class="mono">${r[4]}</td><td><div class="row-acts"><button class="btn t sm" data-act="pt-last" data-val="${r[0]}" title="Abre o último atendimento como ficou ao encerrar, com as versões da IA e editada">${ic("doc","i s")}Último atendimento</button><button class="btn t sm" data-go="paciente" title="Ficha atualizada do paciente">${ic("user","i s")}Ficha</button>${can("at_criar")?`<button class="btn p sm" data-act="pt-atender" data-val="${r[0]}|${r[1]}" title="Iniciar atendimento deste paciente">${ic("mic","i s")}Atender</button>`:""}</div></td></tr>`).join("")}
   </tbody></table></div>${pacRows().length?"":`<div class="card empty-st">${ic("search")}<b>Nenhum paciente com esses filtros</b><span class="small muted">Mude o setor, o período ou limpe a busca.</span><button class="btn g sm" data-act="pcf-clear">Limpar filtros</button></div>`}${pager("pac",pacRows().length,"pacientes")}`;
 

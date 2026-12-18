@@ -407,7 +407,7 @@ body:not(.nav-open):not(.nav-peek) .brand{justify-content:center;padding:0}
 .ns.writing .nd{background:var(--surface);border:2.5px solid var(--btn);box-shadow:0 0 0 3px var(--navy-tint)}
 .ns.todo .nd{background:transparent;border:1.5px dashed var(--line)}
 .ns.warn .nd{background:var(--warn)}
-.ns.todo h4{color:var(--line)}
+.ns.todo h4{color:var(--line)}.ns.empty .nd{background:transparent;border:1.5px dashed var(--line)}.ns-empty{color:var(--muted);font-size:13.5px}.ns-empty .ns-fill{display:inline;width:auto;font:inherit;font-size:13.5px;font-weight:600;color:var(--btn);background:none;border:0;padding:0;margin-left:4px;cursor:pointer;text-decoration:underline;text-underline-offset:2px}.ns-empty .ns-fill:hover,.ns-empty .ns-fill:focus-visible{color:var(--ink)}
 .skel{display:block;height:10px;width:min(480px,80%);border-radius:5px;background:var(--surface-2)}
 .fresh{background:var(--hl);border-radius:4px;padding:1px 3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .pend{background:var(--warn-tint);color:var(--warn);border-radius:4px;padding:1px 4px}
@@ -2990,8 +2990,9 @@ function noteHtml(){
     if(br.length){if(!lines.length)st="done";body+=(body?" ":"")+br.map(p=>`<span class="prevtx">${p[2]===p[0]?"":"Em 12/08: "}${p[1]} <small>do atendimento de 12/08 · confirme</small></span>`).join(" ")}
     if(rv){body+=(body?" ":"")+(c.res[rv[0]]?`<span class="fresh">${rv[6]}</span>`:`<span class="pend">${rv[5]}</span>`);if(c.phase==="rev"&&!c.res[rv[0]])st="warn"}
     const ed=(c.edits||{})[title],editing=c.editSec===title,canEd=c.phase==="rev"&&can("at_criar");
+    if(rev&&st==="todo")st="empty";
     if(editing)return `<div class="ns ${st} editing"><span class="nd" aria-hidden="true"></span><div><h4>${title}</h4><textarea class="input ns-ta" id="ns-ta" aria-label="Editar ${title}">${(ed!=null?ed:body.replace(/<small>.*?<\/small>/g,"").replace(/<[^>]+>/g,"")).trim()}</textarea><div class="ns-eda"><button class="btn p sm" data-act="sec-save" data-val="${title}">Salvar</button><button class="btn q sm" data-act="sec-x">Cancelar</button><span class="small muted">A versão da IA fica guardada para o histórico de versões.</span></div></div></div>`;
-    return `<div class="ns ${st} ${ed!=null?"edited":""}"><span class="nd" aria-hidden="true"></span><div><h4>${title}${ed!=null?'<span class="ed-tag">editado por você</span>':""}${canEd?`<button class="iconbtn sm ns-edb" data-act="sec-edit" data-val="${title}" aria-label="Editar ${title}" title="Editar">${ic("edit","i s")}</button>`:""}</h4>${st==="todo"?`<span class="skel"></span>`:`<p>${ed!=null?ed.replace(/</g,"&lt;"):body}</p>`}</div></div>`;
+    return `<div class="ns ${st} ${ed!=null?"edited":""}"><span class="nd" aria-hidden="true"></span><div><h4>${title}${ed!=null?'<span class="ed-tag">editado por você</span>':""}${canEd?`<button class="iconbtn sm ns-edb" data-act="sec-edit" data-val="${title}" aria-label="Editar ${title}" title="Editar">${ic("edit","i s")}</button>`:""}</h4>${st==="todo"?`<span class="skel"></span>`:st==="empty"&&ed==null?`<p class="ns-empty">A Lya não ouviu nada sobre isso na conversa.${canEd?` <button class="ns-fill" data-act="sec-edit" data-val="${title}">Preencher</button>`:""}</p>`:`<p>${ed!=null?ed.replace(/</g,"&lt;"):body}</p>`}</div></div>`;
   }).join("");
   if(c.notes&&c.notes.trim())secs+=`<div class="ns done"><span class="nd" aria-hidden="true"></span><div><h4>Notas do médico</h4><p><span class="prevtx">${c.notes.replace(/</g,"&lt;")} <small>das suas notas · a Lya usou no relatório · confira</small></span></p></div></div>`;
   const emptyRow="";

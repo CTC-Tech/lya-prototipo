@@ -2685,7 +2685,9 @@ function micSel(){const cur=S.prep.mic||MICS[0][0],m=MICS.find(x=>x[0]===cur)||M
  return `<div class="agw micw"><button type="button" class="hp2-pill agb ${bad?"bad":""}" data-act="mic-tg" aria-haspopup="listbox" aria-expanded="${!!S.micOpen}" title="${bad?"Sem sinal do microfone":"Microfone"}">${ic("mic","i s")}<span class="agv">${m[0]}</span>${sigBars(bad?1:m[2],bad)}${ic("chev","i s chev-d")}</button>
   ${S.micOpen?`<div class="agpop" role="dialog" aria-label="Escolher microfone"><div class="ag-g">Microfones encontrados</div><div class="ag-l" role="listbox">${MICS.map(x=>`<button type="button" role="option" class="ag-o mic-o ${x[0]===m[0]?"on":""}" aria-selected="${x[0]===m[0]}" data-act="mic-pick" data-val="${x[0]}"><span class="mo-t"><span>${x[0]}</span><small>${x[1]}</small></span>${sigBars(x[0]===m[0]&&bad?1:x[2],x[0]===m[0]&&bad)}${x[0]===m[0]?ic("check","i s"):'<span class="mo-sp"></span>'}</button>`).join("")}</div>
    <button type="button" class="ag-test" data-act="mic-test">${ic("mic","i s")}Testar o microfone</button></div>`:""}</div>${bad?`<span class="hp2-micwarn">${ic("alert","i s")}Sem sinal do microfone</span>`:""}`}
-const anexOnP=()=>agcOf(S.prep&&S.prep.as).ex!==false,anexOnC=()=>agcOf(S.c&&S.c.ag).ex!==false;
+/* Recursos que cada organização pode desligar (simulados nos Controles do protótipo): calculadoras, anexar arquivo e resumo do último atendimento. */
+const calcOn=ag=>agcOf(ag).calc!==false&&!S.offCalc,ultOn=()=>!S.offUlt;
+const anexOnP=()=>agcOf(S.prep&&S.prep.as).ex!==false&&!S.offAnex,anexOnC=()=>agcOf(S.c&&S.c.ag).ex!==false&&!S.offAnex;
 function agSel(){const p=S.prep;return `<div class="agw"><button type="button" class="hp2-pill agb" data-act="ag-tg" aria-haspopup="listbox" aria-expanded="${!!S.agOpen}" title="Agente do atendimento">${ic("layers","i s")}<span class="agv">${p.as||"Clínica Médica"}</span>${ic("chev","i s chev-d")}</button>
   ${S.agOpen?`<div class="agpop" role="dialog" aria-label="Escolher agente"><label class="ag-s">${ic("search","i s")}<input id="ag-q" autocomplete="off" placeholder="Digite para buscar" aria-label="Buscar agente"></label><div class="ag-l" role="listbox" id="ag-l">${agList("")}</div></div>`:""}</div>`}
 function homePrep(mode,parts){
@@ -5324,6 +5326,11 @@ function protoDock(){
    cen+=f("Paciente",seg("pd-empty",S.emptyDay?"1":"0",[["0","Com pacientes"],["1","Sem nenhum paciente"]]),b2c?"Sem nenhum paciente: o médico começa cadastrando o primeiro ou atendendo sem cadastro.":"Sem nenhum paciente: nada aberto. O médico cadastra um paciente ou atende sem cadastro.");
    cen+=f("Microfone",seg("pd-mic",S.micOff?"1":"0",[["0","Com sinal"],["1","Sem sinal"]]),"Sem sinal: aviso e botão de iniciar bloqueado.");
   }
+  if(!b2c&&(S.route==="atendimento"||S.route==="inicio")){
+   cen+=f("Calculadoras",seg("pd-off",S.offCalc?"calc1":"calc0",[["calc0","Com"],["calc1","Sem"]]),"Sem: some da lista de ferramentas e o painel de calculadoras não abre. Configuração da organização.");
+   cen+=f("Anexar arquivo",seg("pd-off",S.offAnex?"anex1":"anex0",[["anex0","Com"],["anex1","Sem"]]),"Sem: some das ferramentas, das notas e da tela inicial. A Lya não lê arquivos neste atendimento.");
+   cen+=f("Resumo do último atendimento",seg("pd-off",S.offUlt?"ult1":"ult0",[["ult0","Com"],["ult1","Sem"]]),"Sem: o cartão e o painel do último atendimento somem. Se a organização não usa essa função ou o paciente não tem atendimento anterior, a tela fica assim.");
+  }
   if(!b2c&&(S.route==="atendimento"||S.route==="inicio"))cen+=f("Conexão com a internet",seg("pd-net",netK(),[["good","Boa"],["mid","Instável"],["bad","Sem conexão"]]),"Instável ou sem conexão: o indicador de conexão e a cápsula de gravação mudam de cor. Sem faixa de mensagem.");
   if(S.route==="atendimento"||S.route==="inicio")cen+=f("Lya no painel lateral (extensão)",`<button class="btn g sm" data-act="lat-open" data-val="meet">Chamada de vídeo</button> <button class="btn g sm" data-act="lat-open" data-val="ehr">Prontuário</button>`,"Simula a extensão do Chrome: uma tela de fundo falsa com a Lya numa coluna ao lado, só com o tempo real; ao gerar o relatório, abre em tela inteira. Esc fecha.");
   if(S.route==="atendimento"&&!b2c&&!agcOf(S.prep.as).flux)cen+=f("Smart Apps em tempo real",seg("pd-rt",String(rtN()),[["1","1 Smart App"],["2","2 Smart Apps"],["3","3 Smart Apps"],["4","4 Smart Apps"]]),"Quantos Smart Apps aparecem na aba Em tempo real, contando o check-list. Link: acrescente rt=1, rt=2, rt=3 ou rt=4 ao endereço.");
@@ -6554,6 +6561,7 @@ document.addEventListener("click",e=>{
    case"go-uso":S.tab.cfg="uso";go("configuracoes");break;
    case"pd-mic":S.micOff=v==="1";render();break;
    case"pd-net":S.net=v;render();break;
+   case"pd-off":{const on=v.endsWith("1"),k=v.slice(0,-1);if(k==="calc"){S.offCalc=on;if(on&&S.atSide==="calc")S.atSide=null}else if(k==="anex")S.offAnex=on;else if(k==="ult"){S.offUlt=on;if(on&&S.atSide==="ult")S.atSide=null}render();break}
   case"pd-wkn":S.wkN=v;render();break;
    case"pd-logo":S.orgNoLogo=v==="0";render();break;
    case"org-logo":S.orgNoLogo=v==="0";render();toast(S.orgNoLogo?"Logo removido · aparecem as iniciais":"Logo enviado",{type:"info"});break;
@@ -7031,7 +7039,7 @@ function wkInfoBody(){
      <div class="wk-r"><span class="wk-l">${ic("lang","i s")}Idioma</span>${langBtn("info")}</div>
      ${wkRow("clock","Data","Hoje, às "+hhmm())}</section>`;
     const tools=[];
-    if(can("sa_list"))tools.push(wkTool("hpulse","Calculadoras",'data-go="calculadoras"'));
+    if(can("sa_list")&&!S.offCalc)tools.push(wkTool("hpulse","Calculadoras",'data-go="calculadoras"'));
     if(can("at_exam")&&anexOnP())tools.push(`<label class="wk-tl" tabindex="0" title="PDF ou imagem. A Lya lê e organiza em Dados Clínicos." onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.querySelector('input').click()}">${ic("clip","i s")}<span>${files.length?"Anexos · "+files.length:"Anexar arquivo"}</span><input type="file" id="prep-file" accept=".pdf,image/*" multiple hidden></label>${files.length?`<div class="wk-files">${files.map((f,k)=>`<span class="wk-file" title="${f.n}">${ic("file","i s")}<b>${f.n}</b><button data-act="prep-unfile" data-val="${k}" aria-label="Remover ${f.n}">${ic("x","i s")}</button></span>`).join("")}</div>`:""}`);
     if(tools.length)h+=`<section class="wk-card" aria-label="Ferramentas"><h3>Ferramentas</h3>${tools.join("")}</section>`;
     if(typeof newsCard==="function"){const n=newsCard();if(n)h+=`<div class="wk-news">${n}</div>`}
@@ -7046,9 +7054,9 @@ function wkInfoBody(){
     ${wkRow("hist","Duração",`<span class="mono" id="c-timer2">${mmss(c.t)}</span>`)}
     ${hist||c.closed?"":wkRow("link","Conexão",netVal())}
     ${hist?"":`<div class="wk-r"><span class="wk-l">${ic("lang","i s")}Idioma</span>${langBtn("info")}</div>`}</section>`;
-  if(!hist&&CS.prev&&!c.cir)h+=`<section class="wk-card" aria-label="Último atendimento"><button class="wk-tl wk-last" data-act="at-side" data-val="ult">${ic("hist","i s")}<span>Resumo do último atendimento</span><span class="cnt" title="Itens em aberto">${CS.prev.aberto.length}</span></button></section>`;
+  if(!hist&&CS.prev&&!c.cir&&ultOn())h+=`<section class="wk-card" aria-label="Último atendimento"><button class="wk-tl wk-last" data-act="at-side" data-val="ult">${ic("hist","i s")}<span>Resumo do último atendimento</span><span class="cnt" title="Itens em aberto">${CS.prev.aberto.length}</span></button></section>`;
   const tl=[];
-  if(!hist&&agcOf(c.ag).calc!==false)tl.push(wkTool("hpulse","Calculadoras",'data-act="at-side" data-val="calc"'));
+  if(!hist&&calcOn(c.ag))tl.push(wkTool("hpulse","Calculadoras",'data-act="at-side" data-val="calc"'));
   if(!hist&&can("at_exam")&&anexOnC())tl.push(`<label class="wk-tl" tabindex="0" title="PDF ou imagem. A Lya lê e organiza em Dados Clínicos." onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.querySelector('input').click()}">${ic("clip","i s")}<span>${(S.prep.files||[]).length?"Anexos":"Anexar arquivo"}</span>${(()=>{const fl=S.prep.files||[];if(!fl.length)return "";const rd=fl.some(f=>f.st==="lendo");return `<span class="wk-att ${rd?"rd":"ok"}" role="status">${rd?'<span class="spin" aria-hidden="true"></span>Lendo':ic("check","i s")+fl.length}</span>`})()}<input type="file" id="c-file" accept=".pdf,image/*" multiple hidden></label>${(()=>{const fl=S.prep.files||[];return fl.length?`<ul class="wk-fl" aria-label="Arquivos anexados">${fl.slice(-3).map(f=>`<li class="${f.st}"><span class="wk-fn" title="${f.n}">${f.n}</span><small>${f.st==="lendo"?"lendo…":"lido"}</small></li>`).join("")}${fl.length>3?`<li class="more">+${fl.length-3} anexos</li>`:""}</ul>`:""})()}`);
   if(tl.length)h+=`<section class="wk-card" aria-label="Ferramentas"><h3>Ferramentas</h3>${tl.join("")}</section>`;
   return h;
@@ -7070,7 +7078,7 @@ function wkChatPanel(){
 }
 /* Na tela de atendimento, o painel da direita também abre a conversa com a Lya, o resumo do último atendimento e as calculadoras (S.atSide: chat | ult | calc), na mesma proporção do chat */
 const atMode=()=>wkOn()&&!!S.c&&(S.route==="atendimento"||S.route==="relatorio");
-const atSideK=()=>atMode()&&S.atSide&&(S.atSide!=="ult"||CS.prev)?S.atSide:null;
+const atSideK=()=>atMode()&&S.atSide&&(S.atSide!=="ult"||(CS.prev&&ultOn()))&&(S.atSide!=="calc"||!S.offCalc)?S.atSide:null;
 const AT_SP={ult:["hist","Último atendimento"],calc:["hpulse","Calculadoras"]};
 const atToolBody=k=>k==="calc"?calcTab():ultHtml();
 function atToolPanel(k){const [i,t]=AT_SP[k];

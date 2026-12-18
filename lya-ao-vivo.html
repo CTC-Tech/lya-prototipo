@@ -994,7 +994,7 @@ pre.jr-code{margin:0;padding:14px 16px;border-radius:12px;background:#0F1B2D;col
           <tr><td><b>Atendimento · resposta</b></td><td>Etiqueta do escopo, “N fontes consultadas”, pontos curtos com chip de fonte em cada afirmação, alerta de segurança destacado, Referências no fim.</td><td>Abrir a fonte (trecho exato) · Ir ao trecho · Inserir no relatório (só sobre o paciente) · Gerar documento · copiar · útil/não útil</td><td>Pergunta de plataforma: “Ir para a Ajuda”. Pergunta geral detectada: marcada “(detectada pela Lya)”, sem dados do paciente e sem ir ao relatório.</td></tr>
           <tr><td><b>Depois do relatório</b></td><td>Atalhos mudam: Revisar pendências, Explicar ao paciente, Orientações ao paciente, Checar a prescrição.</td><td>Atalho · perguntar</td><td>Pendências listadas com o que falta; explicação em linguagem simples para ler ou enviar; orientações viram documento.</td></tr>
           <tr><td><b>Depois de encerrado e integrado</b></td><td>O botão “Inserir no relatório” não aparece mais.</td><td>—</td><td>Não existe adendo: o atendimento encerrado é somente leitura.</td></tr>
-          <tr><td><b>Limite de perguntas</b></td><td>Aos 80%: rodapé âmbar com “N de M perguntas”. Aos 100%: aviso no lugar do campo.</td><td>Conta individual: Ver planos. Organização: Pedir mais perguntas · Uso e limites</td><td>O atendimento continua; só o chat pausa (ver “Uso, limites e travas”).</td></tr>
+          <tr><td><b>Limite de perguntas</b></td><td>Aos 80% da conversa: rodapé âmbar com “N de 10 interações”. Aos 100%: aviso no lugar do campo.</td><td>Conta individual: Ver planos. Organização: Pedir mais perguntas · Uso e limites</td><td>O atendimento continua; só o chat pausa (ver “Uso, limites e travas”).</td></tr>
         </tbody></table></div>
 
       <div class="jr-h"><h3>06 · Gerar relatório</h3><span class="jr-tag" style="background:var(--navy-tint);color:var(--navy)">Ajustada</span></div>
@@ -1632,7 +1632,7 @@ pre.jr-code{margin:0;padding:14px 16px;border-radius:12px;background:#0F1B2D;col
           <tr><td>Ler exame anexado</td><td>≈ 1 por página</td><td>Leitura de PDF ou imagem e organização em Dados Clínicos.</td></tr>
           <tr><td>Documento extra (atestado, encaminhamento)</td><td>≈ 0,5</td><td>Modelo preenchido com dados do relatório.</td></tr>
         </tbody></table></div>
-      <p class="small muted" style="margin:6px 0 0">1 crédito ≈ 10 mil tokens (entrada + saída) do modelo padrão. O valor em reais do crédito acompanha o contrato com o provedor de IA.</p>
+      <p class="small muted" style="margin:6px 0 0">1 crédito ≈ 10 mil tokens (entrada + saída) do modelo padrão. O valor em reais do crédito acompanha o contrato com o provedor de IA. Os créditos do chat desta tabela foram estimados para um modelo médio; com o Luna eles devem cair, e a medição das primeiras semanas recalibra.</p>
 
       <div class="jr-h"><h3>Limites por tipo de cliente</h3><span class="jr-tag" style="background:var(--navy-tint);color:var(--navy)">Aprovados em 29/10/2026 · perguntas e ampliação atualizadas em 18/12/2026</span></div>
       <div class="scroll-x"><table class="metrics">
@@ -1640,46 +1640,67 @@ pre.jr-code{margin:0;padding:14px 16px;border-radius:12px;background:#0F1B2D;col
         <tbody>
           <tr><td><b>Atendimentos</b></td><td>10 por mês</td><td>300 por mês (uso justo, ≈ 15 por dia útil)</td><td>Franquia: 250 por licença/mês, compartilhada na organização</td></tr>
           <tr><td><b>Duração máxima</b></td><td>30 min (aviso aos 25)</td><td>60 min (aviso aos 50)</td><td>Definida pela organização (padrão 90 min)</td></tr>
-          <tr><td><b>Perguntas no chat</b></td><td>10 por mês</td><td>600 por mês e 60 por dia <span class="muted">(número a confirmar)</span></td><td>Mesmo padrão para todas as organizações: 400 por licença/mês, compartilhadas <span class="muted">(número a confirmar)</span></td></tr>
+          <tr><td><b>Chat com a Lya</b></td><td>1 conversa por atendimento (até 10 interações) e 5 conversas fora do atendimento por mês</td><td>O mesmo modelo, com limites maiores <span class="muted">(a definir)</span></td><td>O mesmo modelo, com o mesmo padrão para todas as organizações <span class="muted">(a definir)</span></td></tr>
           <tr><td><b>Páginas de exame lidas</b></td><td>10 por mês</td><td>200 por mês</td><td>100 por licença/mês</td></tr>
           <tr><td><b>Regenerar relatório</b></td><td>1 por relatório</td><td>3 por relatório</td><td>3 por relatório</td></tr>
-          <tr><td><b>Ao chegar a 100%</b></td><td>Bloqueia novos atendimentos e o chat até renovar; oferece o plano pago</td><td>Chat pausa até renovar e oferece upgrade de plano. Atendimentos acima do uso justo: suporte avalia caso a caso</td><td>Chat pausa até renovar. O próprio profissional toca em “Pedir mais perguntas”; a Lya e o gestor do hospital são avisados e a Lya avalia o pedido (ver abaixo). Sem excedente automático</td></tr>
+          <tr><td><b>Ao chegar a 100%</b></td><td>Bloqueia novos atendimentos até renovar. O chat pausa só na conversa que chegou ao teto, ou nas conversas de fora; oferece o plano pago</td><td>O chat pausa como no gratuito e oferece upgrade de plano. Atendimentos acima do uso justo: suporte avalia caso a caso</td><td>O chat pausa como no gratuito. O próprio profissional toca em “Pedir mais perguntas”; a Lya e o gestor do hospital são avisados e a Lya avalia o pedido (ver abaixo). Sem excedente automático</td></tr>
           <tr><td><b>Custo-alvo</b></td><td>≤ 150 créditos/mês por usuário (aquisição)</td><td>Margem positiva até o teto de uso justo</td><td>Franquia precificada por licença + excedente</td></tr>
         </tbody></table></div>
 
-      <div class="jr-h"><h3>Decisão de 18/12/2026 · perguntas, planos e pedido de ampliação</h3><span class="jr-tag" style="background:var(--warn-tint,#fff4dc);color:#8a5a00">Para o Rafael · regra de negócio</span></div>
-      <p style="margin:10px 0">Só o <b>chat</b> tem franquia de perguntas. A nota e o atendimento nunca param por causa dela. A mesma regra vale para os três tipos de cliente; muda só o que o usuário faz quando a franquia acaba.</p>
-      <div class="tw"><table class="t"><thead><tr><th>Cliente</th><th>O que recebe por mês</th><th>Quando as perguntas acabam</th><th>Quem pede e quem resolve</th></tr></thead><tbody>
-        <tr><td><b>B2C Gratuito</b></td><td>10 atendimentos e 10 perguntas</td><td>O chat pausa até renovar (1º dia do mês). Novos atendimentos também bloqueiam quando os 10 acabam.</td><td>O próprio médico: “Ver planos” e contrata o plano pago.</td></tr>
-        <tr><td><b>B2C pago (Unlimited)</b></td><td>Franquia de perguntas que renova todo mês <span class="muted">(número a definir)</span></td><td>O chat pausa até renovar.</td><td>O próprio médico: faz <b>upgrade de plano</b> para ter mais perguntas.</td></tr>
-        <tr><td><b>B2B (hospital)</b></td><td>O mesmo padrão de perguntas por mês para todas as organizações <span class="muted">(número a definir)</span></td><td>O chat pausa até renovar. Sem cobrança automática de excedente.</td><td>Qualquer profissional toca em <b>Pedir mais perguntas</b>. A Lya recebe uma notificação e o <b>gestor do hospital também é avisado</b>. A Lya avalia, entra em contato com o hospital, define outro plano e faz o aditivo do contrato.</td></tr>
+      <div class="jr-h"><h3>Decisão de 18/12/2026 · como o chat é limitado</h3><span class="jr-tag" style="background:var(--warn-tint,#fff4dc);color:#8a5a00">Para o Rafael · regra de negócio</span></div>
+      <p style="margin:10px 0">Só o <b>chat</b> tem limite. A nota e o atendimento nunca param por causa dele. <b>Cada atendimento tem a sua conversa com a Lya</b>, com um teto de interações. Fora do atendimento (o Fale com a Lya aberto pelo menu ou pela tela inicial) há um número de conversas por mês. O limite conta conversas e interações, <b>não tokens</b>.</p>
+      <div class="tw"><table class="t"><thead><tr><th>Cliente</th><th>Chat dentro do atendimento</th><th>Chat fora do atendimento</th><th>Quando acaba</th><th>Quem resolve</th></tr></thead><tbody>
+        <tr><td><b>B2C Gratuito</b></td><td>1 conversa por atendimento, até <b>10 interações</b>. Os 10 atendimentos do mês dão 10 conversas.</td><td><b>5 conversas</b> por mês, até 10 interações cada <span class="muted">(teto a confirmar)</span></td><td>Teto da conversa: só o chat daquele atendimento pausa e o atendimento continua. Conversas de fora acabaram: o chat de fora pausa até renovar (1º dia do mês).</td><td>O médico: “Ver planos” e contrata o plano pago.</td></tr>
+        <tr><td><b>B2C pago (Unlimited)</b></td><td>O mesmo modelo, com teto maior por conversa <span class="muted">(a definir; sugestão: 20)</span></td><td>Mais conversas por mês <span class="muted">(a definir)</span></td><td>O mesmo comportamento do gratuito.</td><td>O médico: faz <b>upgrade de plano</b>.</td></tr>
+        <tr><td><b>B2B (hospital)</b></td><td>O mesmo modelo e o <b>mesmo padrão para todas as organizações</b> <span class="muted">(a definir; sugestão: 20)</span></td><td>Conversas por mês, igual para todas <span class="muted">(a definir)</span></td><td>O mesmo comportamento. Sem cobrança automática de excedente.</td><td>Qualquer profissional toca em <b>Pedir mais perguntas</b>. A Lya recebe uma notificação e o <b>gestor do hospital também é avisado</b>. A Lya avalia, fala com o hospital, define outro plano e faz o aditivo do contrato.</td></tr>
       </tbody></table></div>
+      <p class="small muted" style="margin:6px 0 0"><b>Interação</b> é cada mensagem que o profissional envia ao chat. Editar e reenviar conta como nova. Uma pergunta geral feita dentro do atendimento conta no teto daquele atendimento <span class="muted">(a confirmar)</span>. O botão se chama “Pedir mais perguntas” para o usuário, e o pedido é para ampliar o limite do chat da organização.</p>
 
-      <div class="jr-h"><h3>A unidade é pergunta, não token</h3><span class="jr-tag" style="background:var(--navy-tint);color:var(--navy)">Proposta · a confirmar</span></div>
+      <div class="jr-h"><h3>Por que conversa por atendimento e não pergunta solta ou token</h3><span class="jr-tag" style="background:var(--navy-tint);color:var(--navy)">Decidido</span></div>
       <div class="jr-spec"><div class="box"><ul>
-        <li><b>Para o usuário, contar perguntas.</b> O médico não sabe o que é token e não consegue prever quanto vai gastar. “7 de 10 perguntas” ele entende.</li>
-        <li><b>Cada mensagem enviada ao chat conta 1 pergunta</b>, seja sobre o paciente ou geral. Editar e reenviar conta uma nova. Os dois escopos contam igual, mesmo a pergunta com paciente custando mais.</li>
-        <li><b>Por dentro, o medidor de créditos continua</b> (tokens de entrada e saída, por usuário, organização e atendimento). Ele serve para a Lya saber o custo real. Se o custo médio de uma pergunta sair diferente do previsto, ajusta-se o <b>tamanho da franquia</b>, e não a unidade.</li>
-        <li><b>Teto de tamanho</b> na pergunta e na resposta (já nas regras técnicas abaixo), para que 1 pergunta não vire uma conta cara.</li>
+        <li>O médico faz 14, 15, 20 perguntas no mesmo paciente. Contar cada uma estouraria o plano gratuito dentro de um único atendimento. “Uma conversa por atendimento” é fácil de entender e combina com os 10 atendimentos do plano.</li>
+        <li><b>O teto por conversa segura o custo.</b> O pior caso de um usuário gratuito é de 150 interações por mês (10 atendimentos × 10, mais 5 conversas de fora × 10).</li>
+        <li><b>Tokens ficam por dentro.</b> O médico não sabe o que é token. O medidor de créditos continua gravando o custo real, para a Lya calibrar os limites.</li>
       </ul></div></div>
+
+      <div class="jr-h"><h3>Modelo do chat e medição</h3><span class="jr-tag" style="background:var(--navy-tint);color:var(--navy)">Decidido · começar e calibrar</span></div>
+      <div class="jr-spec">
+        <div class="box"><h4>Modelo</h4><ul>
+          <li><b>GPT Luna</b> (faixa mais barata da OpenAI) em todo o chat, sobre o paciente e geral, com o raciocínio no <b>automático ou médio, nunca no mínimo</b>.</li>
+          <li>O modelo e o nível de raciocínio ficam em <b>configuração no servidor</b>, para trocar sem lançar versão.</li>
+          <li><b>Plano B:</b> se as respostas frustrarem os médicos, passar para o <b>Sol</b> (faixa média, a mesma do Claude Sonnet 5.5). O custo do chat sobe cerca de 20 vezes, e os limites são recalibrados.</li>
+          <li>Os níveis de raciocínio que o Luna aceita precisam ser conferidos na documentação da OpenAI na hora de configurar.</li>
+        </ul></div>
+        <div class="box"><h4>Custo estimado</h4><ul>
+          <li>Premissas: uns 20 mil tokens de entrada e 1 mil de saída por interação, sem cache; preços do Luna de US$ 0,10 (entrada) e US$ 0,50 (saída) por milhão de tokens, de fontes públicas. <b>Confirmar o preço na OpenAI.</b></li>
+          <li>Cerca de <b>US$ 0,0025 por interação</b>. Usuário gratuito no pior caso: cerca de <b>US$ 0,40 por mês</b>. Licença B2B com uso normal (30% dos atendimentos usam o chat, 8 interações): cerca de <b>US$ 1,50 por mês</b>.</li>
+        </ul></div>
+        <div class="box"><h4>O que medir desde o primeiro dia</h4><ul>
+          <li>Tokens de entrada e de saída <b>por interação</b>, por usuário, organização, atendimento e escopo (paciente ou geral).</li>
+          <li>Interações por conversa e <b>quantos usuários chegam ao teto</b> de cada tipo de plano.</li>
+          <li>Custo por organização e por mês, com alerta de uso fora do padrão.</li>
+          <li>Revisar em <b>2 a 4 semanas</b>. Começar com limites conservadores: subir é fácil e agrada o usuário, baixar não.</li>
+        </ul></div>
+      </div>
 
       <div class="jr-h"><h3>B2B · fluxo do “Pedir mais perguntas”</h3><span class="jr-tag" style="background:var(--warn-tint,#fff4dc);color:#8a5a00">Para o Rafael · fluxo novo</span></div>
       <div class="tw"><table class="t"><thead><tr><th>Passo</th><th>O que acontece</th><th>O que o back faz</th></tr></thead><tbody>
-        <tr><td><b>1 · Aviso</b></td><td>Aos 80% o profissional vê o aviso âmbar no rodapé do chat. Aos 100% o chat pausa e aparece o botão <b>Pedir mais perguntas</b>, para <b>qualquer profissional</b> (não precisa ser gestor).</td><td>Devolve <span class="mono">franquia_perguntas_esgotada</span> com a política <span class="mono">solicitar_ampliacao</span>.</td></tr>
-        <tr><td><b>2 · Pedido</b></td><td>O profissional toca no botão. Uma confirmação curta mostra o uso do mês e tem um campo de observação opcional (por exemplo, quantas perguntas a mais). Ação: Enviar pedido · Cancelar.</td><td>Grava o pedido: organização, profissional que pediu, uso do mês, observação e data. Só pode haver um pedido aberto por organização; se outro profissional tocar, vê que o pedido já foi enviado.</td></tr>
+        <tr><td><b>1 · Aviso</b></td><td>Na 8ª de 10 interações (80%) o rodapé do chat fica âmbar. Na 10ª o chat daquela conversa pausa e aparece o botão <b>Pedir mais perguntas</b>, para <b>qualquer profissional</b> (não precisa ser gestor). O mesmo vale quando as conversas de fora do atendimento acabam.</td><td>Devolve <span class="mono">limite_chat_esgotado</span> com o escopo (<span class="mono">atendimento</span> ou <span class="mono">fora</span>) e a política <span class="mono">solicitar_ampliacao</span>.</td></tr>
+        <tr><td><b>2 · Pedido</b></td><td>O profissional toca no botão. Uma confirmação curta mostra o uso do mês e tem um campo de observação opcional. Ação: Enviar pedido · Cancelar.</td><td>Grava o pedido: organização, profissional que pediu, uso do mês, observação e data. Só pode haver um pedido aberto por organização; se outro profissional tocar, vê que o pedido já foi enviado.</td></tr>
         <tr><td><b>3 · Notificação</b></td><td>A tela mostra “Pedido enviado em dd/mm. A Lya entra em contato com o gestor do hospital.” e o botão fica desligado para todos da organização.</td><td>Notifica a equipe Lya <span class="muted">(canal a definir: e-mail ou Slack interno)</span> e o <b>gestor do hospital</b> (alerta no app e e-mail), dizendo quem pediu e o uso do mês.</td></tr>
         <tr><td><b>4 · Avaliação</b></td><td>Fora do produto: a Lya avalia, fala com o hospital, define o novo plano e faz o aditivo do contrato.</td><td>Marca o pedido como em atendimento, se houver painel interno.</td></tr>
-        <tr><td><b>5 · Liberação</b></td><td>O time Lya ajusta a franquia da organização. O chat volta na hora e o aviso some.</td><td>Campo editável por organização, que vale no lugar do padrão. Fecha o pedido como atendido.</td></tr>
+        <tr><td><b>5 · Liberação</b></td><td>O time Lya ajusta os limites de chat da organização. O chat volta na hora e o aviso some.</td><td>Campo editável por organização, que vale no lugar do padrão. Fecha o pedido como atendido.</td></tr>
       </tbody></table></div>
       <pre class="jr-code">// pedido de ampliação (B2B)
 POST /v1/organizacoes/{id}/pedidos-ampliacao
-{ "solicitante_id": "helena", "uso_pct": 1.0, "observacao": "mais 300 por mês" }   // qualquer profissional da organização
+{ "solicitante_id": "helena", "escopo": "atendimento", "observacao": "teto maior por conversa" }   // qualquer profissional da organização
 → 201 { "status": "aberto", "criado_em": "2026-12-18", "gestores_notificados": 2 }
 → 409 { "motivo": "ja_existe_pedido_aberto" }
 
 // configuração da organização
-{ "franquia_perguntas_mes": null }   // null = vale o padrão único; número = valor do aditivo</pre>
-      <p class="muted" style="margin:10px 0"><b>Ainda em aberto:</b> o número de perguntas do plano pago B2C e o do padrão B2B; se no B2B a franquia é por licença (como está hoje na tabela) ou única para a organização; o canal da notificação. Recarga avulsa de perguntas para o B2C fica fora por enquanto.</p>
+{ "limites_chat": null }   // null = vale o padrão único; objeto = valores do aditivo
+// ex.: { "interacoes_por_atendimento": 20, "conversas_fora_por_mes": 30 }</pre>
+      <p class="muted" style="margin:10px 0"><b>Ainda em aberto:</b> os números do plano pago B2C e do padrão B2B (teto por conversa e conversas fora do atendimento); o teto de interações das conversas de fora do atendimento; se a pergunta geral feita dentro do atendimento conta no teto dele; o canal da notificação para a equipe Lya. Recarga avulsa fica fora por enquanto.</p>
 
       <div class="jr-h"><h3>Como criar as travas</h3></div>
       <div class="jr-spec">
@@ -1689,13 +1710,13 @@ POST /v1/organizacoes/{id}/pedidos-ampliacao
           <li>Esgotou o chat: o atendimento continua normal; só o chat pausa, com o motivo.</li>
           <li>Duração máxima: aviso antes do fim (“faltam 5 minutos”); ao chegar, a escuta pausa e o médico pode gerar o relatório com o que foi ouvido.</li>
           <li>B2B: gestor vê o consumo da organização em Configurações › Uso e limites, recebe os avisos (70/90/100%) e é avisado quando algum profissional pede mais perguntas. Quem pede é o próprio profissional que esbarra no limite, pelo botão “Pedir mais perguntas”. A organização não escolhe a política: quem decide a ampliação é a Lya.</li>
-          <li>B2C: o uso do mês fica em Minha conta › Faturamento (atendimentos, perguntas, páginas de exame) e no menu.</li>
+          <li>B2C: o uso do mês fica em Minha conta › Faturamento (atendimentos, conversas fora do atendimento, páginas de exame) e no menu.</li>
         </ul></div>
         <div class="box"><h4>Regras técnicas (o que segura o custo)</h4><ol>
           <li><b>Medidor único</b> no back-end: cada chamada de IA grava créditos gastos por usuário, organização, atendimento e tipo de ação; os limites leem esse medidor.</li>
           <li><b>Checagem antes de chamar a IA</b> (não depois): se o saldo do período não cobre a ação, devolve o erro de limite e o front mostra a trava.</li>
           <li><b>Tempo real econômico:</b> prompts só rodam quando há fala nova (mínimo 20–30 s entre execuções), sobre a transcrição incremental e um resumo acumulado, nunca sobre a transcrição inteira a cada vez.</li>
-          <li><b>Modelo certo para cada tarefa:</b> modelo menor para tempo real e perguntas gerais; modelo maior para o relatório e perguntas com contexto.</li>
+          <li><b>Modelo certo para cada tarefa:</b> modelo menor para tempo real; modelo maior para o relatório. <b>No chat, o Luna vai em tudo</b>, com o modelo e o raciocínio em configuração no servidor (ver “Modelo do chat e medição”).</li>
           <li><b>Contexto enxuto no chat:</b> pergunta geral não leva dados do paciente; pergunta sobre o paciente leva o resumo do atendimento, não a transcrição inteira. Resposta com teto de tamanho.</li>
           <li><b>Cache:</b> leitura de exame e resumo do atendimento anterior são feitos uma vez e reaproveitados.</li>
           <li><b>Proteção contra abuso:</b> limite por minuto por usuário (ex.: 6 perguntas/min), bloqueio de perguntas repetidas idênticas e alerta de uso fora do padrão para o time CTC.</li>
@@ -1706,7 +1727,7 @@ POST /v1/uso/checar
 { "organizacao_id": "aurora", "usuario_id": "helena", "plano": "institucional",
   "acao": "chat.pergunta", "escopo": "paciente", "creditos_estimados": 1.5 }
 → 200 { "permitido": true, "uso_pct": 0.91, "aviso": "80" }
-→ 402 { "permitido": false, "motivo": "franquia_perguntas_esgotada",
+→ 402 { "permitido": false, "motivo": "limite_chat_esgotado",
         "politica": "solicitar_ampliacao", "renova_em": "2026-11-01" }</pre>
       </div>
     </section>

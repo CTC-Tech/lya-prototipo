@@ -2665,7 +2665,7 @@ function agList(q){const n=agNorm(q||"");let out="",tot=0;AGENTS.forEach(([g,l])
 const NET={good:["Boa",4,"ok","Conexão com a internet: boa"],mid:["Instável",2,"warn","Conexão instável. O áudio pode atrasar; a Lya guarda o que ouviu."],bad:["Sem conexão",1,"bad","Sem conexão. A gravação continua neste computador e é enviada quando a internet voltar."]};
 const netK=()=>NET[S.net]?S.net:"good";
 const netVal=()=>{const n=NET[netK()];return `<span class="net-v ${n[2]}" title="${n[3]}"><span class="sig ${n[2]}" aria-hidden="true">${[1,2,3,4,5].map(i=>`<i class="${i<=n[1]?"":"off"}"></i>`).join("")}</span>${n[0]}</span>`};
-const netAlert=()=>{const c=S.c,k=netK();if(k==="good"||!c||c.phase!=="live"||c.hist||c.closed)return "";const n=NET[k];return `<div class="banner ${k==="bad"?"err":"warn"} net-al" role="alert">${ic("alert","i s")}<span class="sp"><b>${k==="bad"?"Sem conexão.":"Conexão instável."}</b> ${k==="bad"?"A gravação continua neste computador e é enviada quando a internet voltar.":"O áudio pode atrasar. A Lya guarda o que ouviu e acompanha até estabilizar."}</span></div>`};
+const netAlert=()=>"";/* sem faixa de mensagem: só o indicador de conexão e a cor da cápsula */
 const MICS=[["Jabra Speak 510","USB",4],["Microfone interno","Notebook",2],["AirPods Pro","Bluetooth",3]];
 const sigBars=(n,bad)=>`<span class="sig ${bad?"bad":"ok"}" aria-hidden="true">${[1,2,3,4,5].map(i=>`<i class="${i<=n?"":"off"}"></i>`).join("")}</span>`;
 function micSel(){const cur=S.prep.mic||MICS[0][0],m=MICS.find(x=>x[0]===cur)||MICS[0],bad=!!S.micOff;
@@ -5308,7 +5308,7 @@ function protoDock(){
    cen+=f("Paciente",seg("pd-empty",S.emptyDay?"1":"0",[["0","Com pacientes"],["1","Sem nenhum paciente"]]),b2c?"Sem nenhum paciente: o médico começa cadastrando o primeiro ou atendendo sem cadastro.":"Sem nenhum paciente: nada aberto. O médico cadastra um paciente ou atende sem cadastro.");
    cen+=f("Microfone",seg("pd-mic",S.micOff?"1":"0",[["0","Com sinal"],["1","Sem sinal"]]),"Sem sinal: aviso e botão de iniciar bloqueado.");
   }
-  if(!b2c&&(S.route==="atendimento"||S.route==="inicio"))cen+=f("Conexão com a internet",seg("pd-net",netK(),[["good","Boa"],["mid","Instável"],["bad","Sem conexão"]]),"Instável ou sem conexão: alerta no topo do atendimento, cápsula de gravação muda de cor e aviso na tela inicial.");
+  if(!b2c&&(S.route==="atendimento"||S.route==="inicio"))cen+=f("Conexão com a internet",seg("pd-net",netK(),[["good","Boa"],["mid","Instável"],["bad","Sem conexão"]]),"Instável ou sem conexão: o indicador de conexão e a cápsula de gravação mudam de cor. Sem faixa de mensagem.");
   if(S.route==="atendimento"||S.route==="inicio")cen+=f("Lya no painel lateral (extensão)",`<button class="btn g sm" data-act="lat-open" data-val="meet">Chamada de vídeo</button> <button class="btn g sm" data-act="lat-open" data-val="ehr">Prontuário</button>`,"Simula a extensão do Chrome: uma tela de fundo falsa com a Lya numa coluna ao lado, só com o tempo real; ao gerar o relatório, abre em tela inteira. Esc fecha.");
   if(S.route==="atendimento"&&!b2c&&!agcOf(S.prep.as).flux)cen+=f("Smart Apps em tempo real",seg("pd-rt",String(rtN()),[["1","1 Smart App"],["2","2 Smart Apps"],["3","3 Smart Apps"],["4","4 Smart Apps"]]),"Quantos Smart Apps aparecem na aba Em tempo real, contando o check-list. Link: acrescente rt=1, rt=2, rt=3 ou rt=4 ao endereço.");
   if(atd)cen+=f("Velocidade da simulação",seg("c-speed",String(S.c.speed),[["1","1x"],["4","4x"]]),"Acelera a transcrição e os alertas ao vivo.");
@@ -7010,7 +7010,7 @@ function wkInfoBody(){
      <div class="wk-r col"><span class="wk-l">${ic("layers","i s")}Agente</span>${agSel()}</div>
      <div class="wk-r col"><span class="wk-l">${ic(p.mod==="Telemedicina"?"video":"user","i s")}Modalidade</span><div class="hp2-seg wk-seg" role="group" aria-label="Modalidade">${["Presencial","Telemedicina"].map(x=>`<button class="${p.mod===x?"on":""}" aria-pressed="${p.mod===x}" data-act="prep" data-k="mod" data-val="${x}">${x}</button>`).join("")}</div></div>
      <div class="wk-r col"><span class="wk-l">${ic("mic","i s")}Microfone</span>${micSel()}</div>
-     <div class="wk-r"><span class="wk-l">${ic("link","i s")}Conexão</span><span class="wk-v">${netVal()}</span></div>${netK()!=="good"?`<div class="hp2-netwarn ${netK()}">${ic("alert","i s")}${NET[netK()][3]}</div>`:""}
+     <div class="wk-r"><span class="wk-l">${ic("link","i s")}Conexão</span><span class="wk-v">${netVal()}</span></div>
      <div class="wk-r col"><span class="wk-l">${ic("doc","i s")}Estilo do texto</span><div class="hp2-seg wk-seg" role="group" aria-label="Estilo do texto">${["Conciso","Detalhado"].map(x=>`<button class="${(p.txt||"Conciso")===x?"on":""}" aria-pressed="${(p.txt||"Conciso")===x}" data-act="prep" data-k="txt" data-val="${x}">${x}</button>`).join("")}</div></div>
      <div class="wk-r"><span class="wk-l">${ic("lang","i s")}Idioma</span>${langBtn("info")}</div>
      ${wkRow("clock","Data","Hoje, às "+hhmm())}</section>`;

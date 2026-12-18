@@ -515,7 +515,7 @@ ul.dcl{list-style:none;padding:0;margin:0;display:grid;gap:10px}
 .ln2.p .who2{color:var(--teal-ink)}
 .ln2 p{font-size:14px;line-height:1.55}
 @media (max-width:600px){.ln2{grid-template-columns:46px minmax(0,1fr)}.ln2 p{grid-column:1/-1}}
-.mf{margin-top:14px;padding-top:4px}
+.mf{margin-top:14px;padding-top:4px}.mfb{margin:14px 0 4px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}.mfb-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:4px}.mfb-h b{display:block;font-size:13.5px}.mfb-h .muted{display:block;margin-top:2px}.mfb .mf-r:last-of-type{border-bottom:0}.mfb-ok{display:flex;align-items:center;gap:6px;margin:8px 0 0;color:var(--ok)}
 .mf-h{display:inline-flex;align-items:center;gap:8px;border:0;background:none;color:var(--muted);font-size:13px;cursor:pointer;padding:6px 2px}
 .mf-h b{color:var(--navy)}.mf-h svg{transition:transform .15s}.mf-h[aria-expanded=true] svg{transform:rotate(90deg)}
 .mf-b{border-left:2px solid var(--line);margin:2px 0 0 8px;padding:4px 0 2px 14px;display:grid;gap:2px}
@@ -3005,7 +3005,7 @@ function noteHtml(){
   const resumed=c.phase==="live"&&c.repOk&&c.regenAt!=null;
   const intMsg=intMsgHtml(c);
 
-  return intMsg+`<div class="nbar ${resumed?"resumed":""}"><span class="small muted nst">${resumed?`<span class="ldot"></span><b>Atendimento retomado.</b> O que for dito agora entra quando você gerar de novo.`:status}</span><span class="sp"></span>${resumed?`<button class="btn p sm" data-act="c-fin">${ic("doc","i s")}Gerar de novo</button>`:acts}</div>${genBox}${dictPanel(c)}${pfHtml()}<div class="note">${repBlocks(secs)}</div>${rateHtml()}`;
+  return intMsg+`<div class="nbar ${resumed?"resumed":""}"><span class="small muted nst">${resumed?`<span class="ldot"></span><b>Atendimento retomado.</b> O que for dito agora entra quando você gerar de novo.`:status}</span><span class="sp"></span>${resumed?`<button class="btn p sm" data-act="c-fin">${ic("doc","i s")}Gerar de novo</button>`:acts}</div>${genBox}${dictPanel(c)}${pfHtml()}<div class="note">${repBlocks(secs)}</div>${mfFbHtml()}${rateHtml()}`;
 }
 function mfRows(){const c=S.c;if(!c.mf)c.mf=(CS.meds||[]).map(m=>({de:m[0],para:m[1],conf:m[2],st:"corr"}));return c.mf}
 function mfHtml(){
@@ -3022,9 +3022,17 @@ function mfHtml(){
 function transHtml(){
   const c=S.c;const lines=C_LINES.filter(l=>l[0]<=c.t);
   if(!lines.length)return `<div class="tr-empty"><span class="wave" aria-hidden="true">${"<i></i>".repeat(5)}</span><b>${c.paused?"Atendimento pausado":"Ouvindo a conversa"}</b><span class="small muted">As falas aparecem aqui em segundos, com a hora de cada trecho. Termos médicos são corrigidos pelo vocabulário da instituição.</span><span class="small muted">Clique na hora ao lado de uma informação, em Em tempo real, para ver de qual trecho ela veio.</span></div>`;
-  return `<div class="tr-tools"><label class="search tr-q">${ic("search","i s")}<input id="tr-q" aria-label="Buscar na transcrição" placeholder="Buscar na transcrição" value="${c.trQ||""}"></label><span class="small muted" id="tr-n">${lines.length} trechos</span><span class="sp"></span><span class="small muted"><span class="fixd">termo</span> corrigido pelo vocabulário</span><button class="btn q sm" data-act="toast" data-msg="Transcrição copiada">${ic("copy","i s")}Copiar</button></div>
+  return `<div class="tr-tools"><label class="search tr-q">${ic("search","i s")}<input id="tr-q" aria-label="Buscar na transcrição" placeholder="Buscar na transcrição" value="${c.trQ||""}"></label><span class="small muted" id="tr-n">${lines.length} trechos</span><span class="sp"></span>${mfRows().length?`<button class="btn t sm" data-act="mf-jump">${ic("check","i s")}${mfRows().length} ${mfRows().length===1?"medicamento revisado":"medicamentos revisados"}</button>`:""}<span class="small muted"><span class="fixd">termo</span> corrigido pelo vocabulário</span><button class="btn q sm" data-act="toast" data-msg="Transcrição copiada">${ic("copy","i s")}Copiar</button></div>
    <div class="tr2">${(()=>{const hl=c.hl!=null?Math.max(...lines.filter(l=>l[0]<=c.hl).map(l=>l[0]),lines[0][0]):null;return lines.map(l=>`<div class="ln2 ${l[1]==="M"?"m":"p"} ${l[0]===hl?"hl":""}" data-tx="${l[2].replace(/<[^>]+>/g,"").toLowerCase().replace(/"/g,"")}"><span class="tm">${mmss(l[0])}</span><p>${l[2]}</p></div>`).join("")})()}</div>${mfHtml()}`;
 }
+/* Confirmação dos medicamentos no fim do documento: só os itens que a Lya corrigiu, sem a transcrição.
+   O retorno do médico (confirmou ou corrigiu) volta para o banco de medicamentos da Lya. */
+function mfFbHtml(){const c=S.c;if(!c||c.phase==="live"||c.phase==="gen")return "";const L=mfRows();if(!L.length)return "";
+ const ro=c.phase==="sent"||!!c.hist||!can("at_criar"),ed=c.rfe,done=L.filter(m=>m.fb).length;
+ const lab={ok:["ok","Confirmado"],fix:["navy","Ajustado por você"]};
+ const row=(m,i)=>ed===i?`<div class="mf-r ed"><span class="mf-t"><span class="mf-de cut">${cxEsc(m.de)}</span>${ic("send","i s")}</span><label class="mf-f"><span class="small muted">Medicamento correto</span><input id="rf-pa" class="input" value="${cxEsc(m.st==="orig"?m.de:m.para)}" aria-label="Medicamento correto" list="mf-cat"></label><span class="mf-x"><button class="btn q sm" data-act="rf-cancel">Cancelar</button><button class="btn p sm" data-act="rf-save" data-val="${i}">Salvar</button></span></div>`
+  :`<div class="mf-r"><span class="mf-t"><span class="mf-de ${m.st==="orig"?"":"cut"}">${cxEsc(m.de)}</span>${ic("send","i s")}<b class="mf-pa">${cxEsc(m.st==="orig"?m.de:m.para)}</b></span>${m.fb?`<span class="chip ${lab[m.fb][0]}">${lab[m.fb][1]}</span>`:""}${ro?"":`<span class="mf-x">${m.fb?"":`<button class="btn q sm" data-act="rf-ok" data-val="${i}">${ic("check","i s")}Está certo</button>`}<button class="btn t sm" data-act="rf-edit" data-val="${i}">${ic("edit","i s")}${m.fb?"Alterar":"Corrigir"}</button></span>`}</div>`;
+ return `<div class="mfb"><div class="mfb-h"><div><b>Confira os medicamentos que a Lya corrigiu</b><span class="small muted">Só os nomes que ela ajustou na transcrição. Sua resposta ajuda a Lya a acertar mais nos próximos atendimentos.</span></div>${!ro&&done<L.length&&L.length>1?`<button class="btn g sm" data-act="rf-all">Confirmar todos</button>`:""}</div>${L.map(row).join("")}${done===L.length&&!ro?`<p class="small mfb-ok">${ic("check","i s")}Obrigada. Seu retorno foi guardado para a Lya aprender.</p>`:""}<datalist id="mf-cat">${["AAS 100 MG","AMOXICILINA 500 MG","ATENOLOL 50 MG","DIPIRONA 500 MG","HIDROCORTISONA 1%","LOPERAMIDA 2 MG","LOSARTANA 50 MG","MESALAZINA 800 MG","OMEPRAZOL 20 MG","PREDNISONA 20 MG"].map(x=>`<option value="${x}">`).join("")}</datalist></div>`}
 function memedOk(){return !isB2C()||S.c.res.cpf}
 function cMain(){
   const c=S.c;
@@ -6775,6 +6783,12 @@ case"pd-notif":S.notifRead=v==="1";render();break;
   case"mf-edit":S.c.mfo=true;S.c.mfe=+v;refreshConsult(["main"]);setTimeout(()=>{const i=document.getElementById(+v===-1?"mf-de":"mf-pa");if(i)i.focus()},30);break;
   case"mf-cancel":S.c.mfe=null;refreshConsult(["main"]);break;
   case"mf-save":{const de=(document.getElementById("mf-de")||{}).value||"",pa=(document.getElementById("mf-pa")||{}).value||"",L=mfRows(),i=+v;if(!de.trim()||!pa.trim()){toast("Informe o que foi ouvido e o medicamento correto");break}if(i===-1)L.push({de:de.trim(),para:pa.trim().toUpperCase(),conf:0,st:"man"});else{L[i].de=de.trim();L[i].para=pa.trim().toUpperCase();L[i].conf=0;L[i].st="man"}S.c.mfe=null;refreshConsult(["main"]);toast("Correção salva");break}
+  case"rf-ok":{const m=mfRows()[+v];if(m){m.fb="ok";refreshConsult(["main"]);toast("Confirmado · a Lya aprende com isso")}break}
+  case"rf-all":mfRows().forEach(m=>{if(!m.fb)m.fb="ok"});refreshConsult(["main"]);toast("Medicamentos confirmados · obrigada");break;
+  case"rf-edit":S.c.rfe=+v;refreshConsult(["main"]);setTimeout(()=>{const i=document.getElementById("rf-pa");if(i){i.focus();i.select()}},30);break;
+  case"rf-cancel":S.c.rfe=null;refreshConsult(["main"]);break;
+  case"rf-save":{const pa=((document.getElementById("rf-pa")||{}).value||"").trim(),m=mfRows()[+v];if(!pa){toast("Informe o medicamento correto");break}if(m){m.para=pa.toUpperCase();m.st="man";m.fb="fix";m.conf=0}S.c.rfe=null;refreshConsult(["main"]);toast("Correção guardada · obrigada");break}
+  case"mf-jump":S.c.mfo=true;refreshConsult(["main"]);setTimeout(()=>{const e=document.querySelector(".mf");if(e)e.scrollIntoView({block:"center",behavior:"smooth"})},40);break;
   case"mf-orig":mfRows()[+v].st="orig";refreshConsult(["main"]);toast("Mantido como foi ouvido");break;
   case"mf-del":mfRows().splice(+v,1);refreshConsult(["main"]);toast("Correção tirada");break; case"c-ev":S.c.tab="trans";S.c.hl=+v;refreshConsult(["tabs","main"]);setTimeout(()=>{const l=document.querySelector(".ln2.hl");if(l)l.scrollIntoView({block:"center",behavior:"smooth"})},30);break;
    case"c-tab":if(e.target.closest("[data-act=c-undoc]"))break;if((v==="calc"||v==="ult")&&wkOn()){S.atSide=v;render();break}S.c.tab=v;refreshConsult(["tabs","main"]);break;

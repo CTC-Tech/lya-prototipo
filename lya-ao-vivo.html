@@ -453,6 +453,7 @@ pre.jr-code{margin:0;padding:14px 16px;border-radius:12px;background:#0F1B2D;col
       <li><a href="#roadmap">Roadmap</a></li>
       <li><a href="#metricas">Métricas e decisões</a></li>
       <li><a href="#dev">Para o desenvolvedor</a></li>
+      <li><a href="#adendo-ps">Adendo: jornada do PS</a></li>
     </ol>
   </nav>
 
@@ -1604,19 +1605,22 @@ pre.jr-code{margin:0;padding:14px 16px;border-radius:12px;background:#0F1B2D;col
           <tr><td><b>Limite do protótipo</b></td><td>Os dados são de exemplo. “Último atendimento” de um paciente gerado abre o exemplo; as listas paginam no front, e no produto vêm do servidor.</td><td><span class="tag ok">Conhecido</span></td></tr>
       </tbody></table></div>
 
-      <div class="jr-h" id="estrutura-ps"><h3>Estrutura do atendimento no pronto-socorro · esquema da Erika, 18/12/2026</h3><span class="jr-tag" style="background:var(--navy-tint);color:var(--navy)">Novo</span></div>
+      <div class="jr-h" id="estrutura-lya"><h3>Estrutura da Lya para o Rafa · foco jornada B2B</h3><span class="jr-tag" style="background:var(--navy-tint);color:var(--navy)">Novo</span></div>
       <div class="prose">
-        <p>Esquema desenhado à mão pela Erika, que reorganiza o atendimento do <b>PS</b> em três blocos: <b>entrada e triagem</b> (enfermagem), <b>atendimento médico</b> e <b>conduta</b> (externa ou interna, com reavaliação). Abaixo, como entendi o desenho, o que o protótipo já tem na <b>Home</b> e na <b>tela de Atendimento</b> e o que ainda é construção. <b>Pontos marcados “a confirmar” são leitura minha da letra.</b></p>
+        <p>Esquema da Erika (18/12/2026). A jornada do usuário no hospital tem <b>quatro etapas</b>. <b>As etapas não são fixas</b>: conforme o perfil, o cliente pode mudar (tirar, pular ou reordenar). <i>Leitura da letra, a confirmar.</i></p>
       </div>
-      <div class="scroll-x"><table class="metrics"><thead><tr><th>Etapa</th><th>Quem faz</th><th>O que acontece</th><th>No protótipo hoje</th></tr></thead><tbody>
-        <tr><td><b>1 · Entrada do paciente</b></td><td>Recepção ou enfermagem</td><td><b>Integrado:</b> o paciente chega do prontuário (PEP). <b>Manual:</b> alguém cria o paciente na Lya. Dos dois jeitos, ele cai na triagem da Lya.</td><td><span class="tag ok">Tem</span> Home com lista e “Atendimento sem cadastro”; cadastro na Lya. Entrada integrada: a lista já aparece pronta (dado de exemplo).</td></tr>
-        <tr><td><b>2 · Triagem na Lya</b></td><td>Enfermagem</td><td>Classificação de risco (Manchester) e sinais vitais. A Lya <b>recupera a informação da triagem</b> e, no fim, <b>envia ao PEP pela integração</b> (a confirmar: envio ao fim da triagem ou só no fim do atendimento).</td><td><span class="tag ok">Tem o cartão</span> “Triagem de risco do paciente” em Em tempo real. <span class="tag warn">A construir</span> a tela de preenchimento da enfermagem.</td></tr>
-        <tr><td><b>3 · Atendimento médico</b></td><td>Médico</td><td><b>Manual:</b> abre pelo cadastro da Lya. <b>Integrado:</b> chama o paciente do PEP. Atendimento na Lya, <b>recuperando os sinais vitais (SSVV) e a triagem da enfermagem</b> sem digitar de novo.</td><td><span class="tag ok">Tem</span> Iniciar atendimento, Em tempo real, Dados Clínicos, Transcrição, Minhas notas.</td></tr>
-        <tr><td><b>4 · Gerar relatório</b></td><td>Médico</td><td>O documento do agente (ex.: Consulta de PS), montado pelos Prompts de relatório. Fecha o atendimento e abre a conduta.</td><td><span class="tag ok">Tem</span> botão + ao lado de Minhas notas; documentos por agente.</td></tr>
-        <tr><td><b>5 · Conduta ① (externa)</b></td><td>Médico</td><td>Paciente vai para casa: <b>medicação, atestado e orientação</b> → <b>sumário de alta</b> → fim do processo.</td><td><span class="tag ok">Tem</span> atestado, orientações, encaminhamento, prescrição. <span class="tag warn">A construir</span> Sumário de alta.</td></tr>
-        <tr><td><b>6 · Conduta ② (interna)</b></td><td>Médico + enfermagem</td><td>Paciente fica no PS: <b>medicação interna</b> e <b>exames</b> → <b>reavaliação</b> → (a) <b>alta externa</b> (medicação, atestado, orientação) ou (b) <b>solicitação de internação</b>.</td><td><span class="tag warn">A construir</span> medicação interna, reavaliação e solicitação de internação. Pedido de exames já existe.</td></tr>
-        <tr><td><b>7 · Fim do processo</b></td><td>Integração</td><td>O que foi feito na Lya volta ao PEP (<b>integração de informações do PEP</b>).</td><td><span class="tag ok">Tem</span> Assinar e enviar ao prontuário.</td></tr>
+      <div class="scroll-x"><table class="metrics"><thead><tr><th>Etapa</th><th>O que acontece</th><th>No protótipo hoje</th></tr></thead><tbody>
+        <tr><td><b>1 · Usuário sai do PEP do hospital</b></td><td>A pessoa abre a Lya a partir do prontuário, já com o paciente da integração. Sem integração, abre a Lya direto.</td><td><span class="tag ok">Tem</span> Entrada pelo login e pela Home; paciente da lista (exemplo).</td></tr>
+        <tr><td><b>2 · Para a tela de atendimento</b></td><td>Chega na tela de <b>Iniciar atendimento</b>: paciente, agente, modalidade e microfone.</td><td><span class="tag ok">Tem</span> Home › Iniciar atendimento.</td></tr>
+        <tr><td><b>3 · Dados do paciente · etapas de confirmação</b> <span class="muted">(destacada no esquema)</span></td><td>Antes e durante o atendimento, a pessoa <b>confirma os dados do paciente</b> (nascimento, peso, altura, CPF para prescrever). A Lya capta da fala e pede confirmação.</td><td><span class="tag ok">Tem</span> “Captado da fala” com Confirmar, Dados Clínicos e ficha do paciente.</td></tr>
+        <tr><td><b>4 · Tela de atendimento</b></td><td>Atendimento ao vivo: Em tempo real, Transcrição, Minhas notas, documentos.</td><td><span class="tag ok">Tem</span></td></tr>
       </tbody></table></div>
+      <div class="jr-spec"><div class="box"><h4>Para o Rafa</h4><ul>
+        <li><b>Etapas configuráveis por perfil:</b> cada perfil (ou organização) liga, desliga e ordena as etapas. Nada disso fica fixo no código. Hoje o protótipo mostra o caminho completo; a configuração por perfil é <b>requisito</b>, ainda sem tela de administração.</li>
+        <li><b>O agente existe para o tempo real</b> e é <b>isolado do relatório</b>. Primeiro desenhamos o agente e os cartões de tempo real. <b>Depois</b> vêm os relatórios, que são os Smart Apps (Prompts de relatório).</li>
+        <li><b>Descrever os dois com clareza:</b> Tempo real e Relatório (abaixo).</li>
+        <li><b>Performance</b> (anotação circulada): acompanhar o desempenho do <b>agente</b> e dos <b>documentos</b> (tempo de resposta e de geração). A medição de latência e de custo por agente e por documento entra no que o back deve registrar desde o início. <i>A confirmar o que a Erika quis medir.</i></li>
+      </ul></div></div>
 
       <div class="jr-h"><h3>Dois tipos de agente: tempo real e relatório</h3><span class="jr-tag" style="background:var(--navy-tint);color:var(--navy)">No protótipo</span></div>
       <div class="jr-spec"><div class="box"><ul>
@@ -1645,7 +1649,7 @@ pre.jr-code{margin:0;padding:14px 16px;border-radius:12px;background:#0F1B2D;col
 
       <div class="jr-h"><h3>Onboarding do primeiro acesso, atualizado</h3><span class="jr-tag" style="background:var(--navy-tint);color:var(--navy)">No protótipo</span></div>
       <div class="jr-spec"><div class="box"><ul>
-        <li><b>Boas-vindas:</b> ganhou o caminho do paciente em 5 passos (Entrada, Triagem, Atendimento, Relatório, Conduta), antes dos botões de atendimento de teste e vídeo.</li>
+        <li><b>Boas-vindas:</b> ganhou o caminho em 4 passos, como no esquema da jornada B2B (Entrada, Iniciar atendimento, Confirmar dados do paciente, Atendimento), antes dos botões de atendimento de teste e vídeo.</li>
         <li><b>Passo Paciente:</b> explica que no hospital integrado o paciente vem do prontuário, e que sem integração se cadastra na Lya.</li>
         <li><b>Novo passo “Triagem de risco”</b> no atendimento (aparece só se o agente tiver o cartão): a enfermagem faz a triagem na Lya ou ela chega do prontuário, e o médico já vê risco e sinais vitais.</li>
         <li><b>Em tempo real:</b> diz que os cartões são definidos pela equipe da Lya para o agente. <b>Documentos:</b> o + lista os documentos de cada agente. <b>Conduta:</b> atestado, orientações, encaminhamento e pedido de exames.</li>
@@ -2762,6 +2766,24 @@ POST /v1/uso/checar
         <tr><td><b>Teste com médicos</b> pelo link de teste (<span class="mono">?medico=1</span>), com o atendimento da linha normal</td><td>Erika</td><td><span class="tag med">A fazer</span></td></tr>
         <tr><td><b>Protótipo, guia e jornada no ar</b>, com a versão mais recente publicada</td><td>Erika e Claude</td><td><span class="tag ok">Pronto</span></td></tr>
       </tbody></table></div>
+    </section>
+
+    <section class="s" id="adendo-ps">
+      <div class="s-head"><span class="s-num">A</span><h2>Adendo · jornada pronta de Pronto-socorro</h2></div>
+      <div class="prose">
+        <p><b>Adendo à parte, para o futuro.</b> A Lya vai ter <b>jornadas específicas já prontas</b>, desenhadas para um tipo de atendimento. Este é o primeiro desenho, do <b>PS</b>, feito à mão pela Erika em 18/12/2026. <b>Não faz parte da estrutura principal acima e não está construído</b>; aqui fica como referência, com a minha leitura da letra (a confirmar).</p>
+      </div>
+      <div class="jr-h" id="estrutura-ps"><h3>Esquema do PS: entrada, triagem, atendimento médico e conduta</h3><span class="jr-tag">Futuro</span></div>
+      <div class="scroll-x"><table class="metrics"><thead><tr><th>Etapa</th><th>Quem faz</th><th>O que acontece</th><th>No protótipo hoje</th></tr></thead><tbody>
+        <tr><td><b>1 · Entrada do paciente</b></td><td>Recepção ou enfermagem</td><td><b>Integrado:</b> o paciente chega do prontuário (PEP). <b>Manual:</b> alguém cria o paciente na Lya. Dos dois jeitos, ele cai na triagem da Lya.</td><td><span class="tag ok">Tem</span> Home com lista e “Atendimento sem cadastro”; cadastro na Lya. Entrada integrada: a lista já aparece pronta (dado de exemplo).</td></tr>
+        <tr><td><b>2 · Triagem na Lya</b></td><td>Enfermagem</td><td>Classificação de risco (Manchester) e sinais vitais. A Lya <b>recupera a informação da triagem</b> e, no fim, <b>envia ao PEP pela integração</b> (a confirmar: envio ao fim da triagem ou só no fim do atendimento).</td><td><span class="tag ok">Tem o cartão</span> “Triagem de risco do paciente” em Em tempo real. <span class="tag warn">A construir</span> a tela de preenchimento da enfermagem.</td></tr>
+        <tr><td><b>3 · Atendimento médico</b></td><td>Médico</td><td><b>Manual:</b> abre pelo cadastro da Lya. <b>Integrado:</b> chama o paciente do PEP. Atendimento na Lya, <b>recuperando os sinais vitais (SSVV) e a triagem da enfermagem</b> sem digitar de novo.</td><td><span class="tag ok">Tem</span> Iniciar atendimento, Em tempo real, Dados Clínicos, Transcrição, Minhas notas.</td></tr>
+        <tr><td><b>4 · Gerar relatório</b></td><td>Médico</td><td>O documento do agente (ex.: Consulta de PS), montado pelos Prompts de relatório. Fecha o atendimento e abre a conduta.</td><td><span class="tag ok">Tem</span> botão + ao lado de Minhas notas; documentos por agente.</td></tr>
+        <tr><td><b>5 · Conduta ① (externa)</b></td><td>Médico</td><td>Paciente vai para casa: <b>medicação, atestado e orientação</b> → <b>sumário de alta</b> → fim do processo.</td><td><span class="tag ok">Tem</span> atestado, orientações, encaminhamento, prescrição. <span class="tag warn">A construir</span> Sumário de alta.</td></tr>
+        <tr><td><b>6 · Conduta ② (interna)</b></td><td>Médico + enfermagem</td><td>Paciente fica no PS: <b>medicação interna</b> e <b>exames</b> → <b>reavaliação</b> → (a) <b>alta externa</b> (medicação, atestado, orientação) ou (b) <b>solicitação de internação</b>.</td><td><span class="tag warn">A construir</span> medicação interna, reavaliação e solicitação de internação. Pedido de exames já existe.</td></tr>
+        <tr><td><b>7 · Fim do processo</b></td><td>Integração</td><td>O que foi feito na Lya volta ao PEP (<b>integração de informações do PEP</b>).</td><td><span class="tag ok">Tem</span> Assinar e enviar ao prontuário.</td></tr>
+      </tbody></table></div>
+
     </section>
 
     <footer class="end">

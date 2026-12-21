@@ -3177,8 +3177,9 @@ function sgBar(){
     const txt=[nc?nc+(nc>1?" alertas críticos":" alerta crítico"):"",nw?nw+(nw>1?" atenções":" atenção"):"",pills.length-nc-nw?(pills.length-nc-nw)+" sugest"+(pills.length-nc-nw>1?"ões":"ão"):""].filter(Boolean).join(", ");
     return `<div class="sgi-w"><button class="sgi sev-${sev}" data-act="sg-panel" aria-expanded="${open}" aria-haspopup="true" aria-label="Alertas e sugestões da Lya: ${txt}" title="${txt}">${ic("bell","i")}<b class="sgi-n" aria-hidden="true">${pills.length}</b></button>${open?`<div class="sgl" role="region" aria-label="Alertas e sugestões da Lya"><div class="sgl-h"><b>${c.phase==="rev"?"Antes de enviar":"Alertas e sugestões"}</b><span class="small muted">${txt}</span></div>${pills.join("")}</div>`:""}</div>`;
   }
-  const max=c.sgAll?pills.length:2,more=pills.length-max;
-  return `<div class="sgbar ${c.sgAll?"all":""}" role="region" aria-label="Sugestões da Lya"><span class="sg-l">${ic("spark","i s")}${c.phase==="rev"?"Antes de enviar":"Sugestões"}</span>${pills.slice(0,max).join("")}${more>0?`<button class="sgp sg-more" data-act="sg-all">+${more}</button>`:c.sgAll&&pills.length>2?`<button class="sgp sg-more" data-act="sg-all">Mostrar menos</button>`:""}</div>`;
+  /* no máximo 2 sugestões na tela, as mais graves primeiro; sem botão de expandir */
+  const max=2,more=0;
+  return `<div class="sgbar ${c.sgAll?"all":""}" role="region" aria-label="Sugestões da Lya"><span class="sg-l">${ic("spark","i s")}${c.phase==="rev"?"Antes de enviar":"Sugestões"}</span>${pills.slice(0,max).join("")}${more>0?`<button class="sgp sg-more" data-act="sg-all">+${more}</button>`:""}</div>`;
 }
 function sgPop(){
   const c=S.c,o=S.sgOpen;if(!c||!o)return "";let body="";

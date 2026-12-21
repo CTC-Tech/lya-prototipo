@@ -3010,10 +3010,11 @@ function cHead(){
    os complementares entram pelo "+", só os que estiverem liberados para o perfil. */
 const MEMED_IC=`<svg class="memed" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#5B5BE8"/><path d="M6.5 17V12.2a3.2 3.2 0 0 1 5.5-2.2 3.2 3.2 0 0 1 5.5 2.2V17" fill="none" stroke="#F2F1F5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const DOCS=[["atestado","Atestado médico","file"],["exames","Solicitação de exames","flask"],["encam","Encaminhamento","link"],["orient","Orientações ao paciente","msg"],["parecer","Parecer técnico","doc"],["relt","Relatório técnico","doc"],["conv","Relatório para convênio","file"],["aud","Relatório de auditoria","list"],["decl","Declaração de comparecimento","check"]];
-DOCS.push(["amb","Consulta ambulatorial","doc"],["ps","Consulta de PS","doc"],["adm","Admissão","doc"],["admuti","Admissão UTI","doc"],["evint","Evolução de internação","doc"],["evuti","Evolução de UTI","doc"]);
+DOCS.push(["amb","Consulta ambulatorial","doc"],["ps","Consulta de PS","doc"],["adm","Admissão","doc"],["admuti","Admissão UTI","doc"],["evint","Evolução de internação","doc"],["evuti","Evolução de UTI","doc"],["cir","Descrição cirúrgica","doc"]);
 /* O "+" do atendimento lista os documentos que os agentes (Smart Apps) do cliente produzem. Não há mais divisão entre relatório e documentos complementares. */
 const DOC_AG=["amb","ps","adm","admuti","evint","evuti"];
-const docsLeft=()=>{const c=S.c||{};return myDocs().filter(k=>DOC_AG.includes(k)&&k!==c.repDoc&&!(c.docs||[]).includes(k))};
+/* Atendimento cirúrgico: o "+" oferece só a Descrição cirúrgica (e só antes de gerar o relatório); nos demais, ela não aparece. */
+const docsLeft=()=>{const c=S.c||{};if(c.cir)return (c.repOk||c.phase!=="live")?[]:myDocs().filter(k=>k==="cir");return myDocs().filter(k=>DOC_AG.includes(k)&&k!==c.repDoc&&!(c.docs||[]).includes(k))};
 /* Integração: parâmetro da organização (tem_integracao). Sem integração, o atendimento termina em "Assinado" (PDF), sem envio, reenvio, erro de envio nem comprovante.
    Consultório (B2C) nunca tem integração. */
 function semInt(){return isB2C()||!!S.semInt}

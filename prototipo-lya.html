@@ -4808,7 +4808,9 @@ function impApply(){const X=S.imp,C=TC_IMP[X.k],all=tcAll(X.k),n={new:0,upd:0,su
  X.res.forEach(L=>{if(!(L.a in n))return;n[L.a]++;const val={};Object.entries(L.o).forEach(([k,v])=>{if(v!==null&&v!==undefined&&(!L.only||L.only.includes(k)))val[k]=v});
   if(L.a==="upd")Object.assign(L.t,val);else{const x=Object.assign({},C.neu,val,{org:X.dest!=="lya"});if(X.k!=="cid")x.id=Math.max(0,...all.map(y=>y.id))+1;all.push(x)}});
  return n}
-function impSave(name,rows){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csvTxt(rows)],{type:"text/csv;charset=utf-8"}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+/* No link do claude.ai a página só entrega arquivo pela capacidade "downloads"; fora dele, link comum. */
+function impSave(name,rows){const data=csvTxt(rows);if(window.claude&&window.claude.use){window.claude.use("downloads").then(d=>{if(!d){toast("Neste link não dá para baixar o arquivo");return}d.save({filename:name,data}).catch(e=>{if(!e||e.code!=="declined")toast("Não foi possível salvar o arquivo")})});return}
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:"text/csv;charset=utf-8"}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 const IMP_A={new:["ok","Novo"],upd:["navy","Atualiza"],sub:["teal","Vale no lugar do Padrão Lya"],same:["line","Sem mudança"],erro:["red","Fica de fora"]};
 function impDlg(){const X=S.imp;if(!X)return "";const C=TC_IMP[X.k],dest=X.dest==="lya"?"Padrão Lya (todas as organizações)":"Minha organização";
  const top=(t,p)=>`<div class="scrim" data-act="close"></div><div class="dlg dx-w" role="dialog" aria-modal="true" aria-labelledby="im-t"><h3 id="im-t">${t}</h3><p class="small muted" style="margin:0">${p}</p>`;

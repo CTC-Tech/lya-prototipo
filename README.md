@@ -81,7 +81,7 @@ Funções que **não existem hoje** (objetivo, viabilidade e prioridade sugerida
 - Origem de cada grupo em Dados Clínicos.
 - Anexos com leitura (opções e custo por página na `lya-ao-vivo.html`).
 - Minha prática (perfil do médico).
-- Extensão do Chrome e do Edge para chamada de vídeo e prontuário (a construir; passos na `lya-ao-vivo.html`).
+- Extensão do Chrome e do Edge para chamada de vídeo e prontuário (evoluir a extensão que a Lya já tem; passos na `lya-ao-vivo.html`).
 - Agrupamento dos dados (fase 2, viabilidade a validar) e plano Limitado (a definir com o PM).
 
 ## Tamanhos de tela

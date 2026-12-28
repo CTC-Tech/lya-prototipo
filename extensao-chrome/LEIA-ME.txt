@@ -3,7 +3,7 @@ LYA HEALTH · PROTÓTIPO DO PAINEL LATERAL (só o front)
 O que é: uma extensão do Chrome de teste. Clicar no ícone da Lya abre a Lya numa
 coluna ao lado da página, como o Claude no Chrome. Mostra o protótipo (tempo real da
 telemedicina, com os Smart Apps empilhados). "Gerar relatório" abre o relatório em
-tela inteira numa nova aba. Não grava áudio, não tem login e não usa dados reais.
+tela inteira numa nova aba. Não capta áudio, não tem login e não usa dados reais.
 
 Como instalar (uma vez):
 1. Abra chrome://extensions

@@ -46,8 +46,8 @@ Viabilidade: alta para a primeira fase (cálculo, preenchimento do cadastro, man
 
 Calculadoras dadas como ok pela Erika em 28/12/2026; nenhuma aparece mais como "Revisar" no protótipo. Pontos observados antes disso, para o dev conferir ao construir:
 
-- **Framingham:** o protótipo calcula risco cardiovascular geral em 10 anos (D'Agostino, 2008, com diabetes), mas o catálogo cita Wilson, 1998. A Heidi mostra hoje outra versão (só doença coronária, ATP III). Escolher uma e acertar a referência.
-- **SOFA:** o protótipo usa a versão SOFA-2 (2025), e a referência do catálogo ainda é a de 1996. Conferir também o caso de ECMO respiratória.
+- **Framingham:** o protótipo calcula risco cardiovascular geral em 10 anos (D'Agostino, 2008, com diabetes), e a referência já é essa. A Heidi mostra hoje outra versão (só doença coronária, ATP III).
+- **SOFA:** o protótipo usa a versão SOFA-2 (2025), com a referência dessa versão. Conferir o caso de ECMO respiratória.
 - **Cortes e textos de leitura** de todas as calculadoras, em especial HOMA-IR (2,7), ânion gap (8 a 12) e as doses de paracetamol.
 - **Morfina equivalente:** não inclui fentanil transdérmico.
 - **PSI:** exame não preenchido conta como normal.
@@ -152,7 +152,7 @@ Teste: Idade = 60; Sexo = Masculino; Insuficiência cardíaca ou disfunção do 
 
 ### Framingham Risk · `framingham`
 
-Referência: Wilson PW, et al. Circulation. 1998;97(18):1837-1847
+Referência: D’Agostino RB Sr, et al. Circulation. 2008;117(6):743-753
 
 | Chave | Campo | Tipo | Unidade | Opções ou pontos | Preenche de | Obrigatório |
 |---|---|---|---|---|---|---|
@@ -729,7 +729,7 @@ Teste: Temperatura = 37; Frequência cardíaca = 90; Frequência respiratória =
 
 ### SOFA · `sofa`
 
-Referência: Vincent JL, et al. Intensive Care Med. 1996;22(7):707-710
+Referência: Ranzani OT, et al. JAMA. 2025;334(23):2090-2103
 
 Texto no topo: Versão SOFA-2 (2025).
 

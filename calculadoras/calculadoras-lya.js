@@ -25,7 +25,7 @@ const CALC_META=[
   "id": "framingham",
   "nome": "Framingham Risk",
   "secao": "Cardiologia",
-  "referencia": "Wilson PW, et al. Circulation. 1998;97(18):1837-1847"
+  "referencia": "D’Agostino RB Sr, et al. Circulation. 2008;117(6):743-753"
  },
  {
   "id": "grace_acs",
@@ -211,7 +211,7 @@ const CALC_META=[
   "id": "sofa",
   "nome": "SOFA",
   "secao": "Terapia intensiva",
-  "referencia": "Vincent JL, et al. Intensive Care Med. 1996;22(7):707-710"
+  "referencia": "Ranzani OT, et al. JAMA. 2025;334(23):2090-2103"
  },
  {
   "id": "gad7",

@@ -2625,6 +2625,24 @@ body:has(.uw-wrap .pe-foot) .pdock,body.r-atendimento .pdock,body.r-inicio .pdoc
 @media(max-height:800px) and (min-width:861px){body.r-integracao .content{padding-top:10px;padding-bottom:8px}body.r-integracao .content .ph{margin-bottom:12px}body.r-integracao .content .tabs{margin-bottom:10px}body.r-cadastro .content{padding-bottom:20px}}
 .pe-scroll{height:calc(var(--vh100) - 384px);min-height:260px;overflow-y:auto}
 .reg .qlist{grid-template-columns:repeat(2,minmax(0,1fr))}.reg .qrow.fixed{grid-column:1/-1}@media(max-width:860px){.reg .qlist{grid-template-columns:minmax(0,1fr)}}
+
+/* Celular: nada passa da largura da tela (conferido em 390×844). */
+@media (max-width:600px){
+ .crumb{visibility:hidden}
+ body.r-relatorios .rt-g,.rt-g{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .rt-g>*{min-width:0}
+ .se-tb{flex-wrap:wrap}
+ .se-tb .ed-tabs{flex:1 1 100%;min-width:0;overflow-x:auto}
+ #view .se-tool,#view .se-acc,#view .se-tool .card-h,#view .field{min-width:0;max-width:100%}
+ #view .card-h{flex-wrap:wrap}
+ #view .seg{flex-wrap:wrap;max-width:100%}
+ #view select.input,#view input.input,#view textarea.input{max-width:100%;min-width:0}
+ #view table.t.opme-t{display:block;overflow-x:auto;width:auto;min-width:0;max-width:100%}
+ #view .tw{overflow-x:auto;max-width:100%;min-width:0}
+ .ch-mode .muted{display:none}
+ textarea::placeholder{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .sg-l{white-space:nowrap;flex:none}
+}
 </style>
 
 <button class="skip" type="button" data-act="skip">Pular para o conteúdo</button>
@@ -5841,7 +5859,7 @@ function chatComposer(o){
   return scope+`<div class="ch-comp ${o.big?"big":""}">
    ${(S.chatFiles||{})[id]&&S.chatFiles[id].length?`<div class="ch-files">${S.chatFiles[id].map((f,k)=>`<span class="ch-file">${ic("file","i s")}${f}<button data-act="chat-unfile" data-val="${id}|${k}" aria-label="Remover ${f}">${ic("x","i s")}</button></span>`).join("")}</div>`:""}
    ${o.big?"":promptsPop(id)}
-   <textarea id="${id}" rows="${o.big?2:1}" aria-label="Pergunta para a Lya" placeholder="${o.ph||(inC?(S.chatScope==="geral"?"Faça uma pergunta geral, sem dados do paciente":"Pergunte o que quiser sobre este paciente"):"Fale com a Lya")}"></textarea>
+   <textarea id="${id}" rows="${o.big?2:1}" aria-label="Pergunta para a Lya" placeholder="${o.ph||(inC&&innerWidth>600?(S.chatScope==="geral"?"Faça uma pergunta geral, sem dados do paciente":"Pergunte o que quiser sobre este paciente"):"Fale com a Lya")}"></textarea>
    <div class="ch-row">
     <div class="dd"><button class="ch-ico bare" data-act="chat-plus" data-val="${id}" aria-label="Mais opções" aria-expanded="${menu&&S.chatPlus}">${ic("plus")}</button>${menu&&S.chatPlus?`<div class="dd-menu ${o.big?"":"up"}" role="menu">${chatFileBtn(id,true)}<button role="menuitem" data-act="chat-prompts" data-val="${id}">${ic("list","i s")} Prompts salvos</button></div>`:""}</div>
     <span class="sp"></span>

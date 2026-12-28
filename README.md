@@ -79,13 +79,14 @@ Funções que **não existem hoje** (objetivo, viabilidade e prioridade sugerida
 - Siglário e Abreviaturas, Padrão Lya e importação por planilha.
 - Liga e desliga por organização (calculadoras, anexos, resumo do último atendimento).
 - Origem de cada grupo em Dados Clínicos.
-- Anexos com leitura.
+- Anexos com leitura (opções e custo por página na `lya-ao-vivo.html`).
 - Minha prática (perfil do médico).
-- Agrupamento dos dados (proposta) e plano Limitado (depende de aprovação).
+- Extensão do Chrome e do Edge para chamada de vídeo e prontuário (a construir; passos na `lya-ao-vivo.html`).
+- Agrupamento dos dados (fase 2, viabilidade a validar) e plano Limitado (a definir com o PM).
 
 ## Tamanhos de tela
 
-Os tamanhos de referência são os da regra principal. Em telas a partir de 1700 px o protótipo amplia a interface. Em 1024×768 algumas telas rolam a página. Há regras para telas estreitas no CSS (até 360 px), mas tablet e celular não foram revalidados com as telas novas; se entram nesta fase é decisão em aberto.
+Os tamanhos de referência são os da regra principal. Em telas a partir de 1700 px o protótipo amplia a interface. **Tablet e celular entram nesta fase pela web, ainda sem app:** telas, abas e janelas conferidas em emulação em 390×844, 768×1024 e 1024×768, sem passar da largura; nesses tamanhos a página pode rolar. Falta testar em aparelho real.
 
 Regras para quem constrói:
 1. Pontos de quebra: 1181, 1001, 1000, 860 e 760 px.

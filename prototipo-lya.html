@@ -2643,6 +2643,7 @@ body:has(.uw-wrap .pe-foot) .pdock,body.r-atendimento .pdock,body.r-inicio .pdoc
  textarea::placeholder{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  .sg-l{white-space:nowrap;flex:none}
 }
+/* teclado: foco visível na busca da transcrição e nos totais do Suporte */ .sp-dz:has(+input:focus-visible),body button.kpi:focus-visible,body #tr-q:focus-visible{outline:2px solid var(--teal)!important;outline-offset:2px;border-radius:8px}
 </style>
 
 <button class="skip" type="button" data-act="skip">Pular para o conteúdo</button>
@@ -2994,7 +2995,7 @@ function pState(p){const c=S.c||{},ok=(c.pOk||{})[p.k],no=(c.pNo||{})[p.k],lv=p.
 function rxSug(){const c=S.c;if(!c||!c.pOk)return "";c.rxOk=c.rxOk||{};return (CS.protos||[]).filter(p=>p.rx&&c.pOk[p.k]&&!c.rxOk[p.k]).map(p=>`<div class="rx-sug">${ic("spark","i s")}<div><b>Sugestão do ${p.t.replace("Risco de","protocolo de")}</b><span>${p.rx}</span></div><button class="btn p sm" data-act="rx-add" data-val="${p.k}">Adicionar à prescrição</button><button class="btn q sm" data-act="rx-ign" data-val="${p.k}">Ignorar</button></div>`).join("")}
 function protoDrawer(){
   const p=CS.protos&&CS.protos.find(x=>x.k===S.c.pOpen);if(!p)return "";const ok=S.c.pOk&&S.c.pOk[p.k];
-  return `<div class="scrim" data-act="c-proto-x"></div><div class="drawer" role="dialog" aria-label="${p.t}"><div class="dh"><h3>${p.t} <span class="chip ${p.lvl[0]}">${p.lvl[1]}</span></h3><button class="iconbtn" data-act="c-proto-x" aria-label="Fechar">${ic("x")}</button></div>
+  return `<div class="scrim" data-act="c-proto-x"></div><div class="drawer" role="dialog" aria-modal="true" aria-label="${p.t}"><div class="dh"><h3>${p.t} <span class="chip ${p.lvl[0]}">${p.lvl[1]}</span></h3><button class="iconbtn" data-act="c-proto-x" aria-label="Fechar">${ic("x")}</button></div>
    <div class="db pp-d"><span class="pp-s">${p.score}</span>
     <b class="pp-k">Critérios que colocaram ${PT.nome.split(" ")[0]} neste protocolo</b>
     <ul class="pp-c">${p.crit.filter(x=>typeof x[1]!=="number"||x[2]===0||tNow()>=x[1]).map(x=>`<li class="${critHit(x)?"hit":""}"><span class="pc">${critHit(x)?"✓":"–"}</span><span>${x[0]}</span>${typeof x[1]==="number"?evT(x[1]):x[1]?evS(x[1]):""}</li>`).join("")}</ul>
@@ -3550,7 +3551,7 @@ function calcField(f,raw,src){
 function calcDrawer(){
   const k=S.calcOpen,D=calcDefs(),d=D[k];if(!d)return "";
   const {raw,v,src}=calcVals(k,d),vis=calcVis(d,v);
-  return `<div class="scrim" data-act="calc-x"></div><div class="drawer" role="dialog" aria-label="${d.n}"><div class="dh"><h3>${d.n}</h3><button class="iconbtn" data-act="calc-x" aria-label="Fechar">${ic("x")}</button></div>
+  return `<div class="scrim" data-act="calc-x"></div><div class="drawer" role="dialog" aria-modal="true" aria-label="${d.n}"><div class="dh"><h3>${d.n}</h3><button class="iconbtn" data-act="calc-x" aria-label="Fechar">${ic("x")}</button></div>
    <div class="db calc-d" data-vis="${vis.map(f=>f.k).join()}"><p class="small muted">${d.intro||(calcHome()?"Preencha os dados.":"Preencha ou corrija os dados. O que já se sabe vem preenchido.")}</p>
     <div class="calc-g">${vis.map(f=>calcField(f,raw[f.k],src[f.k])).join("")}</div>
     <p class="hint">${calcHome()?"O resultado é um apoio.":"O resultado entra no relatório como apoio."} Interpretação e conduta continuam sendo do médico.${vis.some(f=>f.t==="c")?" Item não marcado conta como ausente.":""}</p>
@@ -4561,7 +4562,7 @@ function uwView(){const W=S.uw,d=W.d,ed=!!W.id,wr=ed?can("us_upd"):can("us_criar
 V.usuario=()=>{if(!S.uw||!S.uw.id){S.uw=uwNew(USR[0])}return uwView()};
 V["usuario-novo"]=()=>{if(!S.uw||S.uw.id){S.uw=uwNew(null)}return uwView()};
 function uwNew(u){const d=u?Object.assign(UW0(),u):UW0();delete d.id;return {id:u?u.id:0,step:1,tab:1,max:1,show:false,t:{},open:{},d,orig:JSON.stringify(d)}}
-function uwPaint(){const W=S.uw;if(!W)return;const E=uwErr(W.d,W.id);document.querySelectorAll("[data-uwe]").forEach(el=>{const k=el.dataset.uwe,sh=W.show||W.t[k],m=sh&&E[k],inp=document.getElementById("uw-"+k);el.textContent=m||"";el.hidden=!m;if(inp){if(m)inp.setAttribute("aria-invalid","true");else inp.removeAttribute("aria-invalid")}});const sd=document.getElementById("uw-side");if(sd)sd.innerHTML=uwSide()}
+function uwPaint(){const W=S.uw;if(!W)return;const E=uwErr(W.d,W.id);document.querySelectorAll("[data-uwe]").forEach(el=>{const k=el.dataset.uwe,sh=W.show||W.t[k],m=sh&&E[k],inp=document.getElementById("uw-"+k);el.textContent=m||"";el.hidden=!m;if(inp){if(m)inp.setAttribute("aria-invalid","true");else inp.removeAttribute("aria-invalid")}});const sd=document.getElementById("uw-side");if(sd){const a=document.activeElement,t=a&&sd.contains(a)?a.textContent:null;sd.innerHTML=uwSide();if(t!==null){const n=[...sd.querySelectorAll("button")].find(b=>b.textContent===t);if(n)n.focus()}}}
 
 /* ===== Perfis e Grupos: telas no padrão da Lya atual (app.lyahealth.com.br/conta/perfis-e-permissoes e /conta/grupos, mapeadas em 22/11/2026) =====
    Perfil: nome, permissões em 4 abas com seções e interruptores, usuários do perfil (Gerenciar), aviso "sem perfil" com Revisar. Não há excluir perfil.
@@ -5898,7 +5899,7 @@ function calcCfgList(q,sec,st){
 }
 function calcCfgDrawer(){
   const c=CALC_CAT.find(x=>x.id===S.cfgOpen);if(!c)return "";const g=calcCfg(c.id),campos=CALC_F[c.id].f,inp=campos.filter(x=>x.t!=="c"),cri=campos.filter(x=>x.t==="c");
-  return `<div class="scrim" data-act="cfg-x"></div><div class="drawer wide" role="dialog" aria-label="${c.t}"><div class="dh"><h3>${c.t} <span class="chip line">${c.ty}</span></h3><button class="iconbtn" data-act="cfg-x" aria-label="Fechar">${ic("x")}</button></div>
+  return `<div class="scrim" data-act="cfg-x"></div><div class="drawer wide" role="dialog" aria-modal="true" aria-label="${c.t}"><div class="dh"><h3>${c.t} <span class="chip line">${c.ty}</span></h3><button class="iconbtn" data-act="cfg-x" aria-label="Fechar">${ic("x")}</button></div>
    <div class="db cfg-d"><span class="muted">${c.s} · ${c.sec}</span>
     ${c.rv?`<div class="banner warn" style="margin:0">${ic("alert","i s")}<span class="sp small"><b>Revisar antes de ativar:</b> ${c.rv}.</span></div>`:""}
     <div class="src"><div class="tx"><b>Ativa na organização</b><small>Aparece em Calculadoras, no atendimento</small></div>${sw(g.on,"cfg-on",`data-val="${c.id}"`)}</div>
@@ -6155,18 +6156,48 @@ document.addEventListener("keydown",e=>{if((e.target.id==="chat-in"||e.target.id
 const KB_SEL='[data-act]:not(button):not(a):not(input):not(select):not(textarea):not(label):not(summary):not(.scrim),tr.click,[data-go]:not(button):not(a):not(input):not(select):not(textarea):not(label):not(tr)';
 const KB_FOC='a[href],button:not([disabled]),input:not([disabled]):not([type=hidden]),select:not([disabled]),textarea:not([disabled]),summary,[tabindex]:not([tabindex="-1"])';
 const kbFocusable=m=>[...m.querySelectorAll(KB_FOC)].filter(e=>e.offsetParent!==null||e===document.activeElement);
-function kbFix(){document.querySelectorAll(KB_SEL).forEach(e=>{if(e.hasAttribute("tabindex"))return;e.tabIndex=0;e.dataset.kb="1";if(!e.matches("tr")&&!e.getAttribute("role"))e.setAttribute("role","button")})}
-function kbMain(){const h=document.querySelector("#view h1");if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}
+function kbFix(){document.querySelectorAll(KB_SEL).forEach(e=>{if(e.hasAttribute("tabindex"))return;e.tabIndex=0;e.dataset.kb="1";if(!e.matches("tr")&&!e.getAttribute("role"))e.setAttribute("role","button")});
+ /* envio de arquivo: o rótulo que abre o seletor também recebe foco */
+ document.querySelectorAll("label").forEach(l=>{const i=l.querySelector("input[type=file][hidden]");if(!i||l.hasAttribute("tabindex"))return;l.tabIndex=0;l.dataset.kb="1";if(!l.getAttribute("role"))l.setAttribute("role","button")})}
+function kbMain(){if(document.querySelector('[role=dialog][aria-modal="true"]'))return;const h=[...document.querySelectorAll("#view h1")].find(x=>x.getClientRects().length)||document.getElementById("view");if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}
 let KB_LAST=null,kbOp=null,kbT=0;
 const kbDesc=e=>e&&e.dataset?{act:e.dataset.act,val:e.dataset.val,go:e.dataset.go,id:e.id}:null;
 function kbRestore(d){if(!d)return;let n=d.id?document.getElementById(d.id):null;if(!n&&d.act)n=document.querySelector(`[data-act="${d.act}"]${d.val!=null?`[data-val="${String(d.val).replace(/"/g,'\\"')}"]`:""}`);if(!n&&d.go)n=document.querySelector(`[data-go="${d.go}"]`);if(n&&n.focus)n.focus({preventScroll:true});else kbMain()}
 function kbModal(){const m=[...document.querySelectorAll('[role=dialog][aria-modal="true"]')].pop();
- if(m){if(!kbOp)kbOp=KB_LAST||{};if(!m.contains(document.activeElement)){const f=kbFocusable(m),pick=m.querySelector("[autofocus],textarea,input:not([type=checkbox]):not([type=radio])")||f[0]||m;if(pick===m)m.tabIndex=-1;pick.focus({preventScroll:true})}}
+ if(m){if(!kbOp)kbOp=KB_LAST||{};if(!m.contains(document.activeElement)){const f=kbFocusable(m),pick=f.find(e=>e.matches("[autofocus],textarea,input:not([type=checkbox]):not([type=radio])"))||f[0]||m;if(pick===m)m.tabIndex=-1;pick.focus({preventScroll:true})}}
  else if(kbOp){const o=kbOp;kbOp=null;kbRestore(o)}}
-new MutationObserver(()=>{clearTimeout(kbT);kbT=setTimeout(()=>{kbFix();kbModal()},16)}).observe(document.body,{childList:true,subtree:true});
+/* Redesenho: quem navega pelo teclado não perde o lugar; volta ao mesmo botão (ou ao vizinho) e, se a tela trocou, ao título. */
+let KB_ON=false,KB_EL=null,KB_D=null,KB_ANC=[],KB_RT=null,KB_POP=null;
+const KB_POPS='[data-act="notif"],[data-act="umenu"],[data-act="uprefs"],[data-act="chat-plus"],[data-act="c-pt"],[data-act="agi-open"],[data-act="agi-fx"],[data-act="se-int"],[data-act="chat-fontes"]';
+const KB_PSEL='.notif-p,.dd-menu,.se-intp,[role=menu],[role=dialog]:not([aria-modal])';
+const kbOk=e=>!!e&&!e.disabled&&e.getClientRects().length>0;
+function kbTo(t){const l=[...document.querySelectorAll(`[data-act="${t.act}"]`)].filter(kbOk),n=l.find(x=>x.dataset.val===t.val)||l[0];if(n)n.focus({preventScroll:true})}
+function kbKeep(){if(!KB_ON||!KB_EL||!KB_D)return;const a=document.activeElement;if(a&&a!==document.body)return;if(KB_EL.isConnected&&kbOk(KB_EL))return;if(document.querySelector('[role=dialog][aria-modal="true"]'))return;
+ if(S.route!==KB_RT){KB_RT=S.route;kbMain();return}
+ const d=KB_D;let n=d.id?document.getElementById(d.id):null;
+ if(!kbOk(n)&&d.sel){const l=[...document.querySelectorAll(d.sel)].filter(kbOk);n=l.find(x=>x.dataset.val===d.val)||l[Math.min(Math.max(d.i,0),l.length-1)]}
+ if(!kbOk(n)&&d.cls){const l=[...document.querySelectorAll(d.cls)].filter(kbOk);if(l.length===1)n=l[0]}
+ if(!kbOk(n))for(const id of KB_ANC){const p=document.getElementById(id);n=p&&kbFocusable(p)[0];if(n)break}
+ if(kbOk(n))n.focus({preventScroll:true});else kbMain()}
+function kbSync(){[["notif",S.notif],["umenu",S.umenu],["uprefs",S.uprefs]].forEach(([a,v])=>document.querySelectorAll(`[data-act="${a}"][aria-expanded]`).forEach(b=>{if(b.getAttribute("aria-expanded")!==String(!!v))b.setAttribute("aria-expanded",String(!!v))}))}
+function kbPopClose(){KB_POP=null;
+ if(S.csatOpen){S.csatOpen=false;renderOverlay();return true}
+ if(S.notif||S.umenu||S.uprefs||S.ulang||S.usize){const act=S.notif?"notif":S.umenu?"umenu":"uprefs";S.notif=S.umenu=S.uprefs=S.ulang=S.usize=null;renderOverlay();renderTop();kbSync();kbTo({act});return true}
+ const e=[...document.querySelectorAll('[aria-expanded="true"]')].find(x=>kbOk(x)&&x.matches(KB_POPS+",[aria-haspopup]"));
+ if(e){const t={act:e.dataset.act,val:e.dataset.val};e.click();kbTo(t);return true}
+ return false}
+document.addEventListener("pointerdown",()=>{KB_ON=false;KB_POP=null},true);
+document.addEventListener("focusin",e=>{const t=e.target;if(!t||t===document.body||t.id==="view"||!t.dataset)return;KB_EL=t;KB_RT=S.route;const d=t.dataset,sel=d.act?`[data-act="${d.act}"]`:d.go?`[data-go="${d.go}"]`:"";
+ KB_D={id:t.id,val:d.val,sel,i:sel?[...document.querySelectorAll(sel)].indexOf(t):0,cls:t.classList[0]?t.tagName.toLowerCase()+"."+CSS.escape(t.classList[0]):""};
+ KB_ANC=[];for(let p=t.parentElement;p&&p!==document.body;p=p.parentElement)if(p.id&&p.id!=="view")KB_ANC.push(p.id)},true);
+document.addEventListener("keydown",e=>{if(!(["Tab","Enter"," ","Escape","Home","End"].includes(e.key)||e.key.startsWith("Arrow")))return;KB_ON=true;
+ if(e.key!=="Enter"&&e.key!==" ")return;setTimeout(kbKeep,80);
+ const t=e.target.closest&&e.target.closest(KB_POPS);if(!t)return;const antes=new Set([...document.querySelectorAll(KB_PSEL)].filter(kbOk));
+ setTimeout(()=>{const p=[...document.querySelectorAll(KB_PSEL)].find(x=>kbOk(x)&&!antes.has(x));if(!p)return;KB_POP=p;if(!p.contains(document.activeElement)){const f=kbFocusable(p)[0]||p;if(f===p)p.tabIndex=-1;f.focus({preventScroll:true})}},90)},true);
+new MutationObserver(()=>{clearTimeout(kbT);kbT=setTimeout(()=>{kbFix();kbSync();kbModal();kbKeep()},16)}).observe(document.body,{childList:true,subtree:true});
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("button,a,[data-act],[data-go]");if(t&&!t.closest('[role=dialog][aria-modal="true"]'))KB_LAST=kbDesc(t)},true);
-document.addEventListener("focusout",e=>{const rk=e.target.dataset&&e.target.dataset.reg;if(rk&&S.reg&&S.reg.t){S.reg.t[rk]=1;regPaint()}});
-document.addEventListener("focusout",e=>{const k=e.target.dataset&&e.target.dataset.uw;if(k&&S.uw){S.uw.t[k]=1;uwPaint()}});
+document.addEventListener("focusout",e=>{const rk=e.target.dataset&&e.target.dataset.reg;if(rk&&S.reg&&S.reg.t){S.reg.t[rk]=1;setTimeout(regPaint,0)}});
+document.addEventListener("focusout",e=>{const k=e.target.dataset&&e.target.dataset.uw;if(k&&S.uw){S.uw.t[k]=1;setTimeout(uwPaint,0)}});
 document.addEventListener("toggle",e=>{const k=e.target.dataset&&e.target.dataset.uwopen;if(k&&S.uw){S.uw.open[k]=e.target.open}},true);
 document.addEventListener("focusin",e=>{if(!e.target.closest('[role=dialog][aria-modal="true"]'))KB_LAST=kbDesc(e.target);if(e.target.closest&&e.target.closest("#side"))document.body.classList.add("nav-peek")});
 /* Modal aberto a partir do rodapé do menu (Preferências, Notificações, perfil, idioma, tamanho): o menu fica aberto até a pessoa escolher ou fechar. */
@@ -6174,8 +6205,9 @@ function railPop(){return !!(S.uprefs||S.notif||S.ulang||S.usize||S.umenu)}
 document.addEventListener("focusout",e=>{if(S.navPin||railPop())return;if(!e.relatedTarget||!e.relatedTarget.closest||!e.relatedTarget.closest("#side"))document.body.classList.remove("nav-peek")});
 document.addEventListener("keydown",e=>{const t=e.target;
  if((e.key==="Enter"||e.key===" ")&&t.dataset&&t.dataset.kb){e.preventDefault();t.click();return}
+ if(e.key==="Tab"&&KB_POP&&KB_POP.isConnected&&KB_POP.contains(document.activeElement)){const f=kbFocusable(KB_POP),a=document.activeElement;if((!e.shiftKey&&a===f[f.length-1])||(e.shiftKey&&a===f[0])){e.preventDefault();kbPopClose()}return}
  if(e.key==="Tab"){const m=[...document.querySelectorAll('[role=dialog][aria-modal="true"]')].pop();if(m){const f=kbFocusable(m);if(f.length){const a=document.activeElement,first=f[0],last=f[f.length-1];if(e.shiftKey&&(a===first||!m.contains(a))){e.preventDefault();last.focus()}else if(!e.shiftKey&&(a===last||!m.contains(a))){e.preventDefault();first.focus()}}else{e.preventDefault()}}return}
- if(e.key==="Escape"&&!S.drawer&&!document.querySelector('[role=dialog][aria-modal="true"]')){const ex=document.querySelector('[aria-expanded="true"][aria-haspopup]');if(ex){ex.click();const n=document.querySelector(`[data-act="${ex.dataset.act}"]`);if(n)n.focus();return}if(S.sgOpen){S.sgOpen=null;renderOverlay()}return}
+ if(e.key==="Escape"&&!S.drawer&&!document.querySelector('[role=dialog][aria-modal="true"]')){if(!kbPopClose()&&S.sgOpen){S.sgOpen=null;renderOverlay()}return}
  if(["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","Home","End"].includes(e.key)&&t.matches&&t.matches("button")){const g=t.closest('[role=tablist],[role=radiogroup],.seg');if(g){const b=[...g.querySelectorAll("button:not([disabled])")],i=b.indexOf(t);if(i>=0){let n=i;if(e.key==="ArrowLeft"||e.key==="ArrowUp")n=(i-1+b.length)%b.length;else if(e.key==="ArrowRight"||e.key==="ArrowDown")n=(i+1)%b.length;else if(e.key==="Home")n=0;else n=b.length-1;e.preventDefault();b[n].focus()}}}
 });
 /* Sem quadros: fora do fluxo de atendimento as telas não usam caixas com borda arredondada. O conteúdo fica direto na página, separado por título e linha fina. */
@@ -6938,7 +6970,7 @@ document.addEventListener("input",csatTyping);
 function renderOverlay(){
   let h="";
   if(S.menu)h+=`<div class="scrim" data-act="menu"></div>`;
-  if(S.drawer==="payload"){h+=`<div class="scrim" data-act="close"></div><div class="drawer" role="dialog" aria-label="Detalhe da requisição"><div class="dh"><h3>POST /v1/relatorios/integrar · 422</h3><button class="iconbtn" data-act="close" aria-label="Fechar">${ic("x")}</button></div><div class="db">
+  if(S.drawer==="payload"){h+=`<div class="scrim" data-act="close"></div><div class="drawer" role="dialog" aria-modal="true" aria-label="Detalhe da requisição"><div class="dh"><h3>POST /v1/relatorios/integrar · 422</h3><button class="iconbtn" data-act="close" aria-label="Fechar">${ic("x")}</button></div><div class="db">
    <div class="grid g2 small"><div><span class="muted">Sessão</span><br><span class="mono">7f3a…c21</span></div><div><span class="muted">Tempo</span><br><span class="mono">51 ms</span></div></div>
    <div class="banner warn" style="margin:0">${ic("alert")}<span class="sp small">Campo obrigatório <span class="mono">codigoAviso</span> ausente.</span></div>
    ${can("int_payload")?`<pre class="code">{
@@ -7722,7 +7754,7 @@ document.addEventListener("input",e=>{
   if(k==="name"){const h=document.querySelector(".ph h1");}
   clearTimeout(window._rt);window._rt=setTimeout(()=>{const pos=e.target.selectionStart,id=e.target.id;render();const el=document.getElementById(id);if(el){el.focus();try{el.setSelectionRange(pos,pos)}catch(_){}}},500);
 });
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&(S.drawer||S.menu)){S.drawer=null;S.menu=false;renderOverlay()}});document.addEventListener("keydown",e=>{if(e.key==="Escape"){const ov=document.getElementById("lat-ov");if(ov)ov.remove()}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&S.cfgOpen){S.cfgOpen=null;renderOverlay();return}if(e.key==="Escape"&&(S.drawer||S.menu)){S.drawer=null;S.menu=false;renderOverlay()}});document.addEventListener("keydown",e=>{if(e.key==="Escape"){const ov=document.getElementById("lat-ov");if(ov)ov.remove()}});
 
 /* ---------- relógio do atendimento simulado ---------- */
 

@@ -22,7 +22,7 @@ Exceção aceita: com a faixa de aviso aberta, Pacientes rola 7 px em 1280×720,
 | `prototipo-lya.html` | Protótipo completo em um único HTML (CSS, JS e dados de exemplo juntos). |
 | `lya-ao-vivo.html` | **Guia de orientação:** benchmark, decisões, fluxos por tela, design system, métricas. |
 | `jornada-inicial-lya.html` | Jornada inicial do cliente: 8 etapas, textos das dicas, vídeos e decisões D01 a D06. |
-| `calculadoras/` | As 74 calculadoras e 4 escalas: especificação (`README.md`), cálculos prontos em JavaScript (`calculadoras-lya.js`) e uma página de teste (`index.html`). Falta a validação médica. |
+| `calculadoras/` | As 74 calculadoras e 4 escalas: especificação (`README.md`), cálculos prontos em JavaScript (`calculadoras-lya.js`) e uma página de teste (`index.html`). Validadas pela Erika em 28/12/2026. |
 | `prototipo-lya-audita.html` | Cópia do protótipo com o módulo **Lya Audita** (contas hospitalares), com telas ilustrativas. Não recebe todos os ajustes do protótipo principal. |
 | `prototipo-lateral.html` | Demonstração da Lya em um painel lateral ao lado da chamada ou do prontuário. Ideia em avaliação. |
 | `extensao-chrome/` | Extensão de teste que abre o protótipo no painel lateral do Chrome. Instalação em `LEIA-ME.txt`. |
@@ -86,7 +86,7 @@ Funções que **não existem hoje** (objetivo, viabilidade e prioridade sugerida
 
 ## Tamanhos de tela
 
-Os tamanhos de referência são os da regra principal. Em telas a partir de 1700 px o protótipo amplia a interface. **Tablet e celular entram nesta fase pela web, ainda sem app:** telas, abas e janelas conferidas em emulação em 390×844, 768×1024 e 1024×768, sem passar da largura; nesses tamanhos a página pode rolar. Falta testar em aparelho real.
+Os tamanhos de referência são os da regra principal. Em telas a partir de 1700 px o protótipo amplia a interface. **Tablet e celular entram nesta fase pela web, ainda sem app:** telas, abas e janelas conferidas em emulação em 390×844, 768×1024 e 1024×768, sem passar da largura; nesses tamanhos a página pode rolar. Testado em aparelho real pela Erika em 28/12/2026.
 
 Regras para quem constrói:
 1. Pontos de quebra: 1181, 1001, 1000, 860 e 760 px.
@@ -111,8 +111,8 @@ Regras para quem constrói:
 | Novidades da Lya na Home | **Desligado por padrão.** Só aparece quando a organização liga a chave. Orientações na seção 20 do guia. |
 
 Em aberto (a lista completa e as **perguntas para o desenvolvedor** estão na seção 20 do `lya-ao-vivo.html`, "Para o desenvolvedor"):
-- Teste em aparelho real, teclado (TAB) e leitor de tela.
-- Validação médica das calculadoras e dos itens de exemplo de siglas e abreviaturas.
+- Teste com leitor de tela.
+- Validação médica dos itens de exemplo de siglas e abreviaturas.
 - A foto do login e a foto de perfil são imagens geradas por IA, de exemplo: para produção, usar fotografia com direito de uso.
 - Inglês e espanhol: as telas estão traduzidas; faltam os dados de exemplo e o conteúdo das calculadoras.
 

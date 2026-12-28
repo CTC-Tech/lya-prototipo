@@ -42,7 +42,9 @@ Viabilidade: alta para a primeira fase (cálculo, preenchimento do cadastro, man
 | GRACE | Parada e marcadores aparecem duas vezes | Uma vez |
 | Unidades | Misturam SI e convencional; no cálcio corrigido os campos não batem com a fórmula | mg/dL e g/dL |
 
-## Para o médico validar
+## Validação
+
+Calculadoras dadas como ok pela Erika em 28/12/2026; nenhuma aparece mais como "Revisar" no protótipo. Pontos observados antes disso, para o dev conferir ao construir:
 
 - **Framingham:** o protótipo calcula risco cardiovascular geral em 10 anos (D'Agostino, 2008, com diabetes), mas o catálogo cita Wilson, 1998. A Heidi mostra hoje outra versão (só doença coronária, ATP III). Escolher uma e acertar a referência.
 - **SOFA:** o protótipo usa a versão SOFA-2 (2025), e a referência do catálogo ainda é a de 1996. Conferir também o caso de ECMO respiratória.

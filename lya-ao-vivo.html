@@ -2489,7 +2489,7 @@ POST /v1/uso/checar
         <tbody>
           <tr><td><b>Pagamento pendente</b></td><td>A cobrança da assinatura falhou e a Lya está tentando de novo.</td><td><span class="tag high">Atenção</span></td><td>Regularizar pagamento (abre o portal de pagamento em outra aba)</td><td>Sim</td></tr>
           <tr><td><b>Acesso suspenso</b></td><td>A cobrança não foi regularizada no prazo e o acesso foi suspenso.</td><td><span class="tag crit">Crítico</span></td><td>Regularizar pagamento</td><td>Não</td></tr>
-          <tr><td><b>Uso perto do limite</b></td><td>A partir de 70, 80 ou 90% (a organização escolhe) da franquia, dos créditos ou do plano.</td><td><span class="tag high">Atenção</span></td><td>Gestor: Uso e limites. Plano individual: Ver planos.</td><td>Sim</td></tr>
+          <tr><td><b>Uso perto do limite</b></td><td>A partir de 70, 80 ou 90% (a equipe do produto escolhe) da franquia, dos créditos ou do plano.</td><td><span class="tag high">Atenção</span></td><td>Gestor: Uso e limites. Plano individual: Ver planos.</td><td>Sim</td></tr>
           <tr><td><b>Limite do mês atingido</b></td><td>Franquia, créditos ou atendimentos acabaram. Some quando renova ou amplia.</td><td><span class="tag crit">Crítico</span></td><td>Pedir mais perguntas (organização) ou Ver planos (conta individual). O pedido é feito pelo próprio profissional; o gestor do hospital é avisado.</td><td>Não</td></tr>
           <tr><td><b>Renovação de créditos</b></td><td>7 dias antes de renovar o plano ou os créditos.</td><td><span class="tag med">Informativo</span></td><td>Ver plano ou Uso e limites</td><td>Sim</td></tr>
           <tr><td><b>Período de teste acabando</b></td><td>3 dias antes do fim do teste. Desligado por padrão.</td><td><span class="tag high">Atenção</span></td><td>Ver planos</td><td>Sim</td></tr>
@@ -2508,7 +2508,7 @@ POST /v1/uso/checar
           <li><b>Acessibilidade:</b> região rotulada “Avisos do sistema”; <span class="mono">role="status"</span> nos informativos e de atenção, <span class="mono">role="alert"</span> nos críticos.</li>
         </ul></div>
         <div class="box"><h4>Como configurar e implementar</h4><ul>
-          <li><b>Avisos automáticos da conta:</b> o back decide pelo estado da conta (cobrança, uso, renovação, teste). Na organização, o administrador liga ou desliga cada um e escolhe a partir de quantos % avisar, em <b>Configurações › Avisos</b>.</li>
+          <li><b>Avisos automáticos da conta:</b> o back decide pelo estado da conta (cobrança, uso, renovação, teste). A equipe do produto liga ou desliga cada um e escolhe a partir de quantos % avisar, em <b>Lya Admin › Avisos</b>, valendo para todas as organizações.</li>
           <li><b>Aviso da plataforma:</b> tipo (deploy, manutenção, novidade, outro), nível, mensagem de até 140 caracteres, botão e destino, “mostrar de / até”, público e “pode ser fechado”. Tem prévia igual à faixa real e os estados rascunho, no ar e retirado.</li>
           <li><b>Contrato sugerido:</b> <span class="mono">GET /avisos-ativos</span> devolve <span class="mono">[{ id, tipo, nivel, titulo, texto, acao: { rotulo, destino, externo }, fechavel, inicio, fim, publico }]</span> já filtrado para a pessoa e para o momento. O front pede ao abrir o app, ao trocar de tela e a cada 60 s.</li>
           <li><b>Dispensa:</b> guardar por pessoa, com <span class="mono">id</span> e versão do aviso, para o aviso voltar quando mudar.</li>
@@ -2516,8 +2516,16 @@ POST /v1/uso/checar
           <li><b>Registro:</b> criar, publicar e retirar um aviso entram na auditoria, com quem fez e quando.</li>
         </ul></div>
       </div>
-      <div class="prose"><p><b>Onde ver no protótipo:</b> no botão <b>Controles do protótipo</b>, o item <b>Faixa de aviso</b> alterna entre Nenhum, Deploy, Atualizando, Pagamento pendente, Acesso suspenso, Uso 90%, Esgotado e Renovação. Em <b>Configurações › Avisos</b> (perfil com permissão de editar a organização) ficam os interruptores dos avisos automáticos e o formulário do aviso da plataforma, com prévia. Para os médicos, o aviso aparece sem botão quando só o gestor pode agir.</p></div>
-      <div class="callout" style="margin-top:12px"><h4>Perguntas em aberto</h4><p class="small">1) Quem publica o aviso de deploy e manutenção: só a equipe CTC (no painel administrativo) ou também o gestor da organização? O protótipo supõe a equipe CTC. 2) Para clientes institucionais, que cobram por contrato e não por cartão, o botão de pagamento leva a quê? 3) Em quantos dias de atraso a cobrança passa de “pendente” para “acesso suspenso”?</p></div>
+      <div class="prose"><p><b>Onde ver no protótipo:</b> no botão <b>Controles do protótipo</b>, o item <b>Faixa de aviso</b> alterna entre Nenhum, Deploy, Atualizando, Pagamento pendente, Acesso suspenso, Uso 90%, Esgotado e Renovação. Em <b>Lya Admin › Avisos</b> (só o perfil Administrador produto) ficam os interruptores dos avisos automáticos e o formulário do aviso da plataforma, com prévia. Para os médicos, o aviso aparece sem botão quando só o gestor pode agir.</p></div>
+      <div class="jr-spec"><div class="box"><h4>Para o Rafael construir: Lya Admin › Avisos (decidido em 28/12/2026)</h4><ul>
+          <li><b>A organização não configura mais avisos.</b> A aba Avisos sai de Configurações, que fica com Dados da organização, Configurações gerais e Documento.</li>
+          <li><b>Menu:</b> grupo novo <b>Lya Admin</b> com o item <b>Avisos</b>, só para a equipe do produto (perfil Administrador produto). O back nega o acesso aos demais, não basta esconder o menu, e não é uma permissão que a organização possa dar em Perfis.</li>
+          <li><b>Abas:</b> Avisos automáticos (liga e desliga os cinco avisos da conta e escolhe 70, 80 ou 90% de uso; salva na hora), Aviso da plataforma (formulário) e Prévia e regras (prévia, publicar, atualizar e retirar).</li>
+          <li><b>Vale para todas as organizações:</b> a configuração é uma só. “Só gestores” no público significa os gestores de qualquer organização.</li>
+          <li><b>Precisa do back (sugestão de contrato):</b> <span class="mono">GET/PUT /admin/avisos/automaticos</span> e <span class="mono">POST/DELETE /admin/avisos/plataforma</span>. O app de cada usuário só lê <span class="mono">GET /avisos-ativos</span>.</li>
+          <li><b>Onde ver:</b> no protótipo, como Administrador produto, menu Lya Admin › Avisos.</li>
+        </ul></div></div>
+      <div class="callout" style="margin-top:12px"><h4>Perguntas em aberto</h4><p class="small">1) Para clientes institucionais, que cobram por contrato e não por cartão, o botão de pagamento leva a quê? 2) Em quantos dias de atraso a cobrança passa de “pendente” para “acesso suspenso”?</p></div>
 
       <h3>Navegação pelo teclado (TAB)</h3>
       <p class="small muted" style="max-width:72ch">O front novo precisa funcionar só com o teclado, de ponta a ponta. Vale para toda tela e todo componente novo.</p>

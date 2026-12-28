@@ -2561,6 +2561,8 @@ input.input,textarea.input,.search{border-radius:12px}
 .wk-tele>svg{flex:none;margin-top:3px;color:var(--navy)}
 .wk-tele small{display:block;margin-top:2px;font-size:12px;color:var(--muted)}
 .wk-tele.ghost{visibility:hidden}
+/* Início: o bloco se centraliza só pelo que aparece; o aviso de telemedicina entra logo abaixo, sem mover o botão */
+@media(min-width:981px){.wk-main.idle .wk-empty{position:relative;padding-bottom:0}.wk-main.idle .wk-tele{position:absolute;top:100%;left:50%;transform:translateX(-50%);width:max-content;max-width:min(480px,100%)}.wk-main.idle .wk-tele.ghost{display:none}}
 
 /* Trocar paciente por cima do cartão, no mesmo padrão dos outros seletores */
 .wk-info .ptpop{position:fixed;left:auto;right:calc(max(var(--wkw,0px),0px) + 24px);width:360px;max-width:calc(100vw - 40px);top:88px;z-index:70;display:grid;gap:10px;padding:14px;border-radius:16px;background:var(--surface);border:1px solid var(--line);box-shadow:0 18px 44px rgba(12,26,44,.18);max-height:min(420px,calc(100vh - 140px));overflow:auto}

@@ -1,11 +1,19 @@
 # Lya · Protótipo do redesign
 
-Protótipo navegável da Lya Health (visões B2B hospitalar e B2C) e os guias que orientam o redesign. **É só front:** o back-end não muda. O protótipo é a especificação do front e a base para o dev construir.
+Protótipo navegável da Lya Health (visões B2B hospitalar e B2C) e os guias que orientam o redesign. É um redesenho do **front**: a maior parte usa o back-end de hoje, mas há **funções novas que pedem back-end** (lista abaixo). O protótipo é a especificação do front e a base para o dev construir.
+
+## Regra principal de tela
+
+1. Cada tela cabe **sem rolar** em **1440×790** (notebook de 13") e **1280×720**. Também conferido em 1366×768 e 1920×1080.
+2. Listas sempre em tabela, com **10 linhas por página** (fora do atendimento).
+3. Nunca rolagem dentro de rolagem.
+
+Exceção aceita: com a faixa de aviso aberta, Pacientes rola 7 px em 1280×720, porque a faixa é passageira.
 
 ## Por onde começar
 
 1. Abra **`prototipo-lya.html`** no navegador (um único arquivo, sem instalar nada nem subir servidor).
-2. Leia **`lya-ao-vivo.html`**, o guia de referência: decisões já tomadas (com o motivo), fluxos tela a tela, design system e o que o back precisa entregar. Toda decisão nova entra primeiro nele.
+2. Leia **`lya-ao-vivo.html`**, o guia de referência: decisões já tomadas (com o motivo), fluxos tela a tela, design system e o que o back precisa entregar. Em "Para o desenvolvedor", comece pelo índice **"Não existe hoje na Lya"**. Toda decisão nova entra primeiro nele.
 3. Para a jornada de primeiro uso, abra o protótipo com `?jornada=1` e leia `jornada-inicial-lya.html`.
 
 | Arquivo | O que é |
@@ -14,7 +22,13 @@ Protótipo navegável da Lya Health (visões B2B hospitalar e B2C) e os guias qu
 | `prototipo-lya.html` | Protótipo completo em um único HTML (CSS, JS e dados de exemplo juntos). |
 | `lya-ao-vivo.html` | **Guia de orientação:** benchmark, decisões, fluxos por tela, design system, métricas. |
 | `jornada-inicial-lya.html` | Jornada inicial do cliente: 8 etapas, textos das dicas, vídeos e decisões D01 a D06. |
-| `assets/` | Logos e a foto da tela de login. |
+| `calculadoras/` | As 74 calculadoras e 4 escalas: especificação (`README.md`), cálculos prontos em JavaScript (`calculadoras-lya.js`) e uma página de teste (`index.html`). Falta a validação médica. |
+| `prototipo-lya-audita.html` | Cópia do protótipo com o módulo **Lya Audita** (contas hospitalares), com telas ilustrativas. Não recebe todos os ajustes do protótipo principal. |
+| `prototipo-lateral.html` | Demonstração da Lya em um painel lateral ao lado da chamada ou do prontuário. Ideia em avaliação. |
+| `extensao-chrome/` | Extensão de teste que abre o protótipo no painel lateral do Chrome. Instalação em `LEIA-ME.txt`. |
+| `assets/` | Logos, imagens da tela de login, foto de exemplo e desenho dos Avisos. |
+
+O **guia de reconstrução por tela** (fotos, medidas e acesso por perfil de cada tela) fica fora deste repositório e é enviado pela equipe de produto.
 
 ## Como o protótipo funciona
 
@@ -27,13 +41,15 @@ Protótipo navegável da Lya Health (visões B2B hospitalar e B2C) e os guias qu
 
 ## Principais decisões
 
-- Iniciar atendimento na Home, com agente, modalidade, exames e microfone.
-- Atendimento em uma tela só: Em tempo real, Último atendimento, Dados Clínicos, Transcrição, Calculadoras, Minhas notas, Relatório, Prescrição e documentos.
-- O resumo do último atendimento (combinado, o que mudou e itens em aberto) fica na aba **Último atendimento**, ao lado de Em tempo real, com o número de itens em aberto na aba. Não ocupa mais a área de Em tempo real.
+- Iniciar atendimento na Home, com agente, modalidade e microfone.
+- Atendimento em uma tela só. Em abas: Em tempo real, Dados Clínicos, Transcrição, Minhas notas, Relatório, Prescrição e documentos. Em **painel lateral**: Calculadoras, Resumo do último atendimento e Fale com a Lya.
 - Telemedicina com a aba da videochamada compartilhada.
 - Porta única "Lya" com dois modos: Fale com a Lya (clínico) e Ajuda (chatbot com chamados).
 - Novos nomes: Assistentes → Agentes, Smart Apps → Prompts.
-- Editor de Prompt com todos os tipos de campo (incluindo Narrativa guiada e Item repetido), com o aviso de como cada um aparece no relatório.
+- Editor de Prompt com todos os tipos de campo (incluindo Narrativa guiada e Item repetido), com o aviso de como cada um aparece no relatório. Publicar pede um teste antes; o Aviso fixo publica direto.
+- Tabelas clínicas com Exames, CIDs, Siglário e Abreviaturas. O Padrão Lya vem pronto e não é editado pela organização.
+- **A Lya Admin é outra plataforma:** nada dela está no protótipo. O que precisa ser feito nela está descrito na `lya-ao-vivo.html`.
+- Nomes de escalas e calculadoras ficam em inglês quando não há tradução consagrada.
 - Paridade funcional: toda função da Lya atual (HML) existe no protótipo, com o mesmo nome e front mais claro.
 
 ### Relatório estruturado
@@ -51,31 +67,34 @@ Depois do envio abre o quadro **Integração**, com cada item enviado (✓ Envia
 
 ## O que o back precisa dar (resumo)
 
+Sobre o que já existe:
 - Saída estruturada por tipo de campo: `type`, `required_points`, `item`, `repeat` (e os demais dez tipos descritos no guia).
 - Integração: status por item (relatório, documentos, prescrição), comprovante, resposta do hospital e o JSON enviado.
 - Ditado: receber o texto ditado junto com o atendimento e devolver o relatório inteiro refeito (o mesmo contrato do Regenerar).
 - Tabelas clínicas: vínculo por item (código) com a origem (Lya ou médico).
 
-## Resolução e adaptação de tela
+Funções que **não existem hoje** (objetivo, viabilidade e prioridade sugerida no índice do guia):
+- Fale com a Lya (tela e painel no atendimento).
+- Calculadoras: a conta é no front; o back liga por agente, grava o resultado e audita.
+- Siglário e Abreviaturas, Padrão Lya e importação por planilha.
+- Liga e desliga por organização (calculadoras, anexos, resumo do último atendimento).
+- Origem de cada grupo em Dados Clínicos.
+- Anexos com leitura.
+- Minha prática (perfil do médico).
+- Agrupamento dos dados (proposta) e plano Limitado (depende de aprovação).
 
-Navegador, não aplicativo. Validado de 1920 px a 360 px de largura, em 42 telas, sem rolagem lateral (varredura em 8 tamanhos, mais celular em paisagem).
+## Tamanhos de tela
 
-| Grupo | Tamanhos úteis |
-|---|---|
-| Monitor / notebook | 1920×950, 1536×730, 1440×780, 1366×630, 1280×650 |
-| Tablet | 1024×700 (paisagem), 820×1000 e 768×950 (retrato) |
-| Celular | 430×880, 390×780, 360×740 e 844×390 (paisagem) |
+Os tamanhos de referência são os da regra principal. Em telas a partir de 1700 px o protótipo amplia a interface. Em 1024×768 algumas telas rolam a página. Há regras para telas estreitas no CSS (até 360 px), mas tablet e celular não foram revalidados com as telas novas; se entram nesta fase é decisão em aberto.
 
 Regras para quem constrói:
-1. Largura mínima suportada: 360 px. Pontos de quebra: 1181, 1001, 1000, 860 e 760 px.
+1. Pontos de quebra: 1181, 1001, 1000, 860 e 760 px.
 2. Grades empilhadas usam `minmax(0,1fr)`, nunca `1fr`, para o conteúdo não alargar a coluna.
 3. Altura de tela cheia com `100dvh` (e `100vh` de reserva).
 4. Texto só para leitor de tela (`.sr-only`) precisa de posição própria, senão estica a rolagem da página.
 5. Toque: alvo mínimo de 40 px e campos com fonte de 16 px (evita o zoom do iOS).
 6. Painéis flutuantes sempre com `max-width` ligado à janela.
-7. Atendimento e Relatório: abaixo de 1001 px o painel lateral desce para baixo do conteúdo e a página rola normalmente; a partir de 1001 px a tela é dividida em duas colunas, cada uma rolando por dentro.
-
-Ainda não validado: aparelho real (iPhone, Android, iPad), toque nos editores de Agente e de Fluxo.
+7. Atendimento e Relatório: abaixo de 1001 px o painel lateral desce para baixo do conteúdo e a página rola normalmente.
 
 ## Decisões fechadas e pendências
 
@@ -88,15 +107,15 @@ Ainda não validado: aparelho real (iPhone, Android, iPad), toque nos editores d
 | Fluxo cirúrgico | Liga Dados Clínicos e o mantém ligado. É muito específico: o link de teste com médicos usa só o atendimento da linha normal. |
 | Função agente | Só existe, e só é cobrada, nas organizações que a configuram (contrato). Sem ela, some da lista de Prompts, do filtro, do Novo Prompt, do editor e do "inserir em agente". O botão "Protótipo" tem o controle "Função agente" para simular. |
 | Aviso fixo do editor | Fica só no topo de Em tempo real, fora da faixa de Sugestões. |
-| Novidades da Lya na Home | **Desligado por padrão.** Só aparece quando a organização liga a chave em Configurações › Organização › Recursos. Orientações na seção 20 do guia. |
+| Novidades da Lya na Home | **Desligado por padrão.** Só aparece quando a organização liga a chave. Orientações na seção 20 do guia. |
 
 Em aberto (a lista completa e as **perguntas para o desenvolvedor** estão na seção 20 do `lya-ao-vivo.html`, "Para o desenvolvedor"):
-- Revisão final da tela Novo Prompt.
 - Teste em aparelho real, teclado (TAB) e leitor de tela.
+- Validação médica das calculadoras e dos itens de exemplo de siglas e abreviaturas.
 - A foto do login e a foto de perfil são imagens geradas por IA, de exemplo: para produção, usar fotografia com direito de uso.
-- Tradução em inglês e espanhol dos textos novos.
+- Inglês e espanhol: as telas estão traduzidas; faltam os dados de exemplo e o conteúdo das calculadoras.
 
 ## Regras do repositório
 
-- Aqui só entra o que o dev usa: protótipo, guias e jornada. Material de marca, marketing, análises e dados de cliente não entram.
+- Aqui só entra o que o dev usa: protótipo, guias (com o benchmark que motivou as decisões), jornada e cálculos. Material de marca, marketing e dados de cliente não entram.
 - Não versionar senhas, chaves, dados de paciente nem gravações com voz de paciente.

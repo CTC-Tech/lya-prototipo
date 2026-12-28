@@ -1,0 +1,702 @@
+[
+ {
+  "pt": "Nome do Prompt",
+  "en": "Prompt name",
+  "es": "Nombre del Prompt"
+ },
+ {
+  "pt": "Prompt",
+  "en": "Prompt",
+  "es": "Prompt"
+ },
+ {
+  "pt": "Novo · ainda não salvo",
+  "en": "New · not saved yet",
+  "es": "Nuevo · aún sin guardar"
+ },
+ {
+  "pt": "Voltar",
+  "en": "Back",
+  "es": "Volver"
+ },
+ {
+  "pt": "Salvar rascunho",
+  "en": "Save draft",
+  "es": "Guardar borrador"
+ },
+ {
+  "pt": "Publicar",
+  "en": "Publish",
+  "es": "Publicar"
+ },
+ {
+  "pt": "Função agente",
+  "en": "Agent function",
+  "es": "Función agente"
+ },
+ {
+  "pt": "Aviso fixo",
+  "en": "Fixed notice",
+  "es": "Aviso fijo"
+ },
+ {
+  "pt": "Cole um texto e a Lya estrutura",
+  "en": "Paste a text and Lya structures it",
+  "es": "Pega un texto y Lya lo estructura"
+ },
+ {
+  "pt": "Cole um modelo de relatório, um prompt antigo ou escreva o que quer, ou suba um documento. A Lya monta tudo, e você ajusta só o que precisar.",
+  "en": "Paste a report template, an old prompt, write what you want, or upload a document. Lya builds everything and you only adjust what you need.",
+  "es": "Pega un modelo de informe, un prompt antiguo o escribe lo que quieras, o sube un documento. Lya lo arma todo y tú ajustas solo lo necesario."
+ },
+ {
+  "pt": "Cole o texto ou escreva o que quer",
+  "en": "Paste the text or write what you want",
+  "es": "Pega el texto o escribe lo que quieras"
+ },
+ {
+  "pt": "Pode ser uma lista de seções, um parágrafo ou um prompt antigo.",
+  "en": "It can be a list of sections, a paragraph or an old prompt.",
+  "es": "Puede ser una lista de secciones, un párrafo o un prompt antiguo."
+ },
+ {
+  "pt": "Sinais vitais em tabela",
+  "en": "Vital signs in a table",
+  "es": "Signos vitales en tabla"
+ },
+ {
+  "pt": "Perguntas que faltam",
+  "en": "Missing questions",
+  "es": "Preguntas pendientes"
+ },
+ {
+  "pt": "Classificação de risco",
+  "en": "Risk classification",
+  "es": "Clasificación de riesgo"
+ },
+ {
+  "pt": "Evolução da dor",
+  "en": "Pain progression",
+  "es": "Evolución del dolor"
+ },
+ {
+  "pt": "Medicações em uso",
+  "en": "Current medications",
+  "es": "Medicaciones en uso"
+ },
+ {
+  "pt": "Material usado na cirurgia",
+  "en": "Material used in surgery",
+  "es": "Material usado en la cirugía"
+ },
+ {
+  "pt": "Estruturar com a Lya",
+  "en": "Structure with Lya",
+  "es": "Estructurar con Lya"
+ },
+ {
+  "pt": "A Lya escolhe formato, fontes, campos, instruções e conferências. Você só confere.",
+  "en": "Lya chooses format, sources, fields, instructions and checks. You just review.",
+  "es": "Lya elige formato, fuentes, campos, instrucciones y comprobaciones. Tú solo revisas."
+ },
+ {
+  "pt": "Pular e montar manualmente",
+  "en": "Skip and build manually",
+  "es": "Omitir y armar manualmente"
+ },
+ {
+  "pt": "Dê um nome ao Prompt",
+  "en": "Name the Prompt",
+  "es": "Ponle nombre al Prompt"
+ },
+ {
+  "pt": "Teste antes de publicar",
+  "en": "Test before publishing",
+  "es": "Prueba antes de publicar"
+ },
+ {
+  "pt": "Onde aparece",
+  "en": "Where it appears",
+  "es": "Dónde aparece"
+ },
+ {
+  "pt": "Largura no atendimento",
+  "en": "Width in the consultation",
+  "es": "Ancho en la consulta"
+ },
+ {
+  "pt": "Atualizar a cada",
+  "en": "Refresh every",
+  "es": "Actualizar cada"
+ },
+ {
+  "pt": "Cole um texto, um modelo de relatório ou um prompt antigo. Ex.: Queixa principal, História atual, Exame físico, Conduta",
+  "en": "Paste a text, a report template or an old prompt. E.g.: Chief complaint, History of present illness, Physical exam, Plan",
+  "es": "Pega un texto, un modelo de informe o un prompt antiguo. Ej.: Motivo de consulta, Enfermedad actual, Examen físico, Conducta"
+ },
+ {
+  "pt": "Publicado · v3",
+  "en": "Published · v3",
+  "es": ""
+ },
+ {
+  "pt": "Seções",
+  "en": "Sections",
+  "es": "Secciones"
+ },
+ {
+  "pt": "Fontes e formato",
+  "en": "Sources and format",
+  "es": "Fuentes y formato"
+ },
+ {
+  "pt": "Resumo da evolução",
+  "en": "Evolution summary",
+  "es": "Resumen de la evolución"
+ },
+ {
+  "pt": "Narrativa guiada",
+  "en": "Guided narrative",
+  "es": "Narrativa guiada"
+ },
+ {
+  "pt": "Paciente estável, sem queixas novas; mantida a conduta.",
+  "en": "Stable patient, no new complaints; plan maintained.",
+  "es": "Paciente estable, sin quejas nuevas; se mantiene la conducta."
+ },
+ {
+  "pt": "PA sistólica",
+  "en": "Systolic BP",
+  "es": "PA sistólica"
+ },
+ {
+  "pt": "Número com unidade",
+  "en": "Number with unit",
+  "es": "Número con unidad"
+ },
+ {
+  "pt": "128 mmHg",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "PA diastólica",
+  "en": "Diastolic BP",
+  "es": "PA diastólica"
+ },
+ {
+  "pt": "82 mmHg",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Frequência cardíaca",
+  "en": "Heart rate",
+  "es": "Frecuencia cardíaca"
+ },
+ {
+  "pt": "92 bpm",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Saturação de O₂",
+  "en": "O₂ saturation",
+  "es": "Saturación de O₂"
+ },
+ {
+  "pt": "Peso",
+  "en": "Weight",
+  "es": "Peso"
+ },
+ {
+  "pt": "78 kg",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Altura",
+  "en": "Height",
+  "es": "Altura"
+ },
+ {
+  "pt": "IMC",
+  "en": "BMI",
+  "es": "IMC"
+ },
+ {
+  "pt": "Cálculo",
+  "en": "Calculation",
+  "es": "Cálculo"
+ },
+ {
+  "pt": "27,0 kg/m²",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Medicamentos em uso",
+  "en": "Medications in use",
+  "es": "Medicamentos en uso"
+ },
+ {
+  "pt": "Item repetido",
+  "en": "Repeated item",
+  "es": "Elemento repetido"
+ },
+ {
+  "pt": "1. Losartana 50 mg · 1x ao dia 2. AAS 100 mg · 1x ao dia",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Estado geral",
+  "en": "General condition",
+  "es": "Estado general"
+ },
+ {
+  "pt": "Opções",
+  "en": "Options",
+  "es": "Opciones"
+ },
+ {
+  "pt": "Regular",
+  "en": "Fair",
+  "es": "Regular"
+ },
+ {
+  "pt": "Tabagismo",
+  "en": "Smoking",
+  "es": "Tabaquismo"
+ },
+ {
+  "pt": "Sim / Não",
+  "en": "Yes / No",
+  "es": "Sí / No"
+ },
+ {
+  "pt": "Não",
+  "en": "No",
+  "es": "No"
+ },
+ {
+  "pt": "Orientações",
+  "en": "Instructions",
+  "es": "Orientaciones"
+ },
+ {
+  "pt": "Lista",
+  "en": "List",
+  "es": "Lista"
+ },
+ {
+  "pt": "Reduzir o sal · Retorno em 30 dias",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Adicionar seção",
+  "en": "Add section",
+  "es": "Añadir sección"
+ },
+ {
+  "pt": "Como fica no atendimento",
+  "en": "How it looks in the consultation",
+  "es": "Cómo queda en la consulta"
+ },
+ {
+  "pt": "Seção do relatório",
+  "en": "Report section",
+  "es": "Sección del informe"
+ },
+ {
+  "pt": "Evolução estruturada",
+  "en": "Structured progress note",
+  "es": "Evolución estructurada"
+ },
+ {
+  "pt": "no relatório",
+  "en": "in the report",
+  "es": "en el informe"
+ },
+ {
+  "pt": "Cabe na tela de atendimento",
+  "en": "Fits the consultation screen",
+  "es": "Cabe en la pantalla de consulta"
+ },
+ {
+  "pt": "Testar, contrato e integração",
+  "en": "Test, contract and integration",
+  "es": "Probar, contrato e integración"
+ },
+ {
+  "pt": "Publique depois de testar.",
+  "en": "Publish after testing.",
+  "es": "Publique después de probar."
+ },
+ {
+  "pt": "Integração",
+  "en": "Integration",
+  "es": "Integración"
+ },
+ {
+  "pt": "Criado em 23/09/2026 · atualizado há 2 dias",
+  "en": "Created on 23/09/2026 · updated 2 days ago",
+  "es": "Creado el 23/09/2026 · actualizado hace 2 días"
+ },
+ {
+  "pt": "Excluir",
+  "en": "Delete",
+  "es": "Eliminar"
+ },
+ {
+  "pt": "Subir",
+  "en": "Move up",
+  "es": "Subir"
+ },
+ {
+  "pt": "Descer",
+  "en": "Move down",
+  "es": "Bajar"
+ },
+ {
+  "pt": "Publicado · v5",
+  "en": "Published · v5",
+  "es": ""
+ },
+ {
+  "pt": "Ferramenta",
+  "en": "Tool",
+  "es": "Herramienta"
+ },
+ {
+  "pt": "Colunas",
+  "en": "Columns",
+  "es": "Columnas"
+ },
+ {
+  "pt": "O que a Lya recebe",
+  "en": "What Lya receives",
+  "es": "Lo que Lya recibe"
+ },
+ {
+  "pt": "Transcrição da consulta",
+  "en": "Consultation transcript",
+  "es": "Transcripción de la consulta"
+ },
+ {
+  "pt": "Minhas anotações",
+  "en": "My notes",
+  "es": "Mis anotaciones"
+ },
+ {
+  "pt": "Dados do paciente",
+  "en": "Patient data",
+  "es": "Datos del paciente"
+ },
+ {
+  "pt": "Descrição cirúrgica",
+  "en": "Surgical description",
+  "es": "Descripción quirúrgica"
+ },
+ {
+  "pt": "Formato da resposta",
+  "en": "Response format",
+  "es": "Formato de la respuesta"
+ },
+ {
+  "pt": "Texto em seções",
+  "en": "Text in sections",
+  "es": "Texto en secciones"
+ },
+ {
+  "pt": "Tabela",
+  "en": "Table",
+  "es": "Tabla"
+ },
+ {
+  "pt": "Checklist",
+  "en": "Checklist",
+  "es": "Lista de verificación"
+ },
+ {
+  "pt": "Tags",
+  "en": "Tags",
+  "es": "Etiquetas"
+ },
+ {
+  "pt": "Gráfico",
+  "en": "Chart",
+  "es": "Gráfico"
+ },
+ {
+  "pt": "Lista de seleção",
+  "en": "Selection list",
+  "es": "Lista de selección"
+ },
+ {
+  "pt": "O médico marca o material e a quantidade; vai para uma seção fixa do relatório.",
+  "en": "The doctor selects the material and quantity; it goes to a fixed section of the report.",
+  "es": "El médico marca el material y la cantidad; va a una sección fija del informe."
+ },
+ {
+  "pt": "Enviar o que foi marcado para a seção",
+  "en": "Send what was selected to the section",
+  "es": "Enviar lo marcado a la sección"
+ },
+ {
+  "pt": "Orientação",
+  "en": "Orientation",
+  "es": "Orientación"
+ },
+ {
+  "pt": "Uma coluna por campo",
+  "en": "One column per field",
+  "es": "Una columna por campo"
+ },
+ {
+  "pt": "Ficha: rótulo → valor",
+  "en": "Sheet: label → value",
+  "es": "Ficha: etiqueta → valor"
+ },
+ {
+  "pt": "Quando não houver informação",
+  "en": "When there is no information",
+  "es": "Cuando no haya información"
+ },
+ {
+  "pt": "1 ponto antes de publicar",
+  "en": "1 point before publishing",
+  "es": "1 punto antes de publicar"
+ },
+ {
+  "pt": "Informe o endpoint da função do agente.",
+  "en": "Enter the agent function's endpoint.",
+  "es": "Indique el endpoint de la función del agente."
+ },
+ {
+  "pt": "2 colunas",
+  "en": "2 columns",
+  "es": "2 columnas"
+ },
+ {
+  "pt": "Sugestões de OPME",
+  "en": "OPME suggestions",
+  "es": "Sugerencias de OPME"
+ },
+ {
+  "pt": "agora",
+  "en": "now",
+  "es": "ahora"
+ },
+ {
+  "pt": "Material",
+  "en": "Material",
+  "es": "Material"
+ },
+ {
+  "pt": "Disponível",
+  "en": "Available",
+  "es": "Disponible"
+ },
+ {
+  "pt": "Usado",
+  "en": "Used",
+  "es": "Usado"
+ },
+ {
+  "pt": "Placa de tíbia distal 3,5 mm",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "1 un.",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Parafuso cortical 3,5 mm",
+  "en": "Cortical screw 3.5 mm",
+  "es": "Tornillo cortical 3,5 mm"
+ },
+ {
+  "pt": "8 un.",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "6 un.",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Alternar",
+  "en": "Toggle",
+  "es": "Alternar"
+ },
+ {
+  "pt": "Como aparece no atendimento",
+  "en": "How it appears in the consultation",
+  "es": "Cómo aparece en la consulta"
+ },
+ {
+  "pt": "Cartão em Tempo real",
+  "en": "Card in Real time",
+  "es": "Tarjeta en Tiempo real"
+ },
+ {
+  "pt": "Alerta no topo",
+  "en": "Alert at the top",
+  "es": "Alerta arriba"
+ },
+ {
+  "pt": "Aparece como cartão na coluna Em tempo real. Escolha “Alerta no topo” para mostrar na faixa de sugestões.",
+  "en": "Appears as a card in the Real time column. Choose “Alert at the top” to show it in the suggestions strip.",
+  "es": "Aparece como tarjeta en la columna En tiempo real. Elige “Alerta arriba” para mostrarla en la franja de sugerencias."
+ },
+ {
+  "pt": "Ferramenta da função agente",
+  "en": "Agent function tool",
+  "es": "Herramienta de la función agente"
+ },
+ {
+  "pt": "Chamada de funções",
+  "en": "Function calling",
+  "es": "Llamada de funciones"
+ },
+ {
+  "pt": "Arquivos",
+  "en": "Files",
+  "es": "Archivos"
+ },
+ {
+  "pt": "Busca na web",
+  "en": "Web search",
+  "es": "Búsqueda en la web"
+ },
+ {
+  "pt": "Nome da função",
+  "en": "Function name",
+  "es": "Nombre de la función"
+ },
+ {
+  "pt": "Endpoint",
+  "en": "Endpoint",
+  "es": "Endpoint"
+ },
+ {
+  "pt": "POST",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "GET",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "O que a função devolve",
+  "en": "What the function returns",
+  "es": "Qué devuelve la función"
+ },
+ {
+  "pt": "Token de autenticação",
+  "en": "Authentication token",
+  "es": "Token de autenticación"
+ },
+ {
+  "pt": "https://",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "guardado de forma segura",
+  "en": "stored securely",
+  "es": "guardado de forma segura"
+ },
+ {
+  "pt": "A Lya refaz os campos a partir do que você escrever. Os campos atuais são substituídos.",
+  "en": "Lya rebuilds the fields from what you write. The current fields are replaced.",
+  "es": "Lya rehace los campos a partir de lo que escriba. Los campos actuales se reemplazan."
+ },
+ {
+  "pt": "Cancelar",
+  "en": "Cancel",
+  "es": "Cancelar"
+ },
+ {
+  "pt": "Testar · Evolução estruturada",
+  "en": "Test · Structured progress note",
+  "es": "Probar · Evolución estructurada"
+ },
+ {
+  "pt": "Ainda sem teste",
+  "en": "Not tested yet",
+  "es": "Aún sin prueba"
+ },
+ {
+  "pt": "Testar",
+  "en": "Test",
+  "es": "Probar"
+ },
+ {
+  "pt": "Contrato",
+  "en": "Contract",
+  "es": "Contrato"
+ },
+ {
+  "pt": "Texto do atendimento",
+  "en": "Consultation text",
+  "es": "Texto de la consulta"
+ },
+ {
+  "pt": "Médico: Bom dia, seu Paulo. O que traz o senhor hoje? Paciente: Doutor, sinto uma dor no peito quando subo escada, há umas três semanas. Melhora quando eu paro. Médico: Fuma? Tem pressão alta? Paciente: Fumo um maço por dia há vinte anos. Tomo losartana 50 por dia e AAS 100. Sou alérgico a dipirona, dá urticária. Meu pai infartou aos 52. Médico: Pressão 148 por 92, frequência 92, peso 82 quilos, 1,74. Sem sopros, pulmões limpos. Médico: Hipótese de angina estável. Vou pedir teste ergométrico e perfil lipídico, manter losartana e AAS e parar de fumar. Retorno em 14 dias.",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "É o que a Lya “ouviu”. Pode editar o texto antes de gerar.",
+  "en": "This is what Lya “heard”. You can edit the text before generating.",
+  "es": "Es lo que Lya “escuchó”. Puede editar el texto antes de generar."
+ },
+ {
+  "pt": "Gerar relatório completo",
+  "en": "Generate full report",
+  "es": "Generar informe completo"
+ },
+ {
+  "pt": "Publicar fica liberado depois de um teste.",
+  "en": "Publishing is unlocked after a test.",
+  "es": "Publicar se habilita después de una prueba."
+ },
+ {
+  "pt": "Relatório gerado",
+  "en": "Generated report",
+  "es": "Informe generado"
+ },
+ {
+  "pt": "O relatório completo aparece aqui, montado só com o que está no texto.",
+  "en": "The full report appears here, built only from what is in the text.",
+  "es": "El informe completo aparece aquí, armado solo con lo que está en el texto."
+ },
+ {
+  "pt": "Fechar",
+  "en": "Close",
+  "es": "Cerrar"
+ },
+ {
+  "pt": "Cole aqui a transcrição de um atendimento, sem dados identificáveis",
+  "en": "Paste a consultation transcript here, without identifiable data",
+  "es": "Pegue aquí la transcripción de una consulta, sin datos identificables"
+ },
+ {
+  "pt": "Excluir este documento?",
+  "en": "Delete this document?",
+  "es": "¿Eliminar este documento?"
+ },
+ {
+  "pt": "A Lya deixa de citá-lo no chat e nos Prompts que o usam. A exclusão fica na Auditoria.",
+  "en": "Lya stops citing it in the chat and in Prompts that use it. The deletion is recorded in the Audit log.",
+  "es": "Lya deja de citarlo en el chat y en los Prompts que lo usan. La eliminación queda en Auditoría."
+ }
+]

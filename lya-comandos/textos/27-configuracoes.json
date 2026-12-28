@@ -1,0 +1,347 @@
+[
+ {
+  "pt": "Configurações",
+  "en": "Settings",
+  "es": "Configuración"
+ },
+ {
+  "pt": "Altere as configurações da organização.",
+  "en": "Change the organization settings.",
+  "es": "Cambia la configuración de la organización."
+ },
+ {
+  "pt": "Dados da organização",
+  "en": "Organization data",
+  "es": "Datos de la organización"
+ },
+ {
+  "pt": "Configurações gerais",
+  "en": "General settings",
+  "es": "Configuración general"
+ },
+ {
+  "pt": "Documento",
+  "en": "Document",
+  "es": "Documento"
+ },
+ {
+  "pt": "Identidade e contato",
+  "en": "Identity and contact",
+  "es": "Identidad y contacto"
+ },
+ {
+  "pt": "Endereço",
+  "en": "Address",
+  "es": "Dirección"
+ },
+ {
+  "pt": "Identidade",
+  "en": "Identity",
+  "es": "Identidad"
+ },
+ {
+  "pt": "Logo e nome que aparecem na plataforma e nos documentos",
+  "en": "Logo and name shown on the platform and in documents",
+  "es": "Logo y nombre que aparecen en la plataforma y en los documentos"
+ },
+ {
+  "pt": "Remover logo",
+  "en": "Remove logo",
+  "es": "Quitar logo"
+ },
+ {
+  "pt": "PNG ou SVG quadrado.",
+  "en": "PNG or square SVG.",
+  "es": "PNG o SVG cuadrado."
+ },
+ {
+  "pt": "Nome da organização",
+  "en": "Organization name",
+  "es": "Nombre de la organización"
+ },
+ {
+  "pt": "CPF / CNPJ",
+  "en": "CPF / CNPJ",
+  "es": "CPF / CNPJ"
+ },
+ {
+  "pt": "Contato",
+  "en": "Contact",
+  "es": "Contacto"
+ },
+ {
+  "pt": "Para onde a Lya envia avisos da organização",
+  "en": "Where Lya sends organization notices",
+  "es": "Adónde envía Lya los avisos de la organización"
+ },
+ {
+  "pt": "Telefone",
+  "en": "Phone",
+  "es": "Teléfono"
+ },
+ {
+  "pt": "E-mail corporativo",
+  "en": "Corporate email",
+  "es": "Correo corporativo"
+ },
+ {
+  "pt": "Cancelar",
+  "en": "Cancel",
+  "es": "Cancelar"
+ },
+ {
+  "pt": "Salvar alterações",
+  "en": "Save changes",
+  "es": "Guardar cambios"
+ },
+ {
+  "pt": "Partes desta área",
+  "en": "Sections of this area",
+  "es": "Partes de esta área"
+ },
+ {
+  "pt": "nome@instituicao.com.br",
+  "en": "name@institution.com",
+  "es": "nombre@institucion.com"
+ },
+ {
+  "pt": "Onde fica a instituição",
+  "en": "Where the institution is",
+  "es": "Dónde está la institución"
+ },
+ {
+  "pt": "Rua / Logradouro",
+  "en": "Street / Address",
+  "es": "Calle / Dirección"
+ },
+ {
+  "pt": "CEP",
+  "en": "ZIP code",
+  "es": "Código postal"
+ },
+ {
+  "pt": "Número",
+  "en": "Number",
+  "es": "Número"
+ },
+ {
+  "pt": "Complemento",
+  "en": "Address line 2",
+  "es": "Complemento"
+ },
+ {
+  "pt": "Bairro",
+  "en": "Neighborhood",
+  "es": "Barrio"
+ },
+ {
+  "pt": "Cidade",
+  "en": "City",
+  "es": "Ciudad"
+ },
+ {
+  "pt": "UF",
+  "en": "State",
+  "es": "Estado"
+ },
+ {
+  "pt": "Agente padrão",
+  "en": "Default agent",
+  "es": "Agente predeterminado"
+ },
+ {
+  "pt": "Qual agente abre ao iniciar um atendimento",
+  "en": "Which agent opens when a consultation starts",
+  "es": "Qué agente se abre al iniciar una consulta"
+ },
+ {
+  "pt": "Vale quando o médico não tem um padrão definido no próprio usuário.",
+  "en": "Applies when the doctor has no default set on their own user.",
+  "es": "Vale cuando el médico no tiene un predeterminado definido en su propio usuario."
+ },
+ {
+  "pt": "Recursos",
+  "en": "Features",
+  "es": "Recursos"
+ },
+ {
+  "pt": "O que fica ligado nos atendimentos da organização",
+  "en": "What is turned on in the organization's consultations",
+  "es": "Qué queda activado en las consultas de la organización"
+ },
+ {
+  "pt": "Salvar transcrições",
+  "en": "Save transcripts",
+  "es": "Guardar transcripciones"
+ },
+ {
+  "pt": "Exibir progresso de áudio",
+  "en": "Show audio progress",
+  "es": "Mostrar progreso de audio"
+ },
+ {
+  "pt": "Teste de microfone antes do atendimento",
+  "en": "Microphone test before the consultation",
+  "es": "Prueba de micrófono antes de la consulta"
+ },
+ {
+  "pt": "Atendimentos visíveis",
+  "en": "Visible consultations",
+  "es": "Consultas visibles"
+ },
+ {
+  "pt": "Por quanto tempo os atendimentos aparecem nas listas",
+  "en": "How long consultations appear in lists",
+  "es": "Por cuánto tiempo aparecen las consultas en las listas"
+ },
+ {
+  "pt": "Últimas 36h",
+  "en": "Last 36h",
+  "es": "Últimas 36 h"
+ },
+ {
+  "pt": "Sempre ativo",
+  "en": "Always on",
+  "es": "Siempre activo"
+ },
+ {
+  "pt": "Vale para a lista de Pacientes e para o Histórico dos médicos.",
+  "en": "Applies to the Patients list and the doctors' History.",
+  "es": "Vale para la lista de Pacientes y para el Historial de los médicos."
+ },
+ {
+  "pt": "Alternar",
+  "en": "Toggle",
+  "es": "Alternar"
+ },
+ {
+  "pt": "Janela de atendimentos visíveis",
+  "en": "Visible consultations window",
+  "es": "Ventana de consultas visibles"
+ },
+ {
+  "pt": "Cabeçalho e rodapé",
+  "en": "Header and footer",
+  "es": "Encabezado y pie"
+ },
+ {
+  "pt": "Prévia do documento",
+  "en": "Document preview",
+  "es": "Vista previa del documento"
+ },
+ {
+  "pt": "Cabeçalho",
+  "en": "Header",
+  "es": "Encabezado"
+ },
+ {
+  "pt": "O que a identificação da instituição mostra nos documentos. Campos vazios são omitidos.",
+  "en": "What the institution's identification shows in documents. Empty fields are omitted.",
+  "es": "Qué muestra la identificación de la institución en los documentos. Los campos vacíos se omiten."
+ },
+ {
+  "pt": "Logo",
+  "en": "Logo",
+  "es": "Logo"
+ },
+ {
+  "pt": "Nome da instituição",
+  "en": "Institution name",
+  "es": "Nombre de la institución"
+ },
+ {
+  "pt": "CNPJ / CPF",
+  "en": "CNPJ / CPF",
+  "es": "CNPJ / CPF"
+ },
+ {
+  "pt": "Contato (telefone e e-mail)",
+  "en": "Contact (phone and email)",
+  "es": "Contacto (teléfono y correo)"
+ },
+ {
+  "pt": "Alinhamento",
+  "en": "Alignment",
+  "es": "Alineación"
+ },
+ {
+  "pt": "Esquerda",
+  "en": "Left",
+  "es": "Izquierda"
+ },
+ {
+  "pt": "Centro",
+  "en": "Center",
+  "es": "Centro"
+ },
+ {
+  "pt": "Rodapé",
+  "en": "Footer",
+  "es": "Pie de página"
+ },
+ {
+  "pt": "Data, hora e número da página são fixos em todo documento",
+  "en": "Date, time and page number are fixed in every document",
+  "es": "Fecha, hora y número de página son fijos en todo documento"
+ },
+ {
+  "pt": "Exibir texto no rodapé",
+  "en": "Show footer text",
+  "es": "Mostrar texto en el pie"
+ },
+ {
+  "pt": "Restaurar Padrão Lya",
+  "en": "Restore Lya default",
+  "es": "Restaurar predeterminado de Lya"
+ },
+ {
+  "pt": "Alinhamento do cabeçalho",
+  "en": "Header alignment",
+  "es": "Alineación del encabezado"
+ },
+ {
+  "pt": "Prévia",
+  "en": "Preview",
+  "es": "Vista previa"
+ },
+ {
+  "pt": "Como o documento fica com as escolhas acima",
+  "en": "How the document looks with the choices above",
+  "es": "Cómo queda el documento con las opciones anteriores"
+ },
+ {
+  "pt": "Hospital Aurora",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Av. Paulista, 1000, Bela Vista, São Paulo/SP",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "CNPJ: 11.222.333/0001-81",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "(11) 3000-0000 · ti@hospitalaurora.example",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Data: 28/12/2026",
+  "en": "Date: 28/12/2026",
+  "es": "Fecha: 28/12/2026"
+ },
+ {
+  "pt": "Lya by CTC",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "pág. 1",
+  "en": "page 1",
+  "es": ""
+ }
+]

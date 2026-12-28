@@ -1,0 +1,342 @@
+[
+ {
+  "pt": "Procedimentos Cirúrgicos",
+  "en": "Surgical Procedures",
+  "es": "Procedimientos quirúrgicos"
+ },
+ {
+  "pt": "Gerencie o catálogo de procedimentos cirúrgicos da organização",
+  "en": "Manage the organization's surgical procedure catalog",
+  "es": "Gestiona el catálogo de procedimientos quirúrgicos de la organización"
+ },
+ {
+  "pt": "Novo procedimento",
+  "en": "New procedure",
+  "es": "Nuevo procedimiento"
+ },
+ {
+  "pt": "Procedimentos cirúrgicos",
+  "en": "Surgical procedures",
+  "es": "Procedimientos quirúrgicos"
+ },
+ {
+  "pt": "Prestadores cirúrgicos",
+  "en": "Surgical providers",
+  "es": "Prestadores quirúrgicos"
+ },
+ {
+  "pt": "Descrição",
+  "en": "Description",
+  "es": "Descripción"
+ },
+ {
+  "pt": "Código",
+  "en": "Code",
+  "es": "Código"
+ },
+ {
+  "pt": "SIGTAP",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Status",
+  "en": "Status",
+  "es": "Estado"
+ },
+ {
+  "pt": "Editar",
+  "en": "Edit",
+  "es": "Editar"
+ },
+ {
+  "pt": "Angioplastia coronária com stent",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Ativo",
+  "en": "Active",
+  "es": "Activo"
+ },
+ {
+  "pt": "Apendicectomia",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Artroplastia total de joelho",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Artroplastia total de quadril",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Artroscopia de ombro",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Cesariana",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Colecistectomia videolaparoscópica",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Facoemulsificação",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Inativo",
+  "en": "Inactive",
+  "es": "Inactivo"
+ },
+ {
+  "pt": "Herniorrafia inguinal",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Mastectomia simples",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "1–10 de 14 procedimentos",
+  "en": "1–10 of 14 procedures",
+  "es": "1–10 de 14 procedimientos"
+ },
+ {
+  "pt": "Buscar por descrição ou código",
+  "en": "Search by description or code",
+  "es": "Buscar por descripción o código"
+ },
+ {
+  "pt": "Buscar",
+  "en": "Search",
+  "es": "Buscar"
+ },
+ {
+  "pt": "Ordenar por",
+  "en": "Sort by",
+  "es": "Ordenar por"
+ },
+ {
+  "pt": "Paginação",
+  "en": "Pagination",
+  "es": "Paginación"
+ },
+ {
+  "pt": "Página anterior",
+  "en": "Previous page",
+  "es": "Página anterior"
+ },
+ {
+  "pt": "Página 1",
+  "en": "Page 1",
+  "es": ""
+ },
+ {
+  "pt": "Página 2",
+  "en": "Page 2",
+  "es": ""
+ },
+ {
+  "pt": "Próxima página",
+  "en": "Next page",
+  "es": "Página siguiente"
+ },
+ {
+  "pt": "Prestadores Cirúrgicos",
+  "en": "Surgical Providers",
+  "es": "Prestadores quirúrgicos"
+ },
+ {
+  "pt": "Gerencie cirurgiões e anestesistas da organização",
+  "en": "Manage the organization's surgeons and anesthetists",
+  "es": "Gestiona los cirujanos y anestesistas de la organización"
+ },
+ {
+  "pt": "Novo prestador",
+  "en": "New provider",
+  "es": "Nuevo prestador"
+ },
+ {
+  "pt": "Nome",
+  "en": "Name",
+  "es": "Nombre"
+ },
+ {
+  "pt": "Atividade",
+  "en": "Activity",
+  "es": "Actividad"
+ },
+ {
+  "pt": "CRM",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Dr. Caio Mendonça",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Anestesista",
+  "en": "Anesthetist",
+  "es": "Anestesista"
+ },
+ {
+  "pt": "Dr. Eduardo Faria",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Cirurgião",
+  "en": "Surgeon",
+  "es": "Cirujano"
+ },
+ {
+  "pt": "Dr. Otávio Lacerda",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Dr. Paulo Viana",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Dr. Rafael Nunes Pereira",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Dr. Sérgio Matos",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Dra. Beatriz Tavares",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Dra. Helena Duarte Vieira",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Dra. Júlia Ramos",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Dra. Lívia Castro Mendes",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "1–10 de 11 prestadores",
+  "en": "1–10 of 11 providers",
+  "es": ""
+ },
+ {
+  "pt": "Buscar por nome",
+  "en": "Search by name",
+  "es": "Buscar por nombre"
+ },
+ {
+  "pt": "Tipo de atividade",
+  "en": "Activity type",
+  "es": "Tipo de actividad"
+ },
+ {
+  "pt": "Editar procedimento cirúrgico",
+  "en": "Edit surgical procedure",
+  "es": "Editar procedimiento quirúrgico"
+ },
+ {
+  "pt": "Preencha os campos abaixo",
+  "en": "Fill in the fields below",
+  "es": "Completa los campos"
+ },
+ {
+  "pt": "IDENTIFICAÇÃO",
+  "en": "IDENTIFICATION",
+  "es": "IDENTIFICACIÓN"
+ },
+ {
+  "pt": "Descrição da cirurgia",
+  "en": "Surgery description",
+  "es": "Descripción de la cirugía"
+ },
+ {
+  "pt": "Código da cirurgia",
+  "en": "Surgery code",
+  "es": "Código de la cirugía"
+ },
+ {
+  "pt": "CÓDIGOS",
+  "en": "CODES",
+  "es": "CÓDIGOS"
+ },
+ {
+  "pt": "Código SIGTAP",
+  "en": "SIGTAP code",
+  "es": "Código SIGTAP"
+ },
+ {
+  "pt": "Código procedimento SIA",
+  "en": "SIA procedure code",
+  "es": "Código de procedimiento SIA"
+ },
+ {
+  "pt": "Código procedimento SIH",
+  "en": "SIH procedure code",
+  "es": "Código de procedimiento SIH"
+ },
+ {
+  "pt": "STATUS",
+  "en": "STATUS",
+  "es": "ESTADO"
+ },
+ {
+  "pt": "Aparece para escolha no fluxo cirúrgico.",
+  "en": "Appears as a choice in the surgical flow.",
+  "es": "Aparece para elegir en el flujo quirúrgico."
+ },
+ {
+  "pt": "Excluir",
+  "en": "Delete",
+  "es": "Eliminar"
+ },
+ {
+  "pt": "Cancelar",
+  "en": "Cancel",
+  "es": "Cancelar"
+ },
+ {
+  "pt": "Salvar",
+  "en": "Save",
+  "es": "Guardar"
+ },
+ {
+  "pt": "Ex.: Artroplastia total de joelho",
+  "en": "E.g. Total knee arthroplasty",
+  "es": "Ej.: Artroplastia total de rodilla"
+ },
+ {
+  "pt": "Alternar",
+  "en": "Toggle",
+  "es": "Alternar"
+ }
+]

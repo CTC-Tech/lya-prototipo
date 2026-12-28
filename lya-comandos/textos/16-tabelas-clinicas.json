@@ -1,0 +1,577 @@
+[
+ {
+  "pt": "Exames",
+  "en": "Exams",
+  "es": "Exámenes"
+ },
+ {
+  "pt": "Os exames do Padrão Lya e os da sua organização",
+  "en": "Lya Standard tests and your organization's own",
+  "es": "Los exámenes del Estándar Lya y los de tu organización"
+ },
+ {
+  "pt": "Proposta · precisa do back",
+  "en": "Proposal · needs back-end",
+  "es": "Propuesta · requiere back-end"
+ },
+ {
+  "pt": "Importar",
+  "en": "Import",
+  "es": "Importar"
+ },
+ {
+  "pt": "Novo exame",
+  "en": "New exam",
+  "es": "Nuevo examen"
+ },
+ {
+  "pt": "CIDs",
+  "en": "ICD codes",
+  "es": "CIE"
+ },
+ {
+  "pt": "Siglário",
+  "en": "Acronyms",
+  "es": "Siglario"
+ },
+ {
+  "pt": "Abreviaturas",
+  "en": "Abbreviations",
+  "es": "Abreviaturas"
+ },
+ {
+  "pt": "Exame",
+  "en": "Exam",
+  "es": "Examen"
+ },
+ {
+  "pt": "Código",
+  "en": "Code",
+  "es": "Código"
+ },
+ {
+  "pt": "Laboratorial",
+  "en": "Laboratory",
+  "es": "Laboratorio"
+ },
+ {
+  "pt": "Usado em",
+  "en": "Used in",
+  "es": "Usado en"
+ },
+ {
+  "pt": "Origem",
+  "en": "Source",
+  "es": "Origen"
+ },
+ {
+  "pt": "Status",
+  "en": "Status",
+  "es": "Estado"
+ },
+ {
+  "pt": "Editar",
+  "en": "Edit",
+  "es": "Editar"
+ },
+ {
+  "pt": "Ácido fólico",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Sim",
+  "en": "Yes",
+  "es": "Sí"
+ },
+ {
+  "pt": "Padrão Lya",
+  "en": "Lya Standard",
+  "es": "Estándar Lya"
+ },
+ {
+  "pt": "Ativo",
+  "en": "Active",
+  "es": "Activo"
+ },
+ {
+  "pt": "Ácido úrico",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "2 Prompts",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Anatomopatológico de biópsia de pele",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Audiometria",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Não",
+  "en": "No",
+  "es": "No"
+ },
+ {
+  "pt": "Beta HCG",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Bilirrubinas totais e frações",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Cálcio",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Calprotectina fecal quantitativa",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Cintilografia do miocárdio",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "CK-MB",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "1–10 de 66 exames",
+  "en": "1–10 of 66 exams",
+  "es": "1–10 de 66 exámenes"
+ },
+ {
+  "pt": "Por página",
+  "en": "Per page",
+  "es": "Por página"
+ },
+ {
+  "pt": "Buscar por nome ou código",
+  "en": "Search by name or code",
+  "es": "Buscar por nombre o código"
+ },
+ {
+  "pt": "Buscar",
+  "en": "Search",
+  "es": "Buscar"
+ },
+ {
+  "pt": "Ordenar por",
+  "en": "Sort by",
+  "es": "Ordenar por"
+ },
+ {
+  "pt": "Paginação",
+  "en": "Pagination",
+  "es": "Paginación"
+ },
+ {
+  "pt": "Registros por página",
+  "en": "Records per page",
+  "es": "Registros por página"
+ },
+ {
+  "pt": "Página anterior",
+  "en": "Previous page",
+  "es": "Página anterior"
+ },
+ {
+  "pt": "Página 1",
+  "en": "Page 1",
+  "es": ""
+ },
+ {
+  "pt": "Página 2",
+  "en": "Page 2",
+  "es": ""
+ },
+ {
+  "pt": "Página 6",
+  "en": "Page 6",
+  "es": ""
+ },
+ {
+  "pt": "Página 7",
+  "en": "Page 7",
+  "es": ""
+ },
+ {
+  "pt": "Próxima página",
+  "en": "Next page",
+  "es": "Página siguiente"
+ },
+ {
+  "pt": "CIDs (CID-10)",
+  "en": "ICD codes (ICD-10)",
+  "es": "CIE (CIE-10)"
+ },
+ {
+  "pt": "A CID-10, mantida pela Lya, e os códigos internos da sua organização",
+  "en": "ICD-10, maintained by Lya, and your organization's internal codes",
+  "es": "La CIE-10, mantenida por Lya, y los códigos internos de tu organización"
+ },
+ {
+  "pt": "Novo código",
+  "en": "New code",
+  "es": "Nuevo código"
+ },
+ {
+  "pt": "Descrição",
+  "en": "Description",
+  "es": "Descripción"
+ },
+ {
+  "pt": "Tipo",
+  "en": "Type",
+  "es": "Tipo"
+ },
+ {
+  "pt": "HA-01",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Paciente em protocolo de sepse (código interno)",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Categoria",
+  "en": "Category",
+  "es": "Categoría"
+ },
+ {
+  "pt": "Da organização",
+  "en": "Organization's own",
+  "es": "De la organización"
+ },
+ {
+  "pt": "HA-02",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Paciente em protocolo de AVC (código interno)",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Cólera",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Febres tifóide e paratifóide",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Outras infecções por Salmonella",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Shiguelose",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Outras infecções intestinais bacterianas",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Diarreia e gastroenterite de origem infecciosa presumível",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Infecção viral de localização não especificada",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Neoplasia de comportamento incerto ou desconhecido",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "1–10 de 37 categorias",
+  "en": "1–10 of 37 categories",
+  "es": "1–10 de 37 categorías"
+ },
+ {
+  "pt": "Buscar por código ou descrição",
+  "en": "Search by code or description",
+  "es": "Buscar por código o descripción"
+ },
+ {
+  "pt": "Editar HA-01",
+  "en": "Edit HA-01",
+  "es": ""
+ },
+ {
+  "pt": "Editar HA-02",
+  "en": "Edit HA-02",
+  "es": ""
+ },
+ {
+  "pt": "Editar A00",
+  "en": "Edit A00",
+  "es": ""
+ },
+ {
+  "pt": "Editar A01",
+  "en": "Edit A01",
+  "es": ""
+ },
+ {
+  "pt": "Editar A02",
+  "en": "Edit A02",
+  "es": ""
+ },
+ {
+  "pt": "Editar A03",
+  "en": "Edit A03",
+  "es": ""
+ },
+ {
+  "pt": "Editar A04",
+  "en": "Edit A04",
+  "es": ""
+ },
+ {
+  "pt": "Editar A09",
+  "en": "Edit A09",
+  "es": ""
+ },
+ {
+  "pt": "Editar B34",
+  "en": "Edit B34",
+  "es": ""
+ },
+ {
+  "pt": "Editar D48",
+  "en": "Edit D48",
+  "es": ""
+ },
+ {
+  "pt": "Página 3",
+  "en": "Page 3",
+  "es": ""
+ },
+ {
+  "pt": "Página 4",
+  "en": "Page 4",
+  "es": ""
+ },
+ {
+  "pt": "Exame do Padrão Lya",
+  "en": "Lya Standard test",
+  "es": "Examen del Estándar Lya"
+ },
+ {
+  "pt": "Só o uso pela sua organização pode mudar",
+  "en": "Only your organization's use can change",
+  "es": "Solo puede cambiar el uso por su organización"
+ },
+ {
+  "pt": "Item do Padrão Lya, mantido pela Lya. A sua organização escolhe se usa. Para mudar o conteúdo, crie um item com o mesmo código ou termo: ele vale no lugar deste.",
+  "en": "Lya Standard item, maintained by Lya. Your organization chooses whether to use it. To change the content, create an item with the same code or term: it replaces this one.",
+  "es": "Elemento del Estándar Lya, mantenido por Lya. Su organización elige si lo usa. Para cambiar el contenido, cree un elemento con el mismo código o término: vale en lugar de este."
+ },
+ {
+  "pt": "IDENTIFICAÇÃO",
+  "en": "IDENTIFICATION",
+  "es": "IDENTIFICACIÓN"
+ },
+ {
+  "pt": "Nome do exame",
+  "en": "Exam name",
+  "es": "Nombre del examen"
+ },
+ {
+  "pt": "Como aparece na solicitação",
+  "en": "How it appears on the request",
+  "es": "Cómo aparece en la solicitud"
+ },
+ {
+  "pt": "Usado na integração",
+  "en": "Used in the integration",
+  "es": "Usado en la integración"
+ },
+ {
+  "pt": "CONFIGURAÇÕES",
+  "en": "SETTINGS",
+  "es": "CONFIGURACIÓN"
+ },
+ {
+  "pt": "Disponível para solicitação",
+  "en": "Available for requests",
+  "es": "Disponible para solicitud"
+ },
+ {
+  "pt": "Cancelar",
+  "en": "Cancel",
+  "es": "Cancelar"
+ },
+ {
+  "pt": "Salvar",
+  "en": "Save",
+  "es": "Guardar"
+ },
+ {
+  "pt": "Ex.: Hemograma completo",
+  "en": "E.g. Complete blood count",
+  "es": "Ej.: Hemograma completo"
+ },
+ {
+  "pt": "Ex.: 1964",
+  "en": "E.g. 1964",
+  "es": "Ej.: 1964"
+ },
+ {
+  "pt": "Alternar",
+  "en": "Toggle",
+  "es": "Alternar"
+ },
+ {
+  "pt": "Código interno da sua organização",
+  "en": "Your organization's internal code",
+  "es": "Código interno de tu organización"
+ },
+ {
+  "pt": "Diferente dos códigos da CID-10",
+  "en": "Different from ICD-10 codes",
+  "es": "Distinto de los códigos CIE-10"
+ },
+ {
+  "pt": "Como aparece na busca",
+  "en": "How it appears in search",
+  "es": "Cómo aparece en la búsqueda"
+ },
+ {
+  "pt": "A Lya pode vincular este código.",
+  "en": "Lya can link this code.",
+  "es": "Lya puede vincular este código."
+ },
+ {
+  "pt": "ex.: HA-03",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "ex.: Protocolo interno",
+  "en": "e.g. Internal protocol",
+  "es": "ej.: Protocolo interno"
+ },
+ {
+  "pt": "Conferir antes de importar",
+  "en": "Review before importing",
+  "es": "Revisar antes de importar"
+ },
+ {
+  "pt": "exemplo.csv · gravar na sua organização",
+  "en": "exemplo.csv · save to your organization",
+  "es": "exemplo.csv · guardar en tu organización"
+ },
+ {
+  "pt": "1 · Novo",
+  "en": "1 · New",
+  "es": "1 · Nuevo"
+ },
+ {
+  "pt": "1 · Atualiza",
+  "en": "1 · Updates",
+  "es": "1 · Actualiza"
+ },
+ {
+  "pt": "1 · Vale no lugar do Padrão Lya",
+  "en": "1 · Replaces the Lya Standard",
+  "es": "1 · Vale en lugar del Estándar Lya"
+ },
+ {
+  "pt": "1 · Fica de fora",
+  "en": "1 · Left out",
+  "es": "1 · Queda fuera"
+ },
+ {
+  "pt": "Linha",
+  "en": "Row",
+  "es": "Línea"
+ },
+ {
+  "pt": "Item",
+  "en": "Item",
+  "es": "Elemento"
+ },
+ {
+  "pt": "O que acontece",
+  "en": "What happens",
+  "es": "Qué pasa"
+ },
+ {
+  "pt": "· Linha sem a sigla",
+  "en": "· Row without the acronym",
+  "es": "· Línea sin la sigla"
+ },
+ {
+  "pt": "Falta a sigla",
+  "en": "Acronym missing",
+  "es": "Falta la sigla"
+ },
+ {
+  "pt": "IAM · Infarto agudo do miocárdio sem supra de ST",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Vale no lugar do Padrão Lya",
+  "en": "Replaces the Lya Standard",
+  "es": "Vale en lugar del Estándar Lya"
+ },
+ {
+  "pt": "NIHSS · Escala de AVC do National Institutes of Health",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Novo",
+  "en": "New",
+  "es": "Nuevo"
+ },
+ {
+  "pt": "BEG · Bom estado geral",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Atualiza",
+  "en": "Updates",
+  "es": "Actualiza"
+ },
+ {
+  "pt": "Trocar arquivo",
+  "en": "Change file",
+  "es": "Cambiar archivo"
+ },
+ {
+  "pt": "Importar 3",
+  "en": "Import 3",
+  "es": ""
+ }
+]

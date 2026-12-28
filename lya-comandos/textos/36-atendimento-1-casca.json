@@ -1,0 +1,567 @@
+[
+ {
+  "pt": "PM",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Paulo Mendes",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "54 anos · Unimed",
+  "en": "54 years old · Unimed",
+  "es": "54 años · Unimed"
+ },
+ {
+  "pt": "Encerrar atendimento",
+  "en": "End consultation",
+  "es": "Finalizar consulta"
+ },
+ {
+  "pt": "Para encerrar, crie um documento no",
+  "en": "To end the consultation, create a document using",
+  "es": "Para finalizar, cree un documento en"
+ },
+ {
+  "pt": "ao lado de Minhas notas.",
+  "en": "next to My notes.",
+  "es": "junto a Mis notas."
+ },
+ {
+  "pt": "Em tempo real",
+  "en": "In real time",
+  "es": "En tiempo real"
+ },
+ {
+  "pt": "Dados Clínicos",
+  "en": "Clinical data",
+  "es": "Datos clínicos"
+ },
+ {
+  "pt": "Transcrição",
+  "en": "Transcription",
+  "es": "Transcripción"
+ },
+ {
+  "pt": "Minhas notas",
+  "en": "My notes",
+  "es": "Mis notas"
+ },
+ {
+  "pt": "Triagem de risco do paciente",
+  "en": "Patient risk triage",
+  "es": "Triaje de riesgo del paciente"
+ },
+ {
+  "pt": "Fluxograma",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Diarreia e vômitos",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Discriminador",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Diarreia com sangue há 3 semanas, sinais vitais estáveis",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "PA · mmHg",
+  "en": "BP · mmHg",
+  "es": ""
+ },
+ {
+  "pt": "FC · bpm",
+  "en": "HR · bpm",
+  "es": ""
+ },
+ {
+  "pt": "FR · irpm",
+  "en": "FR · breaths/min",
+  "es": "FR · rpm"
+ },
+ {
+  "pt": "SatO₂",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Tax · °C",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Dor · 0 a 10",
+  "en": "Dor · 0 to 10",
+  "es": ""
+ },
+ {
+  "pt": "Queixa principal",
+  "en": "Chief complaint",
+  "es": "Motivo de consulta"
+ },
+ {
+  "pt": "aguardando",
+  "en": "waiting",
+  "es": "en espera"
+ },
+ {
+  "pt": "Registra o motivo do atendimento assim que o paciente contar.",
+  "en": "Records the reason for the consultation as soon as the patient tells it.",
+  "es": "Registra el motivo de la consulta en cuanto el paciente lo cuente."
+ },
+ {
+  "pt": "Hipóteses diagnósticas",
+  "en": "Diagnostic hypotheses",
+  "es": "Hipótesis diagnósticas"
+ },
+ {
+  "pt": "Sugere hipóteses com CID quando houver dados suficientes na conversa.",
+  "en": "Suggests hypotheses with ICD codes when there is enough data in the conversation.",
+  "es": "Sugiere hipótesis con CIE cuando haya datos suficientes en la conversación."
+ },
+ {
+  "pt": "Check-list",
+  "en": "Checklist",
+  "es": "Lista de verificación"
+ },
+ {
+  "pt": "Queixa principal registrada",
+  "en": "Chief complaint recorded",
+  "es": "Motivo de consulta registrado"
+ },
+ {
+  "pt": "Adesão ao tratamento avaliada",
+  "en": "Treatment adherence assessed",
+  "es": "Adherencia al tratamiento evaluada"
+ },
+ {
+  "pt": "Medicações revisadas",
+  "en": "Medications reviewed",
+  "es": "Medicaciones revisadas"
+ },
+ {
+  "pt": "Alergias confirmadas",
+  "en": "Allergies confirmed",
+  "es": "Alergias confirmadas"
+ },
+ {
+  "pt": "Sangue e febre investigados",
+  "en": "Blood and fever investigated",
+  "es": "Sangre y fiebre investigadas"
+ },
+ {
+  "pt": "Sinais vitais",
+  "en": "Vital signs",
+  "es": "Signos vitales"
+ },
+ {
+  "pt": "Exame físico abdominal",
+  "en": "Abdominal physical exam",
+  "es": "Examen físico abdominal"
+ },
+ {
+  "pt": "Peso registrado",
+  "en": "Weight recorded",
+  "es": "Peso registrado"
+ },
+ {
+  "pt": "Sinais de alarme orientados",
+  "en": "Warning signs explained",
+  "es": "Signos de alarma explicados"
+ },
+ {
+  "pt": "Plano e retorno definidos",
+  "en": "Plan and follow-up defined",
+  "es": "Plan y control definidos"
+ },
+ {
+  "pt": "Sobre Paulo",
+  "en": "About Paulo",
+  "es": "Sobre Paulo"
+ },
+ {
+  "pt": "Pergunta geral",
+  "en": "General question",
+  "es": "Pregunta general"
+ },
+ {
+  "pt": "Fontes",
+  "en": "Sources",
+  "es": "Fuentes"
+ },
+ {
+  "pt": "3 de 3",
+  "en": "3 of 3",
+  "es": ""
+ },
+ {
+  "pt": "Conhecimento médico apenas. Não serve para decisão autônoma. Confira as fontes e use seu julgamento clínico.",
+  "en": "Medical knowledge only. Not for autonomous decision making. Check sources and use your clinical judgment.",
+  "es": "Solo conocimiento médico. No sirve para decisiones autónomas. Verifique las fuentes y use su criterio clínico."
+ },
+ {
+  "pt": "Hospital Aurora",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Agente",
+  "en": "Agent",
+  "es": "Agente"
+ },
+ {
+  "pt": "Clínica Médica",
+  "en": "Internal medicine",
+  "es": "Clínica médica"
+ },
+ {
+  "pt": "Modalidade",
+  "en": "Modality",
+  "es": "Modalidad"
+ },
+ {
+  "pt": "Presencial",
+  "en": "In person",
+  "es": "Presencial"
+ },
+ {
+  "pt": "Início",
+  "en": "Home",
+  "es": "Inicio"
+ },
+ {
+  "pt": "Hoje, às 18:20",
+  "en": "Today, 18:20",
+  "es": "Hoy, 18:20"
+ },
+ {
+  "pt": "Duração",
+  "en": "Duration",
+  "es": "Duración"
+ },
+ {
+  "pt": "Conexão",
+  "en": "Connection",
+  "es": "Conexión"
+ },
+ {
+  "pt": "Boa",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Idioma",
+  "en": "Language",
+  "es": "Idioma"
+ },
+ {
+  "pt": "Português",
+  "en": "Portuguese",
+  "es": "Portugués"
+ },
+ {
+  "pt": "Resumo do último atendimento",
+  "en": "Summary of the last consultation",
+  "es": "Resumen de la última consulta"
+ },
+ {
+  "pt": "Ferramentas",
+  "en": "Tools",
+  "es": "Herramientas"
+ },
+ {
+  "pt": "Calculadoras",
+  "en": "Calculators",
+  "es": "Calculadoras"
+ },
+ {
+  "pt": "Anexar arquivo",
+  "en": "Attach file",
+  "es": "Adjuntar archivo"
+ },
+ {
+  "pt": "Lista de atendimentos",
+  "en": "Consultations list",
+  "es": "Lista de consultas"
+ },
+ {
+  "pt": "Mostrar a lista de atendimentos",
+  "en": "Show the consultation list",
+  "es": "Mostrar la lista de atenciones"
+ },
+ {
+  "pt": "Microfone: Jabra Speak 510",
+  "en": "Microphone: Jabra Speak 510",
+  "es": "Micrófono: Jabra Speak 510"
+ },
+ {
+  "pt": "Pausar",
+  "en": "Pause",
+  "es": "Pausar"
+ },
+ {
+  "pt": "Encerrar atendimento, indisponível: crie um documento no botão + ao lado de Minhas notas",
+  "en": "End consultation, unavailable: create a document with the + button next to My notes",
+  "es": "Finalizar atención, no disponible: crea un documento con el botón + junto a Mis notas"
+ },
+ {
+  "pt": "Painel do atendimento",
+  "en": "Consultation panel",
+  "es": "Panel de la consulta"
+ },
+ {
+  "pt": "Ocultar o painel do atendimento",
+  "en": "Hide the consultation panel",
+  "es": "Ocultar el panel de la consulta"
+ },
+ {
+  "pt": "Abas anteriores",
+  "en": "Previous tabs",
+  "es": "Pestañas anteriores"
+ },
+ {
+  "pt": "Crie seu documento",
+  "en": "Create your document",
+  "es": "Crea tu documento"
+ },
+ {
+  "pt": "Próximas abas",
+  "en": "Next tabs",
+  "es": "Próximas pestañas"
+ },
+ {
+  "pt": "Sinais vitais da triagem",
+  "en": "Triage vital signs",
+  "es": "Signos vitales del triaje"
+ },
+ {
+  "pt": "Escopo da pergunta",
+  "en": "Question scope",
+  "es": "Alcance de la pregunta"
+ },
+ {
+  "pt": "Pergunte o que quiser sobre este paciente",
+  "en": "Ask anything about this patient",
+  "es": "Pregunta lo que quieras sobre este paciente"
+ },
+ {
+  "pt": "Pergunta para a Lya",
+  "en": "Question for Lya",
+  "es": "Pregunta para Lya"
+ },
+ {
+  "pt": "Mais opções",
+  "en": "More options",
+  "es": "Más opciones"
+ },
+ {
+  "pt": "Ditar pergunta",
+  "en": "Dictate question",
+  "es": "Dictar pregunta"
+ },
+ {
+  "pt": "Enviar",
+  "en": "Send",
+  "es": "Enviar"
+ },
+ {
+  "pt": "Atendimento e ferramentas",
+  "en": "Consultation and tools",
+  "es": "Consulta y herramientas"
+ },
+ {
+  "pt": "Atendimento",
+  "en": "Consultation",
+  "es": "Consulta"
+ },
+ {
+  "pt": "Conexão com a internet: boa",
+  "en": "Internet connection: good",
+  "es": "Conexión a internet: buena"
+ },
+ {
+  "pt": "Idioma do atendimento",
+  "en": "Consultation language",
+  "es": "Idioma de la consulta"
+ },
+ {
+  "pt": "Último atendimento",
+  "en": "Last consultation",
+  "es": "Última consulta"
+ },
+ {
+  "pt": "Itens em aberto",
+  "en": "Open items",
+  "es": "Elementos abiertos"
+ },
+ {
+  "pt": "PDF ou imagem. A Lya lê e organiza em Dados Clínicos.",
+  "en": "PDF or image. Lya reads it and organizes it in Clinical data.",
+  "es": "PDF o imagen. Lya lo lee y lo organiza en Datos clínicos."
+ },
+ {
+  "pt": "Compartilhe a videochamada",
+  "en": "Share the video call",
+  "es": "Comparta la videollamada"
+ },
+ {
+  "pt": "A Lya ouve você pelo microfone e o paciente pelo áudio da aba da chamada. Só a aba escolhida é compartilhada; o vídeo não é usado.",
+  "en": "Lya hears you through the microphone and the patient through the call tab's audio. Only the chosen tab is shared; the video is not used.",
+  "es": "Lya lo escucha por el micrófono y al paciente por el audio de la pestaña de la llamada. Solo se comparte la pestaña elegida; el video no se usa."
+ },
+ {
+  "pt": "Tem a extensão da Lya no Chrome?",
+  "en": "Do you have the Lya extension in Chrome?",
+  "es": "¿Tiene la extensión de Lya en Chrome?"
+ },
+ {
+  "pt": "Abra a chamada, clique no ícone e a Lya fica numa coluna ao lado do paciente, sem janela de compartilhamento.",
+  "en": "Open the call, click the icon and Lya stays in a column next to the patient, with no sharing window.",
+  "es": "Abra la llamada, haga clic en el ícono y Lya queda en una columna junto al paciente, sin ventana para compartir."
+ },
+ {
+  "pt": "Ver no painel lateral (demonstração)",
+  "en": "See it in the side panel (demo)",
+  "es": "Ver en el panel lateral (demostración)"
+ },
+ {
+  "pt": "1 · Onde está a chamada",
+  "en": "1 · Where the call is",
+  "es": "1 · Dónde está la llamada"
+ },
+ {
+  "pt": "A Lya capta o áudio de",
+  "en": "Lya captures audio from",
+  "es": "Lya capta el audio de"
+ },
+ {
+  "pt": "abas do navegador",
+  "en": "browser tabs",
+  "es": "pestañas del navegador"
+ },
+ {
+  "pt": ". Se a chamada estiver no aplicativo do Zoom ou do Teams instalado no computador, abra-a pelo navegador antes de começar.",
+  "en": ". If the call is in the Zoom or Teams app installed on your computer, open it in the browser before you start.",
+  "es": ". Si la llamada está en la aplicación de Zoom o Teams instalada en la computadora, ábrala en el navegador antes de empezar."
+ },
+ {
+  "pt": "Google Meet",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Zoom no navegador",
+  "en": "Zoom in the browser",
+  "es": "Zoom en el navegador"
+ },
+ {
+  "pt": "Teams no navegador",
+  "en": "Teams in the browser",
+  "es": "Teams en el navegador"
+ },
+ {
+  "pt": "WhatsApp Web",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Outra no navegador",
+  "en": "Another one in the browser",
+  "es": "Otra en el navegador"
+ },
+ {
+  "pt": "2 · Escolha a aba da chamada",
+  "en": "2 · Choose the call tab",
+  "es": "2 · Elija la pestaña de la llamada"
+ },
+ {
+  "pt": "Meet · Consulta Paulo Mendes",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Lya Health · Atendimento",
+  "en": "Lya Health · Consultation",
+  "es": "Lya Health · Consulta"
+ },
+ {
+  "pt": "Gmail · Caixa de entrada",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Você continua na Lya.",
+  "en": "You stay in Lya.",
+  "es": "Usted sigue en Lya."
+ },
+ {
+  "pt": "Ao compartilhar, o navegador não leva você para a chamada. Na janela do Chrome, escolha a aba da chamada e deixe",
+  "en": "When you share, the browser does not take you to the call. In the Chrome window, choose the call tab and leave",
+  "es": "Al compartir, el navegador no lo lleva a la llamada. En la ventana de Chrome, elija la pestaña de la llamada y deje"
+ },
+ {
+  "pt": "“Compartilhar com áudio da guia”",
+  "en": "“Also share tab audio”",
+  "es": "“Compartir también el audio de la pestaña”"
+ },
+ {
+  "pt": "ligado.",
+  "en": "on.",
+  "es": "activado."
+ },
+ {
+  "pt": "3 · Compartilhar o áudio da aba",
+  "en": "3 · Share the tab audio",
+  "es": "3 · Compartir el audio de la pestaña"
+ },
+ {
+  "pt": "Ligado: a Lya ouve o paciente",
+  "en": "On: Lya hears the patient",
+  "es": "Activado: Lya escucha al paciente"
+ },
+ {
+  "pt": "Manter a Lya na frente",
+  "en": "Keep Lya in front",
+  "es": "Mantener Lya al frente"
+ },
+ {
+  "pt": "Ligado: depois de compartilhar, você continua nesta tela · Chrome e Edge no computador",
+  "en": "On: after sharing, you stay on this screen · Chrome and Edge on a computer",
+  "es": "Activado: después de compartir, usted sigue en esta pantalla · Chrome y Edge en la computadora"
+ },
+ {
+  "pt": "Você · Jabra Speak",
+  "en": "You · Jabra Speak",
+  "es": "Usted · Jabra Speak"
+ },
+ {
+  "pt": "Paciente · áudio da chamada",
+  "en": "Patient · call audio",
+  "es": "Paciente · audio de la llamada"
+ },
+ {
+  "pt": "Cancelar",
+  "en": "Cancel",
+  "es": "Cancelar"
+ },
+ {
+  "pt": "Compartilhar e iniciar",
+  "en": "Share and start",
+  "es": "Compartir e iniciar"
+ },
+ {
+  "pt": "Alternar",
+  "en": "Toggle",
+  "es": "Alternar"
+ }
+]

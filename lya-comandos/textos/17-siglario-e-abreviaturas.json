@@ -1,0 +1,577 @@
+[
+ {
+  "pt": "Siglário",
+  "en": "Acronyms",
+  "es": "Siglario"
+ },
+ {
+  "pt": "As siglas que a sua organização reconhece e como a Lya escreve cada uma",
+  "en": "The acronyms your organization recognizes and how Lya writes each one",
+  "es": "Las siglas que tu organización reconoce y cómo Lya escribe cada una"
+ },
+ {
+  "pt": "Proposta · precisa do back",
+  "en": "Proposal · needs back-end",
+  "es": "Propuesta · requiere back-end"
+ },
+ {
+  "pt": "Importar",
+  "en": "Import",
+  "es": "Importar"
+ },
+ {
+  "pt": "Nova sigla",
+  "en": "New acronym",
+  "es": "Nueva sigla"
+ },
+ {
+  "pt": "Exames",
+  "en": "Exams",
+  "es": "Exámenes"
+ },
+ {
+  "pt": "CIDs",
+  "en": "ICD codes",
+  "es": "CIE"
+ },
+ {
+  "pt": "Abreviaturas",
+  "en": "Abbreviations",
+  "es": "Abreviaturas"
+ },
+ {
+  "pt": "Sigla",
+  "en": "Acronym",
+  "es": "Sigla"
+ },
+ {
+  "pt": "Significado",
+  "en": "Meaning",
+  "es": "Significado"
+ },
+ {
+  "pt": "Área",
+  "en": "Area",
+  "es": "Área"
+ },
+ {
+  "pt": "No relatório, a Lya",
+  "en": "In the report, Lya",
+  "es": "En el informe, Lya"
+ },
+ {
+  "pt": "Origem",
+  "en": "Source",
+  "es": "Origen"
+ },
+ {
+  "pt": "Status",
+  "en": "Status",
+  "es": "Estado"
+ },
+ {
+  "pt": "Editar",
+  "en": "Edit",
+  "es": "Editar"
+ },
+ {
+  "pt": "AVC",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Acidente vascular cerebral",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Geral",
+  "en": "General",
+  "es": "General"
+ },
+ {
+  "pt": "Usa a forma curta",
+  "en": "Uses the short form",
+  "es": "Usa la forma corta"
+ },
+ {
+  "pt": "Padrão Lya",
+  "en": "Lya Standard",
+  "es": "Estándar Lya"
+ },
+ {
+  "pt": "Ativo",
+  "en": "Active",
+  "es": "Activo"
+ },
+ {
+  "pt": "BEG",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Bom estado geral",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Por extenso na 1ª vez",
+  "en": "In full the first time",
+  "es": "Completo la primera vez"
+ },
+ {
+  "pt": "DM2",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Diabetes mellitus tipo 2",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "DPOC",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Doença pulmonar obstrutiva crônica",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "DRC",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Doença renal crônica",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Nefrologia",
+  "en": "Nephrology",
+  "es": "Nefrología"
+ },
+ {
+  "pt": "HAS",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Hipertensão arterial sistêmica",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "HD",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Hipótese diagnóstica",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Hemodiálise",
+  "en": "Hemodialysis",
+  "es": "Hemodiálisis"
+ },
+ {
+  "pt": "IAM",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Infarto agudo do miocárdio",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Cardiologia",
+  "en": "Cardiology",
+  "es": "Cardiología"
+ },
+ {
+  "pt": "ICC",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Insuficiência cardíaca congestiva",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "1–10 de 15 siglas",
+  "en": "1–10 of 15 acronyms",
+  "es": ""
+ },
+ {
+  "pt": "Por página",
+  "en": "Per page",
+  "es": "Por página"
+ },
+ {
+  "pt": "Buscar por sigla ou significado",
+  "en": "Search by acronym or meaning",
+  "es": "Buscar por sigla o significado"
+ },
+ {
+  "pt": "Buscar",
+  "en": "Search",
+  "es": "Buscar"
+ },
+ {
+  "pt": "No relatório",
+  "en": "In the report",
+  "es": "En el informe"
+ },
+ {
+  "pt": "Ordenar por",
+  "en": "Sort by",
+  "es": "Ordenar por"
+ },
+ {
+  "pt": "Paginação",
+  "en": "Pagination",
+  "es": "Paginación"
+ },
+ {
+  "pt": "Registros por página",
+  "en": "Records per page",
+  "es": "Registros por página"
+ },
+ {
+  "pt": "Página anterior",
+  "en": "Previous page",
+  "es": "Página anterior"
+ },
+ {
+  "pt": "Página 1",
+  "en": "Page 1",
+  "es": ""
+ },
+ {
+  "pt": "Página 2",
+  "en": "Page 2",
+  "es": ""
+ },
+ {
+  "pt": "Próxima página",
+  "en": "Next page",
+  "es": "Página siguiente"
+ },
+ {
+  "pt": "Dicionário de abreviaturas",
+  "en": "Abbreviation dictionary",
+  "es": "Diccionario de abreviaturas"
+ },
+ {
+  "pt": "As abreviaturas do dia a dia, o que significam e quais não devem ser usadas",
+  "en": "Everyday abbreviations, what they mean and which ones should not be used",
+  "es": "Las abreviaturas del día a día, qué significan y cuáles no deben usarse"
+ },
+ {
+  "pt": "Nova abreviatura",
+  "en": "New abbreviation",
+  "es": "Nueva abreviatura"
+ },
+ {
+  "pt": "Abreviatura",
+  "en": "Abbreviation",
+  "es": "Abreviatura"
+ },
+ {
+  "pt": "amp.",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Ampola",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Enfermagem",
+  "en": "Nursing",
+  "es": "Enfermería"
+ },
+ {
+  "pt": "ATB",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Antibiótico",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Da organização",
+  "en": "Organization's own",
+  "es": "De la organización"
+ },
+ {
+  "pt": "Com",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Sempre por extenso",
+  "en": "Always in full",
+  "es": "Siempre completo"
+ },
+ {
+  "pt": "comp.",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Comprimido",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "EV",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Endovenoso",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "interc.",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Interconsulta",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Para",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "pcte",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Paciente",
+  "en": "Patient",
+  "es": "Paciente"
+ },
+ {
+  "pt": "QD",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Uma vez ao dia",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Não usa",
+  "en": "Does not use",
+  "es": "No usa"
+ },
+ {
+  "pt": "qx",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Queixa",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "1–10 de 14 abreviaturas",
+  "en": "1–10 of 14 abbreviations",
+  "es": ""
+ },
+ {
+  "pt": "Buscar por abreviatura ou significado",
+  "en": "Search by abbreviation or meaning",
+  "es": "Buscar por abreviatura o significado"
+ },
+ {
+  "pt": "Sigla do Padrão Lya",
+  "en": "Lya Standard acronym",
+  "es": "Sigla del Estándar Lya"
+ },
+ {
+  "pt": "Vale para toda a organização",
+  "en": "Applies to the whole organization",
+  "es": "Vale para toda la organización"
+ },
+ {
+  "pt": "Item do Padrão Lya, mantido pela Lya. A sua organização escolhe se usa. Para mudar o conteúdo, crie um item com o mesmo código ou termo: ele vale no lugar deste.",
+  "en": "Lya Standard item, maintained by Lya. Your organization chooses whether to use it. To change the content, create an item with the same code or term: it replaces this one.",
+  "es": "Elemento del Estándar Lya, mantenido por Lya. Su organización elige si lo usa. Para cambiar el contenido, cree un elemento con el mismo código o término: vale en lugar de este."
+ },
+ {
+  "pt": "IDENTIFICAÇÃO",
+  "en": "IDENTIFICATION",
+  "es": "IDENTIFICACIÓN"
+ },
+ {
+  "pt": "Na 1ª vez escreve “Bom estado geral (BEG)”; depois, só “BEG”. A Lya entende o termo quando ele é dito, em qualquer opção.",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "A Lya usa este item.",
+  "en": "Lya uses this item.",
+  "es": "Lya usa este elemento."
+ },
+ {
+  "pt": "Cancelar",
+  "en": "Cancel",
+  "es": "Cancelar"
+ },
+ {
+  "pt": "Salvar",
+  "en": "Save",
+  "es": "Guardar"
+ },
+ {
+  "pt": "ex.: HAS",
+  "en": "e.g. HAS",
+  "es": "ej.: HAS"
+ },
+ {
+  "pt": "ex.: Hipertensão arterial sistêmica",
+  "en": "e.g. Systemic arterial hypertension",
+  "es": "ej.: Hipertensión arterial sistémica"
+ },
+ {
+  "pt": "Alternar",
+  "en": "Toggle",
+  "es": "Alternar"
+ },
+ {
+  "pt": "Abreviatura do Padrão Lya",
+  "en": "Lya Standard abbreviation",
+  "es": "Abreviatura del Estándar Lya"
+ },
+ {
+  "pt": "Nunca escreve “QD”; usa “Uma vez ao dia”. A Lya entende o termo quando ele é dito, em qualquer opção.",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "ex.: pcte",
+  "en": "e.g. pcte",
+  "es": "ej.: pcte"
+ },
+ {
+  "pt": "ex.: Paciente",
+  "en": "e.g. Patient",
+  "es": "ej.: Paciente"
+ },
+ {
+  "pt": "Conferir antes de importar",
+  "en": "Review before importing",
+  "es": "Revisar antes de importar"
+ },
+ {
+  "pt": "exemplo.csv · gravar na sua organização",
+  "en": "exemplo.csv · save to your organization",
+  "es": "exemplo.csv · guardar en tu organización"
+ },
+ {
+  "pt": "1 · Novo",
+  "en": "1 · New",
+  "es": "1 · Nuevo"
+ },
+ {
+  "pt": "1 · Atualiza",
+  "en": "1 · Updates",
+  "es": "1 · Actualiza"
+ },
+ {
+  "pt": "1 · Vale no lugar do Padrão Lya",
+  "en": "1 · Replaces the Lya Standard",
+  "es": "1 · Vale en lugar del Estándar Lya"
+ },
+ {
+  "pt": "1 · Fica de fora",
+  "en": "1 · Left out",
+  "es": "1 · Queda fuera"
+ },
+ {
+  "pt": "Linha",
+  "en": "Row",
+  "es": "Línea"
+ },
+ {
+  "pt": "Item",
+  "en": "Item",
+  "es": "Elemento"
+ },
+ {
+  "pt": "O que acontece",
+  "en": "What happens",
+  "es": "Qué pasa"
+ },
+ {
+  "pt": "· Linha sem a sigla",
+  "en": "· Row without the acronym",
+  "es": "· Línea sin la sigla"
+ },
+ {
+  "pt": "Falta a sigla",
+  "en": "Acronym missing",
+  "es": "Falta la sigla"
+ },
+ {
+  "pt": "IAM · Infarto agudo do miocárdio sem supra de ST",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Vale no lugar do Padrão Lya",
+  "en": "Replaces the Lya Standard",
+  "es": "Vale en lugar del Estándar Lya"
+ },
+ {
+  "pt": "NIHSS · Escala de AVC do National Institutes of Health",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Novo",
+  "en": "New",
+  "es": "Nuevo"
+ },
+ {
+  "pt": "BEG · Bom estado geral",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Atualiza",
+  "en": "Updates",
+  "es": "Actualiza"
+ },
+ {
+  "pt": "Trocar arquivo",
+  "en": "Change file",
+  "es": "Cambiar archivo"
+ },
+ {
+  "pt": "Importar 3",
+  "en": "Import 3",
+  "es": ""
+ }
+]

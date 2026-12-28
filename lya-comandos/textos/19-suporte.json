@@ -1,0 +1,287 @@
+[
+ {
+  "pt": "Suporte",
+  "en": "Support",
+  "es": "Soporte"
+ },
+ {
+  "pt": "Gerencie seus chamados e acompanhe o atendimento",
+  "en": "Manage your tickets and follow the support",
+  "es": "Gestiona tus tickets y sigue la atención"
+ },
+ {
+  "pt": "Abrir chamado",
+  "en": "Open ticket",
+  "es": "Abrir ticket"
+ },
+ {
+  "pt": "Total de chamados",
+  "en": "Total tickets",
+  "es": "Total de tickets"
+ },
+ {
+  "pt": "Todos os períodos",
+  "en": "All periods",
+  "es": "Todos los períodos"
+ },
+ {
+  "pt": "Em aberto",
+  "en": "Open",
+  "es": "Abierto"
+ },
+ {
+  "pt": "Aguardando análise",
+  "en": "Awaiting review",
+  "es": "En espera de análisis"
+ },
+ {
+  "pt": "Em atendimento",
+  "en": "Being handled",
+  "es": "En atención"
+ },
+ {
+  "pt": "Sendo trabalhados",
+  "en": "Being worked on",
+  "es": "En trabajo"
+ },
+ {
+  "pt": "Resolvidos",
+  "en": "Resolved",
+  "es": "Resueltos"
+ },
+ {
+  "pt": "Resolvidos e fechados",
+  "en": "Resolved and closed",
+  "es": "Resueltos y cerrados"
+ },
+ {
+  "pt": "Todos",
+  "en": "All",
+  "es": "Todos"
+ },
+ {
+  "pt": "Aguardando você",
+  "en": "Waiting for you",
+  "es": "Esperando por ti"
+ },
+ {
+  "pt": "Em andamento",
+  "en": "In progress",
+  "es": "En curso"
+ },
+ {
+  "pt": "Chamado",
+  "en": "Ticket",
+  "es": "Ticket"
+ },
+ {
+  "pt": "Categoria",
+  "en": "Category",
+  "es": "Categoría"
+ },
+ {
+  "pt": "Status",
+  "en": "Status",
+  "es": "Estado"
+ },
+ {
+  "pt": "Aberto em",
+  "en": "Opened on",
+  "es": "Abierto el"
+ },
+ {
+  "pt": "Abrir",
+  "en": "Open",
+  "es": "Abrir"
+ },
+ {
+  "pt": "#LYA-0004",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Não consigo criar Prompt",
+  "en": "I can't create a Prompt",
+  "es": "No puedo crear un Prompt"
+ },
+ {
+  "pt": "Não consigo",
+  "en": "I can't",
+  "es": "No puedo"
+ },
+ {
+  "pt": "Dúvida",
+  "en": "Question",
+  "es": "Duda"
+ },
+ {
+  "pt": "Resolvido",
+  "en": "Resolved",
+  "es": "Resuelto"
+ },
+ {
+  "pt": "15 jul 2026",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "#LYA-0003",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Erro na sumarização",
+  "en": "Summarization error",
+  "es": "Error en el resumen"
+ },
+ {
+  "pt": "Não gerou relatório",
+  "en": "Did not generate a report",
+  "es": "No generó informe"
+ },
+ {
+  "pt": "Erro",
+  "en": "Error",
+  "es": "Error"
+ },
+ {
+  "pt": "Fechado sem retorno",
+  "en": "Closed without reply",
+  "es": "Cerrado sin respuesta"
+ },
+ {
+  "pt": "#LYA-0002",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Meu microfone não funciona",
+  "en": "My microphone doesn't work",
+  "es": "Mi micrófono no funciona"
+ },
+ {
+  "pt": "Nova resposta",
+  "en": "New reply",
+  "es": "Nueva respuesta"
+ },
+ {
+  "pt": "Suporte respondeu · há 4 meses — A Lya verifica o microfone automaticamente antes de cada atendimento. Se houver problemas: confirme que o micr…",
+  "en": "Support replied · 4 months ago — Lya checks the microphone automatically before each consultation. If there are problems: confirm that the micr…",
+  "es": "Soporte respondió · hace 4 meses — Lya verifica el micrófono automáticamente antes de cada consulta. Si hay problemas: confirma que el micr…"
+ },
+ {
+  "pt": "1–3 de 3 chamados",
+  "en": "1–3 of 3 tickets",
+  "es": "1–3 de 3 tickets"
+ },
+ {
+  "pt": "Buscar chamado...",
+  "en": "Search ticket...",
+  "es": "Buscar ticket..."
+ },
+ {
+  "pt": "Buscar chamado",
+  "en": "Search ticket",
+  "es": "Buscar ticket"
+ },
+ {
+  "pt": "Ordenar por",
+  "en": "Sort by",
+  "es": "Ordenar por"
+ },
+ {
+  "pt": "Paginação",
+  "en": "Pagination",
+  "es": "Paginación"
+ },
+ {
+  "pt": "Abrir novo chamado",
+  "en": "Open new ticket",
+  "es": "Abrir nuevo ticket"
+ },
+ {
+  "pt": "Descreva o problema ou dúvida com o máximo de detalhes",
+  "en": "Describe the problem or question in as much detail as possible",
+  "es": "Describe el problema o duda con el mayor detalle posible"
+ },
+ {
+  "pt": "Título",
+  "en": "Title",
+  "es": "Título"
+ },
+ {
+  "pt": "Descrição detalhada",
+  "en": "Detailed description",
+  "es": "Descripción detallada"
+ },
+ {
+  "pt": "Evidência",
+  "en": "Evidence",
+  "es": "Evidencia"
+ },
+ {
+  "pt": "(opcional — prints, vídeo ou arquivo)",
+  "en": "(optional — screenshots, video or file)",
+  "es": "(opcional — capturas, video o archivo)"
+ },
+ {
+  "pt": "Arraste arquivos aqui ou clique para selecionar",
+  "en": "Drag files here or click to select",
+  "es": "Arrastra archivos aquí o haz clic para seleccionar"
+ },
+ {
+  "pt": "PNG, JPG, PDF, MP4 · até 5 arquivos · máx. 5MB cada",
+  "en": "PNG, JPG, PDF, MP4 · up to 5 files · max 5MB each",
+  "es": "PNG, JPG, PDF, MP4 · hasta 5 archivos · máx. 5 MB cada uno"
+ },
+ {
+  "pt": "Cancelar",
+  "en": "Cancel",
+  "es": "Cancelar"
+ },
+ {
+  "pt": "Enviar chamado",
+  "en": "Submit ticket",
+  "es": "Enviar ticket"
+ },
+ {
+  "pt": "Resumo curto do problema...",
+  "en": "Short summary of the problem...",
+  "es": "Resumen corto del problema..."
+ },
+ {
+  "pt": "Ver detalhes",
+  "en": "View details",
+  "es": "Ver detalles"
+ },
+ {
+  "pt": "Nenhuma mensagem ainda",
+  "en": "No messages yet",
+  "es": "Aún no hay mensajes"
+ },
+ {
+  "pt": "Responder ao chamado",
+  "en": "Reply to the ticket",
+  "es": "Responder al ticket"
+ },
+ {
+  "pt": "Anexar",
+  "en": "Attach",
+  "es": "Adjuntar"
+ },
+ {
+  "pt": "Enviar",
+  "en": "Send",
+  "es": "Enviar"
+ },
+ {
+  "pt": "Excluir chamado",
+  "en": "Delete ticket",
+  "es": "Eliminar solicitud"
+ },
+ {
+  "pt": "Fechar",
+  "en": "Close",
+  "es": "Cerrar"
+ }
+]

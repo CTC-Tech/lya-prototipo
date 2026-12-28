@@ -1,0 +1,632 @@
+[
+ {
+  "pt": "Minha conta",
+  "en": "My account",
+  "es": "Mi cuenta"
+ },
+ {
+  "pt": "O seu estilo nos relatórios e um retrato da sua prática.",
+  "en": "How Lya writes your reports your way, what it knows about you and a picture of your practice.",
+  "es": "Cómo Lya escribe sus informes a su manera, lo que sabe sobre usted y un retrato de su práctica."
+ },
+ {
+  "pt": "Meu perfil",
+  "en": "My profile",
+  "es": "Mi perfil"
+ },
+ {
+  "pt": "Personalização",
+  "en": "Personalization",
+  "es": "Personalización"
+ },
+ {
+  "pt": "Minha prática",
+  "en": "My practice",
+  "es": "Mi práctica"
+ },
+ {
+  "pt": "Meu estilo",
+  "en": "My style",
+  "es": "Mi estilo"
+ },
+ {
+  "pt": "Em números",
+  "en": "In numbers",
+  "es": "En números"
+ },
+ {
+  "pt": "Pacientes",
+  "en": "Patients",
+  "es": "Pacientes"
+ },
+ {
+  "pt": "Tratamentos e registro",
+  "en": "Treatments and records",
+  "es": "Tratamientos y registro"
+ },
+ {
+  "pt": "Retrospectiva",
+  "en": "Year in review",
+  "es": "Retrospectiva"
+ },
+ {
+  "pt": "Escrever os relatórios com o meu estilo",
+  "en": "Write reports in my style",
+  "es": "Escribir los informes con mi estilo"
+ },
+ {
+  "pt": "Cada relatório sai com o seu jeito.",
+  "en": "Each report comes out your way.",
+  "es": "Cada informe sale a su manera."
+ },
+ {
+  "pt": "Aprender com os meus atendimentos",
+  "en": "Learn from my consultations",
+  "es": "Aprender de mis consultas"
+ },
+ {
+  "pt": "A Lya atualiza este resumo a cada dia.",
+  "en": "Lya updates this summary every day.",
+  "es": "Lya actualiza este resumen cada día."
+ },
+ {
+  "pt": "Assunto",
+  "en": "Subject",
+  "es": "Asunto"
+ },
+ {
+  "pt": "O que a Lya sabe",
+  "en": "What Lya knows",
+  "es": "Lo que Lya sabe"
+ },
+ {
+  "pt": "Origem",
+  "en": "Source",
+  "es": "Origen"
+ },
+ {
+  "pt": "Atualizado",
+  "en": "Updated",
+  "es": "Actualizado"
+ },
+ {
+  "pt": "Ações",
+  "en": "Actions",
+  "es": "Acciones"
+ },
+ {
+  "pt": "Atuação",
+  "en": "Practice",
+  "es": "Actuación"
+ },
+ {
+  "pt": "Gastroenterologista no Hospital Aurora",
+  "en": "Gastroenterologist at Hospital Aurora",
+  "es": "Gastroenterólogo en el Hospital Aurora"
+ },
+ {
+  "pt": "Você definiu",
+  "en": "You set this",
+  "es": "Usted lo definió"
+ },
+ {
+  "pt": "há 3 meses",
+  "en": "3 months ago",
+  "es": "hace 3 meses"
+ },
+ {
+  "pt": "Editar",
+  "en": "Edit",
+  "es": "Editar"
+ },
+ {
+  "pt": "Estilo do texto",
+  "en": "Text style",
+  "es": "Estilo del texto"
+ },
+ {
+  "pt": "Conciso, em tópicos",
+  "en": "Concise, in bullet points",
+  "es": "Conciso, en viñetas"
+ },
+ {
+  "pt": "Exames que mais pede",
+  "en": "Exams you order most",
+  "es": "Exámenes que más pide"
+ },
+ {
+  "pt": "Colonoscopia, calprotectina fecal e hemograma completo",
+  "en": "Colonoscopy, fecal calprotectin and complete blood count",
+  "es": "Colonoscopia, calprotectina fecal y hemograma completo"
+ },
+ {
+  "pt": "Lya aprendeu",
+  "en": "Lya learned",
+  "es": "Lya aprendió"
+ },
+ {
+  "pt": "há 2 dias",
+  "en": "2 days ago",
+  "es": "hace 2 días"
+ },
+ {
+  "pt": "Diagnósticos mais frequentes",
+  "en": "Most frequent diagnoses",
+  "es": "Diagnósticos más frecuentes"
+ },
+ {
+  "pt": "Doença do refluxo (K21.0), retocolite ulcerativa (K51.9) e síndrome do intestino irritável (K58.9)",
+  "en": "Reflux disease (K21.0), ulcerative colitis (K51.9) and irritable bowel syndrome (K58.9)",
+  "es": "Enfermedad por reflujo (K21.0), colitis ulcerosa (K51.9) y síndrome del intestino irritable (K58.9)"
+ },
+ {
+  "pt": "Seções que costuma cortar",
+  "en": "Sections you usually cut",
+  "es": "Secciones que suele cortar"
+ },
+ {
+  "pt": "“Hábitos de vida”, em 31 de 38 relatórios que editou",
+  "en": "“Lifestyle”, in 31 of 38 reports you edited",
+  "es": "“Hábitos de vida”, en 31 de 38 informes que editó"
+ },
+ {
+  "pt": "há 6 dias",
+  "en": "6 days ago",
+  "es": "hace 6 días"
+ },
+ {
+  "pt": "Como escreve a conduta",
+  "en": "How you write the plan",
+  "es": "Cómo escribe la conducta"
+ },
+ {
+  "pt": "Frases curtas, com dose e duração na mesma linha",
+  "en": "Short sentences, with dose and duration on the same line",
+  "es": "Frases cortas, con dosis y duración en la misma línea"
+ },
+ {
+  "pt": "Siglas que usa",
+  "en": "Abbreviations you use",
+  "es": "Siglas que usa"
+ },
+ {
+  "pt": "RCU, DII, DRGE",
+  "en": "UC, IBD, GERD",
+  "es": "CU, EII, ERGE"
+ },
+ {
+  "pt": "há 2 semanas",
+  "en": "2 weeks ago",
+  "es": "hace 2 semanas"
+ },
+ {
+  "pt": "Alergias e doses",
+  "en": "Allergies and doses",
+  "es": "Alergias y dosis"
+ },
+ {
+  "pt": "Entram sempre no relatório, mesmo que você costume cortar",
+  "en": "Always included in the report, even if you usually cut them",
+  "es": "Siempre entran en el informe, aunque usted suela cortarlas"
+ },
+ {
+  "pt": "Regra da Lya",
+  "en": "Lya rule",
+  "es": "Regla de Lya"
+ },
+ {
+  "pt": "sempre",
+  "en": "always",
+  "es": "siempre"
+ },
+ {
+  "pt": "Adicionar o que a Lya deve saber",
+  "en": "Add what Lya should know",
+  "es": "Agregar lo que Lya debe saber"
+ },
+ {
+  "pt": "Nada aqui traz nome, documento ou dado de um paciente. Alergias e doses entram sempre.",
+  "en": "Nothing here contains a patient's name, document or data. Allergies and doses are always included.",
+  "es": "Nada aquí incluye nombre, documento o dato de un paciente. Las alergias y dosis siempre se incluyen."
+ },
+ {
+  "pt": "Apagar o que a Lya aprendeu",
+  "en": "Delete what Lya learned",
+  "es": "Borrar lo que Lya aprendió"
+ },
+ {
+  "pt": "Partes de Minha prática",
+  "en": "Sections of My practice",
+  "es": "Partes de Mi práctica"
+ },
+ {
+  "pt": "Tamanho do texto, siglas, exames e a forma de escrever a conduta. Alergias, doses e seções obrigatórias não mudam.",
+  "en": "Text length, acronyms, tests and how the plan is written. Allergies, doses and required sections do not change.",
+  "es": "Extensión del texto, siglas, exámenes y la forma de escribir la conducta. Alergias, dosis y secciones obligatorias no cambian."
+ },
+ {
+  "pt": "Alternar",
+  "en": "Toggle",
+  "es": "Alternar"
+ },
+ {
+  "pt": "A partir dos seus relatórios fechados e do que você edita neles.",
+  "en": "From your closed reports and what you edit in them.",
+  "es": "A partir de tus informes cerrados y de lo que editas en ellos."
+ },
+ {
+  "pt": "Cadastro",
+  "en": "Registration",
+  "es": "Registro"
+ },
+ {
+  "pt": "Apagar Atuação",
+  "en": "Delete Practice",
+  "es": "Borrar Actuación"
+ },
+ {
+  "pt": "Apagar Estilo do texto",
+  "en": "Delete Text style",
+  "es": "Borrar Estilo del texto"
+ },
+ {
+  "pt": "212 pedidos em 842 consultas",
+  "en": "212 requests in 842 consultations",
+  "es": "212 pedidos en 842 consultas"
+ },
+ {
+  "pt": "Apagar Exames que mais pede",
+  "en": "Delete Exams you order most",
+  "es": "Borrar Exámenes que más pide"
+ },
+ {
+  "pt": "411 diagnósticos vinculados à tabela",
+  "en": "411 diagnoses linked to the table",
+  "es": "411 diagnósticos vinculados a la tabla"
+ },
+ {
+  "pt": "Apagar Diagnósticos mais frequentes",
+  "en": "Delete Most frequent diagnoses",
+  "es": "Borrar Diagnósticos más frecuentes"
+ },
+ {
+  "pt": "Edições dos últimos 90 dias",
+  "en": "Edits from the last 90 days",
+  "es": "Ediciones de los últimos 90 días"
+ },
+ {
+  "pt": "Apagar Seções que costuma cortar",
+  "en": "Delete Sections you usually cut",
+  "es": "Borrar Secciones que suele cortar"
+ },
+ {
+  "pt": "Texto da Lya comparado com o que você salvou",
+  "en": "Lya's text compared with what you saved",
+  "es": "Texto de Lya comparado con lo que usted guardó"
+ },
+ {
+  "pt": "Apagar Como escreve a conduta",
+  "en": "Delete How you write the plan",
+  "es": "Borrar Cómo escribe la conducta"
+ },
+ {
+  "pt": "27 relatórios",
+  "en": "27 reports",
+  "es": "27 informes"
+ },
+ {
+  "pt": "Apagar Siglas que usa",
+  "en": "Delete Abbreviations you use",
+  "es": "Borrar Siglas que usa"
+ },
+ {
+  "pt": "Regra da Lya, não muda",
+  "en": "Lya rule, does not change",
+  "es": "Regla de Lya, no cambia"
+ },
+ {
+  "pt": "Minha prática em números",
+  "en": "My practice in numbers",
+  "es": "Mi práctica en números"
+ },
+ {
+  "pt": "Janeiro a outubro de 2026. Calculado dos diagnósticos, medicações e sinais vitais registrados nos documentos. Atualizado toda noite.",
+  "en": "January to October 2026. Calculated from the diagnoses, medications and vital signs recorded in the documents. Updated every night.",
+  "es": "Enero a octubre de 2026. Calculado a partir de los diagnósticos, medicaciones y signos vitales registrados en los documentos. Se actualiza cada noche."
+ },
+ {
+  "pt": "Consultas",
+  "en": "Consultations",
+  "es": "Consultas"
+ },
+ {
+  "pt": "Média de 84 por mês, com pico de 97 em julho.",
+  "en": "Average of 84 per month, peaking at 97 in July.",
+  "es": "Promedio de 84 por mes, con pico de 97 en julio."
+ },
+ {
+  "pt": "Pessoas diferentes acompanhadas.",
+  "en": "Different people followed.",
+  "es": "Personas distintas atendidas."
+ },
+ {
+  "pt": "Retornaram",
+  "en": "Returned",
+  "es": "Regresaron"
+ },
+ {
+  "pt": "Vistos em duas ou mais consultas.",
+  "en": "Seen in two or more consultations.",
+  "es": "Vistos en dos o más consultas."
+ },
+ {
+  "pt": "meses",
+  "en": "months",
+  "es": "meses"
+ },
+ {
+  "pt": "Presença da Lya em todos os meses.",
+  "en": "Lya in use in every month.",
+  "es": "Lya presente en todos los meses."
+ },
+ {
+  "pt": "Minha rotina com a Lya",
+  "en": "My routine with Lya",
+  "es": "Mi rutina con Lya"
+ },
+ {
+  "pt": "Consultas registradas por mês.",
+  "en": "Consultations recorded per month.",
+  "es": "Consultas registradas por mes."
+ },
+ {
+  "pt": "Jan",
+  "en": "Jan",
+  "es": "Ene"
+ },
+ {
+  "pt": "Fev",
+  "en": "Feb",
+  "es": "Feb"
+ },
+ {
+  "pt": "Mar",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Abr",
+  "en": "Apr",
+  "es": "Abr"
+ },
+ {
+  "pt": "Mai",
+  "en": "May",
+  "es": "May"
+ },
+ {
+  "pt": "Jun",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Jul",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Ago",
+  "en": "Aug",
+  "es": "Ago"
+ },
+ {
+  "pt": "Set",
+  "en": "Sep",
+  "es": "Sep"
+ },
+ {
+  "pt": "Out",
+  "en": "Oct",
+  "es": "Oct"
+ },
+ {
+  "pt": "Terça-feira",
+  "en": "Tuesday",
+  "es": "Martes"
+ },
+ {
+  "pt": "O dia mais movimentado, com 24% das consultas.",
+  "en": "The busiest day, with 24% of consultations.",
+  "es": "El día más movido, con 24% de las consultas."
+ },
+ {
+  "pt": "9h às 10h",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "A hora de maior volume. As manhãs concentram 58% dos atendimentos.",
+  "en": "The busiest hour. Mornings hold 58% of consultations.",
+  "es": "La hora de mayor volumen. Las mañanas concentran 58% de las consultas."
+ },
+ {
+  "pt": "Julho",
+  "en": "July",
+  "es": "Julio"
+ },
+ {
+  "pt": "O mês recorde, com 97 consultas documentadas.",
+  "en": "The record month, with 97 documented consultations.",
+  "es": "El mes récord, con 97 consultas documentadas."
+ },
+ {
+  "pt": "Consultas por mês",
+  "en": "Consultations per month",
+  "es": "Consultas por mes"
+ },
+ {
+  "pt": "Quem eu cuidei",
+  "en": "Who I cared for",
+  "es": "A quién cuidé"
+ },
+ {
+  "pt": "Percentual dos pacientes por faixa de idade. Idade mediana de 58 anos; 52% com 60 anos ou mais.",
+  "en": "Percentage of patients by age group. Median age 58; 52% are 60 or older.",
+  "es": "Porcentaje de pacientes por grupo de edad. Edad mediana de 58 años; 52% con 60 años o más."
+ },
+ {
+  "pt": "até 39",
+  "en": "up to 39",
+  "es": "hasta 39"
+ },
+ {
+  "pt": "O que mais apareceu",
+  "en": "What came up most",
+  "es": "Lo que más apareció"
+ },
+ {
+  "pt": "Percentual dos pacientes com cada condição registrada nos diagnósticos. Só entram grupos com 5 ou mais pacientes.",
+  "en": "Percentage of patients with each condition recorded in the diagnoses. Only groups with 5 or more patients are included.",
+  "es": "Porcentaje de pacientes con cada condición registrada en los diagnósticos. Solo entran grupos con 5 o más pacientes."
+ },
+ {
+  "pt": "Doença do refluxo (DRGE)",
+  "en": "Reflux disease (GERD)",
+  "es": "Enfermedad por reflujo (ERGE)"
+ },
+ {
+  "pt": "Retocolite ulcerativa",
+  "en": "Ulcerative colitis",
+  "es": "Colitis ulcerosa"
+ },
+ {
+  "pt": "Esteatose hepática",
+  "en": "Fatty liver",
+  "es": "Esteatosis hepática"
+ },
+ {
+  "pt": "Síndrome do intestino irritável",
+  "en": "Irritable bowel syndrome",
+  "es": "Síndrome del intestino irritable"
+ },
+ {
+  "pt": "Doença de Crohn",
+  "en": "Crohn's disease",
+  "es": "Enfermedad de Crohn"
+ },
+ {
+  "pt": "Doença celíaca",
+  "en": "Celiac disease",
+  "es": "Enfermedad celíaca"
+ },
+ {
+  "pt": "Tratamentos",
+  "en": "Treatments",
+  "es": "Tratamientos"
+ },
+ {
+  "pt": "Percentual dos pacientes com cada classe registrada entre as medicações em uso.",
+  "en": "Percentage of patients with each class recorded among the medications in use.",
+  "es": "Porcentaje de pacientes con cada clase registrada entre las medicaciones en uso."
+ },
+ {
+  "pt": "Inibidores de bomba de prótons",
+  "en": "Proton pump inhibitors",
+  "es": "Inhibidores de la bomba de protones"
+ },
+ {
+  "pt": "Mesalazina",
+  "en": "Mesalazine",
+  "es": "Mesalazina"
+ },
+ {
+  "pt": "Probióticos",
+  "en": "Probiotics",
+  "es": "Probióticos"
+ },
+ {
+  "pt": "Biológicos",
+  "en": "Biologics",
+  "es": "Biológicos"
+ },
+ {
+  "pt": "Azatioprina",
+  "en": "Azathioprine",
+  "es": "Azatioprina"
+ },
+ {
+  "pt": "Prontuário completo",
+  "en": "Complete record",
+  "es": "Historia clínica completa"
+ },
+ {
+  "pt": "Percentual das consultas em que cada parte foi preenchida de forma estruturada.",
+  "en": "Percentage of consultations in which each part was filled in a structured way.",
+  "es": "Porcentaje de consultas en que cada parte se completó de forma estructurada."
+ },
+ {
+  "pt": "Sinais vitais",
+  "en": "Vital signs",
+  "es": "Signos vitales"
+ },
+ {
+  "pt": "Diagnósticos",
+  "en": "Diagnoses",
+  "es": "Diagnósticos"
+ },
+ {
+  "pt": "Medicações em uso",
+  "en": "Current medications",
+  "es": "Medicaciones en uso"
+ },
+ {
+  "pt": "Medidas antropométricas",
+  "en": "Anthropometric measurements",
+  "es": "Medidas antropométricas"
+ },
+ {
+  "pt": "Antecedentes familiares",
+  "en": "Family history",
+  "es": "Antecedentes familiares"
+ },
+ {
+  "pt": "Hábitos de vida",
+  "en": "Lifestyle",
+  "es": "Hábitos de vida"
+ },
+ {
+  "pt": "Condutas e plano",
+  "en": "Plan and management",
+  "es": "Conductas y plan"
+ },
+ {
+  "pt": "Retrospectiva do ano",
+  "en": "Year in review",
+  "es": "Retrospectiva del año"
+ },
+ {
+  "pt": "Um resumo bonito do seu ano, feito destes mesmos números e gerado todo dezembro.",
+  "en": "A nice summary of your year, made from these same numbers and generated every December.",
+  "es": "Un resumen bonito de su año, hecho con estos mismos números y generado cada diciembre."
+ },
+ {
+  "pt": "A Retrospectiva 2026 fica pronta em dezembro. Dá para baixar em PDF ou compartilhar sem nenhum dado de paciente.",
+  "en": "The 2026 Year in review is ready in December. You can download it as a PDF or share it with no patient data.",
+  "es": "La Retrospectiva 2026 queda lista en diciembre. Se puede descargar en PDF o compartir sin ningún dato de paciente."
+ },
+ {
+  "pt": "Ver um exemplo",
+  "en": "See an example",
+  "es": "Ver un ejemplo"
+ },
+ {
+  "pt": "Baixar resumo em PDF",
+  "en": "Download summary as PDF",
+  "es": "Descargar resumen en PDF"
+ },
+ {
+  "pt": "Nota: números descritivos, por paciente, a partir dos documentos gerados. Podem ter variação de nomenclatura quando o item não está vinculado às Tabelas clínicas.",
+  "en": "Note: descriptive numbers, per patient, from the generated documents. Names may vary when the item is not linked to the Clinical tables.",
+  "es": "Nota: números descriptivos, por paciente, a partir de los documentos generados. Pueden variar los nombres cuando el ítem no está vinculado a las Tablas clínicas."
+ }
+]

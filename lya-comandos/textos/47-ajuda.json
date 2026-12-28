@@ -1,0 +1,87 @@
+[
+ {
+  "pt": "Ajuda",
+  "en": "Help",
+  "es": "Ayuda"
+ },
+ {
+  "pt": "Documentação, tutoriais e novidades.",
+  "en": "Documentation, tutorials and news.",
+  "es": "Documentación, tutoriales y novedades."
+ },
+ {
+  "pt": "Guia do médico",
+  "en": "Doctor's guide",
+  "es": "Guía del médico"
+ },
+ {
+  "pt": "Como atender, revisar e validar o relatório",
+  "en": "How to see patients, review and validate the report",
+  "es": "Cómo atender, revisar y validar el informe"
+ },
+ {
+  "pt": "Abrir documentação",
+  "en": "Open documentation",
+  "es": "Abrir documentación"
+ },
+ {
+  "pt": "Guia do gestor",
+  "en": "Manager's guide",
+  "es": "Guía del gestor"
+ },
+ {
+  "pt": "Prompts, agentes e grupos",
+  "en": "Prompts, agents and groups",
+  "es": "Prompts, agentes y grupos"
+ },
+ {
+  "pt": "Governança",
+  "en": "Governance",
+  "es": "Gobernanza"
+ },
+ {
+  "pt": "Perfis, permissões sensíveis e auditoria",
+  "en": "Profiles, sensitive permissions and audit",
+  "es": "Perfiles, permisos sensibles y auditoría"
+ },
+ {
+  "pt": "API de integração",
+  "en": "Integration API",
+  "es": "API de integración"
+ },
+ {
+  "pt": "Endpoints, payloads e códigos de erro",
+  "en": "Endpoints, payloads and error codes",
+  "es": "Endpoints, payloads y códigos de error"
+ },
+ {
+  "pt": "Seu primeiro atendimento",
+  "en": "Your first consultation",
+  "es": "Su primera consulta"
+ },
+ {
+  "pt": "Vídeo de 90 segundos.",
+  "en": "90-second video.",
+  "es": "Video de 90 segundos."
+ },
+ {
+  "pt": "Vídeo em breve",
+  "en": "Video coming soon",
+  "es": "Video próximamente"
+ },
+ {
+  "pt": "Enquanto isso, faça o atendimento de teste.",
+  "en": "In the meantime, try the test consultation.",
+  "es": "Mientras tanto, haga la consulta de prueba."
+ },
+ {
+  "pt": "Fechar",
+  "en": "Close",
+  "es": "Cerrar"
+ },
+ {
+  "pt": "Espaço do vídeo Seu primeiro atendimento",
+  "en": "Space for the video Your first consultation",
+  "es": "Espacio del video Su primera consulta"
+ }
+]

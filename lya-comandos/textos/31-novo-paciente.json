@@ -1,0 +1,407 @@
+[
+ {
+  "pt": "Pacientes",
+  "en": "Patients",
+  "es": "Pacientes"
+ },
+ {
+  "pt": "Novo paciente",
+  "en": "New patient",
+  "es": "Nuevo paciente"
+ },
+ {
+  "pt": "Cadastre e envie o questionário pré-atendimento. O paciente responde antes de chegar.",
+  "en": "Register and send the pre-consultation questionnaire. The patient answers before arriving.",
+  "es": "Registra y envía el cuestionario previo a la consulta. El paciente responde antes de llegar."
+ },
+ {
+  "pt": "Dados do paciente",
+  "en": "Patient data",
+  "es": "Datos del paciente"
+ },
+ {
+  "pt": "Questionário",
+  "en": "Questionnaire",
+  "es": "Cuestionario"
+ },
+ {
+  "pt": "Envio",
+  "en": "Sending",
+  "es": "Envío"
+ },
+ {
+  "pt": "Nome completo",
+  "en": "Full name",
+  "es": "Nombre completo"
+ },
+ {
+  "pt": "Data de nascimento",
+  "en": "Date of birth",
+  "es": "Fecha de nacimiento"
+ },
+ {
+  "pt": "Celular (WhatsApp)",
+  "en": "Mobile (WhatsApp)",
+  "es": "Celular (WhatsApp)"
+ },
+ {
+  "pt": "Usado para enviar o questionário e documentos.",
+  "en": "Used to send the questionnaire and documents.",
+  "es": "Se usa para enviar el cuestionario y los documentos."
+ },
+ {
+  "pt": "E-mail",
+  "en": "Email",
+  "es": "Correo electrónico"
+ },
+ {
+  "pt": "opcional",
+  "en": "optional",
+  "es": "opcional"
+ },
+ {
+  "pt": "CPF",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "necessário para prescrever",
+  "en": "required to prescribe",
+  "es": "necesario para prescribir"
+ },
+ {
+  "pt": "Motivo do atendimento",
+  "en": "Reason for consultation",
+  "es": "Motivo de la consulta"
+ },
+ {
+  "pt": "A Lya usa para sugerir o questionário.",
+  "en": "Lya uses it to suggest the questionnaire.",
+  "es": "Lya lo usa para sugerir el cuestionario."
+ },
+ {
+  "pt": "Peso e altura podem ficar para o questionário ou para o atendimento. Só o nome é obrigatório.",
+  "en": "Weight and height can be left for the questionnaire or the consultation. Only the name is required.",
+  "es": "El peso y la altura pueden quedar para el cuestionario o la consulta. Solo el nombre es obligatorio."
+ },
+ {
+  "pt": "Cancelar",
+  "en": "Cancel",
+  "es": "Cancelar"
+ },
+ {
+  "pt": "Continuar",
+  "en": "Continue",
+  "es": "Continuar"
+ },
+ {
+  "pt": "Etapas do cadastro",
+  "en": "Registration steps",
+  "es": "Pasos del registro"
+ },
+ {
+  "pt": "Ex.: Fernando Oliveira",
+  "en": "E.g. Fernando Oliveira",
+  "es": "Ej.: Fernando Oliveira"
+ },
+ {
+  "pt": "dd/mm/aaaa",
+  "en": "dd/mm/yyyy",
+  "es": "dd/mm/aaaa"
+ },
+ {
+  "pt": "nome@email.com",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Modelo de questionário",
+  "en": "Questionnaire template",
+  "es": "Modelo de cuestionario"
+ },
+ {
+  "pt": "Pré-atendimento geral",
+  "en": "General pre-visit",
+  "es": "Previo general"
+ },
+ {
+  "pt": "Dermatologia",
+  "en": "Dermatology",
+  "es": "Dermatología"
+ },
+ {
+  "pt": "sugerido pelo motivo",
+  "en": "suggested by the reason",
+  "es": "sugerido por el motivo"
+ },
+ {
+  "pt": "Cardiologia",
+  "en": "Cardiology",
+  "es": "Cardiología"
+ },
+ {
+  "pt": "Outros modelos…",
+  "en": "Other templates…",
+  "es": "Otros modelos…"
+ },
+ {
+  "pt": "10 perguntas · cerca de 5 minutos para responder",
+  "en": "10 questions · about 5 minutes to answer",
+  "es": "10 preguntas · cerca de 5 minutos para responder"
+ },
+ {
+  "pt": "Adicionar pergunta",
+  "en": "Add question",
+  "es": "Agregar pregunta"
+ },
+ {
+  "pt": "Texto curto",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Há quanto tempo a lesão existe?",
+  "en": "How long has the lesion existed?",
+  "es": "¿Hace cuánto tiempo existe la lesión?"
+ },
+ {
+  "pt": "Opções",
+  "en": "Options",
+  "es": "Opciones"
+ },
+ {
+  "pt": "A lesão mudou de cor, tamanho ou sangrou?",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Sim/não + detalhe",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Fotos da lesão",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Upload de imagem",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Exposição ao sol e uso de protetor",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Fototipo (como sua pele reage ao sol)",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Escala I–VI",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Câncer de pele na família",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Sim/não + parentesco",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Alergias a medicamentos",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Sim/não + quais",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Medicamentos em uso",
+  "en": "Medications in use",
+  "es": "Medicamentos en uso"
+ },
+ {
+  "pt": "Lista",
+  "en": "List",
+  "es": "Lista"
+ },
+ {
+  "pt": "Peso e altura",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Números",
+  "en": "Numbers",
+  "es": "Números"
+ },
+ {
+  "pt": "Consentimento LGPD",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Sempre incluído: autoriza o uso das respostas no atendimento",
+  "en": "Always included: authorizes the use of the answers in the consultation",
+  "es": "Siempre incluido: autoriza el uso de las respuestas en la consulta"
+ },
+ {
+  "pt": "obrigatório",
+  "en": "required",
+  "es": "obligatorio"
+ },
+ {
+  "pt": "Voltar",
+  "en": "Back",
+  "es": "Volver"
+ },
+ {
+  "pt": "Alternar",
+  "en": "Toggle",
+  "es": "Alternar"
+ },
+ {
+  "pt": "Como o paciente vai responder",
+  "en": "How the patient will answer",
+  "es": "Cómo responderá el paciente"
+ },
+ {
+  "pt": "Enviar por WhatsApp",
+  "en": "Send by WhatsApp",
+  "es": "Enviar por WhatsApp"
+ },
+ {
+  "pt": "Link seguro para o celular informado. Vale por 72 h.",
+  "en": "Secure link to the phone number given. Valid for 72 h.",
+  "es": "Enlace seguro al celular informado. Vale por 72 h."
+ },
+ {
+  "pt": "Enviar por e-mail",
+  "en": "Send by e-mail",
+  "es": "Enviar por correo"
+ },
+ {
+  "pt": "Para o e-mail informado.",
+  "en": "To the e-mail given.",
+  "es": "Al correo informado."
+ },
+ {
+  "pt": "Preencher agora",
+  "en": "Fill in now",
+  "es": "Completar ahora"
+ },
+ {
+  "pt": "No tablet ou celular da recepção, com o paciente presente.",
+  "en": "On the reception tablet or phone, with the patient present.",
+  "es": "En la tableta o celular de recepción, con el paciente presente."
+ },
+ {
+  "pt": "Durante o atendimento",
+  "en": "During the consultation",
+  "es": "Durante la consulta"
+ },
+ {
+  "pt": "Abre o atendimento já com um check-list das perguntas do questionário. Você pergunta e a Lya marca e preenche pela conversa.",
+  "en": "Opens the consultation with a checklist of the questionnaire. You ask and Lya ticks and fills it from the conversation.",
+  "es": "Abre la atención con una lista de las preguntas. Tú preguntas y Lya marca y completa según la conversación."
+ },
+ {
+  "pt": "Mensagem",
+  "en": "Message",
+  "es": "Mensaje"
+ },
+ {
+  "pt": "Olá, Fernando! A Dra. Helena Duarte pediu que você responda algumas perguntas antes do atendimento. Leva cerca de 5 minutos:",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "lya.health/q/7FX2",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Resumo",
+  "en": "Summary",
+  "es": "Resumen"
+ },
+ {
+  "pt": "Paciente sem nome · Dermatologia · 10 perguntas",
+  "en": "Paciente sem nome · Dermatology · 10 perguntas",
+  "es": "Paciente sem nome · Dermatología · 10 perguntas"
+ },
+ {
+  "pt": "As respostas aparecem em Dados Clínicos e alimentam os Prompts do atendimento.",
+  "en": "Answers appear in Clinical data and feed the consultation's Prompts.",
+  "es": "Las respuestas aparecen en Datos clínicos y alimentan los Prompts de la consulta."
+ },
+ {
+  "pt": "Ver como o paciente vê",
+  "en": "See what the patient sees",
+  "es": "Ver como lo ve el paciente"
+ },
+ {
+  "pt": "Cadastrar e enviar",
+  "en": "Register and send",
+  "es": "Registrar y enviar"
+ },
+ {
+  "pt": "Voltar ao cadastro",
+  "en": "Back to registration",
+  "es": "Volver al registro"
+ },
+ {
+  "pt": "Visão do paciente",
+  "en": "Patient view",
+  "es": "Vista del paciente"
+ },
+ {
+  "pt": "Consultório Dra. Helena Duarte",
+  "en": "Dr. Helena Duarte's practice",
+  "es": "Consultorio Dra. Helena Duarte"
+ },
+ {
+  "pt": "Pergunta 1 de 10",
+  "en": "Question 1 of 10",
+  "es": "Pregunta 1 de 10"
+ },
+ {
+  "pt": "Mancha escura no braço",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Próxima",
+  "en": "Next",
+  "es": "Siguiente"
+ },
+ {
+  "pt": "Como o paciente responde",
+  "en": "How the patient answers",
+  "es": "Cómo responde el paciente"
+ },
+ {
+  "pt": "Sem login: o link é único e expira em 72 h. Uma pergunta por tela, letra grande, salva sozinho se a conexão cair. As respostas chegam com data e o médico vê o que mudou desde a última vez.",
+  "en": "No login: the link is unique and expires in 72 h. One question per screen, large type, saves by itself if the connection drops. Answers arrive with a date and the doctor sees what changed since last time.",
+  "es": "Sin inicio de sesión: el enlace es único y vence en 72 h. Una pregunta por pantalla, letra grande, se guarda sola si cae la conexión. Las respuestas llegan con fecha y el médico ve qué cambió desde la última vez."
+ },
+ {
+  "pt": "Escreva aqui",
+  "en": "Write here",
+  "es": "Escribe aquí"
+ },
+ {
+  "pt": "Resposta",
+  "en": "Answer",
+  "es": "Respuesta"
+ }
+]

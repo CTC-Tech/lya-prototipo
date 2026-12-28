@@ -1,0 +1,612 @@
+[
+ {
+  "pt": "Monitoramento de Integração",
+  "en": "Integration Monitoring",
+  "es": "Monitoreo de integración"
+ },
+ {
+  "pt": "Visualize e filtre todos os registros de consulta realizados",
+  "en": "View and filter all lookup records",
+  "es": "Visualiza y filtra todos los registros de consulta realizados"
+ },
+ {
+  "pt": "Status dos serviços",
+  "en": "Service status",
+  "es": "Estado de los servicios"
+ },
+ {
+  "pt": "Gargalos / tempos",
+  "en": "Bottlenecks / times",
+  "es": "Cuellos de botella / tiempos"
+ },
+ {
+  "pt": "Monitoramento",
+  "en": "Monitoring",
+  "es": "Monitoreo"
+ },
+ {
+  "pt": "Mapeamentos",
+  "en": "Mappings",
+  "es": "Mapeos"
+ },
+ {
+  "pt": "Agrupamento dos dados",
+  "en": "Data grouping",
+  "es": "Agrupación de datos"
+ },
+ {
+  "pt": "Proposta",
+  "en": "Proposal",
+  "es": "Propuesta"
+ },
+ {
+  "pt": "Total de requisições",
+  "en": "Total requests",
+  "es": "Total de solicitudes"
+ },
+ {
+  "pt": "Taxa de sucesso",
+  "en": "Success rate",
+  "es": "Tasa de éxito"
+ },
+ {
+  "pt": "Erro cliente",
+  "en": "Client error",
+  "es": "Error de cliente"
+ },
+ {
+  "pt": "Erro servidor",
+  "en": "Server error",
+  "es": "Error de servidor"
+ },
+ {
+  "pt": "GET",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "POST",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "PUT",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "PATCH",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "DELETE",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Sucesso",
+  "en": "Success",
+  "es": "Éxito"
+ },
+ {
+  "pt": "Última hora",
+  "en": "Last hour",
+  "es": "Última hora"
+ },
+ {
+  "pt": "Hoje",
+  "en": "Today",
+  "es": "Hoy"
+ },
+ {
+  "pt": "Últimas 24h",
+  "en": "Last 24h",
+  "es": ""
+ },
+ {
+  "pt": "7 dias",
+  "en": "7 days",
+  "es": "7 días"
+ },
+ {
+  "pt": "De",
+  "en": "From",
+  "es": "Desde"
+ },
+ {
+  "pt": "até",
+  "en": "up to",
+  "es": "hasta"
+ },
+ {
+  "pt": "Horário",
+  "en": "Time",
+  "es": "Hora"
+ },
+ {
+  "pt": "Método",
+  "en": "Method",
+  "es": "Método"
+ },
+ {
+  "pt": "Endpoint",
+  "en": "Endpoint",
+  "es": "Endpoint"
+ },
+ {
+  "pt": "Tenant",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Status",
+  "en": "Status",
+  "es": "Estado"
+ },
+ {
+  "pt": "Tempo",
+  "en": "Time",
+  "es": "Tiempo"
+ },
+ {
+  "pt": "/v1/atendimentos/status",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "aurora-prod",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "261 ms",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "168 ms",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "/v1/atendimentos",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "148 ms",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "/v1/pacientes/consulta",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "226 ms",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "/v1/avisos-cirurgia",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "157 ms",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "/v1/prontuarios/resumo",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "298 ms",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "142 ms",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "114 ms",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "88 ms",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "63 ms",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "1–10 de 26 registros",
+  "en": "1–10 of 26 records",
+  "es": ""
+ },
+ {
+  "pt": "Por página",
+  "en": "Per page",
+  "es": "Por página"
+ },
+ {
+  "pt": "Atualizar a lista",
+  "en": "Refresh the list",
+  "es": "Actualizar la lista"
+ },
+ {
+  "pt": "Paginação",
+  "en": "Pagination",
+  "es": "Paginación"
+ },
+ {
+  "pt": "Registros por página",
+  "en": "Records per page",
+  "es": "Registros por página"
+ },
+ {
+  "pt": "Página anterior",
+  "en": "Previous page",
+  "es": "Página anterior"
+ },
+ {
+  "pt": "Página 1",
+  "en": "Page 1",
+  "es": ""
+ },
+ {
+  "pt": "Página 2",
+  "en": "Page 2",
+  "es": ""
+ },
+ {
+  "pt": "Página 3",
+  "en": "Page 3",
+  "es": ""
+ },
+ {
+  "pt": "Próxima página",
+  "en": "Next page",
+  "es": "Página siguiente"
+ },
+ {
+  "pt": "Ficha do paciente",
+  "en": "Patient chart",
+  "es": "Ficha del paciente"
+ },
+ {
+  "pt": "Dados cirúrgicos",
+  "en": "Surgical data",
+  "es": "Datos quirúrgicos"
+ },
+ {
+  "pt": "Outros dados recebidos",
+  "en": "Other data received",
+  "es": "Otros datos recibidos"
+ },
+ {
+  "pt": "Cada cliente envia dados num formato diferente. A Lya encaixa cada item recebido num grupo fixo e exibe no formato do grupo. Grupo sem dados não aparece. O que não for reconhecido vai para",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": ", para nada se perder.",
+  "en": ", so nothing is lost.",
+  "es": ", para que nada se pierda."
+ },
+ {
+  "pt": "6 grupos · ordem fixa na tela",
+  "en": "6 groups · fixed order on screen",
+  "es": "6 grupos · orden fijo en la pantalla"
+ },
+ {
+  "pt": "Grupo",
+  "en": "Group",
+  "es": "Grupo"
+ },
+ {
+  "pt": "Formato",
+  "en": "Format",
+  "es": "Formato"
+ },
+ {
+  "pt": "Campos esperados",
+  "en": "Expected fields",
+  "es": "Campos esperados"
+ },
+ {
+  "pt": "Exemplo de campo",
+  "en": "Field example",
+  "es": "Ejemplo de campo"
+ },
+ {
+  "pt": "Neste cliente",
+  "en": "For this client",
+  "es": "En este cliente"
+ },
+ {
+  "pt": "Alergias e alertas",
+  "en": "Allergies and alerts",
+  "es": "Alergias y alertas"
+ },
+ {
+  "pt": "Lista com destaque",
+  "en": "Highlighted list",
+  "es": "Lista destacada"
+ },
+ {
+  "pt": "alergias, reações, alertas clínicos",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "ALERGIAS, ALERTA_PACIENTE",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Recebendo",
+  "en": "Receiving",
+  "es": "Recibiendo"
+ },
+ {
+  "pt": "Triagem e sinais vitais",
+  "en": "Triage and vital signs",
+  "es": "Triaje y signos vitales"
+ },
+ {
+  "pt": "Classificação + medidas",
+  "en": "Classification + measurements",
+  "es": "Clasificación + medidas"
+ },
+ {
+  "pt": "classificação de risco, queixa, PA, FC, FR, temperatura, SpO₂, dor, peso",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "TRIAGEM, SINAIS_VITAIS",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Diagnósticos e problemas",
+  "en": "Diagnoses and problems",
+  "es": "Diagnósticos y problemas"
+ },
+ {
+  "pt": "Lista com código",
+  "en": "List with code",
+  "es": "Lista con código"
+ },
+ {
+  "pt": "diagnóstico, CID, data de início",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "CID_PACIENTE, PROBLEMAS",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Medicações em uso",
+  "en": "Current medications",
+  "es": "Medicaciones en uso"
+ },
+ {
+  "pt": "Lista",
+  "en": "List",
+  "es": "Lista"
+ },
+ {
+  "pt": "medicamento, dose, posologia, situação",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "PRESCRICAO, MEDIC_USO",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Exames",
+  "en": "Exams",
+  "es": "Exámenes"
+ },
+ {
+  "pt": "Tabela",
+  "en": "Table",
+  "es": "Tabla"
+ },
+ {
+  "pt": "exame, valor, unidade, referência, data",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "EXAME_LAB, LAUDO",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Atendimentos anteriores",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Linha do tempo",
+  "en": "Timeline",
+  "es": "Línea de tiempo"
+ },
+ {
+  "pt": "data, especialidade, profissional, resumo",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "ATENDIMENTO_PACIENTE",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Partes do agrupamento",
+  "en": "Grouping sections",
+  "es": "Partes de la agrupación"
+ },
+ {
+  "pt": "Status dos serviços da integração",
+  "en": "Integration services status",
+  "es": "Estado de los servicios de la integración"
+ },
+ {
+  "pt": "Somente os tenants desta organização · dados do próprio ambiente",
+  "en": "Only this organization's tenants · data from its own environment",
+  "es": "Solo los tenants de esta organización · datos del propio entorno"
+ },
+ {
+  "pt": "3 dias",
+  "en": "3 days",
+  "es": "3 días"
+ },
+ {
+  "pt": "Atualizado às 18:21",
+  "en": "Updated at 18:21",
+  "es": "Actualizado a las 18:21"
+ },
+ {
+  "pt": "Atualizar",
+  "en": "Update",
+  "es": "Actualizar"
+ },
+ {
+  "pt": "janela de 24h",
+  "en": "24h window",
+  "es": "ventana de 24 h"
+ },
+ {
+  "pt": "Operacional",
+  "en": "Operational",
+  "es": "Operativo"
+ },
+ {
+  "pt": "COMPONENTES",
+  "en": "COMPONENTS",
+  "es": "COMPONENTES"
+ },
+ {
+  "pt": "API da Lya",
+  "en": "Lya API",
+  "es": "API de Lya"
+ },
+ {
+  "pt": "Motor de integração",
+  "en": "Integration engine",
+  "es": "Motor de integración"
+ },
+ {
+  "pt": "Última verificação há 2 min",
+  "en": "Last check 2 min ago",
+  "es": "Última verificación hace 2 min"
+ },
+ {
+  "pt": "Banco do hospital",
+  "en": "Hospital database",
+  "es": "Base de datos del hospital"
+ },
+ {
+  "pt": "Sem dados",
+  "en": "No data",
+  "es": "Sin datos"
+ },
+ {
+  "pt": "Monitoramento de conexão ainda não configurado.",
+  "en": "Connection monitoring not configured yet.",
+  "es": "Monitoreo de conexión aún no configurado."
+ },
+ {
+  "pt": "TRÁFEGO (24H)",
+  "en": "TRAFFIC (24H)",
+  "es": "TRÁFICO (24H)"
+ },
+ {
+  "pt": "Requisições",
+  "en": "Requests",
+  "es": "Solicitudes"
+ },
+ {
+  "pt": "Erros",
+  "en": "Errors",
+  "es": "Errores"
+ },
+ {
+  "pt": "Taxa de erro",
+  "en": "Error rate",
+  "es": "Tasa de error"
+ },
+ {
+  "pt": "Atualização manual · dados em cache por 1 min",
+  "en": "Manual refresh · data cached for 1 min",
+  "es": "Actualización manual · datos en caché por 1 min"
+ },
+ {
+  "pt": "Fechar",
+  "en": "Close",
+  "es": "Cerrar"
+ },
+ {
+  "pt": "Janela de tempo",
+  "en": "Time window",
+  "es": "Ventana de tiempo"
+ },
+ {
+  "pt": "POST /v1/relatorios/integrar · 422",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Sessão",
+  "en": "Session",
+  "es": "Sesión"
+ },
+ {
+  "pt": "51 ms",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Campo obrigatório",
+  "en": "Required field",
+  "es": "Campo obligatorio"
+ },
+ {
+  "pt": "codigoAviso",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "ausente.",
+  "en": "missing.",
+  "es": "ausente."
+ },
+ {
+  "pt": "{ \"tenant\": \"aurora-prod\", \"atendimentoId\": \"d977…0570\", \"paciente\": { \"idExterno\": \"PRT-884213\", \"cpf\": \"***.***.***-73\" }, \"relatorio\": { \"secoes\": 7, \"validadoPor\": \"CRM 123456/SP\" }, \"codigoAviso\": null }",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Este acesso foi registrado na auditoria.",
+  "en": "This access was logged in the audit.",
+  "es": "Este acceso quedó registrado en la auditoría."
+ }
+]

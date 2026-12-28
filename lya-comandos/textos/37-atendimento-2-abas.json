@@ -1,0 +1,812 @@
+[
+ {
+  "pt": "PM",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Paulo Mendes",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "54 anos · Unimed",
+  "en": "54 years old · Unimed",
+  "es": "54 años · Unimed"
+ },
+ {
+  "pt": "Encerrar atendimento",
+  "en": "End consultation",
+  "es": "Finalizar consulta"
+ },
+ {
+  "pt": "Para encerrar, crie um documento no",
+  "en": "To end the consultation, create a document using",
+  "es": "Para finalizar, cree un documento en"
+ },
+ {
+  "pt": "ao lado de Minhas notas.",
+  "en": "next to My notes.",
+  "es": "junto a Mis notas."
+ },
+ {
+  "pt": "Em tempo real",
+  "en": "In real time",
+  "es": "En tiempo real"
+ },
+ {
+  "pt": "Dados Clínicos",
+  "en": "Clinical data",
+  "es": "Datos clínicos"
+ },
+ {
+  "pt": "Transcrição",
+  "en": "Transcription",
+  "es": "Transcripción"
+ },
+ {
+  "pt": "Minhas notas",
+  "en": "My notes",
+  "es": "Mis notas"
+ },
+ {
+  "pt": "Alergia",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Metoclopramida",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "· reação cutânea",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Diagnóstico",
+  "en": "Diagnosis",
+  "es": "Diagnóstico"
+ },
+ {
+  "pt": "Retocolite ulcerativa",
+  "en": "Ulcerative colitis",
+  "es": "Colitis ulcerosa"
+ },
+ {
+  "pt": "Medicação",
+  "en": "Medication",
+  "es": "Medicación"
+ },
+ {
+  "pt": "Mesalazina 800 mg ·",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "suspensa há 15 dias",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Exames 12/10",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "3 alterados",
+  "en": "3 abnormal",
+  "es": ""
+ },
+ {
+  "pt": "de 18",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Ficha do paciente",
+  "en": "Patient chart",
+  "es": "Ficha del paciente"
+ },
+ {
+  "pt": "6 de 6 grupos com dados",
+  "en": "6 of 6 groups with data",
+  "es": "6 de 6 grupos con datos"
+ },
+ {
+  "pt": "Alergias e alertas",
+  "en": "Allergies and alerts",
+  "es": "Alergias y alertas"
+ },
+ {
+  "pt": "Prontuário",
+  "en": "Medical record",
+  "es": "Historia clínica"
+ },
+ {
+  "pt": "reação cutânea",
+  "en": "skin reaction",
+  "es": "reacción cutánea"
+ },
+ {
+  "pt": "Triagem e sinais vitais",
+  "en": "Triage and vital signs",
+  "es": "Triaje y signos vitales"
+ },
+ {
+  "pt": "Pronto-socorro · 09:12",
+  "en": "Emergency room · 09:12",
+  "es": "Urgencias · 09:12"
+ },
+ {
+  "pt": "Classificação",
+  "en": "Classification",
+  "es": "Clasificación"
+ },
+ {
+  "pt": "VERDE",
+  "en": "GREEN",
+  "es": "VERDE"
+ },
+ {
+  "pt": "Pouco urgente · Manchester",
+  "en": "Not urgent · Manchester",
+  "es": "Poco urgente · Manchester"
+ },
+ {
+  "pt": "Queixa",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Diarreia com sangue há 3 semanas. Parou a mesalazina há 15 dias.",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Peso",
+  "en": "Weight",
+  "es": "Peso"
+ },
+ {
+  "pt": "Não aferido",
+  "en": "Not measured",
+  "es": "No medido"
+ },
+ {
+  "pt": "PA",
+  "en": "BP",
+  "es": "PA"
+ },
+ {
+  "pt": "mmHg",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "FC",
+  "en": "HR",
+  "es": "FC"
+ },
+ {
+  "pt": "bpm",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "FR",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "irpm",
+  "en": "breaths/min",
+  "es": "rpm"
+ },
+ {
+  "pt": "Temp.",
+  "en": "Temp.",
+  "es": "Temp."
+ },
+ {
+  "pt": "SpO₂",
+  "en": "SpO₂",
+  "es": "SpO₂"
+ },
+ {
+  "pt": "Dor",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "de 10",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Diagnósticos e problemas",
+  "en": "Diagnoses and problems",
+  "es": "Diagnósticos y problemas"
+ },
+ {
+  "pt": "desde 2023",
+  "en": "since 2023",
+  "es": ""
+ },
+ {
+  "pt": "Medicações em uso",
+  "en": "Current medications",
+  "es": "Medicaciones en uso"
+ },
+ {
+  "pt": "Prescrições",
+  "en": "Prescriptions",
+  "es": "Prescripciones"
+ },
+ {
+  "pt": "Mesalazina 800 mg",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "1 cp 3x/dia",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "suspensa pelo paciente há 15 dias",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Exames",
+  "en": "Exams",
+  "es": "Exámenes"
+ },
+ {
+  "pt": "Laboratório · 12/10",
+  "en": "Laboratory · 12/10",
+  "es": "Laboratorio · 12/10"
+ },
+ {
+  "pt": "Hemoglobina",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "10,9 g/dL",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "↓ baixo",
+  "en": "↓ low",
+  "es": "↓ bajo"
+ },
+ {
+  "pt": "PCR",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "38 mg/L",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "↑ alto",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Calprotectina fecal",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Plaquetas",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "402 mil/µL",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "normal",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Ver os 18 resultados",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Atendimentos anteriores",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Último em 12/08 · Gastroenterologia",
+  "en": "Último em 12/08 · Gastroenterology",
+  "es": "Último em 12/08 · Gastroenterología"
+ },
+ {
+  "pt": "Gastroenterologia · Dr. Rafael Nunes · ajuste de mesalazina",
+  "en": "Gastroenterology · Dr. Rafael Nunes · ajuste de mesalazina",
+  "es": "Gastroenterología · Dr. Rafael Nunes · ajuste de mesalazina"
+ },
+ {
+  "pt": "Colonoscopia · atividade leve em reto e sigmoide",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Dados cirúrgicos",
+  "en": "Surgical data",
+  "es": "Datos quirúrgicos"
+ },
+ {
+  "pt": "3 de 5 grupos com dados",
+  "en": "3 of 5 groups with data",
+  "es": "3 de 5 grupos con datos"
+ },
+ {
+  "pt": "Procedimentos",
+  "en": "Procedures",
+  "es": "Procedimientos"
+ },
+ {
+  "pt": "Colonoscopia com biópsia",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Centro cirúrgico",
+  "en": "Operating room",
+  "es": "Quirófano"
+ },
+ {
+  "pt": "Principal",
+  "en": "Primary",
+  "es": "Principal"
+ },
+ {
+  "pt": "Colonoscopia com biópsia e/ou citologia",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Secundário",
+  "en": "Secondary",
+  "es": "Secundario"
+ },
+ {
+  "pt": "Sedação anestésica para exame endoscópico",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Equipe",
+  "en": "Team",
+  "es": "Equipo"
+ },
+ {
+  "pt": "3 profissionais",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Cirurgiã principal",
+  "en": "Lead surgeon",
+  "es": "Cirujana principal"
+ },
+ {
+  "pt": "CRM 54210",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Helena Duarte Vieira",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "1º agente",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "CRM 198330",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Rafael Nunes Pereira",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Anestesiologista",
+  "en": "Anesthesiologist",
+  "es": "Anestesiólogo"
+ },
+ {
+  "pt": "CRM 120554",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Lívia Castro Mendes",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Aviso cirúrgico",
+  "en": "Surgical notice",
+  "es": "Aviso quirúrgico"
+ },
+ {
+  "pt": "Sala 4 · 28/10 às 07:30",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Número",
+  "en": "Number",
+  "es": "Número"
+ },
+ {
+  "pt": "Sala",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Data e hora",
+  "en": "Date and time",
+  "es": "Fecha y hora"
+ },
+ {
+  "pt": "28/10/2026 às 07:30",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Convênio",
+  "en": "Health plan",
+  "es": "Seguro médico"
+ },
+ {
+  "pt": "Unimed",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Sem dados nesta integração: Materiais e OPME, Anestesia.",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Outros dados recebidos",
+  "en": "Other data received",
+  "es": "Otros datos recibidos"
+ },
+ {
+  "pt": "sem grupo definido",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Outros dados",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "2 itens sem grupo definido",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Sistema do hospital",
+  "en": "Hospital system",
+  "es": "Sistema del hospital"
+ },
+ {
+  "pt": "Escala de Braden",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "18 · risco baixo",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Plano de cuidados (enfermagem)",
+  "en": "Care plan (nursing)",
+  "es": "Plan de cuidados (enfermería)"
+ },
+ {
+  "pt": "Dieta sem lactose orientada",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Estes itens chegaram da integração, mas não se encaixam em nenhum grupo. O time de implantação pode mapeá-los em Integração › Agrupamento dos dados.",
+  "en": "These items came from the integration but do not fit any group. The implementation team can map them in Integration › Data grouping.",
+  "es": "Estos elementos llegaron de la integración, pero no encajan en ningún grupo. El equipo de implementación puede mapearlos en Integración › Agrupación de datos."
+ },
+ {
+  "pt": "Sobre Paulo",
+  "en": "About Paulo",
+  "es": "Sobre Paulo"
+ },
+ {
+  "pt": "Pergunta geral",
+  "en": "General question",
+  "es": "Pregunta general"
+ },
+ {
+  "pt": "Fontes",
+  "en": "Sources",
+  "es": "Fuentes"
+ },
+ {
+  "pt": "3 de 3",
+  "en": "3 of 3",
+  "es": ""
+ },
+ {
+  "pt": "Conhecimento médico apenas. Não serve para decisão autônoma. Confira as fontes e use seu julgamento clínico.",
+  "en": "Medical knowledge only. Not for autonomous decision making. Check sources and use your clinical judgment.",
+  "es": "Solo conocimiento médico. No sirve para decisiones autónomas. Verifique las fuentes y use su criterio clínico."
+ },
+ {
+  "pt": "Hospital Aurora",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Agente",
+  "en": "Agent",
+  "es": "Agente"
+ },
+ {
+  "pt": "Clínica Médica",
+  "en": "Internal medicine",
+  "es": "Clínica médica"
+ },
+ {
+  "pt": "Modalidade",
+  "en": "Modality",
+  "es": "Modalidad"
+ },
+ {
+  "pt": "Presencial",
+  "en": "In person",
+  "es": "Presencial"
+ },
+ {
+  "pt": "Início",
+  "en": "Home",
+  "es": "Inicio"
+ },
+ {
+  "pt": "Hoje, às 18:20",
+  "en": "Today, 18:20",
+  "es": "Hoy, 18:20"
+ },
+ {
+  "pt": "Duração",
+  "en": "Duration",
+  "es": "Duración"
+ },
+ {
+  "pt": "Conexão",
+  "en": "Connection",
+  "es": "Conexión"
+ },
+ {
+  "pt": "Boa",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Idioma",
+  "en": "Language",
+  "es": "Idioma"
+ },
+ {
+  "pt": "Português",
+  "en": "Portuguese",
+  "es": "Portugués"
+ },
+ {
+  "pt": "Resumo do último atendimento",
+  "en": "Summary of the last consultation",
+  "es": "Resumen de la última consulta"
+ },
+ {
+  "pt": "Ferramentas",
+  "en": "Tools",
+  "es": "Herramientas"
+ },
+ {
+  "pt": "Calculadoras",
+  "en": "Calculators",
+  "es": "Calculadoras"
+ },
+ {
+  "pt": "Anexar arquivo",
+  "en": "Attach file",
+  "es": "Adjuntar archivo"
+ },
+ {
+  "pt": "Lista de atendimentos",
+  "en": "Consultations list",
+  "es": "Lista de consultas"
+ },
+ {
+  "pt": "Mostrar a lista de atendimentos",
+  "en": "Show the consultation list",
+  "es": "Mostrar la lista de atenciones"
+ },
+ {
+  "pt": "Microfone: Jabra Speak 510",
+  "en": "Microphone: Jabra Speak 510",
+  "es": "Micrófono: Jabra Speak 510"
+ },
+ {
+  "pt": "Pausar",
+  "en": "Pause",
+  "es": "Pausar"
+ },
+ {
+  "pt": "Encerrar atendimento, indisponível: crie um documento no botão + ao lado de Minhas notas",
+  "en": "End consultation, unavailable: create a document with the + button next to My notes",
+  "es": "Finalizar atención, no disponible: crea un documento con el botón + junto a Mis notas"
+ },
+ {
+  "pt": "Painel do atendimento",
+  "en": "Consultation panel",
+  "es": "Panel de la consulta"
+ },
+ {
+  "pt": "Ocultar o painel do atendimento",
+  "en": "Hide the consultation panel",
+  "es": "Ocultar el panel de la consulta"
+ },
+ {
+  "pt": "Abas anteriores",
+  "en": "Previous tabs",
+  "es": "Pestañas anteriores"
+ },
+ {
+  "pt": "Crie seu documento",
+  "en": "Create your document",
+  "es": "Crea tu documento"
+ },
+ {
+  "pt": "Próximas abas",
+  "en": "Next tabs",
+  "es": "Próximas pestañas"
+ },
+ {
+  "pt": "Resumo do paciente",
+  "en": "Patient summary",
+  "es": "Resumen del paciente"
+ },
+ {
+  "pt": "Escopo da pergunta",
+  "en": "Question scope",
+  "es": "Alcance de la pregunta"
+ },
+ {
+  "pt": "Pergunte o que quiser sobre este paciente",
+  "en": "Ask anything about this patient",
+  "es": "Pregunta lo que quieras sobre este paciente"
+ },
+ {
+  "pt": "Pergunta para a Lya",
+  "en": "Question for Lya",
+  "es": "Pregunta para Lya"
+ },
+ {
+  "pt": "Mais opções",
+  "en": "More options",
+  "es": "Más opciones"
+ },
+ {
+  "pt": "Ditar pergunta",
+  "en": "Dictate question",
+  "es": "Dictar pregunta"
+ },
+ {
+  "pt": "Enviar",
+  "en": "Send",
+  "es": "Enviar"
+ },
+ {
+  "pt": "Atendimento e ferramentas",
+  "en": "Consultation and tools",
+  "es": "Consulta y herramientas"
+ },
+ {
+  "pt": "Atendimento",
+  "en": "Consultation",
+  "es": "Consulta"
+ },
+ {
+  "pt": "Conexão com a internet: boa",
+  "en": "Internet connection: good",
+  "es": "Conexión a internet: buena"
+ },
+ {
+  "pt": "Idioma do atendimento",
+  "en": "Consultation language",
+  "es": "Idioma de la consulta"
+ },
+ {
+  "pt": "Último atendimento",
+  "en": "Last consultation",
+  "es": "Última consulta"
+ },
+ {
+  "pt": "Itens em aberto",
+  "en": "Open items",
+  "es": "Elementos abiertos"
+ },
+ {
+  "pt": "PDF ou imagem. A Lya lê e organiza em Dados Clínicos.",
+  "en": "PDF or image. Lya reads it and organizes it in Clinical data.",
+  "es": "PDF o imagen. Lya lo lee y lo organiza en Datos clínicos."
+ },
+ {
+  "pt": "Ouvindo a conversa",
+  "en": "Listening to the conversation",
+  "es": "Escuchando la conversación"
+ },
+ {
+  "pt": "As falas aparecem aqui em segundos, com a hora de cada trecho. Termos médicos são corrigidos pelo vocabulário da instituição.",
+  "en": "Speech appears here within seconds, with the time of each excerpt. Medical terms are corrected using the institution's vocabulary.",
+  "es": "Lo que se dice aparece aquí en segundos, con la hora de cada fragmento. Los términos médicos se corrigen con el vocabulario de la institución."
+ },
+ {
+  "pt": "Clique na hora ao lado de uma informação, em Em tempo real, para ver de qual trecho ela veio.",
+  "en": "In Real time, click the time next to any information to see which excerpt it came from.",
+  "es": "En Tiempo real, haga clic en la hora junto a una información para ver de qué fragmento proviene."
+ },
+ {
+  "pt": "Entra no contexto do relatório",
+  "en": "Included in the report context",
+  "es": "Entra en el contexto del informe"
+ },
+ {
+  "pt": "Anexos",
+  "en": "Attachments",
+  "es": "Adjuntos"
+ },
+ {
+  "pt": "Adicionar arquivos",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Arraste ou clique · PDF ou imagem · a Lya lê e organiza em Dados Clínicos",
+  "en": "Drag or click · PDF or image · Lya reads it and organizes it in Clinical data",
+  "es": "Arrastre o haga clic · PDF o imagen · Lya lo lee y lo organiza en Datos clínicos"
+ },
+ {
+  "pt": "Anote o que não é dito em voz alta: impressões, achados do exame, lembretes para o relatório.",
+  "en": "Write down what is not said aloud: impressions, exam findings, reminders for the report.",
+  "es": "Anote lo que no se dice en voz alta: impresiones, hallazgos del examen, recordatorios para el informe."
+ },
+ {
+  "pt": "PDF ou imagem",
+  "en": "PDF or image",
+  "es": "PDF o imagen"
+ }
+]

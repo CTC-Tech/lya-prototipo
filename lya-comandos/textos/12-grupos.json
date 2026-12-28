@@ -1,0 +1,482 @@
+[
+ {
+  "pt": "Grupos",
+  "en": "Groups",
+  "es": "Grupos"
+ },
+ {
+  "pt": "Selecione um item para editar ou remover um grupo.",
+  "en": "Select an item to edit or remove a group.",
+  "es": "Selecciona un elemento para editar o quitar un grupo."
+ },
+ {
+  "pt": "Adicionar Novo Grupo",
+  "en": "Add New Group",
+  "es": "Agregar nuevo grupo"
+ },
+ {
+  "pt": "LT",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "CH",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "PJ",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "3 usuários estão sem grupo e não conseguem se alocar na aplicação.",
+  "en": "3 users have no group and cannot be assigned in the application.",
+  "es": "3 usuarios no tienen grupo y no pueden asignarse en la aplicación."
+ },
+ {
+  "pt": "Revisar",
+  "en": "Review",
+  "es": "Revisar"
+ },
+ {
+  "pt": "Grupo",
+  "en": "Group",
+  "es": "Grupo"
+ },
+ {
+  "pt": "Usuários",
+  "en": "Users",
+  "es": "Usuarios"
+ },
+ {
+  "pt": "Cadastro",
+  "en": "Registration",
+  "es": "Registro"
+ },
+ {
+  "pt": "Editar",
+  "en": "Edit",
+  "es": "Editar"
+ },
+ {
+  "pt": "Neurocirurgia",
+  "en": "Neurosurgery",
+  "es": "Neurocirugía"
+ },
+ {
+  "pt": "Global",
+  "en": "Global",
+  "es": "Global"
+ },
+ {
+  "pt": "Alice Rocha, Renato Ibrahim",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Oftalmologia",
+  "en": "Ophthalmology",
+  "es": "Oftalmología"
+ },
+ {
+  "pt": "Bruno Zanetti, Paulo Queiroz",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Urologia",
+  "en": "Urology",
+  "es": "Urología"
+ },
+ {
+  "pt": "Camila Ramos",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Cardiologia",
+  "en": "Cardiology",
+  "es": "Cardiología"
+ },
+ {
+  "pt": "Heitor Moraes",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Dermatologia",
+  "en": "Dermatology",
+  "es": "Dermatología"
+ },
+ {
+  "pt": "Sem membros",
+  "en": "No members",
+  "es": "Sin miembros"
+ },
+ {
+  "pt": "Endocrinologia",
+  "en": "Endocrinology",
+  "es": "Endocrinología"
+ },
+ {
+  "pt": "Bruno Santos",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Gastroenterologia",
+  "en": "Gastroenterology",
+  "es": "Gastroenterología"
+ },
+ {
+  "pt": "Tatiane Klein",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Geriatria",
+  "en": "Geriatrics",
+  "es": "Geriatría"
+ },
+ {
+  "pt": "Bianca Moreira, Marcos Xavier",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Ginecologia e Obstetrícia",
+  "en": "Gynecology and Obstetrics",
+  "es": "Ginecología y Obstetricia"
+ },
+ {
+  "pt": "Yasmin Ramos, Luiza Moraes",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Hematologia",
+  "en": "Hematology",
+  "es": "Hematología"
+ },
+ {
+  "pt": "Fernanda Dias",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "1–10 de 34 registros",
+  "en": "1–10 of 34 records",
+  "es": ""
+ },
+ {
+  "pt": "Por página",
+  "en": "Per page",
+  "es": "Por página"
+ },
+ {
+  "pt": "Digite o nome do grupo",
+  "en": "Enter the group name",
+  "es": "Escribe el nombre del grupo"
+ },
+ {
+  "pt": "Ordenação",
+  "en": "Sort order",
+  "es": "Orden"
+ },
+ {
+  "pt": "Paginação",
+  "en": "Pagination",
+  "es": "Paginación"
+ },
+ {
+  "pt": "Registros por página",
+  "en": "Records per page",
+  "es": "Registros por página"
+ },
+ {
+  "pt": "Página anterior",
+  "en": "Previous page",
+  "es": "Página anterior"
+ },
+ {
+  "pt": "Página 1",
+  "en": "Page 1",
+  "es": ""
+ },
+ {
+  "pt": "Página 2",
+  "en": "Page 2",
+  "es": ""
+ },
+ {
+  "pt": "Página 3",
+  "en": "Page 3",
+  "es": ""
+ },
+ {
+  "pt": "Página 4",
+  "en": "Page 4",
+  "es": ""
+ },
+ {
+  "pt": "Próxima página",
+  "en": "Next page",
+  "es": "Página siguiente"
+ },
+ {
+  "pt": "Editar grupo",
+  "en": "Edit group",
+  "es": "Editar grupo"
+ },
+ {
+  "pt": "Preencha os dados abaixo para atualizar um grupo",
+  "en": "Fill in the details below to update a group",
+  "es": "Completa los datos para actualizar un grupo"
+ },
+ {
+  "pt": "Voltar",
+  "en": "Back",
+  "es": "Volver"
+ },
+ {
+  "pt": "Identificação",
+  "en": "Identification",
+  "es": "Identificación"
+ },
+ {
+  "pt": "Grupo global, gerido pelo painel administrativo",
+  "en": "Global group, managed by the admin panel",
+  "es": "Grupo global, gestionado por el panel administrativo"
+ },
+ {
+  "pt": "Nome do grupo",
+  "en": "Group name",
+  "es": "Nombre del grupo"
+ },
+ {
+  "pt": "O nome não muda. Você pode gerenciar os membros da sua organização.",
+  "en": "The name does not change. You can manage your organization's members.",
+  "es": "El nombre no cambia. Puedes gestionar los miembros de tu organización."
+ },
+ {
+  "pt": "2 usuário(s) neste grupo",
+  "en": "2 user(s) in this group",
+  "es": "2 usuario(s) en este grupo"
+ },
+ {
+  "pt": "AR",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "RI",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "2 usuários",
+  "en": "2 users",
+  "es": "2 usuarios"
+ },
+ {
+  "pt": "Ver lista",
+  "en": "Show list",
+  "es": "Ver lista"
+ },
+ {
+  "pt": "Gerenciar usuários",
+  "en": "Manage users",
+  "es": "Gestionar usuarios"
+ },
+ {
+  "pt": "Quem sair do grupo fica sem grupo e não consegue se alocar na aplicação até ser vinculado a outro.",
+  "en": "Anyone who leaves the group has no group and cannot be assigned in the application until linked to another.",
+  "es": "Quien salga del grupo queda sin grupo y no puede asignarse en la aplicación hasta vincularse a otro."
+ },
+ {
+  "pt": "Criado em 4 de out. de 2026",
+  "en": "Created on Oct 4, 2026",
+  "es": "Creado el 4 de oct. de 2026"
+ },
+ {
+  "pt": "Cancelar",
+  "en": "Cancel",
+  "es": "Cancelar"
+ },
+ {
+  "pt": "Atualizar",
+  "en": "Update",
+  "es": "Actualizar"
+ },
+ {
+  "pt": "Usuários do grupo",
+  "en": "Group users",
+  "es": "Usuarios del grupo"
+ },
+ {
+  "pt": "2 usuário(s)",
+  "en": "2 user(s)",
+  "es": "2 usuario(s)"
+ },
+ {
+  "pt": "Adicionar usuário",
+  "en": "Add user",
+  "es": "Añadir usuario"
+ },
+ {
+  "pt": "BM",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Bianca Moreira",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Hoje no grupo Geriatria · passa para este",
+  "en": "Today in group Geriatrics · moves to this one",
+  "es": "Hoy en el grupo Geriatría · pasa a este"
+ },
+ {
+  "pt": "Adicionar",
+  "en": "Add",
+  "es": "Agregar"
+ },
+ {
+  "pt": "RB",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Renato Brandão",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Hoje no grupo Centro de excelência · passa para este",
+  "en": "Today in group Center of excellence · moves to this one",
+  "es": "Hoy en el grupo Centro de excelencia · pasa a este"
+ },
+ {
+  "pt": "DF",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Daniela Furtado",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Hoje no grupo Otorrinolaringologia · passa para este",
+  "en": "Today in group Otolaryngology · moves to this one",
+  "es": "Hoy en el grupo Otorrinolaringología · pasa a este"
+ },
+ {
+  "pt": "GP",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Gustavo Peixoto",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Hoje no grupo Clínica Médica · passa para este",
+  "en": "Today in group Internal medicine · moves to this one",
+  "es": "Hoy en el grupo Clínica médica · pasa a este"
+ },
+ {
+  "pt": "BZ",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Bruno Zanetti",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Hoje no grupo Oftalmologia · passa para este",
+  "en": "Today in group Ophthalmology · moves to this one",
+  "es": "Hoy en el grupo Oftalmología · pasa a este"
+ },
+ {
+  "pt": "YR",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Yasmin Ramos",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Hoje no grupo Ginecologia e Obstetrícia · passa para este",
+  "en": "Today in group Gynecology and Obstetrics · moves to this one",
+  "es": "Hoy en el grupo Ginecología y Obstetricia · pasa a este"
+ },
+ {
+  "pt": "Adicionados",
+  "en": "Added",
+  "es": "Agregados"
+ },
+ {
+  "pt": "Alice Rocha",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "alice.rocha@hospitalaurora.example",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Renato Ibrahim",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "renato.ibrahim@hospitalaurora.example",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Confirmar",
+  "en": "Confirm",
+  "es": "Confirmar"
+ },
+ {
+  "pt": "Buscar por nome...",
+  "en": "Search by name...",
+  "es": "Buscar por nombre..."
+ },
+ {
+  "pt": "Remover Alice Rocha",
+  "en": "Remove Alice Rocha",
+  "es": "Quitar Alice Rocha"
+ },
+ {
+  "pt": "Remover Renato Ibrahim",
+  "en": "Remove Renato Ibrahim",
+  "es": "Quitar Renato Ibrahim"
+ },
+ {
+  "pt": "Excluir este documento?",
+  "en": "Delete this document?",
+  "es": "¿Eliminar este documento?"
+ },
+ {
+  "pt": "A Lya deixa de citá-lo no chat e nos Prompts que o usam. A exclusão fica na Auditoria.",
+  "en": "Lya stops citing it in the chat and in Prompts that use it. The deletion is recorded in the Audit log.",
+  "es": "Lya deja de citarlo en el chat y en los Prompts que lo usan. La eliminación queda en Auditoría."
+ },
+ {
+  "pt": "Excluir",
+  "en": "Delete",
+  "es": "Eliminar"
+ }
+]

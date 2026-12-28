@@ -1,0 +1,247 @@
+[
+ {
+  "pt": "Editar usuário",
+  "en": "Edit user",
+  "es": "Editar usuario"
+ },
+ {
+  "pt": "Preencha os dados abaixo para atualizar um usuário",
+  "en": "Fill in the details below to update a user",
+  "es": "Completa los datos para actualizar un usuario"
+ },
+ {
+  "pt": "Voltar",
+  "en": "Back",
+  "es": "Volver"
+ },
+ {
+  "pt": "Dados e contato",
+  "en": "Details and contact",
+  "es": "Datos y contacto"
+ },
+ {
+  "pt": "Registro e acesso",
+  "en": "License and access",
+  "es": "Registro y acceso"
+ },
+ {
+  "pt": "Endereço",
+  "en": "Address",
+  "es": "Dirección"
+ },
+ {
+  "pt": "Dados pessoais",
+  "en": "Personal data",
+  "es": "Datos personales"
+ },
+ {
+  "pt": "Quem é o usuário",
+  "en": "Who the user is",
+  "es": "Quién es el usuario"
+ },
+ {
+  "pt": "Nome completo",
+  "en": "Full name",
+  "es": "Nombre completo"
+ },
+ {
+  "pt": "Nome e sobrenome, como no documento.",
+  "en": "First and last name, as on the document.",
+  "es": "Nombre y apellido, como en el documento."
+ },
+ {
+  "pt": "Data de nascimento",
+  "en": "Date of birth",
+  "es": "Fecha de nacimiento"
+ },
+ {
+  "pt": "CPF",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Contato",
+  "en": "Contact",
+  "es": "Contacto"
+ },
+ {
+  "pt": "Para onde a Lya envia avisos e o acesso",
+  "en": "Where Lya sends notices and access",
+  "es": "Adónde envía Lya avisos y el acceso"
+ },
+ {
+  "pt": "E-mail",
+  "en": "Email",
+  "es": "Correo electrónico"
+ },
+ {
+  "pt": "Telefone",
+  "en": "Phone",
+  "es": "Teléfono"
+ },
+ {
+  "pt": "Cancelar",
+  "en": "Cancel",
+  "es": "Cancelar"
+ },
+ {
+  "pt": "Atualizar",
+  "en": "Update",
+  "es": "Actualizar"
+ },
+ {
+  "pt": "Ex.: Helena Duarte Vieira",
+  "en": "E.g.: Helena Duarte Vieira",
+  "es": "Ej.: Helena Duarte Vieira"
+ },
+ {
+  "pt": "dd/mm/aaaa",
+  "en": "dd/mm/yyyy",
+  "es": "dd/mm/aaaa"
+ },
+ {
+  "pt": "nome@instituicao.com.br",
+  "en": "name@institution.com",
+  "es": "nombre@institucion.com"
+ },
+ {
+  "pt": "Formação e registro",
+  "en": "Education and registration",
+  "es": "Formación y registro"
+ },
+ {
+  "pt": "Profissão e registro de classe",
+  "en": "Profession and professional registration",
+  "es": "Profesión y registro profesional"
+ },
+ {
+  "pt": "Profissão",
+  "en": "Profession",
+  "es": "Profesión"
+ },
+ {
+  "pt": "Especialidade",
+  "en": "Specialty",
+  "es": "Especialidad"
+ },
+ {
+  "pt": "Tipo de registro",
+  "en": "Registration type",
+  "es": "Tipo de registro"
+ },
+ {
+  "pt": "Número do registro",
+  "en": "Registration number",
+  "es": "Número de registro"
+ },
+ {
+  "pt": "Só números, de 3 a 10.",
+  "en": "Numbers only, from 3 to 10.",
+  "es": "Solo números, de 3 a 10."
+ },
+ {
+  "pt": "UF do registro",
+  "en": "Registration state",
+  "es": "Estado del registro"
+ },
+ {
+  "pt": "Acesso",
+  "en": "Access",
+  "es": "Acceso"
+ },
+ {
+  "pt": "Grupo, perfil e status da conta",
+  "en": "Group, profile and account status",
+  "es": "Grupo, perfil y estado de la cuenta"
+ },
+ {
+  "pt": "Grupo",
+  "en": "Group",
+  "es": "Grupo"
+ },
+ {
+  "pt": "Perfil e permissão",
+  "en": "Profile and permission",
+  "es": "Perfil y permiso"
+ },
+ {
+  "pt": "Status",
+  "en": "Status",
+  "es": "Estado"
+ },
+ {
+  "pt": "Inativo não consegue entrar na Lya.",
+  "en": "Inactive users cannot sign in to Lya.",
+  "es": "Un usuario inactivo no puede entrar en Lya."
+ },
+ {
+  "pt": "Usuário de prontuário",
+  "en": "Medical record user",
+  "es": "Usuario de historia clínica"
+ },
+ {
+  "pt": "Opcional. Sem espaços.",
+  "en": "Optional. No spaces.",
+  "es": "Opcional. Sin espacios."
+ },
+ {
+  "pt": "Agente padrão",
+  "en": "Default agent",
+  "es": "Agente predeterminado"
+ },
+ {
+  "pt": "Abre selecionado ao iniciar um atendimento.",
+  "en": "Opens selected when a consultation starts.",
+  "es": "Se abre seleccionado al iniciar una consulta."
+ },
+ {
+  "pt": "Opcional",
+  "en": "Optional",
+  "es": "Opcional"
+ },
+ {
+  "pt": "Onde o usuário mora ou trabalha",
+  "en": "Where the user lives or works",
+  "es": "Dónde vive o trabaja el usuario"
+ },
+ {
+  "pt": "Rua",
+  "en": "Street",
+  "es": "Calle"
+ },
+ {
+  "pt": "CEP",
+  "en": "ZIP code",
+  "es": "Código postal"
+ },
+ {
+  "pt": "Número",
+  "en": "Number",
+  "es": "Número"
+ },
+ {
+  "pt": "Número ou S/N.",
+  "en": "Number or S/N.",
+  "es": "Número o S/N."
+ },
+ {
+  "pt": "Complemento",
+  "en": "Address line 2",
+  "es": "Complemento"
+ },
+ {
+  "pt": "Bairro",
+  "en": "Neighborhood",
+  "es": "Barrio"
+ },
+ {
+  "pt": "Cidade",
+  "en": "City",
+  "es": "Ciudad"
+ },
+ {
+  "pt": "Estado",
+  "en": "State",
+  "es": "Estado"
+ }
+]

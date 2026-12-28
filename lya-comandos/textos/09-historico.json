@@ -1,0 +1,622 @@
+[
+ {
+  "pt": "Histórico",
+  "en": "History",
+  "es": "Historial"
+ },
+ {
+  "pt": "Todos os atendimentos da organização. Transcrições guardadas por 90 dias.",
+  "en": "All consultations in the organization. Transcripts are kept for 90 days.",
+  "es": "Todas las atenciones de la organización. Las transcripciones se guardan por 90 días."
+ },
+ {
+  "pt": "Exportar",
+  "en": "Export",
+  "es": "Exportar"
+ },
+ {
+  "pt": "Todos",
+  "en": "All",
+  "es": "Todos"
+ },
+ {
+  "pt": "Para revisar",
+  "en": "To review",
+  "es": "Para revisar"
+ },
+ {
+  "pt": "Integrados",
+  "en": "Integrated",
+  "es": "Integrados"
+ },
+ {
+  "pt": "Com erro de envio",
+  "en": "With sending error",
+  "es": "Con error de envío"
+ },
+ {
+  "pt": "Não sumarizados",
+  "en": "Not summarized",
+  "es": "Sin resumir"
+ },
+ {
+  "pt": "Só com documentos editados",
+  "en": "Only with edited documents",
+  "es": "Solo con documentos editados"
+ },
+ {
+  "pt": "Escopo: organização",
+  "en": "Scope: organization",
+  "es": "Alcance: organización"
+ },
+ {
+  "pt": "Paciente",
+  "en": "Patient",
+  "es": "Paciente"
+ },
+ {
+  "pt": "Agente",
+  "en": "Agent",
+  "es": "Agente"
+ },
+ {
+  "pt": "Profissional",
+  "en": "Professional",
+  "es": "Profesional"
+ },
+ {
+  "pt": "Data",
+  "en": "Date",
+  "es": "Fecha"
+ },
+ {
+  "pt": "Status",
+  "en": "Status",
+  "es": "Estado"
+ },
+ {
+  "pt": "Avaliação",
+  "en": "Rating",
+  "es": "Valoración"
+ },
+ {
+  "pt": "Documentos",
+  "en": "Documents",
+  "es": "Documentos"
+ },
+ {
+  "pt": "Transcrição",
+  "en": "Transcription",
+  "es": "Transcripción"
+ },
+ {
+  "pt": "Ação",
+  "en": "Action",
+  "es": "Acción"
+ },
+ {
+  "pt": "PM",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Paulo Mendes",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Clínica Médica",
+  "en": "Internal medicine",
+  "es": "Clínica médica"
+ },
+ {
+  "pt": "· Consulta ambulatorial",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Dra. Helena Duarte",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "2 editados",
+  "en": "2 edited",
+  "es": ""
+ },
+ {
+  "pt": "Disponível",
+  "en": "Available",
+  "es": "Disponible"
+ },
+ {
+  "pt": "Continuar revisão",
+  "en": "Continue review",
+  "es": "Continuar revisión"
+ },
+ {
+  "pt": "AR",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Ana Ribeiro",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Cardiologia",
+  "en": "Cardiology",
+  "es": "Cardiología"
+ },
+ {
+  "pt": "Dr. Rafael Nunes",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Integrado",
+  "en": "Integrated",
+  "es": "Integrado"
+ },
+ {
+  "pt": "1 editado",
+  "en": "1 edited",
+  "es": ""
+ },
+ {
+  "pt": "Ver",
+  "en": "View",
+  "es": "Ver"
+ },
+ {
+  "pt": "Sc",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Sem cadastro",
+  "en": "Not registered",
+  "es": "Sin registro"
+ },
+ {
+  "pt": "Pronto-socorro",
+  "en": "Emergency room",
+  "es": "Urgencias"
+ },
+ {
+  "pt": "· Consulta de PS",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Sem edição",
+  "en": "No edits",
+  "es": "Sin edición"
+ },
+ {
+  "pt": "ML",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Marcos Lima",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Urologia",
+  "en": "Urology",
+  "es": "Urología"
+ },
+ {
+  "pt": "Dra. Júlia Prado",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Não sumarizado",
+  "en": "Not summarized",
+  "es": "Sin resumir"
+ },
+ {
+  "pt": "Sem documentos",
+  "en": "No documents",
+  "es": "Sin documentos"
+ },
+ {
+  "pt": "Por quê?",
+  "en": "Why?",
+  "es": "¿Por qué?"
+ },
+ {
+  "pt": "CS",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Clara Souza",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Pediatria",
+  "en": "Pediatrics",
+  "es": "Pediatría"
+ },
+ {
+  "pt": "Enf. Tiago Rocha",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Erro de envio",
+  "en": "Sending error",
+  "es": "Error de envío"
+ },
+ {
+  "pt": "BL",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Beatriz Lopes",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "RA",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Rogério Alves",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Gastroenterologia",
+  "en": "Gastroenterology",
+  "es": "Gastroenterología"
+ },
+ {
+  "pt": "· Evolução de internação",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "1–10 de 126 atendimentos",
+  "en": "1–10 of 126 consultations",
+  "es": "1–10 de 126 consultas"
+ },
+ {
+  "pt": "Por página",
+  "en": "Per page",
+  "es": "Por página"
+ },
+ {
+  "pt": "Paciente ou agente",
+  "en": "Patient or agent",
+  "es": "Paciente o agente"
+ },
+ {
+  "pt": "Buscar",
+  "en": "Search",
+  "es": "Buscar"
+ },
+ {
+  "pt": "Período",
+  "en": "Period",
+  "es": "Período"
+ },
+ {
+  "pt": "Clínica Médica · Consulta ambulatorial",
+  "en": "Internal medicine · Outpatient visit",
+  "es": "Clínica médica · Consulta ambulatoria"
+ },
+ {
+  "pt": "Cardiologia · Consulta ambulatorial",
+  "en": "Cardiology · Outpatient visit",
+  "es": "Cardiología · Consulta ambulatoria"
+ },
+ {
+  "pt": "2 medicamentos corrigidos pela Lya na transcrição",
+  "en": "2 medications corrected by Lya in the transcript",
+  "es": "2 medicamentos corregidos por Lya en la transcripción"
+ },
+ {
+  "pt": "5 de 5",
+  "en": "5 of 5",
+  "es": ""
+ },
+ {
+  "pt": "Pronto-socorro · Consulta de PS",
+  "en": "Emergency room · Emergency visit",
+  "es": "Urgencias · Consulta de urgencias"
+ },
+ {
+  "pt": "2 de 5",
+  "en": "2 of 5",
+  "es": ""
+ },
+ {
+  "pt": "Urologia · Consulta ambulatorial",
+  "en": "Urology · Outpatient visit",
+  "es": "Urología · Consulta ambulatoria"
+ },
+ {
+  "pt": "Pediatria · Consulta ambulatorial",
+  "en": "Pediatrics · Outpatient visit",
+  "es": "Pediatría · Consulta ambulatoria"
+ },
+ {
+  "pt": "Gastroenterologia · Evolução de internação",
+  "en": "Gastroenterology · Inpatient progress note",
+  "es": "Gastroenterología · Evolución de internación"
+ },
+ {
+  "pt": "4 de 5",
+  "en": "4 of 5",
+  "es": ""
+ },
+ {
+  "pt": "Gastroenterologia · Consulta ambulatorial",
+  "en": "Gastroenterology · Outpatient visit",
+  "es": "Gastroenterología · Consulta ambulatoria"
+ },
+ {
+  "pt": "Paginação",
+  "en": "Pagination",
+  "es": "Paginación"
+ },
+ {
+  "pt": "Registros por página",
+  "en": "Records per page",
+  "es": "Registros por página"
+ },
+ {
+  "pt": "Página anterior",
+  "en": "Previous page",
+  "es": "Página anterior"
+ },
+ {
+  "pt": "Página 1",
+  "en": "Page 1",
+  "es": ""
+ },
+ {
+  "pt": "Página 2",
+  "en": "Page 2",
+  "es": ""
+ },
+ {
+  "pt": "Página 12",
+  "en": "Page 12",
+  "es": ""
+ },
+ {
+  "pt": "Página 13",
+  "en": "Page 13",
+  "es": ""
+ },
+ {
+  "pt": "Próxima página",
+  "en": "Next page",
+  "es": "Página siguiente"
+ },
+ {
+  "pt": "Os seus atendimentos. Transcrições guardadas por 90 dias.",
+  "en": "Your consultations. Transcripts are kept for 90 days.",
+  "es": "Tus atenciones. Las transcripciones se guardan por 90 días."
+ },
+ {
+  "pt": "Escopo: meus atendimentos",
+  "en": "Scope: my consultations",
+  "es": "Alcance: mis atenciones"
+ },
+ {
+  "pt": "1–10 de 40 atendimentos",
+  "en": "1–10 of 40 consultations",
+  "es": "1–10 de 40 consultas"
+ },
+ {
+  "pt": "Pelo seu perfil, você vê só os seus atendimentos.",
+  "en": "With your role, you only see your own consultations.",
+  "es": "Con tu perfil, solo ves tus atenciones."
+ },
+ {
+  "pt": "3 medicamentos corrigidos pela Lya na transcrição",
+  "en": "3 medications corrected by Lya in the transcript",
+  "es": "3 medicamentos corregidos por Lya en la transcripción"
+ },
+ {
+  "pt": "Página 3",
+  "en": "Page 3",
+  "es": ""
+ },
+ {
+  "pt": "Página 4",
+  "en": "Page 4",
+  "es": ""
+ },
+ {
+  "pt": "Exportar 126 atendimentos",
+  "en": "Export 126 consultations",
+  "es": "Exportar 126 consultas"
+ },
+ {
+  "pt": "Usa os filtros da tela (organização). A exportação fica registrada na Auditoria com quem, quando e o que foi exportado.",
+  "en": "Uses the screen filters (organization). The export is logged in Audit with who, when and what was exported.",
+  "es": "Usa los filtros de la pantalla (organización). La exportación queda registrada en Auditoría con quién, cuándo y qué se exportó."
+ },
+ {
+  "pt": "Formato",
+  "en": "Format",
+  "es": "Formato"
+ },
+ {
+  "pt": "Planilha (CSV)",
+  "en": "Spreadsheet (CSV)",
+  "es": "Hoja de cálculo (CSV)"
+ },
+ {
+  "pt": "PDF dos relatórios",
+  "en": "PDF of the reports",
+  "es": "PDF de los informes"
+ },
+ {
+  "pt": "Relatórios finais",
+  "en": "Final reports",
+  "es": "Informes finales"
+ },
+ {
+  "pt": "Texto integrado ao prontuário",
+  "en": "Text integrated into the medical record",
+  "es": "Texto integrado a la historia clínica"
+ },
+ {
+  "pt": "Versões Lya × final",
+  "en": "Lya × final versions",
+  "es": "Versiones Lya × final"
+ },
+ {
+  "pt": "Para auditoria de qualidade",
+  "en": "For quality audits",
+  "es": "Para auditoría de calidad"
+ },
+ {
+  "pt": "Transcrições",
+  "en": "Transcripts",
+  "es": "Transcripciones"
+ },
+ {
+  "pt": "Só as dos últimos 90 dias",
+  "en": "Only from the last 90 days",
+  "es": "Solo las de los últimos 90 días"
+ },
+ {
+  "pt": "Mascarar CPF e telefone",
+  "en": "Mask CPF and phone",
+  "es": "Ocultar CPF y teléfono"
+ },
+ {
+  "pt": "Política da organização",
+  "en": "Organization policy",
+  "es": "Política de la organización"
+ },
+ {
+  "pt": "Sempre",
+  "en": "Always",
+  "es": "Siempre"
+ },
+ {
+  "pt": "Cancelar",
+  "en": "Cancel",
+  "es": "Cancelar"
+ },
+ {
+  "pt": "Alternar",
+  "en": "Toggle",
+  "es": "Alternar"
+ },
+ {
+  "pt": "Comprovante de integração",
+  "en": "Integration receipt",
+  "es": "Comprobante de integración"
+ },
+ {
+  "pt": "Comprovante",
+  "en": "Receipt",
+  "es": "Comprobante"
+ },
+ {
+  "pt": "INT-2026-104582",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Destino",
+  "en": "Destination",
+  "es": "Destino"
+ },
+ {
+  "pt": "Prontuário do Hospital Aurora · evolução do atendimento 0098231",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Enviado em",
+  "en": "Sent on",
+  "es": "Enviado el"
+ },
+ {
+  "pt": "26/10/2026 às 09:47",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Assinado por",
+  "en": "Signed by",
+  "es": "Firmado por"
+ },
+ {
+  "pt": "Dra. Helena Duarte · CRM 123456/SP · certificado digital do CFM",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Relatório, Prescrição (Memed)",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Resposta do hospital",
+  "en": "Hospital response",
+  "es": "Respuesta del hospital"
+ },
+ {
+  "pt": "201 · recebido e salvo",
+  "en": "201 · received and saved",
+  "es": "201 · recibido y guardado"
+ },
+ {
+  "pt": "Integridade",
+  "en": "Integrity",
+  "es": "Integridad"
+ },
+ {
+  "pt": "hash SHA-256 9f3a…c71e registrado na Auditoria",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Copiar",
+  "en": "Copy",
+  "es": "Copiar"
+ },
+ {
+  "pt": "Fechar",
+  "en": "Close",
+  "es": "Cerrar"
+ },
+ {
+  "pt": "Reenviar ao prontuário?",
+  "en": "Resend to the medical record?",
+  "es": "¿Reenviar a la historia clínica?"
+ },
+ {
+  "pt": "Os dados de Paulo Mendes serão enviados de novo ao prontuário do Hospital Aurora. Use quando o envio deu erro ou o prontuário não recebeu. O relatório não muda.",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "O prontuário pode receber o atendimento duas vezes se a primeira entrega tiver chegado. A Lya registra o novo envio e o comprovante na Auditoria.",
+  "en": "The medical record may receive the consultation twice if the first delivery arrived. Lya logs the new submission and the receipt in Audit.",
+  "es": "La historia clínica puede recibir la consulta dos veces si la primera entrega llegó. Lya registra el nuevo envío y el comprobante en Auditoría."
+ },
+ {
+  "pt": "Reenviar",
+  "en": "Resend",
+  "es": "Reenviar"
+ }
+]

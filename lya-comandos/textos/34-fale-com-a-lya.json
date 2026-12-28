@@ -1,0 +1,242 @@
+[
+ {
+  "pt": "Fale com a Lya",
+  "en": "Talk to Lya",
+  "es": "Habla con Lya"
+ },
+ {
+  "pt": "Perguntas gerais, com fontes e sem dados de paciente.",
+  "en": "General questions, with sources and no patient data.",
+  "es": "Preguntas generales, con fuentes y sin datos de pacientes."
+ },
+ {
+  "pt": "Nova conversa",
+  "en": "New conversation",
+  "es": "Nueva conversación"
+ },
+ {
+  "pt": "Hoje",
+  "en": "Today",
+  "es": "Hoy"
+ },
+ {
+  "pt": "Mesalazina x corticoide na RCU",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Paulo Mendes",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Margem para lesão pigmentada",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Fernando Oliveira",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Losartana com ibuprofeno",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Sem paciente",
+  "en": "No patient",
+  "es": "Sin paciente"
+ },
+ {
+  "pt": "Ontem",
+  "en": "Yesterday",
+  "es": "Ayer"
+ },
+ {
+  "pt": "Amoxicilina com anticoagulante",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Dose na rinossinusite aguda",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Esta semana",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Gravidade na colite aguda",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Ter",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Critérios ABCDE do melanoma",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Seg",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "No que vamos trabalhar, Dra. Helena?",
+  "en": "What are we working on, Dr. Helena?",
+  "es": "¿En qué vamos a trabajar, Dra. Helena?"
+ },
+ {
+  "pt": "Fontes",
+  "en": "Sources",
+  "es": "Fuentes"
+ },
+ {
+  "pt": "3 de 3",
+  "en": "3 of 3",
+  "es": ""
+ },
+ {
+  "pt": "Perguntas gerais, sem dados de paciente",
+  "en": "General questions, no patient data",
+  "es": "Preguntas generales, sin datos de pacientes"
+ },
+ {
+  "pt": "Arquivos",
+  "en": "Files",
+  "es": "Archivos"
+ },
+ {
+  "pt": "Prompts salvos",
+  "en": "Saved Prompts",
+  "es": "Prompts guardados"
+ },
+ {
+  "pt": "Conhecimento médico apenas. Não serve para decisão autônoma. Confira as fontes e use seu julgamento clínico.",
+  "en": "Medical knowledge only. Not for autonomous decision making. Check sources and use your clinical judgment.",
+  "es": "Solo conocimiento médico. No sirve para decisiones autónomas. Verifique las fuentes y use su criterio clínico."
+ },
+ {
+  "pt": "Veja o que a Lya pode fazer",
+  "en": "See what Lya can do",
+  "es": "Mira lo que Lya puede hacer"
+ },
+ {
+  "pt": "Experimentar",
+  "en": "Try it",
+  "es": "Probar"
+ },
+ {
+  "pt": "Resumir o último atendimento",
+  "en": "Summarize the last consultation",
+  "es": "Resumir la última consulta"
+ },
+ {
+  "pt": "Resumo em cinco linhas, com o que mudou desde o anterior.",
+  "en": "Five-line report, with what changed since the last one.",
+  "es": "Informe en cinco líneas, con lo que cambió desde el anterior."
+ },
+ {
+  "pt": "Checar interações",
+  "en": "Check interactions",
+  "es": "Revisar interacciones"
+ },
+ {
+  "pt": "Prescrição, alergias e medicações em uso do paciente.",
+  "en": "Prescription, allergies and the patient's current medications.",
+  "es": "Prescripción, alergias y medicaciones en uso del paciente."
+ },
+ {
+  "pt": "Consultar dose e conduta",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Dose, posologia e cuidados, com a bula e a diretriz citadas.",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Buscar conversa ou paciente",
+  "en": "Search conversation or patient",
+  "es": "Buscar conversación o paciente"
+ },
+ {
+  "pt": "Buscar conversa",
+  "en": "Search conversation",
+  "es": "Buscar conversación"
+ },
+ {
+  "pt": "Pergunta para a Lya",
+  "en": "Question for Lya",
+  "es": "Pregunta para Lya"
+ },
+ {
+  "pt": "Mais opções",
+  "en": "More options",
+  "es": "Más opciones"
+ },
+ {
+  "pt": "Ditar pergunta",
+  "en": "Dictate question",
+  "es": "Dictar pregunta"
+ },
+ {
+  "pt": "Enviar",
+  "en": "Send",
+  "es": "Enviar"
+ },
+ {
+  "pt": "PDF, imagem ou documento · a Lya lê para responder",
+  "en": "PDF, image or document · Lya reads it to answer",
+  "es": "PDF, imagen o documento · Lya lo lee para responder"
+ },
+ {
+  "pt": "Pedir mais perguntas",
+  "en": "Request more questions",
+  "es": "Pedir más preguntas"
+ },
+ {
+  "pt": "A Lya recebe o seu pedido e o gestor do hospital também é avisado. A Lya avalia, entra em contato com o hospital e define o novo plano.",
+  "en": "Lya receives your request and the hospital manager is also notified. Lya reviews it, contacts the hospital and sets the new plan.",
+  "es": "Lya recibe su pedido y también se avisa al gestor del hospital. Lya lo evalúa, contacta al hospital y define el nuevo plan."
+ },
+ {
+  "pt": "Uso do mês",
+  "en": "Usage this month",
+  "es": "Uso del mes"
+ },
+ {
+  "pt": "2 de 10 interações este mês fora do atendimento",
+  "en": "2 of 10 interactions this month outside consultations",
+  "es": "2 de 10 interacciones este mes fuera de la consulta"
+ },
+ {
+  "pt": "Observação (opcional)",
+  "en": "Note (optional)",
+  "es": "Observación (opcional)"
+ },
+ {
+  "pt": "Cancelar",
+  "en": "Cancel",
+  "es": "Cancelar"
+ },
+ {
+  "pt": "Enviar pedido",
+  "en": "Send request",
+  "es": "Enviar pedido"
+ },
+ {
+  "pt": "Por exemplo: quantas perguntas a mais você precisa",
+  "en": "For example: how many more questions you need",
+  "es": "Por ejemplo: cuántas preguntas más necesita"
+ }
+]

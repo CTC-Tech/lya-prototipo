@@ -1,0 +1,387 @@
+[
+ {
+  "pt": "Pacientes",
+  "en": "Patients",
+  "es": "Pacientes"
+ },
+ {
+  "pt": "Busque pelo nome, setor, ID externo do prontuário ou código de aviso.",
+  "en": "Search by name, sector, external record ID or notice code.",
+  "es": "Busca por nombre, sector, ID externo de la historia clínica o código de aviso."
+ },
+ {
+  "pt": "Atender sem cadastro",
+  "en": "Consult without registration",
+  "es": "Atender sin registro"
+ },
+ {
+  "pt": "Novo paciente",
+  "en": "New patient",
+  "es": "Nuevo paciente"
+ },
+ {
+  "pt": "Hoje",
+  "en": "Today",
+  "es": "Hoy"
+ },
+ {
+  "pt": "Últimas 36 h",
+  "en": "Last 36 h",
+  "es": ""
+ },
+ {
+  "pt": "Todos",
+  "en": "All",
+  "es": "Todos"
+ },
+ {
+  "pt": "Paciente",
+  "en": "Patient",
+  "es": "Paciente"
+ },
+ {
+  "pt": "Setor",
+  "en": "Sector",
+  "es": "Sector"
+ },
+ {
+  "pt": "ID externo",
+  "en": "External ID",
+  "es": "ID externo"
+ },
+ {
+  "pt": "Último atendimento",
+  "en": "Last consultation",
+  "es": "Última consulta"
+ },
+ {
+  "pt": "Ações",
+  "en": "Actions",
+  "es": "Acciones"
+ },
+ {
+  "pt": "EO",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Eduarda Oliveira",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "24 anos",
+  "en": "24 years old",
+  "es": "24 años"
+ },
+ {
+  "pt": "Urologia",
+  "en": "Urology",
+  "es": "Urología"
+ },
+ {
+  "pt": "PRT-675205",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Ficha",
+  "en": "Chart",
+  "es": "Ficha"
+ },
+ {
+  "pt": "Atender",
+  "en": "Start consultation",
+  "es": "Atender"
+ },
+ {
+  "pt": "JT",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "João Teixeira",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "45 anos",
+  "en": "45 years old",
+  "es": "45 años"
+ },
+ {
+  "pt": "Pediatria",
+  "en": "Pediatrics",
+  "es": "Pediatría"
+ },
+ {
+  "pt": "PRT-952094",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "YA",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Yasmin Almeida",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "78 anos",
+  "en": "78 years old",
+  "es": "78 años"
+ },
+ {
+  "pt": "Ambulatório",
+  "en": "Outpatient clinic",
+  "es": "Ambulatorio"
+ },
+ {
+  "pt": "PRT-618856",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "PM",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Paulo Mendes",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "54 anos",
+  "en": "54 years old",
+  "es": "54 años"
+ },
+ {
+  "pt": "Ala B · leito 12",
+  "en": "Ward B · bed 12",
+  "es": "Ala B · cama 12"
+ },
+ {
+  "pt": "PRT-884213",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "EH",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Eduarda Henrique",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "61 anos",
+  "en": "61 years old",
+  "es": "61 años"
+ },
+ {
+  "pt": "PRT-646555",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "DG",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Daniel Gomes",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "11 anos",
+  "en": "11 years old",
+  "es": "11 años"
+ },
+ {
+  "pt": "UTI adulto · leito 9",
+  "en": "Adult ICU · bed 9",
+  "es": "UCI adultos · cama 9"
+ },
+ {
+  "pt": "PRT-994169",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "EF",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Eduarda Ferreira",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "17 anos",
+  "en": "17 years old",
+  "es": "17 años"
+ },
+ {
+  "pt": "Ala A · leito 9",
+  "en": "Ward A · bed 9",
+  "es": "Ala A · cama 9"
+ },
+ {
+  "pt": "PRT-974227",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "CN",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Camila Nunes",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "14 anos",
+  "en": "14 years old",
+  "es": "14 años"
+ },
+ {
+  "pt": "Ala B · leito 18",
+  "en": "Ward B · bed 18",
+  "es": "Ala B · cama 18"
+ },
+ {
+  "pt": "PRT-674092",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "DJ",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Diego Jesus",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "82 anos",
+  "en": "82 years old",
+  "es": "82 años"
+ },
+ {
+  "pt": "PRT-973627",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "CC",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Camila Cardoso",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "34 anos",
+  "en": "34 years old",
+  "es": "34 años"
+ },
+ {
+  "pt": "Pronto-socorro",
+  "en": "Emergency room",
+  "es": "Urgencias"
+ },
+ {
+  "pt": "PRT-914599",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "1–10 de 23 pacientes",
+  "en": "1–10 of 23 patients",
+  "es": ""
+ },
+ {
+  "pt": "Por página",
+  "en": "Per page",
+  "es": "Por página"
+ },
+ {
+  "pt": "Nome, setor ou ID externo",
+  "en": "Name, sector or external ID",
+  "es": "Nombre, sector o ID externo"
+ },
+ {
+  "pt": "Buscar paciente",
+  "en": "Search patient",
+  "es": "Buscar paciente"
+ },
+ {
+  "pt": "Período",
+  "en": "Period",
+  "es": "Período"
+ },
+ {
+  "pt": "Abre o último atendimento como ficou ao encerrar, com as versões da Lya e editada",
+  "en": "Opens the last consultation as it was when closed, with the Lya and edited versions",
+  "es": "Abre la última consulta como quedó al cerrar, con las versiones de la Lya y la editada"
+ },
+ {
+  "pt": "Ficha atualizada do paciente",
+  "en": "Updated patient chart",
+  "es": "Ficha actualizada del paciente"
+ },
+ {
+  "pt": "Iniciar atendimento deste paciente",
+  "en": "Start consultation for this patient",
+  "es": "Iniciar consulta de este paciente"
+ },
+ {
+  "pt": "Paginação",
+  "en": "Pagination",
+  "es": "Paginación"
+ },
+ {
+  "pt": "Registros por página",
+  "en": "Records per page",
+  "es": "Registros por página"
+ },
+ {
+  "pt": "Página anterior",
+  "en": "Previous page",
+  "es": "Página anterior"
+ },
+ {
+  "pt": "Página 1",
+  "en": "Page 1",
+  "es": ""
+ },
+ {
+  "pt": "Página 2",
+  "en": "Page 2",
+  "es": ""
+ },
+ {
+  "pt": "Página 3",
+  "en": "Page 3",
+  "es": ""
+ },
+ {
+  "pt": "Próxima página",
+  "en": "Next page",
+  "es": "Página siguiente"
+ }
+]

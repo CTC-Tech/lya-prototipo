@@ -1,0 +1,442 @@
+[
+ {
+  "pt": "Novo Prompt",
+  "en": "New Prompt",
+  "es": "Nuevo Prompt"
+ },
+ {
+  "pt": "Como você quer começar? Depois você ajusta tudo, com prévia ao vivo.",
+  "en": "How do you want to start? You can adjust everything later, with a live preview.",
+  "es": "¿Cómo quieres empezar? Después ajustas todo, con vista previa en vivo."
+ },
+ {
+  "pt": "Cancelar",
+  "en": "Cancel",
+  "es": "Cancelar"
+ },
+ {
+  "pt": "Duplicar um Prompt existente",
+  "en": "Duplicate an existing Prompt",
+  "es": "Duplicar un Prompt existente"
+ },
+ {
+  "pt": "Parta de um Prompt pronto (relatório, documento, aviso ou Checklist de tempo real) e ajuste o que precisar. É o caminho mais rápido.",
+  "en": "Start from a ready Prompt (report, document, notice or real-time checklist) and adjust it.",
+  "es": "Parte de un Prompt listo (informe, documento, aviso o checklist en tiempo real) y ajústalo."
+ },
+ {
+  "pt": "Criar do zero",
+  "en": "Create from scratch",
+  "es": "Crear desde cero"
+ },
+ {
+  "pt": "Escolha o que quer criar e descreva com suas palavras, cole um texto ou suba um PDF. A Lya monta e você revisa.",
+  "en": "Choose what to create and describe it in your own words, paste a text or upload a PDF. Lya builds the first version.",
+  "es": "Elige qué crear y descríbelo con tus palabras, pega un texto o sube un PDF. Lya arma la primera versión."
+ },
+ {
+  "pt": "Como começar",
+  "en": "How to start",
+  "es": "Cómo empezar"
+ },
+ {
+  "pt": "Voltar",
+  "en": "Back",
+  "es": "Volver"
+ },
+ {
+  "pt": "O que você quer criar?",
+  "en": "What do you want to create?",
+  "es": "¿Qué quieres crear?"
+ },
+ {
+  "pt": "Descreva o que a Lya deve fazer",
+  "en": "Describe what Lya should do",
+  "es": "Describe qué debe hacer Lya"
+ },
+ {
+  "pt": "Escreva, cole um texto ou suba um PDF. A Lya estrutura tudo e o editor já abre com os campos prontos.",
+  "en": "Write, paste text or upload a PDF. Lya structures everything and the editor opens with the fields ready.",
+  "es": "Escriba, pegue un texto o suba un PDF. Lya lo estructura todo y el editor se abre con los campos listos."
+ },
+ {
+  "pt": "Subir um PDF",
+  "en": "Move um PDF up",
+  "es": ""
+ },
+ {
+  "pt": "Continuar",
+  "en": "Continue",
+  "es": "Continuar"
+ },
+ {
+  "pt": "Ex.: registrar os fatores de risco cardiovascular citados na consulta, com a fala de origem",
+  "en": "E.g. record the cardiovascular risk factors mentioned, with the source sentence",
+  "es": "Ej.: registrar los factores de riesgo cardiovascular citados, con la frase de origen"
+ },
+ {
+  "pt": "Prompt",
+  "en": "Prompt",
+  "es": "Prompt"
+ },
+ {
+  "pt": "Tipo",
+  "en": "Type",
+  "es": "Tipo"
+ },
+ {
+  "pt": "Onde aparece",
+  "en": "Where it appears",
+  "es": "Dónde aparece"
+ },
+ {
+  "pt": "Formato",
+  "en": "Format",
+  "es": "Formato"
+ },
+ {
+  "pt": "Lê",
+  "en": "Reads",
+  "es": "Lee"
+ },
+ {
+  "pt": "Duplicar",
+  "en": "Duplicate",
+  "es": "Duplicar"
+ },
+ {
+  "pt": "Triagem de risco do paciente",
+  "en": "Patient risk triage",
+  "es": "Triaje de riesgo del paciente"
+ },
+ {
+  "pt": "Classificação de risco e sinais vitais da triagem de enfermagem",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Tempo real",
+  "en": "Real time",
+  "es": "Tiempo real"
+ },
+ {
+  "pt": "Indicadores",
+  "en": "Indicators",
+  "es": "Indicadores"
+ },
+ {
+  "pt": "Integração, Transcrição, Minhas anotações",
+  "en": "Integration, Transcript, My notes",
+  "es": "Integración, Transcripción, Mis notas"
+ },
+ {
+  "pt": "Alergias",
+  "en": "Allergies",
+  "es": "Alergias"
+ },
+ {
+  "pt": "Identifica alergias e marca as críticas",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Tags",
+  "en": "Tags",
+  "es": "Etiquetas"
+ },
+ {
+  "pt": "Transcrição, Integração",
+  "en": "Transcript, Integration",
+  "es": "Transcripción, Integración"
+ },
+ {
+  "pt": "Hipóteses diagnósticas",
+  "en": "Diagnostic hypotheses",
+  "es": "Hipótesis diagnósticas"
+ },
+ {
+  "pt": "Hipóteses com CID e grau de suporte",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Transcrição, Integração, Dados do paciente",
+  "en": "Transcript, Integration, Patient data",
+  "es": "Transcripción, Integración, Datos del paciente"
+ },
+ {
+  "pt": "Fatores de risco cardiovascular",
+  "en": "Cardiovascular risk factors",
+  "es": "Factores de riesgo cardiovascular"
+ },
+ {
+  "pt": "Fatores relatados durante o atendimento",
+  "en": "Factors reported during the consultation",
+  "es": "Factores referidos durante la consulta"
+ },
+ {
+  "pt": "Transcrição",
+  "en": "Transcription",
+  "es": "Transcripción"
+ },
+ {
+  "pt": "Sugestões de perguntas",
+  "en": "Question suggestions",
+  "es": "Sugerencias de preguntas"
+ },
+ {
+  "pt": "Perguntas que faltam na anamnese",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Checklist",
+  "en": "Checklist",
+  "es": "Lista de verificación"
+ },
+ {
+  "pt": "Transcrição, Minhas anotações",
+  "en": "Transcript, My notes",
+  "es": "Transcripción, Mis anotaciones"
+ },
+ {
+  "pt": "Check-list cirúrgico",
+  "en": "Surgical checklist",
+  "es": "Lista de verificación quirúrgica"
+ },
+ {
+  "pt": "Preparação e intraoperatório, marcados pela fala",
+  "en": "Preparation and intraoperative, marked by speech",
+  "es": "Preparación e intraoperatorio, marcados por la voz"
+ },
+ {
+  "pt": "Transcrição, Descrição cirúrgica",
+  "en": "Transcript, Surgical description",
+  "es": "Transcripción, Descripción quirúrgica"
+ },
+ {
+  "pt": "Sugestões de OPME",
+  "en": "OPME suggestions",
+  "es": "Sugerencias de OPME"
+ },
+ {
+  "pt": "Material de OPME disponível para a cirurgia; o médico marca e informa a quantidade usada",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Função agente",
+  "en": "Agent function",
+  "es": "Función agente"
+ },
+ {
+  "pt": "Relatório clínico",
+  "en": "Clinical report",
+  "es": "Informe clínico"
+ },
+ {
+  "pt": "Anamnese estruturada ao final",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Relatório",
+  "en": "Report",
+  "es": "Informe"
+ },
+ {
+  "pt": "Texto",
+  "en": "Text",
+  "es": "Texto"
+ },
+ {
+  "pt": "Transcrição, Minhas anotações, Integração",
+  "en": "Transcript, My notes, Integration",
+  "es": "Transcripción, Mis notas, Integración"
+ },
+ {
+  "pt": "Evolução estruturada",
+  "en": "Structured progress note",
+  "es": "Evolución estructurada"
+ },
+ {
+  "pt": "Evolução com narrativa, sinais vitais e medicamentos em tabela",
+  "en": "Progress note with narrative, vital signs and a medication table",
+  "es": "Evolución con narrativa, signos vitales y tabla de medicamentos"
+ },
+ {
+  "pt": "Descrição cirúrgica",
+  "en": "Surgical description",
+  "es": "Descripción quirúrgica"
+ },
+ {
+  "pt": "Relato operatório no modelo da instituição",
+  "en": "Operative report in the institution's template",
+  "es": "Informe operatorio en el modelo de la institución"
+ },
+ {
+  "pt": "Transcrição, Descrição cirúrgica, Minhas anotações",
+  "en": "Transcript, Surgical description, My notes",
+  "es": "Transcripción, Descripción quirúrgica, Mis anotaciones"
+ },
+ {
+  "pt": "1–10 de 18 Prompts",
+  "en": "1–10 of 18 Prompts",
+  "es": ""
+ },
+ {
+  "pt": "Por página",
+  "en": "Per page",
+  "es": "Por página"
+ },
+ {
+  "pt": "Buscar o Prompt que você quer copiar",
+  "en": "Find the Prompt you want to copy",
+  "es": "Busca el Prompt que quieres copiar"
+ },
+ {
+  "pt": "Buscar Prompt para duplicar",
+  "en": "Search Prompt to duplicate",
+  "es": "Buscar Prompt para duplicar"
+ },
+ {
+  "pt": "Duplicar Triagem de risco do paciente",
+  "en": "Duplicate Patient risk triage",
+  "es": "Duplicar Triaje de riesgo del paciente"
+ },
+ {
+  "pt": "Duplicar Alergias",
+  "en": "Duplicate Allergies",
+  "es": ""
+ },
+ {
+  "pt": "Duplicar Hipóteses diagnósticas",
+  "en": "Duplicate Diagnostic hypotheses",
+  "es": "Duplicar Hipótesis diagnósticas"
+ },
+ {
+  "pt": "Duplicar Fatores de risco cardiovascular",
+  "en": "Duplicate Cardiovascular risk factors",
+  "es": "Duplicar Factores de riesgo cardiovascular"
+ },
+ {
+  "pt": "Duplicar Sugestões de perguntas",
+  "en": "Duplicate Question suggestions",
+  "es": "Duplicar Sugerencias de preguntas"
+ },
+ {
+  "pt": "Duplicar Check-list cirúrgico",
+  "en": "Duplicate Surgical checklist",
+  "es": "Duplicar Lista de verificación quirúrgica"
+ },
+ {
+  "pt": "Duplicar Sugestões de OPME",
+  "en": "Duplicate OPME suggestions",
+  "es": "Duplicar Sugerencias de OPME"
+ },
+ {
+  "pt": "Duplicar Relatório clínico",
+  "en": "Duplicate Clinical report",
+  "es": "Duplicar Informe clínico"
+ },
+ {
+  "pt": "Duplicar Evolução estruturada",
+  "en": "Duplicate Structured progress note",
+  "es": "Duplicar Evolución estructurada"
+ },
+ {
+  "pt": "Duplicar Descrição cirúrgica",
+  "en": "Duplicate Surgical description",
+  "es": "Duplicar Descripción quirúrgica"
+ },
+ {
+  "pt": "Paginação",
+  "en": "Pagination",
+  "es": "Paginación"
+ },
+ {
+  "pt": "Registros por página",
+  "en": "Records per page",
+  "es": "Registros por página"
+ },
+ {
+  "pt": "Página anterior",
+  "en": "Previous page",
+  "es": "Página anterior"
+ },
+ {
+  "pt": "Página 1",
+  "en": "Page 1",
+  "es": ""
+ },
+ {
+  "pt": "Página 2",
+  "en": "Page 2",
+  "es": ""
+ },
+ {
+  "pt": "Próxima página",
+  "en": "Next page",
+  "es": "Página siguiente"
+ },
+ {
+  "pt": "Estruturar com a Lya",
+  "en": "Structure with Lya",
+  "es": "Estructurar con Lya"
+ },
+ {
+  "pt": "A Lya refaz os campos a partir do que você escrever. Os campos atuais são substituídos.",
+  "en": "Lya rebuilds the fields from what you write. The current fields are replaced.",
+  "es": "Lya rehace los campos a partir de lo que escriba. Los campos actuales se reemplazan."
+ },
+ {
+  "pt": "Cole o texto ou escreva o que quer",
+  "en": "Paste the text or write what you want",
+  "es": "Pega el texto o escribe lo que quieras"
+ },
+ {
+  "pt": "Pode ser uma lista de seções, um parágrafo ou um prompt antigo.",
+  "en": "It can be a list of sections, a paragraph or an old prompt.",
+  "es": "Puede ser una lista de secciones, un párrafo o un prompt antiguo."
+ },
+ {
+  "pt": "Sinais vitais em tabela",
+  "en": "Vital signs in a table",
+  "es": "Signos vitales en tabla"
+ },
+ {
+  "pt": "Perguntas que faltam",
+  "en": "Missing questions",
+  "es": "Preguntas pendientes"
+ },
+ {
+  "pt": "Classificação de risco",
+  "en": "Risk classification",
+  "es": "Clasificación de riesgo"
+ },
+ {
+  "pt": "Evolução da dor",
+  "en": "Pain progression",
+  "es": "Evolución del dolor"
+ },
+ {
+  "pt": "Medicações em uso",
+  "en": "Current medications",
+  "es": "Medicaciones en uso"
+ },
+ {
+  "pt": "Material usado na cirurgia",
+  "en": "Material used in surgery",
+  "es": "Material usado en la cirugía"
+ },
+ {
+  "pt": "A Lya escolhe formato, fontes, campos, instruções e conferências. Você só confere.",
+  "en": "Lya chooses format, sources, fields, instructions and checks. You just review.",
+  "es": "Lya elige formato, fuentes, campos, instrucciones y comprobaciones. Tú solo revisas."
+ },
+ {
+  "pt": "Cole um texto, um modelo de relatório ou um prompt antigo. Ex.: Queixa principal, História atual, Exame físico, Conduta",
+  "en": "Paste a text, a report template or an old prompt. E.g.: Chief complaint, History of present illness, Physical exam, Plan",
+  "es": "Pega un texto, un modelo de informe o un prompt antiguo. Ej.: Motivo de consulta, Enfermedad actual, Examen físico, Conducta"
+ }
+]

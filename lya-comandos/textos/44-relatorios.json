@@ -1,0 +1,807 @@
+[
+ {
+  "pt": "Relatórios",
+  "en": "Reports",
+  "es": "Informes"
+ },
+ {
+  "pt": "Indicadores e métricas da organização.",
+  "en": "Organization indicators and metrics.",
+  "es": "Indicadores y métricas de la organización."
+ },
+ {
+  "pt": "Filtro de data",
+  "en": "Date filter",
+  "es": "Filtro de fecha"
+ },
+ {
+  "pt": "De",
+  "en": "From",
+  "es": "Desde"
+ },
+ {
+  "pt": "até",
+  "en": "up to",
+  "es": "hasta"
+ },
+ {
+  "pt": "Hoje",
+  "en": "Today",
+  "es": "Hoy"
+ },
+ {
+  "pt": "7 dias",
+  "en": "7 days",
+  "es": "7 días"
+ },
+ {
+  "pt": "30 dias",
+  "en": "30 days",
+  "es": "30 días"
+ },
+ {
+  "pt": "Este mês",
+  "en": "This month",
+  "es": "Este mes"
+ },
+ {
+  "pt": "Visão geral",
+  "en": "Overview",
+  "es": "Visión general"
+ },
+ {
+  "pt": "Evolução",
+  "en": "Progress",
+  "es": "Evolución"
+ },
+ {
+  "pt": "Agentes e especialidades",
+  "en": "Agents and specialties",
+  "es": "Agentes y especialidades"
+ },
+ {
+  "pt": "Usuários",
+  "en": "Users",
+  "es": "Usuarios"
+ },
+ {
+  "pt": "Atendimentos",
+  "en": "Consultations",
+  "es": "Consultas"
+ },
+ {
+  "pt": "Base de usuários",
+  "en": "User base",
+  "es": "Base de usuarios"
+ },
+ {
+  "pt": "CSAT",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Média de atendimentos por usuário",
+  "en": "Average consultations per user",
+  "es": "Promedio de consultas por usuario"
+ },
+ {
+  "pt": "Tempo médio de Atendimento",
+  "en": "Average consultation time",
+  "es": "Tiempo medio de consulta"
+ },
+ {
+  "pt": "Usuários Cadastrados",
+  "en": "Registered users",
+  "es": "Usuarios registrados"
+ },
+ {
+  "pt": "Usuários realizando atendimento",
+  "en": "Users seeing patients",
+  "es": "Usuarios en consulta"
+ },
+ {
+  "pt": "Usuários Inativos",
+  "en": "Inactive users",
+  "es": "Usuarios inactivos"
+ },
+ {
+  "pt": "Usuários Ativos",
+  "en": "Active users",
+  "es": "Usuarios activos"
+ },
+ {
+  "pt": "Engajamento",
+  "en": "Engagement",
+  "es": "Participación"
+ },
+ {
+  "pt": "Heavy User",
+  "en": "Heavy user",
+  "es": "Usuario intensivo"
+ },
+ {
+  "pt": "Ocasional",
+  "en": "Occasional",
+  "es": "Ocasional"
+ },
+ {
+  "pt": "Sem uso",
+  "en": "No use",
+  "es": "Sin uso"
+ },
+ {
+  "pt": "Perfil de uso",
+  "en": "Usage profile",
+  "es": "Perfil de uso"
+ },
+ {
+  "pt": "Perfil",
+  "en": "Profile",
+  "es": "Perfil"
+ },
+ {
+  "pt": "Atendimentos (Percentual)",
+  "en": "Consultations (Percentage)",
+  "es": "Consultas (Porcentaje)"
+ },
+ {
+  "pt": "Heavy User (> 1 atendimentos)",
+  "en": "Heavy user (> 1 consultations)",
+  "es": "Usuario intensivo (> 1 consultas)"
+ },
+ {
+  "pt": "Ocasional (1 até 1 atendimentos)",
+  "en": "Occasional (1 to 1 consultations)",
+  "es": "Ocasional (1 a 1 consultas)"
+ },
+ {
+  "pt": "Sem uso (0)",
+  "en": "No use (0)",
+  "es": "Sin uso (0)"
+ },
+ {
+  "pt": "1–3 de 3 linhas",
+  "en": "1–3 of 3 rows",
+  "es": "1–3 de 3 filas"
+ },
+ {
+  "pt": "Períodos prontos",
+  "en": "Quick periods",
+  "es": "Períodos rápidos"
+ },
+ {
+  "pt": "Total de atendimentos no período.",
+  "en": "Total consultations in the period.",
+  "es": "Total de consultas en el período."
+ },
+ {
+  "pt": "Satisfação dos médicos com os relatórios: notas 4 e 5 sobre o total de notas.",
+  "en": "Doctors' satisfaction with the reports: ratings 4 and 5 out of all ratings.",
+  "es": "Satisfacción de los médicos con los informes: notas 4 y 5 sobre el total de notas."
+ },
+ {
+  "pt": "Engajamento: Heavy User 1, Ocasional 9, Sem uso 11",
+  "en": "Engagement: Heavy user 1, Occasional 9, No use 11",
+  "es": "Participación: Usuario intensivo 1, Ocasional 9, Sin uso 11"
+ },
+ {
+  "pt": "Paginação",
+  "en": "Pagination",
+  "es": "Paginación"
+ },
+ {
+  "pt": "Atendimentos nos últimos 12 meses",
+  "en": "Consultations in the last 12 months",
+  "es": "Consultas en los últimos 12 meses"
+ },
+ {
+  "pt": "Atendimentos nos últimos 45 dias",
+  "en": "Consultations in the last 45 days",
+  "es": "Consultas en los últimos 45 días"
+ },
+ {
+  "pt": "Atendimentos por mês",
+  "en": "Consultations per month",
+  "es": "Consultas por mes"
+ },
+ {
+  "pt": "Mês",
+  "en": "Month",
+  "es": "Mes"
+ },
+ {
+  "pt": "1–5 de 10 linhas",
+  "en": "1–5 of 10 rows",
+  "es": "1–5 de 10 filas"
+ },
+ {
+  "pt": "Atendimentos por semana",
+  "en": "Consultations per week",
+  "es": "Consultas por semana"
+ },
+ {
+  "pt": "Semana",
+  "en": "Week",
+  "es": "Semana"
+ },
+ {
+  "pt": "1–5 de 8 linhas",
+  "en": "1–5 of 8 rows",
+  "es": "1–5 de 8 filas"
+ },
+ {
+  "pt": "Página anterior",
+  "en": "Previous page",
+  "es": "Página anterior"
+ },
+ {
+  "pt": "Página 1",
+  "en": "Page 1",
+  "es": ""
+ },
+ {
+  "pt": "Página 2",
+  "en": "Page 2",
+  "es": ""
+ },
+ {
+  "pt": "Próxima página",
+  "en": "Next page",
+  "es": "Página siguiente"
+ },
+ {
+  "pt": "Agentes utilizados",
+  "en": "Agents used",
+  "es": "Agentes utilizados"
+ },
+ {
+  "pt": "Clínica Médica",
+  "en": "Internal medicine",
+  "es": "Clínica médica"
+ },
+ {
+  "pt": "Pediatria",
+  "en": "Pediatrics",
+  "es": "Pediatría"
+ },
+ {
+  "pt": "Cirurgia Geral",
+  "en": "General surgery",
+  "es": "Cirugía general"
+ },
+ {
+  "pt": "PA - Pediatria",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Endocrinologia",
+  "en": "Endocrinology",
+  "es": "Endocrinología"
+ },
+ {
+  "pt": "Usuários cadastrados por especialidade",
+  "en": "Registered users by specialty",
+  "es": "Usuarios registrados por especialidad"
+ },
+ {
+  "pt": "Clínico geral",
+  "en": "General practitioner",
+  "es": "Médico general"
+ },
+ {
+  "pt": "Ortopedista",
+  "en": "Orthopedist",
+  "es": "Ortopedista"
+ },
+ {
+  "pt": "Neurologista",
+  "en": "Neurologist",
+  "es": "Neurólogo"
+ },
+ {
+  "pt": "Cardiologista",
+  "en": "Cardiologist",
+  "es": "Cardiólogo"
+ },
+ {
+  "pt": "Outros",
+  "en": "Other",
+  "es": "Otros"
+ },
+ {
+  "pt": "Sem especialidade",
+  "en": "No specialty",
+  "es": "Sin especialidad"
+ },
+ {
+  "pt": "Atendimentos por especialidade",
+  "en": "Consultations by specialty",
+  "es": "Consultas por especialidad"
+ },
+ {
+  "pt": "Especialidade",
+  "en": "Specialty",
+  "es": "Especialidad"
+ },
+ {
+  "pt": "Total de Atendimentos",
+  "en": "Total consultations",
+  "es": "Total de consultas"
+ },
+ {
+  "pt": "Ginecologista",
+  "en": "Gynecologist",
+  "es": "Ginecólogo"
+ },
+ {
+  "pt": "1–5 de 5 linhas",
+  "en": "1–5 of 5 rows",
+  "es": "1–5 de 5 filas"
+ },
+ {
+  "pt": "Atendimentos por médico",
+  "en": "Consultations by doctor",
+  "es": "Consultas por médico"
+ },
+ {
+  "pt": "Hospital",
+  "en": "Hospital",
+  "es": "Hospital"
+ },
+ {
+  "pt": "Médico",
+  "en": "Doctor",
+  "es": "Médico"
+ },
+ {
+  "pt": "Hospital Aurora",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Administração Aurora",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Fernanda Queiroz",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Daniela Furtado",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Renato Brandão",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Vinícius Andrade",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Marcelo Teixeira",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "1–6 de 10 linhas",
+  "en": "1–6 of 10 rows",
+  "es": "1–6 de 10 filas"
+ },
+ {
+  "pt": "Usuários por especialidade",
+  "en": "Users by specialty",
+  "es": "Usuarios por especialidad"
+ },
+ {
+  "pt": "Engajamento por usuário",
+  "en": "Engagement by user",
+  "es": "Participación por usuario"
+ },
+ {
+  "pt": "Usuário",
+  "en": "User",
+  "es": "Usuario"
+ },
+ {
+  "pt": "Último atendimento",
+  "en": "Last consultation",
+  "es": "Última consulta"
+ },
+ {
+  "pt": "Tempo médio",
+  "en": "Average time",
+  "es": "Tiempo medio"
+ },
+ {
+  "pt": "Alice Rocha",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "hoje",
+  "en": "today",
+  "es": "hoy"
+ },
+ {
+  "pt": "Bianca Moreira",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "13 outubro, 2026",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Gustavo Peixoto",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Bruno Zanetti",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Yasmin Ramos",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Lucas Teixeira",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Luiza Nunes",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Renato Almeida",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "1–10 de 18 linhas",
+  "en": "1–10 of 18 rows",
+  "es": "1–10 de 18 filas"
+ },
+ {
+  "pt": "Detalhe dos atendimentos",
+  "en": "Consultation details",
+  "es": "Detalle de las consultas"
+ },
+ {
+  "pt": "CPF",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Conselho",
+  "en": "Council",
+  "es": "Consejo"
+ },
+ {
+  "pt": "Início",
+  "en": "Home",
+  "es": "Inicio"
+ },
+ {
+  "pt": "Duração",
+  "en": "Duration",
+  "es": "Duración"
+ },
+ {
+  "pt": "CRM 123450/AM",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "13 outubro, 2026, 9:00 AM",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "CRM 123451/AM",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "13 outubro, 2026, 10:07 PM",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "CRM 123452/AM",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "13 outubro, 2026, 11:14 AM",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "CRM 123453/AM",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "13 outubro, 2026, 12:21 PM",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "CRM 123454/AM",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "13 outubro, 2026, 13:28 AM",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "CRM 123455/AM",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "13 outubro, 2026, 14:35 PM",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "CRM 123456/AM",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "12 outubro, 2026, 15:42 AM",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "CRM 123457/AM",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "12 outubro, 2026, 16:49 PM",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "CRM 123458/AM",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "12 outubro, 2026, 17:56 AM",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "12 outubro, 2026, 9:03 PM",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "1–10 de 60 linhas",
+  "en": "1–10 of 60 rows",
+  "es": "1–10 de 60 filas"
+ },
+ {
+  "pt": "Página 5",
+  "en": "Page 5",
+  "es": ""
+ },
+ {
+  "pt": "Página 6",
+  "en": "Page 6",
+  "es": ""
+ },
+ {
+  "pt": "Usuários da base × último atendimento",
+  "en": "Users in the database × last consultation",
+  "es": "Usuarios de la base × última consulta"
+ },
+ {
+  "pt": "Nome",
+  "en": "Name",
+  "es": "Nombre"
+ },
+ {
+  "pt": "E-mail",
+  "en": "Email",
+  "es": "Correo electrónico"
+ },
+ {
+  "pt": "Usuário de prontuário",
+  "en": "Medical record user",
+  "es": "Usuario de historia clínica"
+ },
+ {
+  "pt": "Agente favorito",
+  "en": "Favorite agent",
+  "es": "Agente favorito"
+ },
+ {
+  "pt": "Telefone",
+  "en": "Phone",
+  "es": "Teléfono"
+ },
+ {
+  "pt": "Status",
+  "en": "Status",
+  "es": "Estado"
+ },
+ {
+  "pt": "alice.rocha@hospitalaurora.example",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Ativo",
+  "en": "Active",
+  "es": "Activo"
+ },
+ {
+  "pt": "bianca.moreira@hospitalaurora.example",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "renato.brandao@hospitalaurora.example",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Inativo",
+  "en": "Inactive",
+  "es": "Inactivo"
+ },
+ {
+  "pt": "daniela.furtado@hospitalaurora.example",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "gustavo.peixoto@hospitalaurora.example",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "bruno.zanetti@hospitalaurora.example",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "yasmin.ramos@hospitalaurora.example",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "lucas.teixeira@hospitalaurora.example",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "luiza.nunes@hospitalaurora.example",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "renato.almeida@hospitalaurora.example",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "1–10 de 40 linhas",
+  "en": "1–10 of 40 rows",
+  "es": "1–10 de 40 filas"
+ },
+ {
+  "pt": "Página 3",
+  "en": "Page 3",
+  "es": ""
+ },
+ {
+  "pt": "Página 4",
+  "en": "Page 4",
+  "es": ""
+ },
+ {
+  "pt": "Exportar 126 atendimentos",
+  "en": "Export 126 consultations",
+  "es": "Exportar 126 consultas"
+ },
+ {
+  "pt": "Usa os filtros da tela (organização). A exportação fica registrada na Auditoria com quem, quando e o que foi exportado.",
+  "en": "Uses the screen filters (organization). The export is logged in Audit with who, when and what was exported.",
+  "es": "Usa los filtros de la pantalla (organización). La exportación queda registrada en Auditoría con quién, cuándo y qué se exportó."
+ },
+ {
+  "pt": "Formato",
+  "en": "Format",
+  "es": "Formato"
+ },
+ {
+  "pt": "Planilha (CSV)",
+  "en": "Spreadsheet (CSV)",
+  "es": "Hoja de cálculo (CSV)"
+ },
+ {
+  "pt": "PDF dos relatórios",
+  "en": "PDF of the reports",
+  "es": "PDF de los informes"
+ },
+ {
+  "pt": "Relatórios finais",
+  "en": "Final reports",
+  "es": "Informes finales"
+ },
+ {
+  "pt": "Texto integrado ao prontuário",
+  "en": "Text integrated into the medical record",
+  "es": "Texto integrado a la historia clínica"
+ },
+ {
+  "pt": "Versões Lya × final",
+  "en": "Lya × final versions",
+  "es": "Versiones Lya × final"
+ },
+ {
+  "pt": "Para auditoria de qualidade",
+  "en": "For quality audits",
+  "es": "Para auditoría de calidad"
+ },
+ {
+  "pt": "Transcrições",
+  "en": "Transcripts",
+  "es": "Transcripciones"
+ },
+ {
+  "pt": "Só as dos últimos 90 dias",
+  "en": "Only from the last 90 days",
+  "es": "Solo las de los últimos 90 días"
+ },
+ {
+  "pt": "Mascarar CPF e telefone",
+  "en": "Mask CPF and phone",
+  "es": "Ocultar CPF y teléfono"
+ },
+ {
+  "pt": "Política da organização",
+  "en": "Organization policy",
+  "es": "Política de la organización"
+ },
+ {
+  "pt": "Sempre",
+  "en": "Always",
+  "es": "Siempre"
+ },
+ {
+  "pt": "Cancelar",
+  "en": "Cancel",
+  "es": "Cancelar"
+ },
+ {
+  "pt": "Exportar",
+  "en": "Export",
+  "es": "Exportar"
+ },
+ {
+  "pt": "Alternar",
+  "en": "Toggle",
+  "es": "Alternar"
+ }
+]

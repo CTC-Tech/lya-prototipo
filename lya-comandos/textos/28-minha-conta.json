@@ -1,0 +1,447 @@
+[
+ {
+  "pt": "Minha conta",
+  "en": "My account",
+  "es": "Mi cuenta"
+ },
+ {
+  "pt": "Seus dados e como a Lya trabalha com você.",
+  "en": "Your details and how Lya works with you.",
+  "es": "Tus datos y cómo trabaja Lya contigo."
+ },
+ {
+  "pt": "Salvar",
+  "en": "Save",
+  "es": "Guardar"
+ },
+ {
+  "pt": "Meu perfil",
+  "en": "My profile",
+  "es": "Mi perfil"
+ },
+ {
+  "pt": "Personalização",
+  "en": "Personalization",
+  "es": "Personalización"
+ },
+ {
+  "pt": "Minha prática",
+  "en": "My practice",
+  "es": "Mi práctica"
+ },
+ {
+  "pt": "Dra. Helena Duarte",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Hospital Aurora · Médico",
+  "en": "Hospital Aurora · Doctor",
+  "es": ""
+ },
+ {
+  "pt": "Trocar foto",
+  "en": "Change photo",
+  "es": "Cambiar foto"
+ },
+ {
+  "pt": "Nome completo",
+  "en": "Full name",
+  "es": "Nombre completo"
+ },
+ {
+  "pt": "Como quer ser chamada",
+  "en": "What you like to be called",
+  "es": "Cómo quieres que te llamen"
+ },
+ {
+  "pt": "Aparece na saudação e no Fale com a Lya.",
+  "en": "Shown in the greeting and in Talk to Lya.",
+  "es": "Aparece en el saludo y en Habla con Lya."
+ },
+ {
+  "pt": "CPF",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Data de nascimento",
+  "en": "Date of birth",
+  "es": "Fecha de nacimiento"
+ },
+ {
+  "pt": "E-mail",
+  "en": "Email",
+  "es": "Correo electrónico"
+ },
+ {
+  "pt": "Celular",
+  "en": "Mobile",
+  "es": "Celular"
+ },
+ {
+  "pt": "O e-mail é o seu login na Lya.",
+  "en": "Your email is your Lya login.",
+  "es": "El correo es tu usuario en Lya."
+ },
+ {
+  "pt": "Atuação profissional",
+  "en": "Professional practice",
+  "es": "Actividad profesional"
+ },
+ {
+  "pt": "Profissão",
+  "en": "Profession",
+  "es": "Profesión"
+ },
+ {
+  "pt": "Especialidade",
+  "en": "Specialty",
+  "es": "Especialidad"
+ },
+ {
+  "pt": "Tipo de registro",
+  "en": "Registration type",
+  "es": "Tipo de registro"
+ },
+ {
+  "pt": "Número do registro",
+  "en": "Registration number",
+  "es": "Número de registro"
+ },
+ {
+  "pt": "UF",
+  "en": "State",
+  "es": "Estado"
+ },
+ {
+  "pt": "Usuário de prontuário",
+  "en": "Medical record user",
+  "es": "Usuario de historia clínica"
+ },
+ {
+  "pt": "Definido pelo administrador.",
+  "en": "Set by the administrator.",
+  "es": "Definido por el administrador."
+ },
+ {
+  "pt": "Aceito receber novidades da Lya por e-mail e telefone",
+  "en": "I agree to receive Lya news by email and phone",
+  "es": "Acepto recibir novedades de Lya por correo y teléfono"
+ },
+ {
+  "pt": "Dá para cancelar quando quiser.",
+  "en": "You can cancel any time.",
+  "es": "Puedes cancelar cuando quieras."
+ },
+ {
+  "pt": "Li e aceito os",
+  "en": "I have read and accept the",
+  "es": "He leído y acepto los"
+ },
+ {
+  "pt": "Termos de uso",
+  "en": "Terms of use",
+  "es": "Términos de uso"
+ },
+ {
+  "pt": "Política de privacidade",
+  "en": "Privacy policy",
+  "es": "Política de privacidad"
+ },
+ {
+  "pt": "da Lya",
+  "en": "of Lya",
+  "es": "de Lya"
+ },
+ {
+  "pt": "Aceito em 02/09/2026 · versão 3",
+  "en": "Accepted on 02/09/2026 · version 3",
+  "es": "Aceptado el 02/09/2026 · versión 3"
+ },
+ {
+  "pt": "Assinatura dos documentos",
+  "en": "Document signature",
+  "es": "Firma de los documentos"
+ },
+ {
+  "pt": "Certificado do CFM",
+  "en": "CFM certificate",
+  "es": "Certificado del CFM"
+ },
+ {
+  "pt": "Válido até 03/2027 ·",
+  "en": "Valid until 03/2027 ·",
+  "es": "Válido hasta 03/2027 ·"
+ },
+ {
+  "pt": "Gerenciar no CFM",
+  "en": "Manage at CFM",
+  "es": "Gestionar en el CFM"
+ },
+ {
+  "pt": "Ativo",
+  "en": "Active",
+  "es": "Activo"
+ },
+ {
+  "pt": "Memed",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Conta vinculada para prescrições",
+  "en": "Linked account for prescriptions",
+  "es": "Cuenta vinculada para prescripciones"
+ },
+ {
+  "pt": "Conectada",
+  "en": "Connected",
+  "es": "Conectada"
+ },
+ {
+  "pt": "Carimbo e assinatura no PDF",
+  "en": "Stamp and signature on the PDF",
+  "es": "Sello y firma en el PDF"
+ },
+ {
+  "pt": "Usada nos relatórios impressos",
+  "en": "Used in printed reports",
+  "es": "Usada en los informes impresos"
+ },
+ {
+  "pt": "Enviar imagem",
+  "en": "Upload image",
+  "es": "Subir imagen"
+ },
+ {
+  "pt": "Acesso e segurança",
+  "en": "Access and security",
+  "es": "Acceso y seguridad"
+ },
+ {
+  "pt": "Senha",
+  "en": "Password",
+  "es": "Contraseña"
+ },
+ {
+  "pt": "Alterada há 2 meses",
+  "en": "Changed 2 months ago",
+  "es": "Cambiada hace 2 meses"
+ },
+ {
+  "pt": "Trocar senha",
+  "en": "Change password",
+  "es": "Cambiar contraseña"
+ },
+ {
+  "pt": "Verificação em duas etapas",
+  "en": "Two-step verification",
+  "es": "Verificación en dos pasos"
+ },
+ {
+  "pt": "App Google ou Microsoft Authenticator",
+  "en": "Google or Microsoft Authenticator app",
+  "es": "App Google o Microsoft Authenticator"
+ },
+ {
+  "pt": "Trocar app",
+  "en": "Change app",
+  "es": "Cambiar app"
+ },
+ {
+  "pt": "Sessões ativas",
+  "en": "Active sessions",
+  "es": "Sesiones activas"
+ },
+ {
+  "pt": "Este computador · iPhone",
+  "en": "This computer · iPhone",
+  "es": "Este ordenador · iPhone"
+ },
+ {
+  "pt": "Encerrar outras",
+  "en": "End other sessions",
+  "es": "Cerrar las demás"
+ },
+ {
+  "pt": "Foto da Dra. Helena Duarte",
+  "en": "Photo of Dra. Helena Duarte",
+  "es": "Foto de la Dra. Helena Duarte"
+ },
+ {
+  "pt": "Só o administrador altera o CPF",
+  "en": "Only the administrator can change the CPF",
+  "es": "Solo el administrador cambia el CPF"
+ },
+ {
+  "pt": "Atendimento",
+  "en": "Consultation",
+  "es": "Consulta"
+ },
+ {
+  "pt": "Agente padrão",
+  "en": "Default agent",
+  "es": "Agente predeterminado"
+ },
+ {
+  "pt": "Sugerido ao iniciar. Dá para trocar em cada atendimento.",
+  "en": "Suggested at the start. You can change it in each consultation.",
+  "es": "Sugerido al iniciar. Puedes cambiarlo en cada atención."
+ },
+ {
+  "pt": "Modalidade padrão",
+  "en": "Default mode",
+  "es": "Modalidad predeterminada"
+ },
+ {
+  "pt": "Presencial",
+  "en": "In person",
+  "es": "Presencial"
+ },
+ {
+  "pt": "Telemedicina",
+  "en": "Telemedicine",
+  "es": "Telemedicina"
+ },
+ {
+  "pt": "Microfone",
+  "en": "Microphone",
+  "es": "Micrófono"
+ },
+ {
+  "pt": "Idioma de entrada",
+  "en": "Input language",
+  "es": "Idioma de entrada"
+ },
+ {
+  "pt": "Transcrição e ditado",
+  "en": "Transcription and dictation",
+  "es": "Transcripción y dictado"
+ },
+ {
+  "pt": "Idioma de saída",
+  "en": "Output language",
+  "es": "Idioma de salida"
+ },
+ {
+  "pt": "Relatório e documentos",
+  "en": "Report and documents",
+  "es": "Informe y documentos"
+ },
+ {
+  "pt": "Relatório",
+  "en": "Report",
+  "es": "Informe"
+ },
+ {
+  "pt": "Estilo do texto",
+  "en": "Text style",
+  "es": "Estilo del texto"
+ },
+ {
+  "pt": "Conciso",
+  "en": "Concise",
+  "es": "Conciso"
+ },
+ {
+  "pt": "Detalhado",
+  "en": "Detailed",
+  "es": "Detallado"
+ },
+ {
+  "pt": "Formato",
+  "en": "Format",
+  "es": "Formato"
+ },
+ {
+  "pt": "Tópicos",
+  "en": "Bullet points",
+  "es": "Viñetas"
+ },
+ {
+  "pt": "Texto corrido",
+  "en": "Running text",
+  "es": "Texto corrido"
+ },
+ {
+  "pt": "Sugerir CID ao gerar o relatório",
+  "en": "Suggest ICD when generating the report",
+  "es": "Sugerir CIE al generar el informe"
+ },
+ {
+  "pt": "Primário e secundário, para você confirmar",
+  "en": "Primary and secondary, for you to confirm",
+  "es": "Primario y secundario, para que confirmes"
+ },
+ {
+  "pt": "Abrir a prescrição na Memed ao gerar",
+  "en": "Open the Memed prescription when generating",
+  "es": "Abrir la receta en Memed al generar"
+ },
+ {
+  "pt": "Aparência, idioma e atalhos",
+  "en": "Appearance, language and shortcuts",
+  "es": "Apariencia, idioma y atajos"
+ },
+ {
+  "pt": "Idioma da plataforma",
+  "en": "Platform language",
+  "es": "Idioma de la plataforma"
+ },
+ {
+  "pt": "Português",
+  "en": "Portuguese",
+  "es": "Portugués"
+ },
+ {
+  "pt": "English",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Español",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Textos da plataforma. Também no cabeçalho.",
+  "en": "Platform texts. Also in the header.",
+  "es": "Textos de la plataforma. También en el encabezado."
+ },
+ {
+  "pt": "Tema",
+  "en": "Theme",
+  "es": "Tema"
+ },
+ {
+  "pt": "Claro",
+  "en": "Light",
+  "es": "Claro"
+ },
+ {
+  "pt": "Escuro",
+  "en": "Dark",
+  "es": "Oscuro"
+ },
+ {
+  "pt": "Automático",
+  "en": "Automatic",
+  "es": "Automático"
+ },
+ {
+  "pt": "Atalhos de teclado",
+  "en": "Keyboard shortcuts",
+  "es": "Atajos de teclado"
+ },
+ {
+  "pt": "Ctrl + J abre o Fale com a Lya",
+  "en": "Ctrl + J opens Talk to Lya",
+  "es": "Ctrl + J abre Habla con Lya"
+ },
+ {
+  "pt": "Alternar",
+  "en": "Toggle",
+  "es": "Alternar"
+ }
+]

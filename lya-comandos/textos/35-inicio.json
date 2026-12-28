@@ -1,0 +1,857 @@
+[
+ {
+  "pt": "Atendimentos",
+  "en": "Consultations",
+  "es": "Consultas"
+ },
+ {
+  "pt": "Hoje",
+  "en": "Today",
+  "es": "Hoy"
+ },
+ {
+  "pt": "PM",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Paulo Mendes",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Clínica Médica",
+  "en": "Internal medicine",
+  "es": "Clínica médica"
+ },
+ {
+  "pt": "Anteriores",
+  "en": "Earlier",
+  "es": "Anteriores"
+ },
+ {
+  "pt": "BL",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Beatriz Lopes",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "SC",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Sem cadastro",
+  "en": "Not registered",
+  "es": "Sin registro"
+ },
+ {
+  "pt": "RA",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Rogério Alves",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Gastroenterologia",
+  "en": "Gastroenterology",
+  "es": "Gastroenterología"
+ },
+ {
+  "pt": "Cardiologia",
+  "en": "Cardiology",
+  "es": "Cardiología"
+ },
+ {
+  "pt": "Urologia",
+  "en": "Urology",
+  "es": "Urología"
+ },
+ {
+  "pt": "AR",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Ana Ribeiro",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Ver histórico completo",
+  "en": "See full history",
+  "es": "Ver historial completo"
+ },
+ {
+  "pt": "Bom dia, Dra. Helena",
+  "en": "Good morning, Dr. Helena",
+  "es": "Buenos días, Dra. Helena"
+ },
+ {
+  "pt": "Segunda-feira, 26 de outubro",
+  "en": "Monday, October 26",
+  "es": "Lunes, 26 de octubre"
+ },
+ {
+  "pt": "Iniciar atendimento",
+  "en": "Start consultation",
+  "es": "Iniciar consulta"
+ },
+ {
+  "pt": "Pronto para começar",
+  "en": "Ready to start",
+  "es": "Listo para empezar"
+ },
+ {
+  "pt": "Confira o agente, a modalidade e o microfone ao lado. A Lya escuta, escreve e sugere; nada vai para o prontuário sem a sua revisão.",
+  "en": "Check the agent, mode and microphone on the side. Lya listens, writes and suggests; nothing goes to the medical record without your review.",
+  "es": "Revisa el agente, la modalidad y el micrófono al lado. Lya escucha, escribe y sugiere; nada va a la historia clínica sin tu revisión."
+ },
+ {
+  "pt": "Fontes",
+  "en": "Sources",
+  "es": "Fuentes"
+ },
+ {
+  "pt": "3 de 3",
+  "en": "3 of 3",
+  "es": ""
+ },
+ {
+  "pt": "Conhecimento médico apenas. Não serve para decisão autônoma. Confira as fontes e use seu julgamento clínico.",
+  "en": "Medical knowledge only. Not for autonomous decision making. Check sources and use your clinical judgment.",
+  "es": "Solo conocimiento médico. No sirve para decisiones autónomas. Verifique las fuentes y use su criterio clínico."
+ },
+ {
+  "pt": "Hospital Aurora",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Paciente",
+  "en": "Patient",
+  "es": "Paciente"
+ },
+ {
+  "pt": "Trocar",
+  "en": "Swap",
+  "es": "Cambiar"
+ },
+ {
+  "pt": "Agente",
+  "en": "Agent",
+  "es": "Agente"
+ },
+ {
+  "pt": "Modalidade",
+  "en": "Modality",
+  "es": "Modalidad"
+ },
+ {
+  "pt": "Presencial",
+  "en": "In person",
+  "es": "Presencial"
+ },
+ {
+  "pt": "Telemedicina",
+  "en": "Telemedicine",
+  "es": "Telemedicina"
+ },
+ {
+  "pt": "Microfone",
+  "en": "Microphone",
+  "es": "Micrófono"
+ },
+ {
+  "pt": "Jabra Speak 510",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Conexão",
+  "en": "Connection",
+  "es": "Conexión"
+ },
+ {
+  "pt": "Boa",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Estilo do texto",
+  "en": "Text style",
+  "es": "Estilo del texto"
+ },
+ {
+  "pt": "Conciso",
+  "en": "Concise",
+  "es": "Conciso"
+ },
+ {
+  "pt": "Detalhado",
+  "en": "Detailed",
+  "es": "Detallado"
+ },
+ {
+  "pt": "Idioma",
+  "en": "Language",
+  "es": "Idioma"
+ },
+ {
+  "pt": "Português",
+  "en": "Portuguese",
+  "es": "Portugués"
+ },
+ {
+  "pt": "Data",
+  "en": "Date",
+  "es": "Fecha"
+ },
+ {
+  "pt": "Hoje, às 18:20",
+  "en": "Today, 18:20",
+  "es": "Hoy, 18:20"
+ },
+ {
+  "pt": "Ferramentas",
+  "en": "Tools",
+  "es": "Herramientas"
+ },
+ {
+  "pt": "Calculadoras",
+  "en": "Calculators",
+  "es": "Calculadoras"
+ },
+ {
+  "pt": "Anexar arquivo",
+  "en": "Attach file",
+  "es": "Adjuntar archivo"
+ },
+ {
+  "pt": "Ocultar a lista",
+  "en": "Hide the list",
+  "es": "Ocultar la lista"
+ },
+ {
+  "pt": "Buscar paciente",
+  "en": "Search patient",
+  "es": "Buscar paciente"
+ },
+ {
+  "pt": "Preparar atendimento",
+  "en": "Prepare consultation",
+  "es": "Preparar consulta"
+ },
+ {
+  "pt": "Pergunte para a Lya",
+  "en": "Ask Lya",
+  "es": "Pregunta a Lya"
+ },
+ {
+  "pt": "Pergunta para a Lya",
+  "en": "Question for Lya",
+  "es": "Pregunta para Lya"
+ },
+ {
+  "pt": "Mais opções",
+  "en": "More options",
+  "es": "Más opciones"
+ },
+ {
+  "pt": "Ditar pergunta",
+  "en": "Dictate question",
+  "es": "Dictar pregunta"
+ },
+ {
+  "pt": "Enviar",
+  "en": "Send",
+  "es": "Enviar"
+ },
+ {
+  "pt": "Atendimento e ferramentas",
+  "en": "Consultation and tools",
+  "es": "Consulta y herramientas"
+ },
+ {
+  "pt": "Atendimento",
+  "en": "Consultation",
+  "es": "Consulta"
+ },
+ {
+  "pt": "Painel do atendimento",
+  "en": "Consultation panel",
+  "es": "Panel de la consulta"
+ },
+ {
+  "pt": "Ocultar o painel do atendimento",
+  "en": "Hide the consultation panel",
+  "es": "Ocultar el panel de la consulta"
+ },
+ {
+  "pt": "Paulo Mendes · clique para trocar de paciente",
+  "en": "Paulo Mendes · click to change patient",
+  "es": "Paulo Mendes · clic para cambiar de paciente"
+ },
+ {
+  "pt": "Paciente: Paulo Mendes. Trocar de paciente",
+  "en": "Patient: Paulo Mendes. Change patient",
+  "es": "Paciente: Paulo Mendes. Cambiar de paciente"
+ },
+ {
+  "pt": "Agente do atendimento",
+  "en": "Consultation agent",
+  "es": "Agente de la consulta"
+ },
+ {
+  "pt": "Conexão com a internet: boa",
+  "en": "Internet connection: good",
+  "es": "Conexión a internet: buena"
+ },
+ {
+  "pt": "Idioma do atendimento",
+  "en": "Consultation language",
+  "es": "Idioma de la consulta"
+ },
+ {
+  "pt": "PDF ou imagem. A Lya lê e organiza em Dados Clínicos.",
+  "en": "PDF or image. Lya reads it and organizes it in Clinical data.",
+  "es": "PDF o imagen. Lya lo lee y lo organiza en Datos clínicos."
+ },
+ {
+  "pt": "FO",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Fernando Oliveira",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Dermatologia",
+  "en": "Dermatology",
+  "es": "Dermatología"
+ },
+ {
+  "pt": "Ontem",
+  "en": "Yesterday",
+  "es": "Ayer"
+ },
+ {
+  "pt": "CS",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Clara Souza",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "ML",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Marcos Lima",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Fale com a Lya fora do atendimento é dos planos pagos",
+  "en": "Talking to Lya outside a consultation is part of the paid plans",
+  "es": "Hablar con Lya fuera de la consulta es parte de los planes de pago"
+ },
+ {
+  "pt": "No plano gratuito a Lya responde durante o atendimento, com o paciente selecionado.",
+  "en": "On the free plan, Lya answers during the consultation, with the patient selected.",
+  "es": "En el plan gratuito, Lya responde durante la consulta, con el paciente seleccionado."
+ },
+ {
+  "pt": "Ver planos",
+  "en": "See plans",
+  "es": "Ver planes"
+ },
+ {
+  "pt": "HD",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Dra. Helena Duarte",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Consultório Dra. Helena Duarte",
+  "en": "Dr. Helena Duarte's practice",
+  "es": "Consultorio Dra. Helena Duarte"
+ },
+ {
+  "pt": "Fernando Oliveira · clique para trocar de paciente",
+  "en": "Fernando Oliveira · click to change patient",
+  "es": "Fernando Oliveira · clic para cambiar de paciente"
+ },
+ {
+  "pt": "Paciente: Fernando Oliveira. Trocar de paciente",
+  "en": "Patient: Fernando Oliveira. Change patient",
+  "es": "Paciente: Fernando Oliveira. Cambiar de paciente"
+ },
+ {
+  "pt": "Início",
+  "en": "Home",
+  "es": "Inicio"
+ },
+ {
+  "pt": "Novo atendimento",
+  "en": "New consultation",
+  "es": "Nueva consulta"
+ },
+ {
+  "pt": "Confirme os dados ou cadastre o paciente.",
+  "en": "Confirm the details or register the patient.",
+  "es": "Confirma los datos o registra al paciente."
+ },
+ {
+  "pt": "· 54 anos",
+  "en": "· 54 years old",
+  "es": "· 54 años"
+ },
+ {
+  "pt": "Trocar paciente",
+  "en": "Change patient",
+  "es": "Cambiar paciente"
+ },
+ {
+  "pt": "Anexos",
+  "en": "Attachments",
+  "es": "Adjuntos"
+ },
+ {
+  "pt": "Anexar exame ou laudo",
+  "en": "Attach exam or report",
+  "es": "Adjuntar examen o informe"
+ },
+ {
+  "pt": "Sinal bom · pouco ruído",
+  "en": "Good signal · low noise",
+  "es": "Buena señal · poco ruido"
+ },
+ {
+  "pt": "Atalho:",
+  "en": "Shortcut:",
+  "es": "Atajo:"
+ },
+ {
+  "pt": "Espaço",
+  "en": "Space",
+  "es": "Espacio"
+ },
+ {
+  "pt": "Buscar outro paciente nos atendimentos abertos ou no prontuário",
+  "en": "Search another patient in open consultations or in the medical record",
+  "es": "Buscar otro paciente en las consultas abiertas o en la historia clínica"
+ },
+ {
+  "pt": "Agente sugerido pela especialidade do atendimento",
+  "en": "Agent suggested by the consultation's specialty",
+  "es": "Agente sugerido por la especialidad de la consulta"
+ },
+ {
+  "pt": "PDF ou imagem, um ou vários. A Lya lê e organiza os resultados em Dados Clínicos.",
+  "en": "PDF or image, one or several. Lya reads them and organizes the results in Clinical data.",
+  "es": "PDF o imagen, uno o varios. Lya los lee y organiza los resultados en Datos clínicos."
+ },
+ {
+  "pt": "Compartilhe a videochamada",
+  "en": "Share the video call",
+  "es": "Comparta la videollamada"
+ },
+ {
+  "pt": "A Lya ouve você pelo microfone e o paciente pelo áudio da aba da chamada. Só a aba escolhida é compartilhada; o vídeo não é usado.",
+  "en": "Lya hears you through the microphone and the patient through the call tab's audio. Only the chosen tab is shared; the video is not used.",
+  "es": "Lya lo escucha por el micrófono y al paciente por el audio de la pestaña de la llamada. Solo se comparte la pestaña elegida; el video no se usa."
+ },
+ {
+  "pt": "Tem a extensão da Lya no Chrome?",
+  "en": "Do you have the Lya extension in Chrome?",
+  "es": "¿Tiene la extensión de Lya en Chrome?"
+ },
+ {
+  "pt": "Abra a chamada, clique no ícone e a Lya fica numa coluna ao lado do paciente, sem janela de compartilhamento.",
+  "en": "Open the call, click the icon and Lya stays in a column next to the patient, with no sharing window.",
+  "es": "Abra la llamada, haga clic en el ícono y Lya queda en una columna junto al paciente, sin ventana para compartir."
+ },
+ {
+  "pt": "Ver no painel lateral (demonstração)",
+  "en": "See it in the side panel (demo)",
+  "es": "Ver en el panel lateral (demostración)"
+ },
+ {
+  "pt": "1 · Onde está a chamada",
+  "en": "1 · Where the call is",
+  "es": "1 · Dónde está la llamada"
+ },
+ {
+  "pt": "A Lya capta o áudio de",
+  "en": "Lya captures audio from",
+  "es": "Lya capta el audio de"
+ },
+ {
+  "pt": "abas do navegador",
+  "en": "browser tabs",
+  "es": "pestañas del navegador"
+ },
+ {
+  "pt": ". Se a chamada estiver no aplicativo do Zoom ou do Teams instalado no computador, abra-a pelo navegador antes de começar.",
+  "en": ". If the call is in the Zoom or Teams app installed on your computer, open it in the browser before you start.",
+  "es": ". Si la llamada está en la aplicación de Zoom o Teams instalada en la computadora, ábrala en el navegador antes de empezar."
+ },
+ {
+  "pt": "Google Meet",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Zoom no navegador",
+  "en": "Zoom in the browser",
+  "es": "Zoom en el navegador"
+ },
+ {
+  "pt": "Teams no navegador",
+  "en": "Teams in the browser",
+  "es": "Teams en el navegador"
+ },
+ {
+  "pt": "WhatsApp Web",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Outra no navegador",
+  "en": "Another one in the browser",
+  "es": "Otra en el navegador"
+ },
+ {
+  "pt": "2 · Escolha a aba da chamada",
+  "en": "2 · Choose the call tab",
+  "es": "2 · Elija la pestaña de la llamada"
+ },
+ {
+  "pt": "Meet · Consulta Paulo Mendes",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Lya Health · Atendimento",
+  "en": "Lya Health · Consultation",
+  "es": "Lya Health · Consulta"
+ },
+ {
+  "pt": "Gmail · Caixa de entrada",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Você continua na Lya.",
+  "en": "You stay in Lya.",
+  "es": "Usted sigue en Lya."
+ },
+ {
+  "pt": "Ao compartilhar, o navegador não leva você para a chamada. Na janela do Chrome, escolha a aba da chamada e deixe",
+  "en": "When you share, the browser does not take you to the call. In the Chrome window, choose the call tab and leave",
+  "es": "Al compartir, el navegador no lo lleva a la llamada. En la ventana de Chrome, elija la pestaña de la llamada y deje"
+ },
+ {
+  "pt": "“Compartilhar com áudio da guia”",
+  "en": "“Also share tab audio”",
+  "es": "“Compartir también el audio de la pestaña”"
+ },
+ {
+  "pt": "ligado.",
+  "en": "on.",
+  "es": "activado."
+ },
+ {
+  "pt": "3 · Compartilhar o áudio da aba",
+  "en": "3 · Share the tab audio",
+  "es": "3 · Compartir el audio de la pestaña"
+ },
+ {
+  "pt": "Ligado: a Lya ouve o paciente",
+  "en": "On: Lya hears the patient",
+  "es": "Activado: Lya escucha al paciente"
+ },
+ {
+  "pt": "Manter a Lya na frente",
+  "en": "Keep Lya in front",
+  "es": "Mantener Lya al frente"
+ },
+ {
+  "pt": "Ligado: depois de compartilhar, você continua nesta tela · Chrome e Edge no computador",
+  "en": "On: after sharing, you stay on this screen · Chrome and Edge on a computer",
+  "es": "Activado: después de compartir, usted sigue en esta pantalla · Chrome y Edge en la computadora"
+ },
+ {
+  "pt": "Você · Jabra Speak",
+  "en": "You · Jabra Speak",
+  "es": "Usted · Jabra Speak"
+ },
+ {
+  "pt": "Paciente · áudio da chamada",
+  "en": "Patient · call audio",
+  "es": "Paciente · audio de la llamada"
+ },
+ {
+  "pt": "Cancelar",
+  "en": "Cancel",
+  "es": "Cancelar"
+ },
+ {
+  "pt": "Compartilhar e iniciar",
+  "en": "Share and start",
+  "es": "Compartir e iniciar"
+ },
+ {
+  "pt": "Alternar",
+  "en": "Toggle",
+  "es": "Alternar"
+ },
+ {
+  "pt": "Confirmar aviso de cirurgia",
+  "en": "Confirm surgery notice",
+  "es": "Confirmar aviso de cirugía"
+ },
+ {
+  "pt": "Paulo Mendes · Confirme os dados do aviso antes de iniciar",
+  "en": "Paulo Mendes · Confirm the notice details before starting",
+  "es": "Paulo Mendes · Confirma los datos del aviso antes de iniciar"
+ },
+ {
+  "pt": "Aviso de cirurgia",
+  "en": "Surgery notice",
+  "es": "Aviso de cirugía"
+ },
+ {
+  "pt": "Data do aviso",
+  "en": "Notice date",
+  "es": "Fecha del aviso"
+ },
+ {
+  "pt": "Procedimentos",
+  "en": "Procedures",
+  "es": "Procedimientos"
+ },
+ {
+  "pt": "Artrodese de médias e grandes articulações de membro inferior",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Principal",
+  "en": "Primary",
+  "es": "Principal"
+ },
+ {
+  "pt": "Retirada de material de síntese",
+  "en": "Removal of fixation hardware",
+  "es": "Retiro de material de osteosíntesis"
+ },
+ {
+  "pt": "Secundário",
+  "en": "Secondary",
+  "es": "Secundario"
+ },
+ {
+  "pt": "Tornar principal",
+  "en": "Make primary",
+  "es": "Hacer principal"
+ },
+ {
+  "pt": "Equipe",
+  "en": "Team",
+  "es": "Equipo"
+ },
+ {
+  "pt": "Cirurgião principal",
+  "en": "Lead surgeon",
+  "es": "Cirujano principal"
+ },
+ {
+  "pt": "1º assistente",
+  "en": "1st assistant",
+  "es": "1.º asistente"
+ },
+ {
+  "pt": "2º assistente",
+  "en": "2nd assistant",
+  "es": "2.º asistente"
+ },
+ {
+  "pt": "Anestesista",
+  "en": "Anesthetist",
+  "es": "Anestesista"
+ },
+ {
+  "pt": "Preencha cirurgião principal, 1º assistente e anestesista.",
+  "en": "Fill in lead surgeon, 1st assistant and anesthesiologist.",
+  "es": "Completa cirujano principal, 1.º asistente y anestesista."
+ },
+ {
+  "pt": "Vem do aviso de cirurgia",
+  "en": "Comes from the surgery notice",
+  "es": "Viene del aviso de cirugía"
+ },
+ {
+  "pt": "Remover Artrodese de médias e grandes articulações de membro inferior",
+  "en": "Remove Artrodese de médias e grandes articulações de membro inferior",
+  "es": "Quitar Artrodese de médias e grandes articulações de membro inferior"
+ },
+ {
+  "pt": "Remover Retirada de material de síntese",
+  "en": "Remove Removal of fixation hardware",
+  "es": "Quitar Retiro de material de osteosíntesis"
+ },
+ {
+  "pt": "Incluir procedimento",
+  "en": "Add procedure",
+  "es": "Incluir procedimiento"
+ },
+ {
+  "pt": "Limpar",
+  "en": "Clear",
+  "es": "Limpiar"
+ },
+ {
+  "pt": "Limpar Cirurgião principal",
+  "en": "Clear Lead surgeon",
+  "es": "Borrar Cirujano principal"
+ },
+ {
+  "pt": "Limpar 1º assistente",
+  "en": "Clear 1st assistant",
+  "es": "Borrar 1.º asistente"
+ },
+ {
+  "pt": "A Lya não está ouvindo o microfone",
+  "en": "Lya cannot hear the microphone",
+  "es": "Lya no está escuchando el micrófono"
+ },
+ {
+  "pt": "Sem áudio não há transcrição. Confira antes de começar:",
+  "en": "Without audio there is no transcript. Check before you start:",
+  "es": "Sin audio no hay transcripción. Revise antes de empezar:"
+ },
+ {
+  "pt": "O microfone está conectado e ligado.",
+  "en": "The microphone is connected and on.",
+  "es": "El micrófono está conectado y encendido."
+ },
+ {
+  "pt": "O navegador tem permissão para usar o microfone (cadeado na barra de endereço).",
+  "en": "The browser has permission to use the microphone (padlock in the address bar).",
+  "es": "El navegador tiene permiso para usar el micrófono (candado en la barra de direcciones)."
+ },
+ {
+  "pt": "O microfone certo está escolhido.",
+  "en": "The right microphone is selected.",
+  "es": "El micrófono correcto está elegido."
+ },
+ {
+  "pt": "Testar de novo",
+  "en": "Test again",
+  "es": "Probar de nuevo"
+ },
+ {
+  "pt": "Não é possível iniciar um novo atendimento",
+  "en": "A new consultation cannot be started",
+  "es": "No es posible iniciar una nueva consulta"
+ },
+ {
+  "pt": "Limite do mês atingido",
+  "en": "Monthly limit reached",
+  "es": "Límite del mes alcanzado"
+ },
+ {
+  "pt": "Você usou 10 atendimentos do plano Gratuito em outubro. Renova em 01/11, ou mude para o Unlimited.",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Atendimentos já feitos continuam disponíveis no Histórico. Um atendimento em andamento nunca é interrompido pelo limite.",
+  "en": "Past consultations remain available in History. A consultation in progress is never interrupted by the limit.",
+  "es": "Las consultas ya hechas siguen disponibles en el Historial. Una consulta en curso nunca se interrumpe por el límite."
+ },
+ {
+  "pt": "Fechar",
+  "en": "Close",
+  "es": "Cerrar"
+ },
+ {
+  "pt": "O que há de novo na Lya?",
+  "en": "What's new in Lya?",
+  "es": "¿Qué hay de nuevo en Lya?"
+ },
+ {
+  "pt": "Telemedicina sem sair da Lya",
+  "en": "Telemedicine without leaving Lya",
+  "es": "Telemedicina sin salir de Lya"
+ },
+ {
+  "pt": "Novo",
+  "en": "New",
+  "es": "Nuevo"
+ },
+ {
+  "pt": "Ao compartilhar a aba da chamada, você continua na Lya: ela mostra “Ouvindo a chamada”, avisa se o áudio do paciente cair e destaca alertas críticos até no título da aba. Funciona com Meet, Zoom e Teams no navegador, e a mini janela flutuante deixa a Lya por cima da chamada.",
+  "en": "When you share the call tab, you stay in Lya: it shows “Listening to the call”, warns you if the patient's audio drops and highlights critical alerts even in the tab title. It works with Meet, Zoom and Teams in the browser, and the floating mini window keeps Lya on top of the call.",
+  "es": "Al compartir la pestaña de la llamada, usted sigue en Lya: muestra “Escuchando la llamada”, avisa si se corta el audio del paciente y destaca alertas críticas incluso en el título de la pestaña. Funciona con Meet, Zoom y Teams en el navegador, y la mini ventana flotante deja a Lya sobre la llamada."
+ },
+ {
+  "pt": "Ver mais",
+  "en": "See more",
+  "es": "Ver más"
+ },
+ {
+  "pt": "Anterior",
+  "en": "Previous",
+  "es": "Anterior"
+ },
+ {
+  "pt": "Próximo",
+  "en": "Next",
+  "es": "Siguiente"
+ },
+ {
+  "pt": "Seu primeiro atendimento",
+  "en": "Your first consultation",
+  "es": "Su primera consulta"
+ },
+ {
+  "pt": "Vídeo de 90 segundos.",
+  "en": "90-second video.",
+  "es": "Video de 90 segundos."
+ },
+ {
+  "pt": "Vídeo em breve",
+  "en": "Video coming soon",
+  "es": "Video próximamente"
+ },
+ {
+  "pt": "Enquanto isso, faça o atendimento de teste.",
+  "en": "In the meantime, try the test consultation.",
+  "es": "Mientras tanto, haga la consulta de prueba."
+ },
+ {
+  "pt": "Espaço do vídeo Seu primeiro atendimento",
+  "en": "Space for the video Your first consultation",
+  "es": "Espacio del video Su primera consulta"
+ }
+]

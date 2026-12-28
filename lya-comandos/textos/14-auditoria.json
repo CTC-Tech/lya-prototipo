@@ -1,0 +1,277 @@
+[
+ {
+  "pt": "Auditoria",
+  "en": "Audit",
+  "es": "Auditoría"
+ },
+ {
+  "pt": "Histórico de quem alterou o quê e quando (Prompts, Agentes e afins).",
+  "en": "History of who changed what and when (Prompts, Agents and more).",
+  "es": "Historial de quién cambió qué y cuándo (Prompts, Agentes y más)."
+ },
+ {
+  "pt": "Atualizar",
+  "en": "Update",
+  "es": "Actualizar"
+ },
+ {
+  "pt": "Quando",
+  "en": "When",
+  "es": "Cuándo"
+ },
+ {
+  "pt": "Quem",
+  "en": "Who",
+  "es": "Quién"
+ },
+ {
+  "pt": "Item",
+  "en": "Item",
+  "es": "Elemento"
+ },
+ {
+  "pt": "Ação",
+  "en": "Action",
+  "es": "Acción"
+ },
+ {
+  "pt": "Campos",
+  "en": "Fields",
+  "es": "Campos"
+ },
+ {
+  "pt": "Detalhes",
+  "en": "Details",
+  "es": "Detalles"
+ },
+ {
+  "pt": "AA",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Administração Aurora",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "administracao@hospitalaurora.example",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Usuário",
+  "en": "User",
+  "es": "Usuario"
+ },
+ {
+  "pt": "ALTERAÇÃO",
+  "en": "CHANGE",
+  "es": "CAMBIO"
+ },
+ {
+  "pt": "DF",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Daniela Furtado",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "daniela.furtado@hospitalaurora.example",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Pediatria",
+  "en": "Pediatrics",
+  "es": "Pediatría"
+ },
+ {
+  "pt": "Prompt",
+  "en": "Prompt",
+  "es": "Prompt"
+ },
+ {
+  "pt": "RB",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Renato Brandão",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "renato.brandao@hospitalaurora.example",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Cardiologia",
+  "en": "Cardiology",
+  "es": "Cardiología"
+ },
+ {
+  "pt": "Grupo",
+  "en": "Group",
+  "es": "Grupo"
+ },
+ {
+  "pt": "Sistema",
+  "en": "System",
+  "es": "Sistema"
+ },
+ {
+  "pt": "Médico",
+  "en": "Doctor",
+  "es": "Médico"
+ },
+ {
+  "pt": "Perfil",
+  "en": "Profile",
+  "es": "Perfil"
+ },
+ {
+  "pt": "Clínica Médica",
+  "en": "Internal medicine",
+  "es": "Clínica médica"
+ },
+ {
+  "pt": "Agente",
+  "en": "Agent",
+  "es": "Agente"
+ },
+ {
+  "pt": "Bianca Moreira",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Alergias",
+  "en": "Allergies",
+  "es": "Alergias"
+ },
+ {
+  "pt": "CRIAÇÃO",
+  "en": "CREATION",
+  "es": "CREACIÓN"
+ },
+ {
+  "pt": "Teste",
+  "en": "Test",
+  "es": "Prueba"
+ },
+ {
+  "pt": "EXCLUSÃO",
+  "en": "DELETION",
+  "es": "ELIMINACIÓN"
+ },
+ {
+  "pt": "1–10 de 44 registros",
+  "en": "1–10 of 44 records",
+  "es": ""
+ },
+ {
+  "pt": "Por página",
+  "en": "Per page",
+  "es": "Por página"
+ },
+ {
+  "pt": "Nome do item ou de quem alterou",
+  "en": "Item name or who changed it",
+  "es": "Nombre del elemento o de quien lo cambió"
+ },
+ {
+  "pt": "Buscar",
+  "en": "Search",
+  "es": "Buscar"
+ },
+ {
+  "pt": "Tipo",
+  "en": "Type",
+  "es": "Tipo"
+ },
+ {
+  "pt": "Ver os campos alterados de Administração Aurora",
+  "en": "See the changed fields of Administração Aurora",
+  "es": "Ver los campos modificados de Administração Aurora"
+ },
+ {
+  "pt": "Ver os campos alterados de Pediatria",
+  "en": "See the changed fields of Pediatrics",
+  "es": "Ver los campos modificados de Pediatría"
+ },
+ {
+  "pt": "Ver os campos alterados de Cardiologia",
+  "en": "See the changed fields of Cardiology",
+  "es": "Ver los campos modificados de Cardiología"
+ },
+ {
+  "pt": "Ver os campos alterados de Médico",
+  "en": "See the changed fields of Doctor",
+  "es": "Ver los campos modificados de Médico"
+ },
+ {
+  "pt": "Ver os campos alterados de Clínica Médica",
+  "en": "See the changed fields of Internal medicine",
+  "es": "Ver los campos modificados de Clínica médica"
+ },
+ {
+  "pt": "Ver os campos alterados de Bianca Moreira",
+  "en": "See the changed fields of Bianca Moreira",
+  "es": "Ver los campos modificados de Bianca Moreira"
+ },
+ {
+  "pt": "Ver os campos alterados de Alergias",
+  "en": "See the changed fields of Allergies",
+  "es": "Ver los campos modificados de Alergias"
+ },
+ {
+  "pt": "Ver os campos alterados de Teste",
+  "en": "See the changed fields of Test",
+  "es": "Ver los campos modificados de Prueba"
+ },
+ {
+  "pt": "Paginação",
+  "en": "Pagination",
+  "es": "Paginación"
+ },
+ {
+  "pt": "Registros por página",
+  "en": "Records per page",
+  "es": "Registros por página"
+ },
+ {
+  "pt": "Página anterior",
+  "en": "Previous page",
+  "es": "Página anterior"
+ },
+ {
+  "pt": "Página 1",
+  "en": "Page 1",
+  "es": ""
+ },
+ {
+  "pt": "Página 2",
+  "en": "Page 2",
+  "es": ""
+ },
+ {
+  "pt": "Página 4",
+  "en": "Page 4",
+  "es": ""
+ },
+ {
+  "pt": "Página 5",
+  "en": "Page 5",
+  "es": ""
+ },
+ {
+  "pt": "Próxima página",
+  "en": "Next page",
+  "es": "Página siguiente"
+ }
+]

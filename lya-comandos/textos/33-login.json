@@ -1,0 +1,372 @@
+[
+ {
+  "pt": "A Lya ouve o atendimento e organiza o que importa.",
+  "en": "Lya listens to the consultation and organizes what matters.",
+  "es": "Lya escucha la consulta y organiza lo que importa."
+ },
+ {
+  "pt": "Você conversa com o paciente; a Lya escreve, sugere e confere. Nada vai para o prontuário sem a sua revisão.",
+  "en": "You talk to the patient; Lya writes, suggests and checks. Nothing goes to the medical record without your review.",
+  "es": "Tú conversas con el paciente; Lya escribe, sugiere y comprueba. Nada va a la historia clínica sin tu revisión."
+ },
+ {
+  "pt": "© 2026 CTC · Lya Health",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Entrar na Lya",
+  "en": "Sign in to Lya",
+  "es": "Entrar en Lya"
+ },
+ {
+  "pt": "Entre com o Google ou com o seu e-mail e senha.",
+  "en": "Sign in with Google or with your email and password.",
+  "es": "Entra con Google o con tu correo y contraseña."
+ },
+ {
+  "pt": "Continuar com Google",
+  "en": "Continue with Google",
+  "es": "Continuar con Google"
+ },
+ {
+  "pt": "ou com e-mail e senha",
+  "en": "or with email and password",
+  "es": "o con correo y contraseña"
+ },
+ {
+  "pt": "E-mail",
+  "en": "Email",
+  "es": "Correo electrónico"
+ },
+ {
+  "pt": "Senha",
+  "en": "Password",
+  "es": "Contraseña"
+ },
+ {
+  "pt": "Esqueci minha senha",
+  "en": "I forgot my password",
+  "es": "Olvidé mi contraseña"
+ },
+ {
+  "pt": "Entrar",
+  "en": "Sign in",
+  "es": "Entrar"
+ },
+ {
+  "pt": "Por segurança, a sessão termina após 1 hora.",
+  "en": "For security, the session ends after 1 hour.",
+  "es": "Por seguridad, la sesión termina después de 1 hora."
+ },
+ {
+  "pt": "Ainda não tem conta?",
+  "en": "Don't have an account yet?",
+  "es": "¿Aún no tienes cuenta?"
+ },
+ {
+  "pt": "Criar conta",
+  "en": "Create account",
+  "es": "Crear cuenta"
+ },
+ {
+  "pt": "Voltar",
+  "en": "Back",
+  "es": "Volver"
+ },
+ {
+  "pt": "Digite o e-mail da sua conta para receber o código de redefinição.",
+  "en": "Enter your account email to receive the reset code.",
+  "es": "Escriba el correo de su cuenta para recibir el código de restablecimiento."
+ },
+ {
+  "pt": "Enviar código",
+  "en": "Send code",
+  "es": "Enviar código"
+ },
+ {
+  "pt": "Por segurança, a resposta é a mesma exista ou não conta com esse e-mail.",
+  "en": "For security, the response is the same whether or not an account exists with this email.",
+  "es": "Por seguridad, la respuesta es la misma exista o no una cuenta con ese correo."
+ },
+ {
+  "pt": "nome@instituicao.com.br",
+  "en": "name@institution.com",
+  "es": "nombre@institucion.com"
+ },
+ {
+  "pt": "Criar nova senha",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Se",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "helena.duarte@exemplo.com.br",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "tem conta, enviamos um código de 6 dígitos. Ele vale por 24 horas.",
+  "en": "has an account, we sent a 6-digit code. It is valid for 24 hours.",
+  "es": "tiene cuenta, enviamos un código de 6 dígitos. Vale por 24 horas."
+ },
+ {
+  "pt": "Código",
+  "en": "Code",
+  "es": "Código"
+ },
+ {
+  "pt": "Nova senha",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Confirmar nova senha",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "No mínimo 12 caracteres",
+  "en": "At least 12 characters",
+  "es": "Mínimo 12 caracteres"
+ },
+ {
+  "pt": "Caracteres especiais (ex: !@#$%)",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Números",
+  "en": "Numbers",
+  "es": "Números"
+ },
+ {
+  "pt": "Letras maiúsculas",
+  "en": "Uppercase letters",
+  "es": "Letras mayúsculas"
+ },
+ {
+  "pt": "Letras minúsculas",
+  "en": "Lowercase letters",
+  "es": "Letras minúsculas"
+ },
+ {
+  "pt": "Alterar senha",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Reenviar código",
+  "en": "Resend code",
+  "es": "Reenviar código"
+ },
+ {
+  "pt": "Mostrar senha",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Confirme que é você",
+  "en": "Confirm it's you",
+  "es": "Confirme que es usted"
+ },
+ {
+  "pt": "Abra o",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Google Authenticator",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "ou o",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Microsoft Authenticator",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "e digite o código de 6 dígitos da Lya.",
+  "en": "and enter Lya's 6-digit code.",
+  "es": "y escriba el código de 6 dígitos de Lya."
+ },
+ {
+  "pt": "Confirmar",
+  "en": "Confirm",
+  "es": "Confirmar"
+ },
+ {
+  "pt": "Perdi o acesso ao app",
+  "en": "I lost access to the app",
+  "es": "Perdí el acceso a la app"
+ },
+ {
+  "pt": "Criar sua conta",
+  "en": "Create your account",
+  "es": "Crea tu cuenta"
+ },
+ {
+  "pt": "Para quem atende por conta própria. Se sua instituição já usa a Lya, peça o convite ao administrador.",
+  "en": "For independent practitioners. If your institution already uses Lya, ask the administrator for an invitation.",
+  "es": "Para quienes atienden por cuenta propia. Si su institución ya usa Lya, pida la invitación al administrador."
+ },
+ {
+  "pt": "Cadastrar com Google",
+  "en": "Sign up with Google",
+  "es": "Registrarse con Google"
+ },
+ {
+  "pt": "ou com e-mail",
+  "en": "or with email",
+  "es": "o con correo"
+ },
+ {
+  "pt": "Use o e-mail que você mais acessa: enviamos um código para ele.",
+  "en": "Use the email you check most: we send a code to it.",
+  "es": "Usa el correo que más revisas: le enviamos un código."
+ },
+ {
+  "pt": "Continuar",
+  "en": "Continue",
+  "es": "Continuar"
+ },
+ {
+  "pt": "Ao usar a Lya, você concorda com os",
+  "en": "By using Lya, you agree to the",
+  "es": "Al usar Lya, usted acepta los"
+ },
+ {
+  "pt": "Termos de Serviço",
+  "en": "Terms of Service",
+  "es": "Términos de Servicio"
+ },
+ {
+  "pt": "Política de Privacidade",
+  "en": "Privacy Policy",
+  "es": "Política de Privacidad"
+ },
+ {
+  "pt": "Confirme seu e-mail",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Enviamos um código de 6 dígitos para",
+  "en": "We sent a 6-digit code to",
+  "es": "Enviamos un código de 6 dígitos a"
+ },
+ {
+  "pt": "novo.usuario@exemplo.com.br",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": ". Ele vale por 24 horas.",
+  "en": ". It is valid for 24 hours.",
+  "es": ". Vale por 24 horas."
+ },
+ {
+  "pt": "Confirmar e-mail",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Escolha uma conta",
+  "en": "Choose an account",
+  "es": "Elige una cuenta"
+ },
+ {
+  "pt": "para continuar na Lya Health. A Lya recebe só seu nome e e-mail.",
+  "en": "to continue to Lya Health. Lya only receives your name and email.",
+  "es": "para continuar en Lya Health. Lya solo recibe tu nombre y correo."
+ },
+ {
+  "pt": "Dra. Helena Duarte",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "HD",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Helena (conta pessoal)",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "helena.d.pessoal@pessoal.example",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Usar outra conta",
+  "en": "Use another account",
+  "es": "Usar otra cuenta"
+ },
+ {
+  "pt": "A verificação em duas etapas é a do Google; a Lya não pede o código do app.",
+  "en": "Two-step verification is Google's; Lya does not ask for the app code.",
+  "es": "La verificación en dos pasos es la de Google; Lya no pide el código de la app."
+ },
+ {
+  "pt": "Voltar ao login",
+  "en": "Back to login",
+  "es": "Volver al inicio de sesión"
+ },
+ {
+  "pt": "Onde você vai trabalhar hoje?",
+  "en": "Where will you work today?",
+  "es": "¿Dónde vas a trabajar hoy?"
+ },
+ {
+  "pt": "Sua conta está em mais de uma organização. Dá para trocar depois pelo menu do perfil.",
+  "en": "Your account is in more than one organization. You can switch later from the profile menu.",
+  "es": "Tu cuenta está en más de una organización. Puedes cambiar después desde el menú del perfil."
+ },
+ {
+  "pt": "HA",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Hospital Aurora",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Administrador · 3 unidades",
+  "en": "Administrator · 3 units",
+  "es": ""
+ },
+ {
+  "pt": "Médico · Clínica Médica",
+  "en": "Doctor · Internal medicine",
+  "es": "Médico · Clínica médica"
+ },
+ {
+  "pt": "CD",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Consultório Dra. Helena",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Médico particular · plano Gratuito",
+  "en": "Private practice doctor · Free plan",
+  "es": "Médico particular · plan Gratuito"
+ }
+]

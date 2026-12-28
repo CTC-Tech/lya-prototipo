@@ -1,0 +1,187 @@
+[
+ {
+  "pt": "Fluxos",
+  "en": "Flows",
+  "es": "Flujos"
+ },
+ {
+  "pt": "Encadeie Prompts e Funções agente e anexe o fluxo a um agente.",
+  "en": "Chain Prompts and Agent functions and attach the flow to an agent.",
+  "es": "Encadene Prompts y Funciones agente y adjunte el flujo a un agente."
+ },
+ {
+  "pt": "Novo fluxo",
+  "en": "New flow",
+  "es": "Nuevo flujo"
+ },
+ {
+  "pt": "Fluxo",
+  "en": "Flow",
+  "es": "Flujo"
+ },
+ {
+  "pt": "Destino",
+  "en": "Destination",
+  "es": "Destino"
+ },
+ {
+  "pt": "Etapas",
+  "en": "Steps",
+  "es": "Pasos"
+ },
+ {
+  "pt": "Usado em",
+  "en": "Used in",
+  "es": "Usado en"
+ },
+ {
+  "pt": "Status",
+  "en": "Status",
+  "es": "Estado"
+ },
+ {
+  "pt": "Atualizado",
+  "en": "Updated",
+  "es": "Actualizado"
+ },
+ {
+  "pt": "Abrir",
+  "en": "Open",
+  "es": "Abrir"
+ },
+ {
+  "pt": "Alergias e risco na triagem",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Tempo real",
+  "en": "Real time",
+  "es": "Tiempo real"
+ },
+ {
+  "pt": "2 etapas · 2 resultados",
+  "en": "2 steps · 2 results",
+  "es": "2 pasos · 2 resultados"
+ },
+ {
+  "pt": "Nenhum agente",
+  "en": "No agents",
+  "es": "Ningún agente"
+ },
+ {
+  "pt": "Rascunho",
+  "en": "Draft",
+  "es": "Borrador"
+ },
+ {
+  "pt": "Descrição cirúrgica codificada",
+  "en": "Coded surgical description",
+  "es": "Descripción quirúrgica codificada"
+ },
+ {
+  "pt": "Do relato operatório ao material codificado e conferido antes do envio.",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Relatório",
+  "en": "Report",
+  "es": "Informe"
+ },
+ {
+  "pt": "3 etapas · 1 resultado",
+  "en": "3 steps · 1 result",
+  "es": "3 pasos · 1 resultado"
+ },
+ {
+  "pt": "Ortopedia",
+  "en": "Orthopedics",
+  "es": "Ortopedia"
+ },
+ {
+  "pt": "Urologia",
+  "en": "Urology",
+  "es": "Urología"
+ },
+ {
+  "pt": "Publicado",
+  "en": "Published",
+  "es": "Publicado"
+ },
+ {
+  "pt": "Pedido de exames e CID",
+  "en": "Test orders and ICD",
+  "es": "Solicitud de exámenes y CIE"
+ },
+ {
+  "pt": "Lê o relatório e devolve a solicitação de exames e os diagnósticos ligados a…",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "3 etapas · 2 resultados",
+  "en": "3 steps · 2 results",
+  "es": "3 pasos · 2 resultados"
+ },
+ {
+  "pt": "Cardiologia",
+  "en": "Cardiology",
+  "es": "Cardiología"
+ },
+ {
+  "pt": "1–3 de 3 fluxos",
+  "en": "1–3 of 3 flows",
+  "es": "1–3 de 3 flujos"
+ },
+ {
+  "pt": "Por página",
+  "en": "Per page",
+  "es": "Por página"
+ },
+ {
+  "pt": "Digite o nome do fluxo",
+  "en": "Type the flow name",
+  "es": "Escriba el nombre del flujo"
+ },
+ {
+  "pt": "Buscar fluxo",
+  "en": "Search flow",
+  "es": "Buscar flujo"
+ },
+ {
+  "pt": "Ordenar por",
+  "en": "Sort by",
+  "es": "Ordenar por"
+ },
+ {
+  "pt": "Paginação",
+  "en": "Pagination",
+  "es": "Paginación"
+ },
+ {
+  "pt": "Registros por página",
+  "en": "Records per page",
+  "es": "Registros por página"
+ },
+ {
+  "pt": "Excluir este documento?",
+  "en": "Delete this document?",
+  "es": "¿Eliminar este documento?"
+ },
+ {
+  "pt": "A Lya deixa de citá-lo no chat e nos Prompts que o usam. A exclusão fica na Auditoria.",
+  "en": "Lya stops citing it in the chat and in Prompts that use it. The deletion is recorded in the Audit log.",
+  "es": "Lya deja de citarlo en el chat y en los Prompts que lo usan. La eliminación queda en Auditoría."
+ },
+ {
+  "pt": "Cancelar",
+  "en": "Cancel",
+  "es": "Cancelar"
+ },
+ {
+  "pt": "Excluir",
+  "en": "Delete",
+  "es": "Eliminar"
+ }
+]

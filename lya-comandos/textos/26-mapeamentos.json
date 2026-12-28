@@ -1,0 +1,327 @@
+[
+ {
+  "pt": "Mapeamentos de Integração",
+  "en": "Integration mappings",
+  "es": "Mapeos de integración"
+ },
+ {
+  "pt": "Vincule códigos de sistemas externos a agentes",
+  "en": "Link external system codes to agents",
+  "es": "Vincula códigos de sistemas externos con agentes"
+ },
+ {
+  "pt": "Novo mapeamento",
+  "en": "New mapping",
+  "es": "Nuevo mapeo"
+ },
+ {
+  "pt": "Monitoramento",
+  "en": "Monitoring",
+  "es": "Monitoreo"
+ },
+ {
+  "pt": "Mapeamentos",
+  "en": "Mappings",
+  "es": "Mapeos"
+ },
+ {
+  "pt": "Agrupamento dos dados",
+  "en": "Data grouping",
+  "es": "Agrupación de datos"
+ },
+ {
+  "pt": "Proposta",
+  "en": "Proposal",
+  "es": "Propuesta"
+ },
+ {
+  "pt": "Grupo",
+  "en": "Group",
+  "es": "Grupo"
+ },
+ {
+  "pt": "Código",
+  "en": "Code",
+  "es": "Código"
+ },
+ {
+  "pt": "Nome",
+  "en": "Name",
+  "es": "Nombre"
+ },
+ {
+  "pt": "Agentes vinculados",
+  "en": "Linked agents",
+  "es": "Agentes vinculados"
+ },
+ {
+  "pt": "Status",
+  "en": "Status",
+  "es": "Estado"
+ },
+ {
+  "pt": "Editar",
+  "en": "Edit",
+  "es": "Editar"
+ },
+ {
+  "pt": "HA",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "AD",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Admissão",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Clínica Médica",
+  "en": "Internal medicine",
+  "es": "Clínica médica"
+ },
+ {
+  "pt": "Ativo",
+  "en": "Active",
+  "es": "Activo"
+ },
+ {
+  "pt": "AL",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Sumário de alta",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Cardiologia",
+  "en": "Cardiology",
+  "es": "Cardiología"
+ },
+ {
+  "pt": "DC",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Descrição cirúrgica",
+  "en": "Surgical description",
+  "es": "Descripción quirúrgica"
+ },
+ {
+  "pt": "Ortopedia · Cirurgia",
+  "en": "Orthopedics · Surgery",
+  "es": "Ortopedia · Cirugía"
+ },
+ {
+  "pt": "Evolução de enfermagem",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Enfermagem",
+  "en": "Nursing",
+  "es": "Enfermería"
+ },
+ {
+  "pt": "EM",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Evolução médica",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Oncologia",
+  "en": "Oncology",
+  "es": "Oncología"
+ },
+ {
+  "pt": "OLD",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Evolução (formato antigo)",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Nenhum",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Inativo",
+  "en": "Inactive",
+  "es": "Inactivo"
+ },
+ {
+  "pt": "PA",
+  "en": "BP",
+  "es": "PA"
+ },
+ {
+  "pt": "Atendimento no pronto-socorro",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Pronto-socorro",
+  "en": "Emergency room",
+  "es": "Urgencias"
+ },
+ {
+  "pt": "PC",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Parecer de cardiologia",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "1–8 de 8 mapeamentos",
+  "en": "1–8 of 8 mappings",
+  "es": "1–8 de 8 mapeos"
+ },
+ {
+  "pt": "Por página",
+  "en": "Per page",
+  "es": "Por página"
+ },
+ {
+  "pt": "Buscar por código ou nome",
+  "en": "Search by code or name",
+  "es": "Buscar por código o nombre"
+ },
+ {
+  "pt": "Buscar",
+  "en": "Search",
+  "es": "Buscar"
+ },
+ {
+  "pt": "Ordenar por",
+  "en": "Sort by",
+  "es": "Ordenar por"
+ },
+ {
+  "pt": "Paginação",
+  "en": "Pagination",
+  "es": "Paginación"
+ },
+ {
+  "pt": "Registros por página",
+  "en": "Records per page",
+  "es": "Registros por página"
+ },
+ {
+  "pt": "Editar mapeamento",
+  "en": "Edit mapeamento",
+  "es": ""
+ },
+ {
+  "pt": "Defina o código, o grupo e o agente vinculado",
+  "en": "Set the code, the group and the linked agent",
+  "es": "Defina el código, el grupo y el agente vinculado"
+ },
+ {
+  "pt": "IDENTIFICAÇÃO",
+  "en": "IDENTIFICATION",
+  "es": "IDENTIFICACIÓN"
+ },
+ {
+  "pt": "Agrupa mapeamentos por integração. Escolha um existente ou digite um novo.",
+  "en": "Groups mappings by integration. Choose an existing one or type a new one.",
+  "es": "Agrupa mapeos por integración. Elija uno existente o escriba uno nuevo."
+ },
+ {
+  "pt": "Único dentro do grupo.",
+  "en": "Unique within the group.",
+  "es": "Único dentro del grupo."
+ },
+ {
+  "pt": "VÍNCULO",
+  "en": "LINK",
+  "es": "VÍNCULO"
+ },
+ {
+  "pt": "Opcional. Os agentes que geram o conteúdo para este código. Você pode vincular mais de um.",
+  "en": "Optional. The agents that generate the content for this code. You can link more than one.",
+  "es": "Opcional. Los agentes que generan el contenido para este código. Puede vincular más de uno."
+ },
+ {
+  "pt": "SITUAÇÃO",
+  "en": "STATUS",
+  "es": "SITUACIÓN"
+ },
+ {
+  "pt": "Mapeamentos inativos ficam ocultos e não são usados na integração.",
+  "en": "Inactive mappings are hidden and not used in the integration.",
+  "es": "Los mapeos inactivos quedan ocultos y no se usan en la integración."
+ },
+ {
+  "pt": "Excluir",
+  "en": "Delete",
+  "es": "Eliminar"
+ },
+ {
+  "pt": "Cancelar",
+  "en": "Cancel",
+  "es": "Cancelar"
+ },
+ {
+  "pt": "Salvar",
+  "en": "Save",
+  "es": "Guardar"
+ },
+ {
+  "pt": "ex.: HA",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "ex.: H3",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "ex.: Evolução médica",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Remover Clínica Médica",
+  "en": "Remove Internal medicine",
+  "es": "Quitar Clínica médica"
+ },
+ {
+  "pt": "Remover Cardiologia",
+  "en": "Remove Cardiology",
+  "es": "Quitar Cardiología"
+ },
+ {
+  "pt": "Alternar",
+  "en": "Toggle",
+  "es": "Alternar"
+ },
+ {
+  "pt": "Excluir este documento?",
+  "en": "Delete this document?",
+  "es": "¿Eliminar este documento?"
+ },
+ {
+  "pt": "A Lya deixa de citá-lo no chat e nos Prompts que o usam. A exclusão fica na Auditoria.",
+  "en": "Lya stops citing it in the chat and in Prompts that use it. The deletion is recorded in the Audit log.",
+  "es": "Lya deja de citarlo en el chat y en los Prompts que lo usan. La eliminación queda en Auditoría."
+ }
+]

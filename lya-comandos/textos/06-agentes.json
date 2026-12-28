@@ -1,0 +1,457 @@
+[
+ {
+  "pt": "Agentes",
+  "en": "Agents",
+  "es": "Agentes"
+ },
+ {
+  "pt": "Dois tipos: o agente de tempo real conduz o atendimento ao vivo; o agente de relatório monta o relatório e os documentos ao final.",
+  "en": "Two types: the real-time agent guides the live consultation; the report agent builds the documents.",
+  "es": "Dos tipos: el agente en tiempo real guía la atención en vivo; el agente de informe arma los documentos."
+ },
+ {
+  "pt": "Novo agente de tempo real",
+  "en": "New real-time agent",
+  "es": "Nuevo agente en tiempo real"
+ },
+ {
+  "pt": "Novo agente de relatório",
+  "en": "New report agent",
+  "es": "Nuevo agente de informe"
+ },
+ {
+  "pt": "Personalizados",
+  "en": "Custom",
+  "es": "Personalizados"
+ },
+ {
+  "pt": "Padrão da Lya",
+  "en": "Lya default",
+  "es": "Predeterminado de Lya"
+ },
+ {
+  "pt": "Agente",
+  "en": "Agent",
+  "es": "Agente"
+ },
+ {
+  "pt": "Tipo",
+  "en": "Type",
+  "es": "Tipo"
+ },
+ {
+  "pt": "Prompts",
+  "en": "Prompts",
+  "es": "Prompts"
+ },
+ {
+  "pt": "Fluxo cirúrgico",
+  "en": "Surgical flow",
+  "es": "Flujo quirúrgico"
+ },
+ {
+  "pt": "Grupo",
+  "en": "Group",
+  "es": "Grupo"
+ },
+ {
+  "pt": "Editar",
+  "en": "Edit",
+  "es": "Editar"
+ },
+ {
+  "pt": "Ortopedia · Cirurgia",
+  "en": "Orthopedics · Surgery",
+  "es": "Ortopedia · Cirugía"
+ },
+ {
+  "pt": "Descrição cirúrgica de ortopedia, com sugestão de OPME e check-lists do centro cirúrgico.",
+  "en": "Orthopedic surgical description, with OPME suggestions and operating room checklists.",
+  "es": "Descripción quirúrgica de ortopedia, con sugerencia de OPME y listas de verificación del quirófano."
+ },
+ {
+  "pt": "Tempo real",
+  "en": "Real time",
+  "es": "Tiempo real"
+ },
+ {
+  "pt": "Sim",
+  "en": "Yes",
+  "es": "Sí"
+ },
+ {
+  "pt": "Centro cirúrgico",
+  "en": "Operating room",
+  "es": "Quirófano"
+ },
+ {
+  "pt": "Cardiologia",
+  "en": "Cardiology",
+  "es": "Cardiología"
+ },
+ {
+  "pt": "Agente de atendimento ambulatorial de cardiologia.",
+  "en": "Cardiology outpatient consultation agent.",
+  "es": "Agente de atención ambulatoria de cardiología."
+ },
+ {
+  "pt": "Não",
+  "en": "No",
+  "es": "No"
+ },
+ {
+  "pt": "Pronto-socorro",
+  "en": "Emergency room",
+  "es": "Urgencias"
+ },
+ {
+  "pt": "Agente de Pronto-socorro.",
+  "en": "Emergency room agent.",
+  "es": "Agente de Urgencias."
+ },
+ {
+  "pt": "Padrão",
+  "en": "Default",
+  "es": "Predeterminado"
+ },
+ {
+  "pt": "Urologia",
+  "en": "Urology",
+  "es": "Urología"
+ },
+ {
+  "pt": "Agente de Urologia.",
+  "en": "Urology agent.",
+  "es": "Agente de Urología."
+ },
+ {
+  "pt": "Agente de Centro cirúrgico.",
+  "en": "Operating room agent.",
+  "es": "Agente de Quirófano."
+ },
+ {
+  "pt": "Neurologia · Ambulatório",
+  "en": "Neurology · Outpatient clinic",
+  "es": "Neurología · Ambulatorio"
+ },
+ {
+  "pt": "Agente de Neurologia · Ambulatório.",
+  "en": "Neurology agent · Outpatient clinic.",
+  "es": "Agente de Neurología · Ambulatorio."
+ },
+ {
+  "pt": "Ortopedia · Ambulatório",
+  "en": "Orthopedics · Outpatient clinic",
+  "es": "Ortopedia · Ambulatorio"
+ },
+ {
+  "pt": "Agente de Ortopedia · Ambulatório.",
+  "en": "Orthopedics agent · Outpatient clinic.",
+  "es": "Agente de Ortopedia · Ambulatorio."
+ },
+ {
+  "pt": "Pediatria · Ambulatório",
+  "en": "Pediatrics · Outpatient clinic",
+  "es": "Pediatría · Ambulatorio"
+ },
+ {
+  "pt": "Agente de Pediatria · Ambulatório.",
+  "en": "Pediatrics agent · Outpatient clinic.",
+  "es": "Agente de Pediatría · Ambulatorio."
+ },
+ {
+  "pt": "Ginecologia · Ambulatório",
+  "en": "Gynecology · Outpatient clinic",
+  "es": "Ginecología · Ambulatorio"
+ },
+ {
+  "pt": "Agente de Ginecologia · Ambulatório.",
+  "en": "Gynecology agent · Outpatient clinic.",
+  "es": "Agente de Ginecología · Ambulatorio."
+ },
+ {
+  "pt": "Oncologia · Ambulatório",
+  "en": "Oncology · Outpatient clinic",
+  "es": "Oncología · Ambulatorio"
+ },
+ {
+  "pt": "Agente de Oncologia · Ambulatório.",
+  "en": "Oncology agent · Outpatient clinic.",
+  "es": "Agente de Oncología · Ambulatorio."
+ },
+ {
+  "pt": "1–10 de 54 agentes",
+  "en": "1–10 of 54 agents",
+  "es": ""
+ },
+ {
+  "pt": "Por página",
+  "en": "Per page",
+  "es": "Por página"
+ },
+ {
+  "pt": "Nome do agente",
+  "en": "Agent name",
+  "es": "Nombre del agente"
+ },
+ {
+  "pt": "Buscar agente",
+  "en": "Search agent",
+  "es": "Buscar agente"
+ },
+ {
+  "pt": "Tipo de agente",
+  "en": "Agent type",
+  "es": "Tipo de agente"
+ },
+ {
+  "pt": "Prompt",
+  "en": "Prompt",
+  "es": "Prompt"
+ },
+ {
+  "pt": "Ordenação",
+  "en": "Sort order",
+  "es": "Orden"
+ },
+ {
+  "pt": "Ortopedia · Cirurgia: Descrição cirúrgica de ortopedia, com sugestão de OPME e check-lists do centro cirúrgico.",
+  "en": "Orthopedics · Cirurgia: Descrição cirúrgica de ortopedia, com sugestão de OPME e check-lists do centro cirúrgico.",
+  "es": ""
+ },
+ {
+  "pt": "Ver os Prompts deste agente",
+  "en": "See this agent's Prompts",
+  "es": "Ver los Prompts de este agente"
+ },
+ {
+  "pt": "Ver os Prompts de Ortopedia · Cirurgia",
+  "en": "See the Prompts of Orthopedics · Surgery",
+  "es": "Ver los Prompts de Ortopedia · Cirugía"
+ },
+ {
+  "pt": "Cardiologia: Agente de atendimento ambulatorial de cardiologia.",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Ver os Prompts de Cardiologia",
+  "en": "See the Prompts of Cardiology",
+  "es": "Ver los Prompts de Cardiología"
+ },
+ {
+  "pt": "Pronto-socorro: Agente de Pronto-socorro.",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Ver os Prompts de Pronto-socorro",
+  "en": "See the Prompts of Emergency room",
+  "es": "Ver los Prompts de Urgencias"
+ },
+ {
+  "pt": "Urologia: Agente de Urologia.",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Ver os Prompts de Urologia",
+  "en": "See the Prompts of Urology",
+  "es": "Ver los Prompts de Urología"
+ },
+ {
+  "pt": "Centro cirúrgico: Agente de Centro cirúrgico.",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Ver os Prompts de Centro cirúrgico",
+  "en": "See the Prompts of Operating room",
+  "es": "Ver los Prompts de Quirófano"
+ },
+ {
+  "pt": "Neurologia · Ambulatório: Agente de Neurologia · Ambulatório.",
+  "en": "Neurology · Ambulatório: Agente de Neurologia · Ambulatório.",
+  "es": "Neurología · Ambulatório: Agente de Neurologia · Ambulatório."
+ },
+ {
+  "pt": "Ver os Prompts de Neurologia · Ambulatório",
+  "en": "See the Prompts of Neurology · Outpatient clinic",
+  "es": "Ver los Prompts de Neurología · Ambulatorio"
+ },
+ {
+  "pt": "Ortopedia · Ambulatório: Agente de Ortopedia · Ambulatório.",
+  "en": "Orthopedics · Ambulatório: Agente de Ortopedia · Ambulatório.",
+  "es": ""
+ },
+ {
+  "pt": "Ver os Prompts de Ortopedia · Ambulatório",
+  "en": "See the Prompts of Orthopedics · Outpatient clinic",
+  "es": "Ver los Prompts de Ortopedia · Ambulatorio"
+ },
+ {
+  "pt": "Pediatria · Ambulatório: Agente de Pediatria · Ambulatório.",
+  "en": "Pediatrics · Ambulatório: Agente de Pediatria · Ambulatório.",
+  "es": "Pediatría · Ambulatório: Agente de Pediatria · Ambulatório."
+ },
+ {
+  "pt": "Ver os Prompts de Pediatria · Ambulatório",
+  "en": "See the Prompts of Pediatrics · Outpatient clinic",
+  "es": "Ver los Prompts de Pediatría · Ambulatorio"
+ },
+ {
+  "pt": "Ginecologia · Ambulatório: Agente de Ginecologia · Ambulatório.",
+  "en": "Gynecology · Ambulatório: Agente de Ginecologia · Ambulatório.",
+  "es": "Ginecología · Ambulatório: Agente de Ginecologia · Ambulatório."
+ },
+ {
+  "pt": "Ver os Prompts de Ginecologia · Ambulatório",
+  "en": "See the Prompts of Gynecology · Outpatient clinic",
+  "es": "Ver los Prompts de Ginecología · Ambulatorio"
+ },
+ {
+  "pt": "Oncologia · Ambulatório: Agente de Oncologia · Ambulatório.",
+  "en": "Oncology · Ambulatório: Agente de Oncologia · Ambulatório.",
+  "es": "Oncología · Ambulatório: Agente de Oncologia · Ambulatório."
+ },
+ {
+  "pt": "Ver os Prompts de Oncologia · Ambulatório",
+  "en": "See the Prompts of Oncology · Outpatient clinic",
+  "es": "Ver los Prompts de Oncología · Ambulatorio"
+ },
+ {
+  "pt": "Paginação",
+  "en": "Pagination",
+  "es": "Paginación"
+ },
+ {
+  "pt": "Registros por página",
+  "en": "Records per page",
+  "es": "Registros por página"
+ },
+ {
+  "pt": "Página anterior",
+  "en": "Previous page",
+  "es": "Página anterior"
+ },
+ {
+  "pt": "Página 1",
+  "en": "Page 1",
+  "es": ""
+ },
+ {
+  "pt": "Página 2",
+  "en": "Page 2",
+  "es": ""
+ },
+ {
+  "pt": "Página 5",
+  "en": "Page 5",
+  "es": ""
+ },
+ {
+  "pt": "Página 6",
+  "en": "Page 6",
+  "es": ""
+ },
+ {
+  "pt": "Próxima página",
+  "en": "Next page",
+  "es": "Página siguiente"
+ },
+ {
+  "pt": "Prompts deste agente de tempo real.",
+  "en": "Prompts of this real-time agent.",
+  "es": "Prompts de este agente en tiempo real."
+ },
+ {
+  "pt": "Em tempo real",
+  "en": "In real time",
+  "es": "En tiempo real"
+ },
+ {
+  "pt": "Durante o atendimento · 3",
+  "en": "During the consultation · 3",
+  "es": "Durante la consulta · 3"
+ },
+ {
+  "pt": "Check-list cirúrgico",
+  "en": "Surgical checklist",
+  "es": "Lista de verificación quirúrgica"
+ },
+ {
+  "pt": "Sugestões de OPME",
+  "en": "OPME suggestions",
+  "es": "Sugerencias de OPME"
+ },
+ {
+  "pt": "Função agente",
+  "en": "Agent function",
+  "es": "Función agente"
+ },
+ {
+  "pt": "Fique atento!",
+  "en": "Heads up!",
+  "es": "¡Atención!"
+ },
+ {
+  "pt": "Aviso fixo",
+  "en": "Fixed notice",
+  "es": "Aviso fijo"
+ },
+ {
+  "pt": "Relatório",
+  "en": "Report",
+  "es": "Informe"
+ },
+ {
+  "pt": "Ao gerar o relatório · 3",
+  "en": "When the report is generated · 3",
+  "es": "Al generar el informe · 3"
+ },
+ {
+  "pt": "Descrição cirúrgica",
+  "en": "Surgical description",
+  "es": "Descripción quirúrgica"
+ },
+ {
+  "pt": "OPME codificado",
+  "en": "Coded OPME",
+  "es": "OPME codificado"
+ },
+ {
+  "pt": "Auditoria do conteúdo",
+  "en": "Content audit",
+  "es": "Auditoría del contenido"
+ },
+ {
+  "pt": "Fechar",
+  "en": "Close",
+  "es": "Cerrar"
+ },
+ {
+  "pt": "Abrir agente",
+  "en": "Open agent",
+  "es": "Abrir agente"
+ },
+ {
+  "pt": "Excluir este documento?",
+  "en": "Delete this document?",
+  "es": "¿Eliminar este documento?"
+ },
+ {
+  "pt": "A Lya deixa de citá-lo no chat e nos Prompts que o usam. A exclusão fica na Auditoria.",
+  "en": "Lya stops citing it in the chat and in Prompts that use it. The deletion is recorded in the Audit log.",
+  "es": "Lya deja de citarlo en el chat y en los Prompts que lo usan. La eliminación queda en Auditoría."
+ },
+ {
+  "pt": "Cancelar",
+  "en": "Cancel",
+  "es": "Cancelar"
+ },
+ {
+  "pt": "Excluir",
+  "en": "Delete",
+  "es": "Eliminar"
+ }
+]

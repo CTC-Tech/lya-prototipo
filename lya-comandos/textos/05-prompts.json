@@ -1,0 +1,397 @@
+[
+ {
+  "pt": "Prompts",
+  "en": "Prompts",
+  "es": "Prompts"
+ },
+ {
+  "pt": "O que a Lya executa durante ou depois do atendimento. Os agentes escolhem quais usar.",
+  "en": "What Lya runs during or after the consultation. Agents choose which ones to use.",
+  "es": "Lo que Lya ejecuta durante o después de la consulta. Los agentes eligen cuáles usar."
+ },
+ {
+  "pt": "Novo Prompt",
+  "en": "New Prompt",
+  "es": "Nuevo Prompt"
+ },
+ {
+  "pt": "Personalizados",
+  "en": "Custom",
+  "es": "Personalizados"
+ },
+ {
+  "pt": "Padrão da Lya",
+  "en": "Lya default",
+  "es": "Predeterminado de Lya"
+ },
+ {
+  "pt": "Todos",
+  "en": "All",
+  "es": "Todos"
+ },
+ {
+  "pt": "Prompt",
+  "en": "Prompt",
+  "es": "Prompt"
+ },
+ {
+  "pt": "Função agente",
+  "en": "Agent function",
+  "es": "Función agente"
+ },
+ {
+  "pt": "Aviso fixo",
+  "en": "Fixed notice",
+  "es": "Aviso fijo"
+ },
+ {
+  "pt": "Tipo",
+  "en": "Type",
+  "es": "Tipo"
+ },
+ {
+  "pt": "Onde aparece",
+  "en": "Where it appears",
+  "es": "Dónde aparece"
+ },
+ {
+  "pt": "Formato",
+  "en": "Format",
+  "es": "Formato"
+ },
+ {
+  "pt": "Lê",
+  "en": "Reads",
+  "es": "Lee"
+ },
+ {
+  "pt": "Versão",
+  "en": "Version",
+  "es": "Versión"
+ },
+ {
+  "pt": "Em agentes",
+  "en": "In agents",
+  "es": "En agentes"
+ },
+ {
+  "pt": "Status",
+  "en": "Status",
+  "es": "Estado"
+ },
+ {
+  "pt": "Editar",
+  "en": "Edit",
+  "es": "Editar"
+ },
+ {
+  "pt": "Triagem de risco do paciente",
+  "en": "Patient risk triage",
+  "es": "Triaje de riesgo del paciente"
+ },
+ {
+  "pt": "Classificação de risco e sinais vitais da triagem de enfermagem",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Tempo real",
+  "en": "Real time",
+  "es": "Tiempo real"
+ },
+ {
+  "pt": "Indicadores",
+  "en": "Indicators",
+  "es": "Indicadores"
+ },
+ {
+  "pt": "Integração, Transcrição, Minhas anotações",
+  "en": "Integration, Transcript, My notes",
+  "es": "Integración, Transcripción, Mis notas"
+ },
+ {
+  "pt": "Publicado",
+  "en": "Published",
+  "es": "Publicado"
+ },
+ {
+  "pt": "Fatores de risco cardiovascular",
+  "en": "Cardiovascular risk factors",
+  "es": "Factores de riesgo cardiovascular"
+ },
+ {
+  "pt": "Fatores relatados durante o atendimento",
+  "en": "Factors reported during the consultation",
+  "es": "Factores referidos durante la consulta"
+ },
+ {
+  "pt": "Tags",
+  "en": "Tags",
+  "es": "Etiquetas"
+ },
+ {
+  "pt": "Transcrição",
+  "en": "Transcription",
+  "es": "Transcripción"
+ },
+ {
+  "pt": "Check-list cirúrgico",
+  "en": "Surgical checklist",
+  "es": "Lista de verificación quirúrgica"
+ },
+ {
+  "pt": "Preparação e intraoperatório, marcados pela fala",
+  "en": "Preparation and intraoperative, marked by speech",
+  "es": "Preparación e intraoperatorio, marcados por la voz"
+ },
+ {
+  "pt": "Checklist",
+  "en": "Checklist",
+  "es": "Lista de verificación"
+ },
+ {
+  "pt": "Transcrição, Descrição cirúrgica",
+  "en": "Transcript, Surgical description",
+  "es": "Transcripción, Descripción quirúrgica"
+ },
+ {
+  "pt": "Sugestões de OPME",
+  "en": "OPME suggestions",
+  "es": "Sugerencias de OPME"
+ },
+ {
+  "pt": "Material de OPME disponível para a cirurgia; o médico marca e informa a quantidade usada",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Transcrição, Integração",
+  "en": "Transcript, Integration",
+  "es": "Transcripción, Integración"
+ },
+ {
+  "pt": "Evolução estruturada",
+  "en": "Structured progress note",
+  "es": "Evolución estructurada"
+ },
+ {
+  "pt": "Evolução com narrativa, sinais vitais e medicamentos em tabela",
+  "en": "Progress note with narrative, vital signs and a medication table",
+  "es": "Evolución con narrativa, signos vitales y tabla de medicamentos"
+ },
+ {
+  "pt": "Relatório",
+  "en": "Report",
+  "es": "Informe"
+ },
+ {
+  "pt": "Texto",
+  "en": "Text",
+  "es": "Texto"
+ },
+ {
+  "pt": "Transcrição, Minhas anotações, Integração",
+  "en": "Transcript, My notes, Integration",
+  "es": "Transcripción, Mis notas, Integración"
+ },
+ {
+  "pt": "Descrição cirúrgica",
+  "en": "Surgical description",
+  "es": "Descripción quirúrgica"
+ },
+ {
+  "pt": "Relato operatório no modelo da instituição",
+  "en": "Operative report in the institution's template",
+  "es": "Informe operatorio en el modelo de la institución"
+ },
+ {
+  "pt": "Transcrição, Descrição cirúrgica, Minhas anotações",
+  "en": "Transcript, Surgical description, My notes",
+  "es": "Transcripción, Descripción quirúrgica, Mis anotaciones"
+ },
+ {
+  "pt": "OPME codificado",
+  "en": "Coded OPME",
+  "es": "OPME codificado"
+ },
+ {
+  "pt": "Seção fixa do relatório: codifica o que o médico marcou e compara com o disponível",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Auditoria do conteúdo",
+  "en": "Content audit",
+  "es": "Auditoría del contenido"
+ },
+ {
+  "pt": "Confere se o relatório tem o que precisa antes de enviar",
+  "en": "Checks the report has what it needs before sending",
+  "es": "Comprueba que el informe tenga lo necesario antes de enviar"
+ },
+ {
+  "pt": "Transcrição, Minhas anotações",
+  "en": "Transcript, My notes",
+  "es": "Transcripción, Mis anotaciones"
+ },
+ {
+  "pt": "Antecedentes obstétricos",
+  "en": "Obstetric history",
+  "es": "Antecedentes obstétricos"
+ },
+ {
+  "pt": "G P A, idade gestacional e intercorrências",
+  "en": "G P A, gestational age and complications",
+  "es": "G P A, edad gestacional e intercurrencias"
+ },
+ {
+  "pt": "Rascunho",
+  "en": "Draft",
+  "es": "Borrador"
+ },
+ {
+  "pt": "Fique atento!",
+  "en": "Heads up!",
+  "es": "¡Atención!"
+ },
+ {
+  "pt": "Lembrete de abrir a descrição cirúrgica no prontuário",
+  "en": "Reminder to open the surgical description in the medical record",
+  "es": "Recordatorio de abrir la descripción quirúrgica en la historia clínica"
+ },
+ {
+  "pt": "Estático",
+  "en": "Static",
+  "es": "Estático"
+ },
+ {
+  "pt": "conteúdo fixo",
+  "en": "fixed content",
+  "es": "contenido fijo"
+ },
+ {
+  "pt": "1–10 de 13 Prompts",
+  "en": "1–10 of 13 Prompts",
+  "es": ""
+ },
+ {
+  "pt": "Por página",
+  "en": "Per page",
+  "es": "Por página"
+ },
+ {
+  "pt": "Nome ou descrição",
+  "en": "Name or description",
+  "es": "Nombre o descripción"
+ },
+ {
+  "pt": "Buscar Prompt",
+  "en": "Search Prompt",
+  "es": "Buscar Prompt"
+ },
+ {
+  "pt": "Ordenação",
+  "en": "Sort order",
+  "es": "Orden"
+ },
+ {
+  "pt": "Triagem de risco do paciente: Classificação de risco e sinais vitais da triagem de enfermagem",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Fatores de risco cardiovascular: Fatores relatados durante o atendimento",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Check-list cirúrgico: Preparação e intraoperatório, marcados pela fala",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Sugestões de OPME: Material de OPME disponível para a cirurgia; o médico marca e informa a quantidade usada",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Evolução estruturada: Evolução com narrativa, sinais vitais e medicamentos em tabela",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Descrição cirúrgica: Relato operatório no modelo da instituição",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "OPME codificado: Seção fixa do relatório: codifica o que o médico marcou e compara com o disponível",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Auditoria do conteúdo: Confere se o relatório tem o que precisa antes de enviar",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Antecedentes obstétricos: G P A, idade gestacional e intercorrências",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Fique atento!: Lembrete de abrir a descrição cirúrgica no prontuário",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Paginação",
+  "en": "Pagination",
+  "es": "Paginación"
+ },
+ {
+  "pt": "Registros por página",
+  "en": "Records per page",
+  "es": "Registros por página"
+ },
+ {
+  "pt": "Página anterior",
+  "en": "Previous page",
+  "es": "Página anterior"
+ },
+ {
+  "pt": "Página 1",
+  "en": "Page 1",
+  "es": ""
+ },
+ {
+  "pt": "Página 2",
+  "en": "Page 2",
+  "es": ""
+ },
+ {
+  "pt": "Próxima página",
+  "en": "Next page",
+  "es": "Página siguiente"
+ },
+ {
+  "pt": "Excluir este documento?",
+  "en": "Delete this document?",
+  "es": "¿Eliminar este documento?"
+ },
+ {
+  "pt": "A Lya deixa de citá-lo no chat e nos Prompts que o usam. A exclusão fica na Auditoria.",
+  "en": "Lya stops citing it in the chat and in Prompts that use it. The deletion is recorded in the Audit log.",
+  "es": "Lya deja de citarlo en el chat y en los Prompts que lo usan. La eliminación queda en Auditoría."
+ },
+ {
+  "pt": "Cancelar",
+  "en": "Cancel",
+  "es": "Cancelar"
+ },
+ {
+  "pt": "Excluir",
+  "en": "Delete",
+  "es": "Eliminar"
+ }
+]

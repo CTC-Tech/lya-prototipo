@@ -22,13 +22,23 @@ Exceção aceita: com a faixa de aviso aberta, Pacientes rola 7 px em 1280×720,
 | `prototipo-lya.html` | Protótipo completo em um único HTML (CSS, JS e dados de exemplo juntos). |
 | `lya-ao-vivo.html` | **Guia de orientação:** benchmark, decisões, fluxos por tela, design system, métricas. |
 | `jornada-inicial-lya.html` | Jornada inicial do cliente: 8 etapas, textos das dicas, vídeos e decisões D01 a D06. |
+| `guia-por-tela.html` | **Guia de reconstrução:** 39 telas com fotos, medidas, regras, acesso e o comando de cada uma. |
+| `lya-comandos/` | 48 comandos para o Claude Code, um por tela, com fotos, medidas e textos em três idiomas. |
 | `calculadoras/` | As 74 calculadoras e 4 escalas: especificação (`README.md`), cálculos prontos em JavaScript (`calculadoras-lya.js`) e uma página de teste (`index.html`). Validadas pela Erika em 28/12/2026. |
 | `prototipo-lya-audita.html` | Cópia do protótipo com o módulo **Lya Audita** (contas hospitalares), com telas ilustrativas. Não recebe todos os ajustes do protótipo principal. |
 | `prototipo-lateral.html` | Demonstração da Lya em um painel lateral ao lado da chamada ou do prontuário. Ideia em avaliação. |
 | `extensao-chrome/` | Extensão de teste que abre o protótipo no painel lateral do Chrome. Instalação em `LEIA-ME.txt`. |
 | `assets/` | Logos, imagens da tela de login, foto de exemplo e desenho dos Avisos. |
 
-O **guia de reconstrução por tela** (fotos, medidas e acesso por perfil de cada tela) fica fora deste repositório e é enviado pela equipe de produto.
+## Para construir as telas
+
+1. Leia **[`lya-comandos/LEIA-PRIMEIRO.md`](lya-comandos/LEIA-PRIMEIRO.md)** e **[`lya-comandos/00-REGRAS.md`](lya-comandos/00-REGRAS.md)**.
+2. Abra o **[guia por tela](https://ctc-tech.github.io/lya-prototipo/guia-por-tela.html)**: fotos, medidas, estados, acesso por perfil e critérios de pronto.
+3. Copie a pasta `lya-comandos` para a raiz do projeto do front, fora do Git dele, e siga a **[lista de comandos](lya-comandos/LISTA-DE-COMANDOS.md)**, uma tela por vez.
+
+A pasta `lya-comandos/referencia` é uma cópia de 28/12/2026. Se houver diferença, vale o protótipo da raiz.
+
+**Este repositório é público:** não colocar aqui código do produto, endereço interno, senha nem dado de paciente.
 
 ## Como o protótipo funciona
 

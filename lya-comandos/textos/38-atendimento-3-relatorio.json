@@ -1,0 +1,1252 @@
+[
+ {
+  "pt": "PM",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Paulo Mendes",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "54 anos · Unimed",
+  "en": "54 years old · Unimed",
+  "es": "54 años · Unimed"
+ },
+ {
+  "pt": "Encerrar atendimento",
+  "en": "End consultation",
+  "es": "Finalizar consulta"
+ },
+ {
+  "pt": "Para encerrar, crie um documento no",
+  "en": "To end the consultation, create a document using",
+  "es": "Para finalizar, cree un documento en"
+ },
+ {
+  "pt": "ao lado de Minhas notas.",
+  "en": "next to My notes.",
+  "es": "junto a Mis notas."
+ },
+ {
+  "pt": "Em tempo real",
+  "en": "In real time",
+  "es": "En tiempo real"
+ },
+ {
+  "pt": "Dados Clínicos",
+  "en": "Clinical data",
+  "es": "Datos clínicos"
+ },
+ {
+  "pt": "Transcrição",
+  "en": "Transcription",
+  "es": "Transcripción"
+ },
+ {
+  "pt": "Minhas notas",
+  "en": "My notes",
+  "es": "Mis notas"
+ },
+ {
+  "pt": "Triagem de risco do paciente",
+  "en": "Patient risk triage",
+  "es": "Triaje de riesgo del paciente"
+ },
+ {
+  "pt": "Fluxograma",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Diarreia e vômitos",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Discriminador",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Diarreia com sangue há 3 semanas, sinais vitais estáveis",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "PA · mmHg",
+  "en": "BP · mmHg",
+  "es": ""
+ },
+ {
+  "pt": "FC · bpm",
+  "en": "HR · bpm",
+  "es": ""
+ },
+ {
+  "pt": "FR · irpm",
+  "en": "FR · breaths/min",
+  "es": "FR · rpm"
+ },
+ {
+  "pt": "SatO₂",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Tax · °C",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Dor · 0 a 10",
+  "en": "Dor · 0 to 10",
+  "es": ""
+ },
+ {
+  "pt": "Queixa principal",
+  "en": "Chief complaint",
+  "es": "Motivo de consulta"
+ },
+ {
+  "pt": "aguardando",
+  "en": "waiting",
+  "es": "en espera"
+ },
+ {
+  "pt": "Registra o motivo do atendimento assim que o paciente contar.",
+  "en": "Records the reason for the consultation as soon as the patient tells it.",
+  "es": "Registra el motivo de la consulta en cuanto el paciente lo cuente."
+ },
+ {
+  "pt": "Hipóteses diagnósticas",
+  "en": "Diagnostic hypotheses",
+  "es": "Hipótesis diagnósticas"
+ },
+ {
+  "pt": "Sugere hipóteses com CID quando houver dados suficientes na conversa.",
+  "en": "Suggests hypotheses with ICD codes when there is enough data in the conversation.",
+  "es": "Sugiere hipótesis con CIE cuando haya datos suficientes en la conversación."
+ },
+ {
+  "pt": "Check-list",
+  "en": "Checklist",
+  "es": "Lista de verificación"
+ },
+ {
+  "pt": "Queixa principal registrada",
+  "en": "Chief complaint recorded",
+  "es": "Motivo de consulta registrado"
+ },
+ {
+  "pt": "Adesão ao tratamento avaliada",
+  "en": "Treatment adherence assessed",
+  "es": "Adherencia al tratamiento evaluada"
+ },
+ {
+  "pt": "Medicações revisadas",
+  "en": "Medications reviewed",
+  "es": "Medicaciones revisadas"
+ },
+ {
+  "pt": "Alergias confirmadas",
+  "en": "Allergies confirmed",
+  "es": "Alergias confirmadas"
+ },
+ {
+  "pt": "Sangue e febre investigados",
+  "en": "Blood and fever investigated",
+  "es": "Sangre y fiebre investigadas"
+ },
+ {
+  "pt": "Sinais vitais",
+  "en": "Vital signs",
+  "es": "Signos vitales"
+ },
+ {
+  "pt": "Exame físico abdominal",
+  "en": "Abdominal physical exam",
+  "es": "Examen físico abdominal"
+ },
+ {
+  "pt": "Peso registrado",
+  "en": "Weight recorded",
+  "es": "Peso registrado"
+ },
+ {
+  "pt": "Sinais de alarme orientados",
+  "en": "Warning signs explained",
+  "es": "Signos de alarma explicados"
+ },
+ {
+  "pt": "Plano e retorno definidos",
+  "en": "Plan and follow-up defined",
+  "es": "Plan y control definidos"
+ },
+ {
+  "pt": "Sobre Paulo",
+  "en": "About Paulo",
+  "es": "Sobre Paulo"
+ },
+ {
+  "pt": "Pergunta geral",
+  "en": "General question",
+  "es": "Pregunta general"
+ },
+ {
+  "pt": "Fontes",
+  "en": "Sources",
+  "es": "Fuentes"
+ },
+ {
+  "pt": "3 de 3",
+  "en": "3 of 3",
+  "es": ""
+ },
+ {
+  "pt": "Conhecimento médico apenas. Não serve para decisão autônoma. Confira as fontes e use seu julgamento clínico.",
+  "en": "Medical knowledge only. Not for autonomous decision making. Check sources and use your clinical judgment.",
+  "es": "Solo conocimiento médico. No sirve para decisiones autónomas. Verifique las fuentes y use su criterio clínico."
+ },
+ {
+  "pt": "Hospital Aurora",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Agente",
+  "en": "Agent",
+  "es": "Agente"
+ },
+ {
+  "pt": "Clínica Médica",
+  "en": "Internal medicine",
+  "es": "Clínica médica"
+ },
+ {
+  "pt": "Modalidade",
+  "en": "Modality",
+  "es": "Modalidad"
+ },
+ {
+  "pt": "Presencial",
+  "en": "In person",
+  "es": "Presencial"
+ },
+ {
+  "pt": "Início",
+  "en": "Home",
+  "es": "Inicio"
+ },
+ {
+  "pt": "Hoje, às 18:20",
+  "en": "Today, 18:20",
+  "es": "Hoy, 18:20"
+ },
+ {
+  "pt": "Duração",
+  "en": "Duration",
+  "es": "Duración"
+ },
+ {
+  "pt": "Conexão",
+  "en": "Connection",
+  "es": "Conexión"
+ },
+ {
+  "pt": "Boa",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Idioma",
+  "en": "Language",
+  "es": "Idioma"
+ },
+ {
+  "pt": "Português",
+  "en": "Portuguese",
+  "es": "Portugués"
+ },
+ {
+  "pt": "Resumo do último atendimento",
+  "en": "Summary of the last consultation",
+  "es": "Resumen de la última consulta"
+ },
+ {
+  "pt": "Ferramentas",
+  "en": "Tools",
+  "es": "Herramientas"
+ },
+ {
+  "pt": "Calculadoras",
+  "en": "Calculators",
+  "es": "Calculadoras"
+ },
+ {
+  "pt": "Anexar arquivo",
+  "en": "Attach file",
+  "es": "Adjuntar archivo"
+ },
+ {
+  "pt": "Lista de atendimentos",
+  "en": "Consultations list",
+  "es": "Lista de consultas"
+ },
+ {
+  "pt": "Mostrar a lista de atendimentos",
+  "en": "Show the consultation list",
+  "es": "Mostrar la lista de atenciones"
+ },
+ {
+  "pt": "Microfone: Jabra Speak 510",
+  "en": "Microphone: Jabra Speak 510",
+  "es": "Micrófono: Jabra Speak 510"
+ },
+ {
+  "pt": "Pausar",
+  "en": "Pause",
+  "es": "Pausar"
+ },
+ {
+  "pt": "Encerrar atendimento, indisponível: crie um documento no botão + ao lado de Minhas notas",
+  "en": "End consultation, unavailable: create a document with the + button next to My notes",
+  "es": "Finalizar atención, no disponible: crea un documento con el botón + junto a Mis notas"
+ },
+ {
+  "pt": "Painel do atendimento",
+  "en": "Consultation panel",
+  "es": "Panel de la consulta"
+ },
+ {
+  "pt": "Ocultar o painel do atendimento",
+  "en": "Hide the consultation panel",
+  "es": "Ocultar el panel de la consulta"
+ },
+ {
+  "pt": "Abas anteriores",
+  "en": "Previous tabs",
+  "es": "Pestañas anteriores"
+ },
+ {
+  "pt": "Crie seu documento",
+  "en": "Create your document",
+  "es": "Crea tu documento"
+ },
+ {
+  "pt": "Próximas abas",
+  "en": "Next tabs",
+  "es": "Próximas pestañas"
+ },
+ {
+  "pt": "Sinais vitais da triagem",
+  "en": "Triage vital signs",
+  "es": "Signos vitales del triaje"
+ },
+ {
+  "pt": "Escopo da pergunta",
+  "en": "Question scope",
+  "es": "Alcance de la pregunta"
+ },
+ {
+  "pt": "Pergunte o que quiser sobre este paciente",
+  "en": "Ask anything about this patient",
+  "es": "Pregunta lo que quieras sobre este paciente"
+ },
+ {
+  "pt": "Pergunta para a Lya",
+  "en": "Question for Lya",
+  "es": "Pregunta para Lya"
+ },
+ {
+  "pt": "Mais opções",
+  "en": "More options",
+  "es": "Más opciones"
+ },
+ {
+  "pt": "Ditar pergunta",
+  "en": "Dictate question",
+  "es": "Dictar pregunta"
+ },
+ {
+  "pt": "Enviar",
+  "en": "Send",
+  "es": "Enviar"
+ },
+ {
+  "pt": "Atendimento e ferramentas",
+  "en": "Consultation and tools",
+  "es": "Consulta y herramientas"
+ },
+ {
+  "pt": "Atendimento",
+  "en": "Consultation",
+  "es": "Consulta"
+ },
+ {
+  "pt": "Conexão com a internet: boa",
+  "en": "Internet connection: good",
+  "es": "Conexión a internet: buena"
+ },
+ {
+  "pt": "Idioma do atendimento",
+  "en": "Consultation language",
+  "es": "Idioma de la consulta"
+ },
+ {
+  "pt": "Último atendimento",
+  "en": "Last consultation",
+  "es": "Última consulta"
+ },
+ {
+  "pt": "Itens em aberto",
+  "en": "Open items",
+  "es": "Elementos abiertos"
+ },
+ {
+  "pt": "PDF ou imagem. A Lya lê e organiza em Dados Clínicos.",
+  "en": "PDF or image. Lya reads it and organizes it in Clinical data.",
+  "es": "PDF o imagen. Lya lo lee y lo organiza en Datos clínicos."
+ },
+ {
+  "pt": "Documento gerado",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Antes de enviar",
+  "en": "Before sending",
+  "es": "Antes de enviar"
+ },
+ {
+  "pt": "Dose da mesalazina não informada",
+  "en": "Mesalazine dose not stated",
+  "es": "Dosis de mesalazina no informada"
+ },
+ {
+  "pt": "Peso não aferido",
+  "en": "Weight not measured",
+  "es": "Peso no medido"
+ },
+ {
+  "pt": "Consulta ambulatorial",
+  "en": "Outpatient visit",
+  "es": "Consulta ambulatoria"
+ },
+ {
+  "pt": "Prescrição",
+  "en": "Prescription",
+  "es": "Prescripción"
+ },
+ {
+  "pt": "Pronto para conferir · pendências em amarelo",
+  "en": "Ready to review · issues in yellow",
+  "es": "Listo para revisar · pendientes en amarillo"
+ },
+ {
+  "pt": "Regenerar",
+  "en": "Regenerate",
+  "es": "Regenerar"
+ },
+ {
+  "pt": "Integrar ao prontuário",
+  "en": "Integrate with the record",
+  "es": "Integrar a la historia clínica"
+ },
+ {
+  "pt": "Itens sem vínculo com as Tabelas clínicas. Vincule todos antes de integrar.",
+  "en": "Items not linked to the Clinical tables. Link all of them before integrating.",
+  "es": "Ítems sin vínculo con las Tablas clínicas. Vincule todos antes de integrar."
+ },
+ {
+  "pt": "Exames",
+  "en": "Exams",
+  "es": "Exámenes"
+ },
+ {
+  "pt": "CIDs",
+  "en": "ICD codes",
+  "es": "CIE"
+ },
+ {
+  "pt": "Ir para o item",
+  "en": "Go to item",
+  "es": "Ir al ítem"
+ },
+ {
+  "pt": "Relatório clínico",
+  "en": "Clinical report",
+  "es": "Informe clínico"
+ },
+ {
+  "pt": "Evolução estruturada",
+  "en": "Structured progress note",
+  "es": "Evolución estructurada"
+ },
+ {
+  "pt": "Conduta estratificada",
+  "en": "Stratified care plan",
+  "es": "Conducta estratificada"
+ },
+ {
+  "pt": "Pedido de exames e CID",
+  "en": "Test orders and ICD",
+  "es": "Solicitud de exámenes y CIE"
+ },
+ {
+  "pt": "Diarreia 6 a 7 vezes ao dia há 3 semanas.",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "História atual",
+  "en": "History of present illness",
+  "es": "Enfermedad actual"
+ },
+ {
+  "pt": "Piora após suspender a mesalazina há 2 semanas, por falta de receita.",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Sangue e muco nas fezes. Nega febre.",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Medicações e alergias",
+  "en": "Medications and allergies",
+  "es": "Medicaciones y alergias"
+ },
+ {
+  "pt": "Mesalazina 2,4 g/dia (suspensa).",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Alergia: metoclopramida.",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Exame físico",
+  "en": "Physical exam",
+  "es": "Examen físico"
+ },
+ {
+  "pt": "PA 110/70 mmHg · FC 92 bpm · dor à palpação em FIE.",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Peso: não informado.",
+  "en": "Weight: not provided.",
+  "es": "Peso: no informado."
+ },
+ {
+  "pt": "Retocolite ulcerativa em atividade (K51.9).",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Avaliação e plano",
+  "en": "Assessment and plan",
+  "es": "Evaluación y plan"
+ },
+ {
+  "pt": "Coprocultura e toxina de C. difficile. Retorno em 14 dias.",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Mesalazina: dose a definir.",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Resumo da evolução",
+  "en": "Evolution summary",
+  "es": "Resumen de la evolución"
+ },
+ {
+  "pt": "Retorno por piora do hábito intestinal após suspender a mesalazina há 2 semanas, por falta de receita: 6 a 7 evacuações por dia, com sangue e muco, sem febre. Retomada a mesalazina em dose maior; pedidas coprocultura e pesquisa de toxina de C. difficile. Retorno em 14 dias.",
+  "en": "Return visit for worsening bowel habit after stopping mesalazine 2 weeks ago for lack of a prescription: 6 to 7 bowel movements a day, with blood and mucus, no fever. Mesalazine resumed at a higher dose; stool culture and C. difficile toxin test ordered. Return in 14 days.",
+  "es": "Retorno por empeoramiento del hábito intestinal tras suspender la mesalazina hace 2 semanas, por falta de receta: 6 a 7 evacuaciones al día, con sangre y moco, sin fiebre. Se retoma la mesalazina en dosis mayor; se piden coprocultivo y toxina de C. difficile. Retorno en 14 días."
+ },
+ {
+  "pt": "A Lya cobriu:",
+  "en": "Lya covered:",
+  "es": "Lya cubrió:"
+ },
+ {
+  "pt": "Queixa ou motivo do retorno",
+  "en": "Complaint or reason for return",
+  "es": "Queja o motivo del retorno"
+ },
+ {
+  "pt": "Evolução desde a última consulta",
+  "en": "Progress since the last visit",
+  "es": "Evolución desde la última consulta"
+ },
+ {
+  "pt": "Conduta mantida ou alterada",
+  "en": "Plan kept or changed",
+  "es": "Conducta mantenida o cambiada"
+ },
+ {
+  "pt": "PA",
+  "en": "BP",
+  "es": "PA"
+ },
+ {
+  "pt": "mmHg",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "FC",
+  "en": "HR",
+  "es": "FC"
+ },
+ {
+  "pt": "bpm",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "SpO₂",
+  "en": "SpO₂",
+  "es": "SpO₂"
+ },
+ {
+  "pt": "Peso",
+  "en": "Weight",
+  "es": "Peso"
+ },
+ {
+  "pt": "kg",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Altura",
+  "en": "Height",
+  "es": "Altura"
+ },
+ {
+  "pt": "IMC",
+  "en": "BMI",
+  "es": "IMC"
+ },
+ {
+  "pt": "kg/m² · calculado",
+  "en": "kg/m² · calculated",
+  "es": "kg/m² · calculado"
+ },
+ {
+  "pt": "Medicamentos em uso",
+  "en": "Medications in use",
+  "es": "Medicamentos en uso"
+ },
+ {
+  "pt": "Adicionar medicamento",
+  "en": "Add medication",
+  "es": "Agregar medicamento"
+ },
+ {
+  "pt": "Estado geral",
+  "en": "General condition",
+  "es": "Estado general"
+ },
+ {
+  "pt": "Tabagismo",
+  "en": "Smoking",
+  "es": "Tabaquismo"
+ },
+ {
+  "pt": "Sim",
+  "en": "Yes",
+  "es": "Sí"
+ },
+ {
+  "pt": "Não",
+  "en": "No",
+  "es": "No"
+ },
+ {
+  "pt": "Orientações",
+  "en": "Instructions",
+  "es": "Orientaciones"
+ },
+ {
+  "pt": "Adicionar item",
+  "en": "Add item",
+  "es": "Añadir ítem"
+ },
+ {
+  "pt": "Imediata",
+  "en": "Immediate",
+  "es": "Inmediata"
+ },
+ {
+  "pt": "Mesalazina 800 mg · 2 comprimidos 3x/dia (4,8 g/dia) por 8 semanas.",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Investigação",
+  "en": "Investigation",
+  "es": "Investigación"
+ },
+ {
+  "pt": "Coprocultura; Pesquisa de toxina A e B de Clostridioides difficile; Calprotectina fecal.",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Seguimento",
+  "en": "Follow-up",
+  "es": "Seguimiento"
+ },
+ {
+  "pt": "Retorno sugerido em 14 dias.",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Fluxo",
+  "en": "Flow",
+  "es": "Flujo"
+ },
+ {
+  "pt": "Pedido de exames",
+  "en": "Exam request",
+  "es": "Pedido de exámenes"
+ },
+ {
+  "pt": "2 pela Lya",
+  "en": "2 by Lya",
+  "es": "2 por Lya"
+ },
+ {
+  "pt": "2 para revisar",
+  "en": "2 to review",
+  "es": "2 por revisar"
+ },
+ {
+  "pt": "Hemograma completo",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "PCR ultrassensível",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Coprocultura",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Calprotectina fecal",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "não está na tabela Exames.",
+  "en": "is not in the Exams table.",
+  "es": "no está en la tabla Exámenes."
+ },
+ {
+  "pt": "Vincular",
+  "en": "Link",
+  "es": "Vincular"
+ },
+ {
+  "pt": "Adicionar exame",
+  "en": "Add exam",
+  "es": "Agregar examen"
+ },
+ {
+  "pt": "Diagnósticos (CID-10)",
+  "en": "Diagnoses (ICD-10)",
+  "es": "Diagnósticos (CIE-10)"
+ },
+ {
+  "pt": "1 para revisar",
+  "en": "1 to review",
+  "es": "1 por revisar"
+ },
+ {
+  "pt": "Código",
+  "en": "Code",
+  "es": "Código"
+ },
+ {
+  "pt": "Descrição",
+  "en": "Description",
+  "es": "Descripción"
+ },
+ {
+  "pt": "Origem",
+  "en": "Source",
+  "es": "Origen"
+ },
+ {
+  "pt": "Ações",
+  "en": "Actions",
+  "es": "Acciones"
+ },
+ {
+  "pt": "Sem código",
+  "en": "No code",
+  "es": "Sin código"
+ },
+ {
+  "pt": "Retocolite ulcerativa em atividade (K51.9)",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Lya",
+  "en": "Lya",
+  "es": "Lya"
+ },
+ {
+  "pt": "Adicionar diagnóstico",
+  "en": "Add diagnosis",
+  "es": "Agregar diagnóstico"
+ },
+ {
+  "pt": "Confira os medicamentos que a Lya corrigiu",
+  "en": "Check the medications Lya corrected",
+  "es": "Revise los medicamentos que Lya corrigió"
+ },
+ {
+  "pt": "Só os nomes que ela ajustou na transcrição. Sua resposta ajuda a Lya a acertar mais nos próximos atendimentos.",
+  "en": "Only the names it adjusted in the transcript. Your answer helps Lya get it right in future consultations.",
+  "es": "Solo los nombres que ajustó en la transcripción. Su respuesta ayuda a Lya a acertar más en las próximas consultas."
+ },
+ {
+  "pt": "Confirmar todos",
+  "en": "Confirm all",
+  "es": "Confirmar todos"
+ },
+ {
+  "pt": "Mesalasina 800",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "MESALAZINA 800",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Está certo",
+  "en": "It is correct",
+  "es": "Está correcto"
+ },
+ {
+  "pt": "Corrigir",
+  "en": "Correct",
+  "es": "Corregir"
+ },
+ {
+  "pt": "Loperamina 2 MG",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "LOPERAMIDA 2 MG",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Como você avaliaria este relatório?",
+  "en": "How would you rate this report?",
+  "es": "¿Cómo evaluaría este informe?"
+ },
+ {
+  "pt": "Fale com a Lya",
+  "en": "Talk to Lya",
+  "es": "Habla con Lya"
+ },
+ {
+  "pt": "Pergunte sobre este paciente",
+  "en": "Ask about this patient",
+  "es": "Pregunta sobre este paciente"
+ },
+ {
+  "pt": "Documento gerado. O atendimento continua aberto.",
+  "en": "Document generated. The consultation is still open.",
+  "es": "Documento generado. La atención sigue abierta."
+ },
+ {
+  "pt": "Retomar atendimento",
+  "en": "Resume consultation",
+  "es": "Retomar la atención"
+ },
+ {
+  "pt": "Sugestões da Lya",
+  "en": "Lya suggestions",
+  "es": "Sugerencias de Lya"
+ },
+ {
+  "pt": "Refaz o relatório com tudo o que foi ouvido",
+  "en": "Rebuilds the report with everything that was heard",
+  "es": "Rehace el informe con todo lo que se oyó"
+ },
+ {
+  "pt": "Ditar um complemento: só o que você ditar entra no relatório",
+  "en": "Dictate an addition: only what you dictate goes into the report",
+  "es": "Dictar un complemento: solo lo que dictes entra en el informe"
+ },
+ {
+  "pt": "Ditar no relatório",
+  "en": "Dictate into the report",
+  "es": "Dictar en el informe"
+ },
+ {
+  "pt": "Copiar",
+  "en": "Copy",
+  "es": "Copiar"
+ },
+ {
+  "pt": "Imprimir",
+  "en": "Print",
+  "es": "Imprimir"
+ },
+ {
+  "pt": "Resolva as pendências antes de integrar",
+  "en": "Resolve the issues before integrating",
+  "es": "Resuelva los pendientes antes de integrar"
+ },
+ {
+  "pt": "Partes do relatório",
+  "en": "Report parts",
+  "es": "Partes del informe"
+ },
+ {
+  "pt": "Editar",
+  "en": "Edit",
+  "es": "Editar"
+ },
+ {
+  "pt": "Editar Queixa principal",
+  "en": "Edit Chief complaint",
+  "es": "Editar Motivo de consulta"
+ },
+ {
+  "pt": "Editar História atual",
+  "en": "Edit History of present illness",
+  "es": "Editar Enfermedad actual"
+ },
+ {
+  "pt": "Editar Medicações e alergias",
+  "en": "Edit Medications and allergies",
+  "es": "Editar Medicaciones y alergias"
+ },
+ {
+  "pt": "Editar Exame físico",
+  "en": "Edit Physical exam",
+  "es": "Editar Examen físico"
+ },
+ {
+  "pt": "Editar Hipóteses diagnósticas",
+  "en": "Edit Diagnostic hypotheses",
+  "es": "Editar Hipótesis diagnósticas"
+ },
+ {
+  "pt": "Editar Avaliação e plano",
+  "en": "Edit Assessment and plan",
+  "es": "Editar Evaluación y plan"
+ },
+ {
+  "pt": "PA sistólica · esperado 60–260",
+  "en": "Systolic BP · esperado 60–260",
+  "es": ""
+ },
+ {
+  "pt": "PA sistólica",
+  "en": "Systolic BP",
+  "es": "PA sistólica"
+ },
+ {
+  "pt": "PA diastólica · esperado 30–160",
+  "en": "Diastolic BP · esperado 30–160",
+  "es": ""
+ },
+ {
+  "pt": "PA diastólica",
+  "en": "Diastolic BP",
+  "es": "PA diastólica"
+ },
+ {
+  "pt": "Frequência cardíaca · esperado 30–220",
+  "en": "Heart rate · esperado 30–220",
+  "es": "Frecuencia cardíaca · esperado 30–220"
+ },
+ {
+  "pt": "Frequência cardíaca",
+  "en": "Heart rate",
+  "es": "Frecuencia cardíaca"
+ },
+ {
+  "pt": "Saturação de O₂ · esperado 50–100",
+  "en": "O₂ saturation · esperado 50–100",
+  "es": "Saturación de O₂ · esperado 50–100"
+ },
+ {
+  "pt": "Saturação de O₂",
+  "en": "O₂ saturation",
+  "es": "Saturación de O₂"
+ },
+ {
+  "pt": "Peso · esperado 1–400",
+  "en": "Weight · esperado 1–400",
+  "es": ""
+ },
+ {
+  "pt": "Altura · esperado 0,4–2,5",
+  "en": "Height · esperado 0,4–2,5",
+  "es": ""
+ },
+ {
+  "pt": "Medicamento",
+  "en": "Medication",
+  "es": "Medicamento"
+ },
+ {
+  "pt": "Medicamento 1",
+  "en": "Medication 1",
+  "es": ""
+ },
+ {
+  "pt": "Dose",
+  "en": "Dose",
+  "es": "Dosis"
+ },
+ {
+  "pt": "Dose 1",
+  "en": "",
+  "es": "Dosis 1"
+ },
+ {
+  "pt": "Frequência",
+  "en": "Frequency",
+  "es": "Frecuencia"
+ },
+ {
+  "pt": "Frequência 1",
+  "en": "Frequency 1",
+  "es": "Frecuencia 1"
+ },
+ {
+  "pt": "Tirar medicamento 1",
+  "en": "Remove medicamento 1",
+  "es": "Quitar medicamento 1"
+ },
+ {
+  "pt": "Orientação 1",
+  "en": "Instruction 1",
+  "es": "Indicación 1"
+ },
+ {
+  "pt": "Tirar orientação 1",
+  "en": "Remove orientação 1",
+  "es": "Quitar orientação 1"
+ },
+ {
+  "pt": "Orientação 2",
+  "en": "Instruction 2",
+  "es": "Indicación 2"
+ },
+ {
+  "pt": "Tirar orientação 2",
+  "en": "Remove orientação 2",
+  "es": "Quitar orientação 2"
+ },
+ {
+  "pt": "Orientação 3",
+  "en": "Instruction 3",
+  "es": "Indicación 3"
+ },
+ {
+  "pt": "Tirar orientação 3",
+  "en": "Remove orientação 3",
+  "es": "Quitar orientação 3"
+ },
+ {
+  "pt": "Vinculado à tabela Exames · sugerido pela Lya",
+  "en": "Linked to the Exams · suggested by Lya table",
+  "es": "Vinculado a la tabla Exámenes · sugerido por Lya"
+ },
+ {
+  "pt": "Tirar Hemograma completo",
+  "en": "Remove Hemograma completo",
+  "es": "Quitar Hemograma completo"
+ },
+ {
+  "pt": "Tirar PCR ultrassensível",
+  "en": "Remove PCR ultrassensível",
+  "es": "Quitar PCR ultrassensível"
+ },
+ {
+  "pt": "Não encontrado na tabela",
+  "en": "Not found in the table",
+  "es": "No encontrado en la tabla"
+ },
+ {
+  "pt": "Tirar Coprocultura",
+  "en": "Remove Coprocultura",
+  "es": "Quitar Coprocultura"
+ },
+ {
+  "pt": "Tirar Calprotectina fecal",
+  "en": "Remove Calprotectina fecal",
+  "es": "Quitar Calprotectina fecal"
+ },
+ {
+  "pt": "Tirar Retocolite ulcerativa em atividade (K51.9)",
+  "en": "Remove Retocolite ulcerativa em atividade (K51.9)",
+  "es": "Quitar Retocolite ulcerativa em atividade (K51.9)"
+ },
+ {
+  "pt": "Nota do relatório",
+  "en": "Report rating",
+  "es": "Nota del informe"
+ },
+ {
+  "pt": "1 estrela",
+  "en": "1 star",
+  "es": "1 estrella"
+ },
+ {
+  "pt": "2 estrelas",
+  "en": "2 stars",
+  "es": "2 estrellas"
+ },
+ {
+  "pt": "3 estrelas",
+  "en": "3 stars",
+  "es": "3 estrellas"
+ },
+ {
+  "pt": "4 estrelas",
+  "en": "4 stars",
+  "es": "4 estrellas"
+ },
+ {
+  "pt": "5 estrelas",
+  "en": "5 stars",
+  "es": "5 estrellas"
+ },
+ {
+  "pt": "Ainda há pouco para o relatório",
+  "en": "There is not much for the report yet",
+  "es": "Aún hay poco para el informe"
+ },
+ {
+  "pt": "A Lya ouviu 0 trecho (00:00). Um relatório agora sai incompleto, com seções vazias para você preencher.",
+  "en": "Lya heard 0 excerpts (00:00). A report now will be incomplete, with empty sections for you to fill in.",
+  "es": "Lya escuchó 0 fragmentos (00:00). Un informe ahora saldrá incompleto, con secciones vacías para que usted las complete."
+ },
+ {
+  "pt": "Gerar mesmo assim",
+  "en": "Generate anyway",
+  "es": "Generar de todos modos"
+ },
+ {
+  "pt": "Continuar ouvindo",
+  "en": "Keep listening",
+  "es": "Seguir escuchando"
+ },
+ {
+  "pt": "Antes de enviar, resolva 3 pendências",
+  "en": "Before sending, resolve 3 pending items",
+  "es": "Antes de enviar, resuelva 3 pendientes"
+ },
+ {
+  "pt": "Sugestão da Lya: 4,8 g/dia por 8 semanas. Em destaque no relatório e na receita.",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Usar sugestão",
+  "en": "Use suggestion",
+  "es": "Usar sugerencia"
+ },
+ {
+  "pt": "O paciente não se pesou. Registrar como não aferido?",
+  "en": "The patient was not weighed. Record as not measured?",
+  "es": "El paciente no se pesó. ¿Registrar como no medido?"
+ },
+ {
+  "pt": "Registrar como não aferido",
+  "en": "Record as not measured",
+  "es": "Registrar como no medido"
+ },
+ {
+  "pt": "Itens sem vínculo com as Tabelas clínicas",
+  "en": "Items not linked to the Clinical tables",
+  "es": "Ítems sin vínculo con las Tablas clínicas"
+ },
+ {
+  "pt": "Vincule os itens em amarelo a uma linha da tabela antes de integrar.",
+  "en": "Link the yellow items to a table row before integrating.",
+  "es": "Vincule los ítems en amarillo a una fila de la tabla antes de integrar."
+ },
+ {
+  "pt": "Revisar",
+  "en": "Review",
+  "es": "Revisar"
+ },
+ {
+  "pt": "O relatório só vai ao prontuário sem pendências, para não enviar dose, alergia ou conduta sem conferência.",
+  "en": "The report only goes to the medical record with nothing pending, so no dose, allergy or plan is sent unchecked.",
+  "es": "El informe solo va a la historia clínica sin pendientes, para no enviar dosis, alergia o conducta sin revisión."
+ },
+ {
+  "pt": "Voltar ao relatório",
+  "en": "Back to the report",
+  "es": "Volver al informe"
+ },
+ {
+  "pt": "Gerar o relatório de novo?",
+  "en": "Generate the report again?",
+  "es": "¿Generar el informe de nuevo?"
+ },
+ {
+  "pt": "A Lya refaz o relatório com tudo o que foi ouvido até agora (03:20). Não há edições suas para perder. Condutas assumidas e calculadoras continuam.",
+  "en": "Lya rebuilds the report with everything heard so far (03:20). There are no edits of yours to lose. Accepted plans and calculators remain.",
+  "es": "Lya rehace el informe con todo lo escuchado hasta ahora (03:20). No hay ediciones suyas que perder. Las conductas asumidas y las calculadoras continúan."
+ },
+ {
+  "pt": "Esta será a regeneração",
+  "en": "This will be regeneration",
+  "es": "Esta será la regeneración"
+ },
+ {
+  "pt": "1 de 3",
+  "en": "1 of 3",
+  "es": ""
+ },
+ {
+  "pt": "do seu plano para este relatório.",
+  "en": "of your plan for this report.",
+  "es": "de su plan para este informe."
+ },
+ {
+  "pt": "Cancelar",
+  "en": "Cancel",
+  "es": "Cancelar"
+ },
+ {
+  "pt": "Gerar de novo",
+  "en": "Generate again",
+  "es": "Generar de nuevo"
+ }
+]

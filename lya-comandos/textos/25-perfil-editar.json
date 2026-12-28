@@ -1,0 +1,447 @@
+[
+ {
+  "pt": "Edição de Perfil de Permissões",
+  "en": "Edit Permission Profile",
+  "es": "Edición de perfil de permisos"
+ },
+ {
+  "pt": "Configure as permissões do usuário na plataforma Lya",
+  "en": "Configure the user's permissions on the Lya platform",
+  "es": "Configura los permisos del usuario en la plataforma Lya"
+ },
+ {
+  "pt": "Voltar",
+  "en": "Back",
+  "es": "Volver"
+ },
+ {
+  "pt": "Permissões",
+  "en": "Permissions",
+  "es": "Permisos"
+ },
+ {
+  "pt": "Nome e usuários",
+  "en": "Name and users",
+  "es": "Nombre y usuarios"
+ },
+ {
+  "pt": "Escolha o nível de acesso em cada área. Abra a seta para ajustar permissão por permissão.",
+  "en": "Choose the access level for each area. Open the arrow to adjust permission by permission.",
+  "es": "Elige el nivel de acceso en cada área. Abre la flecha para ajustar permiso por permiso."
+ },
+ {
+  "pt": "44 / 90 permissões ativas",
+  "en": "44 / 90 active permissions",
+  "es": "44 / 90 permisos activos"
+ },
+ {
+  "pt": "Clínico",
+  "en": "Clinical",
+  "es": "Clínico"
+ },
+ {
+  "pt": "Lya",
+  "en": "Lya",
+  "es": "Lya"
+ },
+ {
+  "pt": "Gestão",
+  "en": "Management",
+  "es": "Gestión"
+ },
+ {
+  "pt": "Sistema",
+  "en": "System",
+  "es": "Sistema"
+ },
+ {
+  "pt": "Atendimentos",
+  "en": "Consultations",
+  "es": "Consultas"
+ },
+ {
+  "pt": "Atendimentos e atendimentos médicos",
+  "en": "Consultations and medical consultations",
+  "es": "Consultas y consultas médicas"
+ },
+ {
+  "pt": "Sem acesso",
+  "en": "No access",
+  "es": "Sin acceso"
+ },
+ {
+  "pt": "Consulta",
+  "en": "View",
+  "es": "Consulta"
+ },
+ {
+  "pt": "Edição",
+  "en": "Edit",
+  "es": "Edición"
+ },
+ {
+  "pt": "Total",
+  "en": "Total",
+  "es": "Total"
+ },
+ {
+  "pt": "Detalhes de Atendimentos",
+  "en": "Details of Consultations",
+  "es": "Detalles de Consultas"
+ },
+ {
+  "pt": "Cirurgias",
+  "en": "Surgeries",
+  "es": "Cirugías"
+ },
+ {
+  "pt": "Consulta a catálogos cirúrgicos",
+  "en": "View surgical catalogs",
+  "es": "Consulta de catálogos quirúrgicos"
+ },
+ {
+  "pt": "Detalhes de Cirurgias",
+  "en": "Details of Surgeries",
+  "es": "Detalles de Cirugías"
+ },
+ {
+  "pt": "Catálogos (Exames, Grupos, Materiais, CID)",
+  "en": "Catalogs (Exams, Groups, Materials, ICD)",
+  "es": "Catálogos (Exámenes, Grupos, Materiales, CIE)"
+ },
+ {
+  "pt": "Personalizado",
+  "en": "Custom",
+  "es": "Personalizado"
+ },
+ {
+  "pt": "Permissões dos catálogos de exames/procedimentos, grupos de exame, materiais e consulta de CID-10",
+  "en": "Permissions for exam/procedure catalogs, exam groups, materials and ICD-10 lookup",
+  "es": "Permisos de los catálogos de exámenes/procedimientos, grupos de exámenes, materiales y consulta de CIE-10"
+ },
+ {
+  "pt": "Detalhes de Catálogos (Exames, Grupos, Materiais, CID)",
+  "en": "Details of Catalogs (Exams, Groups, Materials, ICD)",
+  "es": "Detalles de Catálogos (Exámenes, Grupos, Materiales, CIE)"
+ },
+ {
+  "pt": "CIDs da organização",
+  "en": "Organization ICD codes",
+  "es": "CIE de la organización"
+ },
+ {
+  "pt": "Códigos internos e quais CIDs a organização usa",
+  "en": "Internal codes and which ICD codes the organization uses",
+  "es": "Códigos internos y qué CIE usa la organización"
+ },
+ {
+  "pt": "Detalhes de CIDs da organização",
+  "en": "Details of Organization ICD codes",
+  "es": "Detalles de CIE de la organización"
+ },
+ {
+  "pt": "Criado em 11 de dez. de 2024",
+  "en": "Created on Dec 11, 2024",
+  "es": "Creado el 11 de dic. de 2024"
+ },
+ {
+  "pt": "Cancelar",
+  "en": "Cancel",
+  "es": "Cancelar"
+ },
+ {
+  "pt": "Salvar alterações",
+  "en": "Save changes",
+  "es": "Guardar cambios"
+ },
+ {
+  "pt": "Buscar permissão...",
+  "en": "Search permission...",
+  "es": "Buscar permiso..."
+ },
+ {
+  "pt": "Buscar permissão",
+  "en": "Search permission",
+  "es": "Buscar permiso"
+ },
+ {
+  "pt": "Grupos de permissões",
+  "en": "Permission groups",
+  "es": "Grupos de permisos"
+ },
+ {
+  "pt": "Permissões de Clínico",
+  "en": "Clinical permissions",
+  "es": "Permisos de Clínico"
+ },
+ {
+  "pt": "Nível de acesso em Atendimentos",
+  "en": "Access level in Consultations",
+  "es": "Nivel de acceso en Consultas"
+ },
+ {
+  "pt": "Nenhuma permissão desta área",
+  "en": "No permission in this area",
+  "es": "Ningún permiso en esta área"
+ },
+ {
+  "pt": "Ver e listar",
+  "en": "View and list",
+  "es": "Ver y listar"
+ },
+ {
+  "pt": "Criar e alterar, além de consultar",
+  "en": "Create and change, plus view",
+  "es": "Crear y modificar, además de consultar"
+ },
+ {
+  "pt": "Inclui excluir e os itens sensíveis",
+  "en": "Includes delete and sensitive items",
+  "es": "Incluye eliminar y los elementos sensibles"
+ },
+ {
+  "pt": "Nível de acesso em Cirurgias",
+  "en": "Access level in Surgeries",
+  "es": "Nivel de acceso en Cirugías"
+ },
+ {
+  "pt": "As permissões não batem com nenhum nível",
+  "en": "The permissions do not match any level",
+  "es": "Los permisos no coinciden con ningún nivel"
+ },
+ {
+  "pt": "Nível de acesso em Catálogos (Exames, Grupos, Materiais, CID)",
+  "en": "Access level in Catalogs (Exams, Groups, Materials, ICD)",
+  "es": "Nivel de acceso en Catálogos (Exámenes, Grupos, Materiales, CIE)"
+ },
+ {
+  "pt": "Nível de acesso em CIDs da organização",
+  "en": "Access level in Organization ICD codes",
+  "es": "Nivel de acceso en CIE de la organización"
+ },
+ {
+  "pt": "Identificação",
+  "en": "Identification",
+  "es": "Identificación"
+ },
+ {
+  "pt": "Como o perfil aparece na lista e nos usuários",
+  "en": "How the profile appears in the list and in users",
+  "es": "Cómo aparece el perfil en la lista y en los usuarios"
+ },
+ {
+  "pt": "Nome do perfil",
+  "en": "Profile name",
+  "es": "Nombre del perfil"
+ },
+ {
+  "pt": "Usuários",
+  "en": "Users",
+  "es": "Usuarios"
+ },
+ {
+  "pt": "4 usuários neste perfil",
+  "en": "4 users with this profile",
+  "es": "4 usuarios en este perfil"
+ },
+ {
+  "pt": "DF",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "HM",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "NR",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "PQ",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "4 usuários",
+  "en": "4 users",
+  "es": "4 usuarios"
+ },
+ {
+  "pt": "Ver lista",
+  "en": "Show list",
+  "es": "Ver lista"
+ },
+ {
+  "pt": "Gerenciar usuários",
+  "en": "Manage users",
+  "es": "Gestionar usuarios"
+ },
+ {
+  "pt": "Quem sair do perfil fica sem perfil e não consegue operar a aplicação até ser vinculado a outro.",
+  "en": "Anyone who leaves the profile has no profile and cannot use the application until linked to another.",
+  "es": "Quien salga del perfil queda sin perfil y no puede operar la aplicación hasta vincularse a otro."
+ },
+ {
+  "pt": "Usuários do grupo",
+  "en": "Group users",
+  "es": "Usuarios del grupo"
+ },
+ {
+  "pt": "2 usuário(s)",
+  "en": "2 user(s)",
+  "es": "2 usuario(s)"
+ },
+ {
+  "pt": "Adicionar usuário",
+  "en": "Add user",
+  "es": "Añadir usuario"
+ },
+ {
+  "pt": "BM",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Bianca Moreira",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Hoje no grupo Geriatria · passa para este",
+  "en": "Today in group Geriatrics · moves to this one",
+  "es": "Hoy en el grupo Geriatría · pasa a este"
+ },
+ {
+  "pt": "Adicionar",
+  "en": "Add",
+  "es": "Agregar"
+ },
+ {
+  "pt": "RB",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Renato Brandão",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Hoje no grupo Centro de excelência · passa para este",
+  "en": "Today in group Center of excellence · moves to this one",
+  "es": "Hoy en el grupo Centro de excelencia · pasa a este"
+ },
+ {
+  "pt": "Daniela Furtado",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Hoje no grupo Otorrinolaringologia · passa para este",
+  "en": "Today in group Otolaryngology · moves to this one",
+  "es": "Hoy en el grupo Otorrinolaringología · pasa a este"
+ },
+ {
+  "pt": "GP",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Gustavo Peixoto",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Hoje no grupo Clínica Médica · passa para este",
+  "en": "Today in group Internal medicine · moves to this one",
+  "es": "Hoy en el grupo Clínica médica · pasa a este"
+ },
+ {
+  "pt": "BZ",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Bruno Zanetti",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Hoje no grupo Oftalmologia · passa para este",
+  "en": "Today in group Ophthalmology · moves to this one",
+  "es": "Hoy en el grupo Oftalmología · pasa a este"
+ },
+ {
+  "pt": "YR",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Yasmin Ramos",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Hoje no grupo Ginecologia e Obstetrícia · passa para este",
+  "en": "Today in group Gynecology and Obstetrics · moves to this one",
+  "es": "Hoy en el grupo Ginecología y Obstetricia · pasa a este"
+ },
+ {
+  "pt": "Adicionados",
+  "en": "Added",
+  "es": "Agregados"
+ },
+ {
+  "pt": "AR",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Alice Rocha",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "alice.rocha@hospitalaurora.example",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "RI",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Renato Ibrahim",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "renato.ibrahim@hospitalaurora.example",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Confirmar",
+  "en": "Confirm",
+  "es": "Confirmar"
+ },
+ {
+  "pt": "Buscar por nome...",
+  "en": "Search by name...",
+  "es": "Buscar por nombre..."
+ },
+ {
+  "pt": "Remover Alice Rocha",
+  "en": "Remove Alice Rocha",
+  "es": "Quitar Alice Rocha"
+ },
+ {
+  "pt": "Remover Renato Ibrahim",
+  "en": "Remove Renato Ibrahim",
+  "es": "Quitar Renato Ibrahim"
+ }
+]

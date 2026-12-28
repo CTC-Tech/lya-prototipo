@@ -1,0 +1,537 @@
+[
+ {
+  "pt": "Ortopedia · Cirurgia",
+  "en": "Orthopedics · Surgery",
+  "es": "Ortopedia · Cirugía"
+ },
+ {
+  "pt": "Descrição cirúrgica de ortopedia, com sugestão de OPME e check-lists do centro cirúrgico.",
+  "en": "Orthopedic surgical description, with OPME suggestions and operating room checklists.",
+  "es": "Descripción quirúrgica de ortopedia, con sugerencia de OPME y listas de verificación del quirófano."
+ },
+ {
+  "pt": "Voltar",
+  "en": "Back",
+  "es": "Volver"
+ },
+ {
+  "pt": "Duplicar",
+  "en": "Duplicate",
+  "es": "Duplicar"
+ },
+ {
+  "pt": "Excluir",
+  "en": "Delete",
+  "es": "Eliminar"
+ },
+ {
+  "pt": "Salvar",
+  "en": "Save",
+  "es": "Guardar"
+ },
+ {
+  "pt": "Identidade e acesso",
+  "en": "Identity and access",
+  "es": "Identidad y acceso"
+ },
+ {
+  "pt": "Agente de tempo real",
+  "en": "Real-time agent",
+  "es": "Agente en tiempo real"
+ },
+ {
+  "pt": "Nome",
+  "en": "Name",
+  "es": "Nombre"
+ },
+ {
+  "pt": "Descrição",
+  "en": "Description",
+  "es": "Descripción"
+ },
+ {
+  "pt": "Grupos com acesso",
+  "en": "Groups with access",
+  "es": "Grupos con acceso"
+ },
+ {
+  "pt": "Centro cirúrgico",
+  "en": "Operating room",
+  "es": "Quirófano"
+ },
+ {
+  "pt": "Grupo",
+  "en": "Group",
+  "es": "Grupo"
+ },
+ {
+  "pt": "Estrutura do atendimento",
+  "en": "Consultation structure",
+  "es": "Estructura de la consulta"
+ },
+ {
+  "pt": "Tudo o que aparece durante o atendimento vem daqui, nesta ordem",
+  "en": "Everything shown during the consultation comes from here, in this order",
+  "es": "Todo lo que aparece durante la atención sale de aquí, en este orden"
+ },
+ {
+  "pt": "Em tempo real",
+  "en": "In real time",
+  "es": "En tiempo real"
+ },
+ {
+  "pt": "Durante o atendimento",
+  "en": "During the consultation",
+  "es": "Durante la consulta"
+ },
+ {
+  "pt": "Check-list cirúrgico",
+  "en": "Surgical checklist",
+  "es": "Lista de verificación quirúrgica"
+ },
+ {
+  "pt": "Padrão",
+  "en": "Default",
+  "es": "Predeterminado"
+ },
+ {
+  "pt": "Prompt",
+  "en": "Prompt",
+  "es": "Prompt"
+ },
+ {
+  "pt": "Sugestões de OPME",
+  "en": "OPME suggestions",
+  "es": "Sugerencias de OPME"
+ },
+ {
+  "pt": "Função agente",
+  "en": "Agent function",
+  "es": "Función agente"
+ },
+ {
+  "pt": "Fique atento!",
+  "en": "Heads up!",
+  "es": "¡Atención!"
+ },
+ {
+  "pt": "Aviso fixo",
+  "en": "Fixed notice",
+  "es": "Aviso fijo"
+ },
+ {
+  "pt": "Inserir",
+  "en": "Insert",
+  "es": "Insertar"
+ },
+ {
+  "pt": "Inserir fluxo",
+  "en": "Insert flow",
+  "es": "Insertar flujo"
+ },
+ {
+  "pt": "Recursos no atendimento",
+  "en": "Features in the consultation",
+  "es": "Recursos en la consulta"
+ },
+ {
+  "pt": "Abas e recursos do atendimento padrão; o que for desligado some para o médico",
+  "en": "Tabs and features of the standard consultation; anything turned off disappears for the doctor",
+  "es": "Pestañas y recursos de la consulta estándar; lo que se apague desaparece para el médico"
+ },
+ {
+  "pt": "Atendimento anterior",
+  "en": "Previous consultation",
+  "es": "Consulta anterior"
+ },
+ {
+  "pt": "Histórico do paciente durante a sessão",
+  "en": "Patient history during the session",
+  "es": "Historial del paciente durante la sesión"
+ },
+ {
+  "pt": "Fluxo cirúrgico",
+  "en": "Surgical flow",
+  "es": "Flujo quirúrgico"
+ },
+ {
+  "pt": "Aviso, procedimentos e equipe antes de iniciar",
+  "en": "Notice, procedures and team before starting",
+  "es": "Aviso, procedimientos y equipo antes de iniciar"
+ },
+ {
+  "pt": "Fale com a Lya",
+  "en": "Talk to Lya",
+  "es": "Habla con Lya"
+ },
+ {
+  "pt": "Liga o chat; a configuração dele fica na plataforma do chat",
+  "en": "Turns on the chat; its configuration lives in the chat platform",
+  "es": "Activa el chat; su configuración está en la plataforma del chat"
+ },
+ {
+  "pt": "Anexos",
+  "en": "Attachments",
+  "es": "Adjuntos"
+ },
+ {
+  "pt": "Envio de anexos (PDF e imagens) na tela inicial, em Minhas notas e em Dados Clínicos",
+  "en": "Attachment upload (PDF and images) on the home screen, in My notes and in Clinical data",
+  "es": "Envío de adjuntos (PDF e imágenes) en la pantalla de inicio, en Mis notas y en Datos clínicos"
+ },
+ {
+  "pt": "Dados Clínicos",
+  "en": "Clinical data",
+  "es": "Datos clínicos"
+ },
+ {
+  "pt": "Aba com exames, medicações e histórico do paciente",
+  "en": "Tab with the patient's exams, medications and history",
+  "es": "Pestaña con exámenes, medicaciones e historial del paciente"
+ },
+ {
+  "pt": "Calculadoras",
+  "en": "Calculators",
+  "es": "Calculadoras"
+ },
+ {
+  "pt": "Aba de calculadoras; quais aparecem se escolhe em Calculadoras",
+  "en": "Calculators tab; which ones appear is chosen in Calculators",
+  "es": "Pestaña de calculadoras; cuáles aparecen se elige en Calculadoras"
+ },
+ {
+  "pt": "Integrações externas",
+  "en": "External integrations",
+  "es": "Integraciones externas"
+ },
+ {
+  "pt": "Contratadas e conectadas no Lya admin; aqui você só escolhe se este agente usa",
+  "en": "Contracted and connected in Lya admin; here you only choose whether this agent uses it",
+  "es": "Contratadas y conectadas en Lya admin; aquí solo eliges si este agente las usa"
+ },
+ {
+  "pt": "Memed",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Prescrição digital, com a Memed",
+  "en": "Digital prescription, with Memed",
+  "es": "Prescripción digital, con Memed"
+ },
+ {
+  "pt": "Mevo",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Prescrição digital, com a Mevo",
+  "en": "Digital prescription, with Mevo",
+  "es": "Prescripción digital, con Mevo"
+ },
+ {
+  "pt": "Antes de iniciar:",
+  "en": "Before starting:",
+  "es": "Antes de iniciar:"
+ },
+ {
+  "pt": "uma janela confirma o aviso, os procedimentos e a equipe. Os dados ficam em",
+  "en": "one window confirms the notice, the procedures and the team. The data stays in",
+  "es": "una ventana confirma el aviso, los procedimientos y el equipo. Los datos quedan en"
+ },
+ {
+  "pt": ", que por isso fica sempre ligado neste agente.",
+  "en": ", which is why it is always on for this agent.",
+  "es": ", por eso siempre está activado en este agente."
+ },
+ {
+  "pt": "Quando usar este agente",
+  "en": "When to use this agent",
+  "es": "Cuándo usar este agente"
+ },
+ {
+  "pt": "Subir Check-list cirúrgico",
+  "en": "Move Surgical checklist up",
+  "es": "Subir Lista de verificación quirúrgica"
+ },
+ {
+  "pt": "Descer Check-list cirúrgico",
+  "en": "Move Surgical checklist down",
+  "es": "Bajar Lista de verificación quirúrgica"
+ },
+ {
+  "pt": "Padrão do Fluxo cirúrgico",
+  "en": "Surgical flow default",
+  "es": "Predeterminado del Flujo quirúrgico"
+ },
+ {
+  "pt": "Remover Check-list cirúrgico",
+  "en": "Remove Surgical checklist",
+  "es": "Quitar Lista de verificación quirúrgica"
+ },
+ {
+  "pt": "Subir Sugestões de OPME",
+  "en": "Move OPME suggestions up",
+  "es": "Subir Sugerencias de OPME"
+ },
+ {
+  "pt": "Descer Sugestões de OPME",
+  "en": "Move OPME suggestions down",
+  "es": "Bajar Sugerencias de OPME"
+ },
+ {
+  "pt": "Remover Sugestões de OPME",
+  "en": "Remove OPME suggestions",
+  "es": "Quitar Sugerencias de OPME"
+ },
+ {
+  "pt": "Subir Fique atento!",
+  "en": "Move Heads up! up",
+  "es": "Subir ¡Atención!"
+ },
+ {
+  "pt": "Descer Fique atento!",
+  "en": "Move Heads up! down",
+  "es": "Bajar ¡Atención!"
+ },
+ {
+  "pt": "Remover Fique atento!",
+  "en": "Remove Heads up!",
+  "es": "Quitar ¡Atención!"
+ },
+ {
+  "pt": "Alternar",
+  "en": "Toggle",
+  "es": "Alternar"
+ },
+ {
+  "pt": "Cardiologia · Relatório",
+  "en": "Cardiology · Report",
+  "es": "Cardiología · Informe"
+ },
+ {
+  "pt": "Relatório e documentos de cardiologia.",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Agente de relatório",
+  "en": "Report agent",
+  "es": "Agente de informe"
+ },
+ {
+  "pt": "Cardiologia",
+  "en": "Cardiology",
+  "es": "Cardiología"
+ },
+ {
+  "pt": "Centro de excelência",
+  "en": "Center of excellence",
+  "es": "Centro de excelencia"
+ },
+ {
+  "pt": "Relatório e documentos",
+  "en": "Report and documents",
+  "es": "Informe y documentos"
+ },
+ {
+  "pt": "O que a Lya monta ao final do atendimento, nesta ordem",
+  "en": "What Lya builds at the end of the consultation, in this order",
+  "es": "Lo que Lya arma al final de la atención, en este orden"
+ },
+ {
+  "pt": "Relatório",
+  "en": "Report",
+  "es": "Informe"
+ },
+ {
+  "pt": "Ao gerar o relatório",
+  "en": "When the report is generated",
+  "es": "Al generar el informe"
+ },
+ {
+  "pt": "Relatório clínico",
+  "en": "Clinical report",
+  "es": "Informe clínico"
+ },
+ {
+  "pt": "Evolução estruturada",
+  "en": "Structured progress note",
+  "es": "Evolución estructurada"
+ },
+ {
+  "pt": "Conduta estratificada",
+  "en": "Stratified care plan",
+  "es": "Conducta estratificada"
+ },
+ {
+  "pt": "Pedido de exames e CID",
+  "en": "Test orders and ICD",
+  "es": "Solicitud de exámenes y CIE"
+ },
+ {
+  "pt": "Abrir fluxo",
+  "en": "Open flow",
+  "es": "Abrir flujo"
+ },
+ {
+  "pt": "Fluxo",
+  "en": "Flow",
+  "es": "Flujo"
+ },
+ {
+  "pt": "Documentos",
+  "en": "Documents",
+  "es": "Documentos"
+ },
+ {
+  "pt": "Gerados ao final",
+  "en": "Generated at the end",
+  "es": "Generados al final"
+ },
+ {
+  "pt": "Atestado",
+  "en": "Certificate",
+  "es": "Certificado"
+ },
+ {
+  "pt": "Encaminhamento",
+  "en": "Referral",
+  "es": "Derivación"
+ },
+ {
+  "pt": "Subir Relatório clínico",
+  "en": "Move Clinical report up",
+  "es": "Subir Informe clínico"
+ },
+ {
+  "pt": "Descer Relatório clínico",
+  "en": "Move Clinical report down",
+  "es": "Bajar Informe clínico"
+ },
+ {
+  "pt": "Remover Relatório clínico",
+  "en": "Remove Clinical report",
+  "es": "Quitar Informe clínico"
+ },
+ {
+  "pt": "Subir Evolução estruturada",
+  "en": "Move Structured progress note up",
+  "es": "Subir Evolución estructurada"
+ },
+ {
+  "pt": "Descer Evolução estruturada",
+  "en": "Move Structured progress note down",
+  "es": "Bajar Evolución estructurada"
+ },
+ {
+  "pt": "Remover Evolução estruturada",
+  "en": "Remove Structured progress note",
+  "es": "Quitar Evolución estructurada"
+ },
+ {
+  "pt": "Subir Conduta estratificada",
+  "en": "Move Stratified care plan up",
+  "es": "Subir Conducta estratificada"
+ },
+ {
+  "pt": "Descer Conduta estratificada",
+  "en": "Move Stratified care plan down",
+  "es": "Bajar Conducta estratificada"
+ },
+ {
+  "pt": "Remover Conduta estratificada",
+  "en": "Remove Stratified care plan",
+  "es": "Quitar Conducta estratificada"
+ },
+ {
+  "pt": "Subir Pedido de exames e CID",
+  "en": "Move Test orders and ICD up",
+  "es": "Subir Solicitud de exámenes y CIE"
+ },
+ {
+  "pt": "Descer Pedido de exames e CID",
+  "en": "Move Test orders and ICD down",
+  "es": "Bajar Solicitud de exámenes y CIE"
+ },
+ {
+  "pt": "Abre o fluxo Pedido de exames e CID",
+  "en": "Opens the flow Test orders and ICD",
+  "es": "Abre el flujo Solicitud de exámenes y CIE"
+ },
+ {
+  "pt": "Remover Pedido de exames e CID",
+  "en": "Remove Test orders and ICD",
+  "es": "Quitar Solicitud de exámenes y CIE"
+ },
+ {
+  "pt": "Subir Atestado",
+  "en": "Move Certificate up",
+  "es": "Subir Certificado"
+ },
+ {
+  "pt": "Descer Atestado",
+  "en": "Move Certificate down",
+  "es": "Bajar Certificado"
+ },
+ {
+  "pt": "Remover Atestado",
+  "en": "Remove Certificate",
+  "es": "Quitar Certificado"
+ },
+ {
+  "pt": "Subir Encaminhamento",
+  "en": "Move Referral up",
+  "es": "Subir Derivación"
+ },
+ {
+  "pt": "Descer Encaminhamento",
+  "en": "Move Referral down",
+  "es": "Bajar Derivación"
+ },
+ {
+  "pt": "Remover Encaminhamento",
+  "en": "Remove Referral",
+  "es": "Quitar Derivación"
+ },
+ {
+  "pt": "Prompts deste agente de tempo real.",
+  "en": "Prompts of this real-time agent.",
+  "es": "Prompts de este agente en tiempo real."
+ },
+ {
+  "pt": "Durante o atendimento · 3",
+  "en": "During the consultation · 3",
+  "es": "Durante la consulta · 3"
+ },
+ {
+  "pt": "Ao gerar o relatório · 3",
+  "en": "When the report is generated · 3",
+  "es": "Al generar el informe · 3"
+ },
+ {
+  "pt": "Descrição cirúrgica",
+  "en": "Surgical description",
+  "es": "Descripción quirúrgica"
+ },
+ {
+  "pt": "OPME codificado",
+  "en": "Coded OPME",
+  "es": "OPME codificado"
+ },
+ {
+  "pt": "Auditoria do conteúdo",
+  "en": "Content audit",
+  "es": "Auditoría del contenido"
+ },
+ {
+  "pt": "Fechar",
+  "en": "Close",
+  "es": "Cerrar"
+ },
+ {
+  "pt": "Abrir agente",
+  "en": "Open agent",
+  "es": "Abrir agente"
+ }
+]

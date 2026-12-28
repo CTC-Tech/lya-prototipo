@@ -1,0 +1,267 @@
+[
+ {
+  "pt": "Base de conhecimento",
+  "en": "Knowledge base",
+  "es": "Base de conocimiento"
+ },
+ {
+  "pt": "Protocolos e documentos da instituição que a Lya consulta no chat e nos Prompts. Cada resposta cita a página.",
+  "en": "Institution protocols and documents that Lya consults in the chat and in Prompts. Each answer cites the page.",
+  "es": "Protocolos y documentos de la institución que Lya consulta en el chat y en los Prompts. Cada respuesta cita la página."
+ },
+ {
+  "pt": "Enviar documento",
+  "en": "Send document",
+  "es": "Enviar documento"
+ },
+ {
+  "pt": "Documento",
+  "en": "Document",
+  "es": "Documento"
+ },
+ {
+  "pt": "Tipo",
+  "en": "Type",
+  "es": "Tipo"
+ },
+ {
+  "pt": "Usado por",
+  "en": "Used by",
+  "es": "Usado por"
+ },
+ {
+  "pt": "Atualizado",
+  "en": "Updated",
+  "es": "Actualizado"
+ },
+ {
+  "pt": "Status",
+  "en": "Status",
+  "es": "Estado"
+ },
+ {
+  "pt": "Protocolo de DII",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Protocolo clínico · 18 p.",
+  "en": "Clinical protocol · 18 p.",
+  "es": ""
+ },
+ {
+  "pt": "Fale com a Lya, Hipóteses",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Indexado",
+  "en": "Indexed",
+  "es": "Indexado"
+ },
+ {
+  "pt": "Reindexar",
+  "en": "Reindex",
+  "es": "Reindexar"
+ },
+ {
+  "pt": "Excluir",
+  "en": "Delete",
+  "es": "Eliminar"
+ },
+ {
+  "pt": "Protocolo de alergia a betalactâmicos",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Protocolo clínico · 6 p.",
+  "en": "Clinical protocol · 6 p.",
+  "es": ""
+ },
+ {
+  "pt": "Fale com a Lya, Alergias",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Diretriz institucional de hipertensão",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Diretriz · 24 p.",
+  "en": "Guideline · 24 p.",
+  "es": "Guía clínica · 24 p."
+ },
+ {
+  "pt": "Fatores de risco CV",
+  "en": "CV risk factors",
+  "es": "Factores de riesgo CV"
+ },
+ {
+  "pt": "Indexando",
+  "en": "Indexing",
+  "es": "Indexando"
+ },
+ {
+  "pt": "Padronização de OPME",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Tabela · 3.214 itens",
+  "en": "Table · 3.214 items",
+  "es": "Tabla · 3.214 ítems"
+ },
+ {
+  "pt": "OPME e implantes",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Tabela de Dor torácica",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Tabela · 947 itens",
+  "en": "Table · 947 items",
+  "es": "Tabla · 947 ítems"
+ },
+ {
+  "pt": "Protocolo de Pré-operatório",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Manual · 21 p.",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Fale com a Lya",
+  "en": "Talk to Lya",
+  "es": "Habla con Lya"
+ },
+ {
+  "pt": "Diretriz de Controle de infecção",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Diretriz · 34 p.",
+  "en": "Guideline · 34 p.",
+  "es": "Guía clínica · 34 p."
+ },
+ {
+  "pt": "Protocolo de AVC",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Protocolo clínico · 28 p.",
+  "en": "Clinical protocol · 28 p.",
+  "es": ""
+ },
+ {
+  "pt": "Tabela de Sepse",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Tabela · 908 itens",
+  "en": "Table · 908 items",
+  "es": "Tabla · 908 ítems"
+ },
+ {
+  "pt": "Protocolo de Pós-operatório",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Protocolo clínico · 10 p.",
+  "en": "Clinical protocol · 10 p.",
+  "es": ""
+ },
+ {
+  "pt": "1–10 de 38 documentos",
+  "en": "1–10 of 38 documents",
+  "es": ""
+ },
+ {
+  "pt": "Por página",
+  "en": "Per page",
+  "es": "Por página"
+ },
+ {
+  "pt": "Nome do documento",
+  "en": "Document name",
+  "es": "Nombre del documento"
+ },
+ {
+  "pt": "Buscar documento",
+  "en": "Search document",
+  "es": "Buscar documento"
+ },
+ {
+  "pt": "Situação",
+  "en": "Status",
+  "es": "Situación"
+ },
+ {
+  "pt": "Paginação",
+  "en": "Pagination",
+  "es": "Paginación"
+ },
+ {
+  "pt": "Registros por página",
+  "en": "Records per page",
+  "es": "Registros por página"
+ },
+ {
+  "pt": "Página anterior",
+  "en": "Previous page",
+  "es": "Página anterior"
+ },
+ {
+  "pt": "Página 1",
+  "en": "Page 1",
+  "es": ""
+ },
+ {
+  "pt": "Página 2",
+  "en": "Page 2",
+  "es": ""
+ },
+ {
+  "pt": "Página 3",
+  "en": "Page 3",
+  "es": ""
+ },
+ {
+  "pt": "Página 4",
+  "en": "Page 4",
+  "es": ""
+ },
+ {
+  "pt": "Próxima página",
+  "en": "Next page",
+  "es": "Página siguiente"
+ },
+ {
+  "pt": "Excluir este documento?",
+  "en": "Delete this document?",
+  "es": "¿Eliminar este documento?"
+ },
+ {
+  "pt": "A Lya deixa de citá-lo no chat e nos Prompts que o usam. A exclusão fica na Auditoria.",
+  "en": "Lya stops citing it in the chat and in Prompts that use it. The deletion is recorded in the Audit log.",
+  "es": "Lya deja de citarlo en el chat y en los Prompts que lo usan. La eliminación queda en Auditoría."
+ },
+ {
+  "pt": "Cancelar",
+  "en": "Cancel",
+  "es": "Cancelar"
+ }
+]

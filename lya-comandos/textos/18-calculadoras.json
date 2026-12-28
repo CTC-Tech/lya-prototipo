@@ -1,0 +1,527 @@
+[
+ {
+  "pt": "Calculadoras clínicas",
+  "en": "Clinical calculators",
+  "es": "Calculadoras clínicas"
+ },
+ {
+  "pt": "O que aparece no atendimento, em quais agentes e onde entra no relatório.",
+  "en": "What appears in the consultation, for which agents, and where it goes in the report.",
+  "es": "Qué aparece en la consulta, en qué agentes y dónde entra en el informe."
+ },
+ {
+  "pt": "13 de 74",
+  "en": "13 of 74",
+  "es": ""
+ },
+ {
+  "pt": "ativas",
+  "en": "active",
+  "es": "activas"
+ },
+ {
+  "pt": "cálculos no mês",
+  "en": "calculations this month",
+  "es": "cálculos en el mes"
+ },
+ {
+  "pt": "Ativar as mais usadas",
+  "en": "Turn on the most used",
+  "es": "Activar las más usadas"
+ },
+ {
+  "pt": "Todas",
+  "en": "All",
+  "es": "Todas"
+ },
+ {
+  "pt": "Mais usadas",
+  "en": "Most used",
+  "es": "Más usadas"
+ },
+ {
+  "pt": "Ativas",
+  "en": "Active",
+  "es": "Activas"
+ },
+ {
+  "pt": "Desativadas",
+  "en": "Inactive",
+  "es": "Desactivadas"
+ },
+ {
+  "pt": "Calculadora",
+  "en": "Calculator",
+  "es": "Calculadora"
+ },
+ {
+  "pt": "Especialidade",
+  "en": "Specialty",
+  "es": "Especialidad"
+ },
+ {
+  "pt": "Tipo",
+  "en": "Type",
+  "es": "Tipo"
+ },
+ {
+  "pt": "Campos",
+  "en": "Fields",
+  "es": "Campos"
+ },
+ {
+  "pt": "Agentes",
+  "en": "Agents",
+  "es": "Agentes"
+ },
+ {
+  "pt": "Ativa",
+  "en": "Active",
+  "es": "Activa"
+ },
+ {
+  "pt": "DASI",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Índice de capacidade funcional de Duke",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Cardiologia",
+  "en": "Cardiology",
+  "es": "Cardiología"
+ },
+ {
+  "pt": "Gravidade",
+  "en": "Severity",
+  "es": "Gravedad"
+ },
+ {
+  "pt": "ASCVD Risk",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Risco cardiovascular aterosclerótico em 10 anos",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Escore de risco",
+  "en": "Risk score",
+  "es": "Puntaje de riesgo"
+ },
+ {
+  "pt": "CHA₂DS₂-VASc",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Risco de AVC na Fibrilação Atrial",
+  "en": "Stroke risk in atrial fibrillation",
+  "es": "Riesgo de ACV en fibrilación auricular"
+ },
+ {
+  "pt": "Todos",
+  "en": "All",
+  "es": "Todos"
+ },
+ {
+  "pt": "Framingham Risk",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Risco cardiovascular em 10 anos",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "GRACE ACS",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Risco na síndrome coronariana aguda",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "HAS-BLED",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Risco de sangramento na fibrilação atrial",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "HEART Score",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Dor torácica: risco de evento cardíaco",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "RCRI",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Índice de risco cardíaco revisado",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "QTc",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Intervalo QT corrigido (Bazett)",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Fórmula",
+  "en": "Formula",
+  "es": "Fórmula"
+ },
+ {
+  "pt": "QTc (Framingham)",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Intervalo QT corrigido (Framingham)",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "1–10 de 74 calculadoras",
+  "en": "1–10 of 74 calculators",
+  "es": ""
+ },
+ {
+  "pt": "Por página",
+  "en": "Per page",
+  "es": "Por página"
+ },
+ {
+  "pt": "Nome, sigla ou fórmula",
+  "en": "Name, acronym or formula",
+  "es": "Nombre, sigla o fórmula"
+ },
+ {
+  "pt": "Buscar calculadora",
+  "en": "Search calculator",
+  "es": "Buscar calculadora"
+ },
+ {
+  "pt": "Situação",
+  "en": "Status",
+  "es": "Situación"
+ },
+ {
+  "pt": "DASI: Índice de capacidade funcional de Duke",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Ativar DASI",
+  "en": "Turn on DASI",
+  "es": "Activar DASI"
+ },
+ {
+  "pt": "ASCVD Risk: Risco cardiovascular aterosclerótico em 10 anos",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Ativar ASCVD Risk",
+  "en": "Turn on ASCVD Risk",
+  "es": "Activar ASCVD Risk"
+ },
+ {
+  "pt": "CHA₂DS₂-VASc: Risco de AVC na Fibrilação Atrial",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Ativar CHA₂DS₂-VASc",
+  "en": "Turn on CHA₂DS₂-VASc",
+  "es": "Activar CHA₂DS₂-VASc"
+ },
+ {
+  "pt": "Framingham Risk: Risco cardiovascular em 10 anos",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Ativar Framingham Risk",
+  "en": "Turn on Framingham Risk",
+  "es": "Activar Framingham Risk"
+ },
+ {
+  "pt": "GRACE ACS: Risco na síndrome coronariana aguda",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Ativar GRACE ACS",
+  "en": "Turn on GRACE ACS",
+  "es": "Activar GRACE ACS"
+ },
+ {
+  "pt": "HAS-BLED: Risco de sangramento na fibrilação atrial",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Ativar HAS-BLED",
+  "en": "Turn on HAS-BLED",
+  "es": "Activar HAS-BLED"
+ },
+ {
+  "pt": "HEART Score: Dor torácica: risco de evento cardíaco",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Ativar HEART Score",
+  "en": "Turn on HEART Score",
+  "es": "Activar HEART Score"
+ },
+ {
+  "pt": "RCRI: Índice de risco cardíaco revisado",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Ativar RCRI",
+  "en": "Turn on RCRI",
+  "es": "Activar RCRI"
+ },
+ {
+  "pt": "QTc: Intervalo QT corrigido (Bazett)",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Ativar QTc",
+  "en": "Turn on QTc",
+  "es": "Activar QTc"
+ },
+ {
+  "pt": "QTc (Framingham): Intervalo QT corrigido (Framingham)",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Ativar QTc (Framingham)",
+  "en": "Turn on QTc (Framingham)",
+  "es": "Activar QTc (Framingham)"
+ },
+ {
+  "pt": "Paginação",
+  "en": "Pagination",
+  "es": "Paginación"
+ },
+ {
+  "pt": "Registros por página",
+  "en": "Records per page",
+  "es": "Registros por página"
+ },
+ {
+  "pt": "Página anterior",
+  "en": "Previous page",
+  "es": "Página anterior"
+ },
+ {
+  "pt": "Página 1",
+  "en": "Page 1",
+  "es": ""
+ },
+ {
+  "pt": "Página 2",
+  "en": "Page 2",
+  "es": ""
+ },
+ {
+  "pt": "Página 7",
+  "en": "Page 7",
+  "es": ""
+ },
+ {
+  "pt": "Página 8",
+  "en": "Page 8",
+  "es": ""
+ },
+ {
+  "pt": "Próxima página",
+  "en": "Next page",
+  "es": "Página siguiente"
+ },
+ {
+  "pt": "Índice de capacidade funcional de Duke · Cardiologia",
+  "en": "Índice de capacidade funcional de Duke · Cardiology",
+  "es": "Índice de capacidade funcional de Duke · Cardiología"
+ },
+ {
+  "pt": "Ativa na organização",
+  "en": "Active in the organization",
+  "es": "Activa en la organización"
+ },
+ {
+  "pt": "Aparece em Calculadoras, no atendimento",
+  "en": "Appears under Calculators in the consultation",
+  "es": "Aparece en Calculadoras, durante la consulta"
+ },
+ {
+  "pt": "Como calcula",
+  "en": "How it is calculated",
+  "es": "Cómo se calcula"
+ },
+ {
+  "pt": "Soma dos pesos das atividades que o paciente consegue fazer. VO₂ pico = 0,43 × pontos + 9,6; METs = VO₂ ÷ 3,5.",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Critérios e pontos",
+  "en": "Criteria and points",
+  "es": "Criterios y puntos"
+ },
+ {
+  "pt": "Cuidar de si (comer, vestir-se, tomar banho)",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Andar dentro de casa",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Andar 1 a 2 quarteirões no plano",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Subir um lance de escada ou uma ladeira",
+  "en": "Move um lance de escada ou uma ladeira up",
+  "es": ""
+ },
+ {
+  "pt": "Correr uma distância curta",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Trabalho leve em casa (tirar pó, lavar louça)",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Trabalho moderado em casa (aspirar, varrer)",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Trabalho pesado em casa (esfregar o chão, erguer móveis)",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Trabalho no quintal",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Ter relações sexuais",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Lazer moderado (bicicleta, dança)",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Esporte intenso (natação, corrida)",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Em quais agentes aparece",
+  "en": "Which agents it appears in",
+  "es": "En qué agentes aparece"
+ },
+ {
+  "pt": "Clínica Médica",
+  "en": "Internal medicine",
+  "es": "Clínica médica"
+ },
+ {
+  "pt": "Gastroenterologia",
+  "en": "Gastroenterology",
+  "es": "Gastroenterología"
+ },
+ {
+  "pt": "Dermatologia",
+  "en": "Dermatology",
+  "es": "Dermatología"
+ },
+ {
+  "pt": "Pediatria",
+  "en": "Pediatrics",
+  "es": "Pediatría"
+ },
+ {
+  "pt": "Pronto-socorro",
+  "en": "Emergency room",
+  "es": "Urgencias"
+ },
+ {
+  "pt": "Centro cirúrgico",
+  "en": "Operating room",
+  "es": "Quirófano"
+ },
+ {
+  "pt": "Resultado no relatório",
+  "en": "Result in the report",
+  "es": "Resultado en el informe"
+ },
+ {
+  "pt": "Referência: Hlatky MA, et al. Am J Cardiol. 1989;64(5):304-310",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Salvar",
+  "en": "Save",
+  "es": "Guardar"
+ },
+ {
+  "pt": "Cancelar",
+  "en": "Cancel",
+  "es": "Cancelar"
+ },
+ {
+  "pt": "Fechar",
+  "en": "Close",
+  "es": "Cerrar"
+ },
+ {
+  "pt": "Alternar",
+  "en": "Toggle",
+  "es": "Alternar"
+ }
+]

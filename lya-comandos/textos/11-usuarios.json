@@ -1,0 +1,317 @@
+[
+ {
+  "pt": "Usuários",
+  "en": "Users",
+  "es": "Usuarios"
+ },
+ {
+  "pt": "Selecione um item para editar um usuário.",
+  "en": "Select an item to edit a user.",
+  "es": "Selecciona un elemento para editar un usuario."
+ },
+ {
+  "pt": "Adicionar novo usuário",
+  "en": "Add new user",
+  "es": "Agregar nuevo usuario"
+ },
+ {
+  "pt": "Nome",
+  "en": "Name",
+  "es": "Nombre"
+ },
+ {
+  "pt": "E-mail",
+  "en": "Email",
+  "es": "Correo electrónico"
+ },
+ {
+  "pt": "Status",
+  "en": "Status",
+  "es": "Estado"
+ },
+ {
+  "pt": "Editar",
+  "en": "Edit",
+  "es": "Editar"
+ },
+ {
+  "pt": "AR",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Alice Rocha",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Psicólogo · Outros",
+  "en": "Psychologist · Other",
+  "es": "Psicólogo · Otros"
+ },
+ {
+  "pt": "alice.rocha@hospitalaurora.example",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Ativo",
+  "en": "Active",
+  "es": "Activo"
+ },
+ {
+  "pt": "AF",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Ana Ferreira",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Médico · Anestesiologista",
+  "en": "Doctor · Anesthesiologist",
+  "es": "Médico · Anestesiólogo"
+ },
+ {
+  "pt": "ana.ferreira@hospitalaurora.example",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "André Rocha",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Médico · Pneumologista",
+  "en": "Doctor · Pulmonologist",
+  "es": "Médico · Neumólogo"
+ },
+ {
+  "pt": "andre.rocha@hospitalaurora.example",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "BM",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Bianca Moreira",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Enfermeiro · Clínico geral",
+  "en": "Nurse · General practitioner",
+  "es": "Enfermero · Médico general"
+ },
+ {
+  "pt": "bianca.moreira@hospitalaurora.example",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "BS",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Bruno Santos",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Médico · Ortopedista",
+  "en": "Doctor · Orthopedist",
+  "es": "Médico · Ortopedista"
+ },
+ {
+  "pt": "bruno.santos@hospitalaurora.example",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "BV",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Bruno Vieira",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Médico · Urologista",
+  "en": "Doctor · Urologist",
+  "es": "Médico · Urólogo"
+ },
+ {
+  "pt": "bruno.vieira@hospitalaurora.example",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "BZ",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Bruno Zanetti",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "bruno.zanetti@hospitalaurora.example",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Inativo",
+  "en": "Inactive",
+  "es": "Inactivo"
+ },
+ {
+  "pt": "CO",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Camila Oliveira",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "camila.oliveira@hospitalaurora.example",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "CR",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Camila Ramos",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Enfermeiro · Outros",
+  "en": "Nurse · Other",
+  "es": "Enfermero · Otros"
+ },
+ {
+  "pt": "camila.ramos@hospitalaurora.example",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "CZ",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Camila Zanetti",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "camila.zanetti@hospitalaurora.example",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "1–10 de 43 registros",
+  "en": "1–10 of 43 records",
+  "es": ""
+ },
+ {
+  "pt": "Por página",
+  "en": "Per page",
+  "es": "Por página"
+ },
+ {
+  "pt": "Digite o nome do usuário",
+  "en": "Enter the user name",
+  "es": "Escribe el nombre del usuario"
+ },
+ {
+  "pt": "Buscar usuário",
+  "en": "Search user",
+  "es": "Buscar usuario"
+ },
+ {
+  "pt": "Profissão",
+  "en": "Profession",
+  "es": "Profesión"
+ },
+ {
+  "pt": "Ordenar por",
+  "en": "Sort by",
+  "es": "Ordenar por"
+ },
+ {
+  "pt": "Paginação",
+  "en": "Pagination",
+  "es": "Paginación"
+ },
+ {
+  "pt": "Registros por página",
+  "en": "Records per page",
+  "es": "Registros por página"
+ },
+ {
+  "pt": "Página anterior",
+  "en": "Previous page",
+  "es": "Página anterior"
+ },
+ {
+  "pt": "Página 1",
+  "en": "Page 1",
+  "es": ""
+ },
+ {
+  "pt": "Página 2",
+  "en": "Page 2",
+  "es": ""
+ },
+ {
+  "pt": "Página 4",
+  "en": "Page 4",
+  "es": ""
+ },
+ {
+  "pt": "Página 5",
+  "en": "Page 5",
+  "es": ""
+ },
+ {
+  "pt": "Próxima página",
+  "en": "Next page",
+  "es": "Página siguiente"
+ },
+ {
+  "pt": "Excluir este documento?",
+  "en": "Delete this document?",
+  "es": "¿Eliminar este documento?"
+ },
+ {
+  "pt": "A Lya deixa de citá-lo no chat e nos Prompts que o usam. A exclusão fica na Auditoria.",
+  "en": "Lya stops citing it in the chat and in Prompts that use it. The deletion is recorded in the Audit log.",
+  "es": "Lya deja de citarlo en el chat y en los Prompts que lo usan. La eliminación queda en Auditoría."
+ },
+ {
+  "pt": "Cancelar",
+  "en": "Cancel",
+  "es": "Cancelar"
+ },
+ {
+  "pt": "Excluir",
+  "en": "Delete",
+  "es": "Eliminar"
+ }
+]

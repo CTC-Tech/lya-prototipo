@@ -1,0 +1,637 @@
+[
+ {
+  "pt": "Mapa de acesso",
+  "en": "Access map",
+  "es": "Mapa de acceso"
+ },
+ {
+  "pt": "Quem pode fazer o quê, num só lugar.",
+  "en": "Who can do what, in one place. Built for the security committee and for audits.",
+  "es": "Quién puede hacer qué, en un solo lugar. Hecho para el comité de seguridad y para auditorías."
+ },
+ {
+  "pt": "perfis",
+  "en": "profiles",
+  "es": "perfiles"
+ },
+ {
+  "pt": "permissões sensíveis",
+  "en": "sensitive permissions",
+  "es": "permisos sensibles"
+ },
+ {
+  "pt": "usuário sem perfil",
+  "en": "user without profile",
+  "es": "usuario sin perfil"
+ },
+ {
+  "pt": "usuários sem 2FA",
+  "en": "users without 2FA",
+  "es": "usuarios sin 2FA"
+ },
+ {
+  "pt": "Exportar CSV",
+  "en": "Export CSV",
+  "es": "Exportar CSV"
+ },
+ {
+  "pt": "Telas por usuário",
+  "en": "Screens by user",
+  "es": "Pantallas por usuario"
+ },
+ {
+  "pt": "Perfis × permissões",
+  "en": "Profiles × permissions",
+  "es": "Perfiles × permisos"
+ },
+ {
+  "pt": "Grupos × agentes",
+  "en": "Groups × agents",
+  "es": "Grupos × agentes"
+ },
+ {
+  "pt": "1 usuário sem perfil não acessa nenhuma tela.",
+  "en": "1 user without a profile cannot access any screen.",
+  "es": "1 usuario sin perfil no accede a ninguna pantalla."
+ },
+ {
+  "pt": "Clique na linha para abrir o usuário.",
+  "en": "Click the row to open the user.",
+  "es": "Haz clic en la fila para abrir el usuario."
+ },
+ {
+  "pt": "Usuário",
+  "en": "User",
+  "es": "Usuario"
+ },
+ {
+  "pt": "Clínico",
+  "en": "Clinical",
+  "es": "Clínico"
+ },
+ {
+  "pt": "Inteligência",
+  "en": "Intelligence",
+  "es": "Inteligencia"
+ },
+ {
+  "pt": "Governança",
+  "en": "Governance",
+  "es": "Gobernanza"
+ },
+ {
+  "pt": "Operação",
+  "en": "Operations",
+  "es": "Operación"
+ },
+ {
+  "pt": "Iniciar atendimento",
+  "en": "Start consultation",
+  "es": "Iniciar consulta"
+ },
+ {
+  "pt": "Pacientes",
+  "en": "Patients",
+  "es": "Pacientes"
+ },
+ {
+  "pt": "Histórico",
+  "en": "History",
+  "es": "Historial"
+ },
+ {
+  "pt": "Fale com a Lya",
+  "en": "Talk to Lya",
+  "es": "Habla con Lya"
+ },
+ {
+  "pt": "Prompts",
+  "en": "Prompts",
+  "es": "Prompts"
+ },
+ {
+  "pt": "Agentes",
+  "en": "Agents",
+  "es": "Agentes"
+ },
+ {
+  "pt": "Fluxos",
+  "en": "Flows",
+  "es": "Flujos"
+ },
+ {
+  "pt": "Calculadoras",
+  "en": "Calculators",
+  "es": "Calculadoras"
+ },
+ {
+  "pt": "Base de conhecimento",
+  "en": "Knowledge base",
+  "es": "Base de conocimiento"
+ },
+ {
+  "pt": "Tabelas clínicas",
+  "en": "Clinical tables",
+  "es": "Tablas clínicas"
+ },
+ {
+  "pt": "Cirurgia",
+  "en": "Surgery",
+  "es": "Cirugía"
+ },
+ {
+  "pt": "Usuários",
+  "en": "Users",
+  "es": "Usuarios"
+ },
+ {
+  "pt": "Perfis e permissões",
+  "en": "Profiles and permissions",
+  "es": "Perfiles y permisos"
+ },
+ {
+  "pt": "Grupos",
+  "en": "Groups",
+  "es": "Grupos"
+ },
+ {
+  "pt": "Auditoria",
+  "en": "Audit",
+  "es": "Auditoría"
+ },
+ {
+  "pt": "Configurações",
+  "en": "Settings",
+  "es": "Configuración"
+ },
+ {
+  "pt": "Relatórios",
+  "en": "Reports",
+  "es": "Informes"
+ },
+ {
+  "pt": "Integração",
+  "en": "Integration",
+  "es": "Integración"
+ },
+ {
+  "pt": "AR",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Alice Rocha",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "AF",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Ana Ferreira",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "André Rocha",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "BM",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Bianca Moreira",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "BS",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Bruno Santos",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "BV",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Bruno Vieira",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "BZ",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Bruno Zanetti",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "CO",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Camila Oliveira",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "CR",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Camila Ramos",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "CZ",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Camila Zanetti",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Usuários com acesso",
+  "en": "Users with access",
+  "es": "Usuarios con acceso"
+ },
+ {
+  "pt": "1–10 de 43 usuários",
+  "en": "1–10 of 43 users",
+  "es": "1–10 de 43 usuarios"
+ },
+ {
+  "pt": "Por página",
+  "en": "Per page",
+  "es": "Por página"
+ },
+ {
+  "pt": "Política exige 2FA para perfis com permissões sensíveis",
+  "en": "Policy requires 2FA for profiles with sensitive permissions",
+  "es": "La política exige 2FA para perfiles con permisos sensibles"
+ },
+ {
+  "pt": "Buscar usuário",
+  "en": "Search user",
+  "es": "Buscar usuario"
+ },
+ {
+  "pt": "Perfil",
+  "en": "Profile",
+  "es": "Perfil"
+ },
+ {
+  "pt": "Quem acessa a tela",
+  "en": "Who can access the screen",
+  "es": "Quién accede a la pantalla"
+ },
+ {
+  "pt": "O acesso a cada tela vem do perfil do usuário. Para mudar, edite o perfil ou troque o perfil do usuário.",
+  "en": "Access to each screen comes from the user's profile. To change it, edit the profile or switch the user's profile.",
+  "es": "El acceso a cada pantalla viene del perfil del usuario. Para cambiarlo, edita el perfil o cambia el perfil del usuario."
+ },
+ {
+  "pt": "Acessa Iniciar atendimento",
+  "en": "Can access Start consultation",
+  "es": "Accede a Iniciar consulta"
+ },
+ {
+  "pt": "Acessa Pacientes",
+  "en": "Can access Patients",
+  "es": "Accede a Pacientes"
+ },
+ {
+  "pt": "Acessa Histórico",
+  "en": "Can access History",
+  "es": "Accede a Historial"
+ },
+ {
+  "pt": "Acessa Fale com a Lya",
+  "en": "Can access Talk to Lya",
+  "es": "Accede a Habla con Lya"
+ },
+ {
+  "pt": "Sem acesso a Prompts",
+  "en": "No access to Prompts",
+  "es": "Sin acceso a Prompts"
+ },
+ {
+  "pt": "Sem acesso a Agentes",
+  "en": "No access to Agents",
+  "es": "Sin acceso a Agentes"
+ },
+ {
+  "pt": "Sem acesso a Fluxos",
+  "en": "No access to Flows",
+  "es": "Sin acceso a Flujos"
+ },
+ {
+  "pt": "Sem acesso a Calculadoras",
+  "en": "No access to Calculators",
+  "es": "Sin acceso a Calculadoras"
+ },
+ {
+  "pt": "Sem acesso a Base de conhecimento",
+  "en": "No access to Knowledge base",
+  "es": "Sin acceso a Base de conocimiento"
+ },
+ {
+  "pt": "Sem acesso a Tabelas clínicas",
+  "en": "No access to Clinical tables",
+  "es": "Sin acceso a Tablas clínicas"
+ },
+ {
+  "pt": "Sem acesso a Cirurgia",
+  "en": "No access to Surgery",
+  "es": "Sin acceso a Cirugía"
+ },
+ {
+  "pt": "Sem acesso a Usuários",
+  "en": "No access to Users",
+  "es": "Sin acceso a Usuarios"
+ },
+ {
+  "pt": "Sem acesso a Perfis e permissões",
+  "en": "No access to Profiles and permissions",
+  "es": "Sin acceso a Perfiles y permisos"
+ },
+ {
+  "pt": "Sem acesso a Grupos",
+  "en": "No access to Groups",
+  "es": "Sin acceso a Grupos"
+ },
+ {
+  "pt": "Sem acesso a Mapa de acesso",
+  "en": "No access to Access map",
+  "es": "Sin acceso a Mapa de acceso"
+ },
+ {
+  "pt": "Sem acesso a Auditoria",
+  "en": "No access to Audit",
+  "es": "Sin acceso a Auditoría"
+ },
+ {
+  "pt": "Sem acesso a Configurações",
+  "en": "No access to Settings",
+  "es": "Sin acceso a Configuración"
+ },
+ {
+  "pt": "Sem acesso a Relatórios",
+  "en": "No access to Reports",
+  "es": "Sin acceso a Informes"
+ },
+ {
+  "pt": "Sem acesso a Integração",
+  "en": "No access to Integration",
+  "es": "Sin acceso a Integración"
+ },
+ {
+  "pt": "Sem acesso a Fale com a Lya",
+  "en": "No access to Talk to Lya",
+  "es": "Sin acceso a Habla con Lya"
+ },
+ {
+  "pt": "Paginação",
+  "en": "Pagination",
+  "es": "Paginación"
+ },
+ {
+  "pt": "Registros por página",
+  "en": "Records per page",
+  "es": "Registros por página"
+ },
+ {
+  "pt": "Página anterior",
+  "en": "Previous page",
+  "es": "Página anterior"
+ },
+ {
+  "pt": "Página 1",
+  "en": "Page 1",
+  "es": ""
+ },
+ {
+  "pt": "Página 2",
+  "en": "Page 2",
+  "es": ""
+ },
+ {
+  "pt": "Página 4",
+  "en": "Page 4",
+  "es": ""
+ },
+ {
+  "pt": "Página 5",
+  "en": "Page 5",
+  "es": ""
+ },
+ {
+  "pt": "Próxima página",
+  "en": "Next page",
+  "es": "Página siguiente"
+ },
+ {
+  "pt": "Perfis × permissões-chave",
+  "en": "Profiles × key permissions",
+  "es": "Perfiles × permisos clave"
+ },
+ {
+  "pt": "Clique num perfil para editar",
+  "en": "Click a profile to edit it",
+  "es": "Haz clic en un perfil para editarlo"
+ },
+ {
+  "pt": "Permissão",
+  "en": "Permission",
+  "es": "Permiso"
+ },
+ {
+  "pt": "Administrador produto",
+  "en": "Product administrator",
+  "es": "Administrador de producto"
+ },
+ {
+  "pt": "Administrador da organização",
+  "en": "Organization administrator",
+  "es": "Administrador de la organización"
+ },
+ {
+  "pt": "Gestor clínico",
+  "en": "Clinical manager",
+  "es": "Gestor clínico"
+ },
+ {
+  "pt": "Médico",
+  "en": "Doctor",
+  "es": "Médico"
+ },
+ {
+  "pt": "Enfermagem",
+  "en": "Nursing",
+  "es": "Enfermería"
+ },
+ {
+  "pt": "Auditoria e qualidade",
+  "en": "Audit and quality",
+  "es": "Auditoría y calidad"
+ },
+ {
+  "pt": "Integração TI",
+  "en": "IT integration",
+  "es": "Integración TI"
+ },
+ {
+  "pt": "Visualizar atendimentos da organização",
+  "en": "View the organization's consultations",
+  "es": "Ver las consultas de la organización"
+ },
+ {
+  "pt": "sensível",
+  "en": "sensitive",
+  "es": "sensible"
+ },
+ {
+  "pt": "Visualizar transcrição no histórico",
+  "en": "View transcript in the history",
+  "es": "Ver transcripción en el historial"
+ },
+ {
+  "pt": "Usar o Fale com a Lya",
+  "en": "Use Talk to Lya",
+  "es": "Usar Habla con Lya"
+ },
+ {
+  "pt": "Enviar e ler exames",
+  "en": "Send and read exams",
+  "es": "Enviar y leer exámenes"
+ },
+ {
+  "pt": "Criar Prompts",
+  "en": "Create Prompts",
+  "es": "Crear Prompts"
+ },
+ {
+  "pt": "Ver o texto completo do Prompt",
+  "en": "View the full Prompt text",
+  "es": "Ver el texto completo del Prompt"
+ },
+ {
+  "pt": "Publicar Prompt para a equipe",
+  "en": "Publish Prompt to the team",
+  "es": "Publicar Prompt para el equipo"
+ },
+ {
+  "pt": "Function calling",
+  "en": "Function calling",
+  "es": "Function calling"
+ },
+ {
+  "pt": "Gerenciar permissões",
+  "en": "Manage permissions",
+  "es": "Gestionar permisos"
+ },
+ {
+  "pt": "Desativar usuários",
+  "en": "Deactivate users",
+  "es": "Desactivar usuarios"
+ },
+ {
+  "pt": "Editar grupos",
+  "en": "Edit groups",
+  "es": "Editar grupos"
+ },
+ {
+  "pt": "Visualizar conteúdo do payload de integração",
+  "en": "View integration payload content",
+  "es": "Ver contenido del payload de integración"
+ },
+ {
+  "pt": "Visualizar trilha de auditoria",
+  "en": "View audit trail",
+  "es": "Ver trazabilidad de auditoría"
+ },
+ {
+  "pt": "Gerenciar assinatura (cobrança)",
+  "en": "Manage subscription (billing)",
+  "es": "Gestionar suscripción (cobro)"
+ },
+ {
+  "pt": "Definir política de 2FA, sessão e retenção",
+  "en": "Set 2FA, session and retention policy",
+  "es": "Definir política de 2FA, sesión y retención"
+ },
+ {
+  "pt": "sim",
+  "en": "yes",
+  "es": "sí"
+ },
+ {
+  "pt": "não",
+  "en": "no",
+  "es": "no"
+ },
+ {
+  "pt": "Grupo",
+  "en": "Group",
+  "es": "Grupo"
+ },
+ {
+  "pt": "Ortopedia · Cirurgia",
+  "en": "Orthopedics · Surgery",
+  "es": "Ortopedia · Cirugía"
+ },
+ {
+  "pt": "Clínica Médica",
+  "en": "Internal medicine",
+  "es": "Clínica médica"
+ },
+ {
+  "pt": "Cardiologia",
+  "en": "Cardiology",
+  "es": "Cardiología"
+ },
+ {
+  "pt": "Pronto-socorro",
+  "en": "Emergency room",
+  "es": "Urgencias"
+ },
+ {
+  "pt": "Urologia",
+  "en": "Urology",
+  "es": "Urología"
+ },
+ {
+  "pt": "Centro cirúrgico",
+  "en": "Operating room",
+  "es": "Quirófano"
+ },
+ {
+  "pt": "Padrão (padrão)",
+  "en": "Default (default)",
+  "es": "Predeterminado (predeterminado)"
+ },
+ {
+  "pt": "Centro de excelência",
+  "en": "Center of excellence",
+  "es": "Centro de excelencia"
+ }
+]

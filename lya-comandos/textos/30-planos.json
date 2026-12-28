@@ -1,0 +1,217 @@
+[
+ {
+  "pt": "Planos",
+  "en": "Plans",
+  "es": "Planes"
+ },
+ {
+  "pt": "Você usou 7 de 10 atendimentos gratuitos de outubro.",
+  "en": "You used 7 of 10 free consultations in October.",
+  "es": "Usaste 7 de 10 consultas gratuitas de octubre."
+ },
+ {
+  "pt": "Plano atual",
+  "en": "Current plan",
+  "es": "Plan actual"
+ },
+ {
+  "pt": "Gratuito",
+  "en": "Free",
+  "es": "Gratuito"
+ },
+ {
+  "pt": "10 atendimentos por mês, por 3 meses",
+  "en": "10 consultations per month, for 3 months",
+  "es": "10 consultas por mes, durante 3 meses"
+ },
+ {
+  "pt": "Transcrição e relatório",
+  "en": "Transcript and report",
+  "es": "Transcripción e informe"
+ },
+ {
+  "pt": "Prompts padrão",
+  "en": "Default Prompts",
+  "es": "Prompts predeterminados"
+ },
+ {
+  "pt": "Histórico de atendimentos",
+  "en": "Consultation history",
+  "es": "Historial de consultas"
+ },
+ {
+  "pt": "Fale com a Lya no atendimento (10 interações)",
+  "en": "Talk to Lya during the consultation (10 interactions)",
+  "es": "Hable con Lya en la consulta (10 interacciones)"
+ },
+ {
+  "pt": "Recomendado",
+  "en": "Recommended",
+  "es": "Recomendado"
+ },
+ {
+  "pt": "Unlimited",
+  "en": "Unlimited",
+  "es": "Unlimited"
+ },
+ {
+  "pt": "/mês por usuário",
+  "en": "/month per user",
+  "es": "/mes por usuario"
+ },
+ {
+  "pt": "Atendimentos ilimitados",
+  "en": "Unlimited consultations",
+  "es": "Consultas ilimitadas"
+ },
+ {
+  "pt": "Tudo do Gratuito",
+  "en": "Everything in Free",
+  "es": "Todo lo del Gratuito"
+ },
+ {
+  "pt": "Fale com a Lya com fontes, também fora do atendimento",
+  "en": "Talk to Lya with sources, also outside the consultation",
+  "es": "Hable con Lya con fuentes, también fuera de la consulta"
+ },
+ {
+  "pt": "Exames estruturados",
+  "en": "Structured exams",
+  "es": "Exámenes estructurados"
+ },
+ {
+  "pt": "Prompts e agentes próprios",
+  "en": "Your own Prompts and agents",
+  "es": "Prompts y agentes propios"
+ },
+ {
+  "pt": "Indicadores do consultório",
+  "en": "Practice indicators",
+  "es": "Indicadores del consultorio"
+ },
+ {
+  "pt": "Assinar Unlimited",
+  "en": "Subscribe to Unlimited",
+  "es": "Suscribirse a Unlimited"
+ },
+ {
+  "pt": "Clínicas e hospitais",
+  "en": "Clinics and hospitals",
+  "es": "Clínicas y hospitales"
+ },
+ {
+  "pt": "Institucional",
+  "en": "Institutional",
+  "es": "Institucional"
+ },
+ {
+  "pt": "Sob consulta",
+  "en": "On request",
+  "es": "Bajo consulta"
+ },
+ {
+  "pt": "A partir de 10 profissionais",
+  "en": "From 10 professionals",
+  "es": "Desde 10 profesionales"
+ },
+ {
+  "pt": "Integração com o prontuário",
+  "en": "Medical record integration",
+  "es": "Integración con la historia clínica"
+ },
+ {
+  "pt": "Perfis, grupos e auditoria",
+  "en": "Profiles, groups and audit",
+  "es": "Perfiles, grupos y auditoría"
+ },
+ {
+  "pt": "Prompts da instituição",
+  "en": "Institution Prompts",
+  "es": "Prompts de la institución"
+ },
+ {
+  "pt": "Política de segurança",
+  "en": "Security policy",
+  "es": "Política de seguridad"
+ },
+ {
+  "pt": "Implantação com o time CTC",
+  "en": "Implementation with the CTC team",
+  "es": "Implantación con el equipo de CTC"
+ },
+ {
+  "pt": "Falar com o time comercial",
+  "en": "Talk to the sales team",
+  "es": "Hablar con el equipo comercial"
+ },
+ {
+  "pt": "Não é possível iniciar um novo atendimento",
+  "en": "A new consultation cannot be started",
+  "es": "No es posible iniciar una nueva consulta"
+ },
+ {
+  "pt": "Limite do mês atingido",
+  "en": "Monthly limit reached",
+  "es": "Límite del mes alcanzado"
+ },
+ {
+  "pt": "Você usou 10 atendimentos do plano Gratuito em outubro. Renova em 01/11, ou mude para o Unlimited.",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Ver planos",
+  "en": "See plans",
+  "es": "Ver planes"
+ },
+ {
+  "pt": "Atendimentos já feitos continuam disponíveis no Histórico. Um atendimento em andamento nunca é interrompido pelo limite.",
+  "en": "Past consultations remain available in History. A consultation in progress is never interrupted by the limit.",
+  "es": "Las consultas ya hechas siguen disponibles en el Historial. Una consulta en curso nunca se interrumpe por el límite."
+ },
+ {
+  "pt": "Fechar",
+  "en": "Close",
+  "es": "Cerrar"
+ },
+ {
+  "pt": "Pedir mais perguntas",
+  "en": "Request more questions",
+  "es": "Pedir más preguntas"
+ },
+ {
+  "pt": "A Lya recebe o seu pedido e o gestor do hospital também é avisado. A Lya avalia, entra em contato com o hospital e define o novo plano.",
+  "en": "Lya receives your request and the hospital manager is also notified. Lya reviews it, contacts the hospital and sets the new plan.",
+  "es": "Lya recibe su pedido y también se avisa al gestor del hospital. Lya lo evalúa, contacta al hospital y define el nuevo plan."
+ },
+ {
+  "pt": "Uso do mês",
+  "en": "Usage this month",
+  "es": "Uso del mes"
+ },
+ {
+  "pt": "2 de 10 interações este mês fora do atendimento",
+  "en": "2 of 10 interactions this month outside consultations",
+  "es": "2 de 10 interacciones este mes fuera de la consulta"
+ },
+ {
+  "pt": "Observação (opcional)",
+  "en": "Note (optional)",
+  "es": "Observación (opcional)"
+ },
+ {
+  "pt": "Cancelar",
+  "en": "Cancel",
+  "es": "Cancelar"
+ },
+ {
+  "pt": "Enviar pedido",
+  "en": "Send request",
+  "es": "Enviar pedido"
+ },
+ {
+  "pt": "Por exemplo: quantas perguntas a mais você precisa",
+  "en": "For example: how many more questions you need",
+  "es": "Por ejemplo: cuántas preguntas más necesita"
+ }
+]

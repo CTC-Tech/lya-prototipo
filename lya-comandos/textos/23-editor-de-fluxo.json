@@ -1,0 +1,432 @@
+[
+ {
+  "pt": "Editar fluxo",
+  "en": "Edit flow",
+  "es": "Editar flujo"
+ },
+ {
+  "pt": "Ajuste os detalhes e o encadeamento do fluxo.",
+  "en": "Adjust the flow details and chaining.",
+  "es": "Ajuste los detalles y el encadenamiento del flujo."
+ },
+ {
+  "pt": "Voltar",
+  "en": "Back",
+  "es": "Volver"
+ },
+ {
+  "pt": "Encadeamento",
+  "en": "Chaining",
+  "es": "Encadenamiento"
+ },
+ {
+  "pt": "Detalhes",
+  "en": "Details",
+  "es": "Detalles"
+ },
+ {
+  "pt": "Prompts e Funções agente em sequência. A saída de cada etapa vira a entrada da seguinte.",
+  "en": "Prompts and Agent functions in sequence. The output of each step becomes the input of the next.",
+  "es": "Prompts y Funciones agente en secuencia. La salida de cada paso es la entrada del siguiente."
+ },
+ {
+  "pt": "Validar fluxo",
+  "en": "Validate flow",
+  "es": "Validar flujo"
+ },
+ {
+  "pt": "Limpar",
+  "en": "Clear",
+  "es": "Limpiar"
+ },
+ {
+  "pt": "Preview",
+  "en": "Preview",
+  "es": "Vista previa"
+ },
+ {
+  "pt": "2 resultados finais",
+  "en": "2 final results",
+  "es": "2 resultados finales"
+ },
+ {
+  "pt": "Prompts e Funções agente",
+  "en": "Prompts and Agent functions",
+  "es": "Prompts y Funciones agente"
+ },
+ {
+  "pt": "Clique em Adicionar para pôr no canvas",
+  "en": "Click Add to place it on the canvas",
+  "es": "Haga clic en Agregar para ponerlo en el lienzo"
+ },
+ {
+  "pt": "Prompt",
+  "en": "Prompt",
+  "es": "Prompt"
+ },
+ {
+  "pt": "Função agente",
+  "en": "Agent function",
+  "es": "Función agente"
+ },
+ {
+  "pt": "Triagem de risco do paciente",
+  "en": "Patient risk triage",
+  "es": "Triaje de riesgo del paciente"
+ },
+ {
+  "pt": "Tempo real",
+  "en": "Real time",
+  "es": "Tiempo real"
+ },
+ {
+  "pt": "Alergias",
+  "en": "Allergies",
+  "es": "Alergias"
+ },
+ {
+  "pt": "Hipóteses diagnósticas",
+  "en": "Diagnostic hypotheses",
+  "es": "Hipótesis diagnósticas"
+ },
+ {
+  "pt": "Fatores de risco cardiovascular",
+  "en": "Cardiovascular risk factors",
+  "es": "Factores de riesgo cardiovascular"
+ },
+ {
+  "pt": "Sugestões de perguntas",
+  "en": "Question suggestions",
+  "es": "Sugerencias de preguntas"
+ },
+ {
+  "pt": "Check-list cirúrgico",
+  "en": "Surgical checklist",
+  "es": "Lista de verificación quirúrgica"
+ },
+ {
+  "pt": "Relatório clínico",
+  "en": "Clinical report",
+  "es": "Informe clínico"
+ },
+ {
+  "pt": "Relatório · já está no fluxo",
+  "en": "Report · already in the flow",
+  "es": "Informe · ya está en el flujo"
+ },
+ {
+  "pt": "Evolução estruturada",
+  "en": "Structured progress note",
+  "es": "Evolución estructurada"
+ },
+ {
+  "pt": "Relatório",
+  "en": "Report",
+  "es": "Informe"
+ },
+ {
+  "pt": "Descrição cirúrgica",
+  "en": "Surgical description",
+  "es": "Descripción quirúrgica"
+ },
+ {
+  "pt": "Auditoria do conteúdo",
+  "en": "Content audit",
+  "es": "Auditoría del contenido"
+ },
+ {
+  "pt": "Antecedentes obstétricos",
+  "en": "Obstetric history",
+  "es": "Antecedentes obstétricos"
+ },
+ {
+  "pt": "Atestado médico",
+  "en": "Medical certificate",
+  "es": "Certificado médico"
+ },
+ {
+  "pt": "Documento",
+  "en": "Document",
+  "es": "Documento"
+ },
+ {
+  "pt": "Pedido de exames",
+  "en": "Exam request",
+  "es": "Pedido de exámenes"
+ },
+ {
+  "pt": "Diagnósticos (CID-10)",
+  "en": "Diagnoses (ICD-10)",
+  "es": "Diagnósticos (CIE-10)"
+ },
+ {
+  "pt": "Prompt · Relatório",
+  "en": "Prompt · Report",
+  "es": "Prompt · Informe"
+ },
+ {
+  "pt": "Início do fluxo",
+  "en": "Flow start",
+  "es": "Inicio del flujo"
+ },
+ {
+  "pt": "Resultado final",
+  "en": "Final result",
+  "es": "Resultado final"
+ },
+ {
+  "pt": "Etapa",
+  "en": "Step",
+  "es": "Paso"
+ },
+ {
+  "pt": "Como ligar",
+  "en": "How to link",
+  "es": "Cómo vincular"
+ },
+ {
+  "pt": "Adicione etapas pela lista à esquerda.",
+  "en": "Add steps from the list on the left.",
+  "es": "Agregue pasos desde la lista de la izquierda."
+ },
+ {
+  "pt": "Clique numa etapa para ligar, configurar o que a Lya recebe ou remover.",
+  "en": "Click a step to link it, set what the Lya receives, or remove it.",
+  "es": "Haga clic en un paso para vincularlo, configurar lo que recibe la Lya o quitarlo."
+ },
+ {
+  "pt": "A etapa sem entrada é o início e recebe a transcrição.",
+  "en": "The step with no input is the start and receives the transcript.",
+  "es": "El paso sin entrada es el inicio y recibe la transcripción."
+ },
+ {
+  "pt": "Uma etapa pode ramificar em vários caminhos: cada ponta vira um resultado final.",
+  "en": "A step can branch into several paths: each end becomes a final result.",
+  "es": "Un paso puede ramificarse en varios caminos: cada extremo es un resultado final."
+ },
+ {
+  "pt": "Atualizado em 23/10/2026",
+  "en": "Updated on 23/10/2026",
+  "es": "Actualizado el 23/10/2026"
+ },
+ {
+  "pt": "Excluir fluxo",
+  "en": "Delete flow",
+  "es": "Eliminar flujo"
+ },
+ {
+  "pt": "Cancelar",
+  "en": "Cancel",
+  "es": "Cancelar"
+ },
+ {
+  "pt": "Atualizar",
+  "en": "Update",
+  "es": "Actualizar"
+ },
+ {
+  "pt": "Buscar",
+  "en": "Search",
+  "es": "Buscar"
+ },
+ {
+  "pt": "Momento",
+  "en": "Moment",
+  "es": "Momento"
+ },
+ {
+  "pt": "Lista de Prompts",
+  "en": "Prompt list",
+  "es": "Lista de Prompts"
+ },
+ {
+  "pt": "Classificação de risco e sinais vitais da triagem de enfermagem",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Identifica alergias e marca as críticas",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Hipóteses com CID e grau de suporte",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Fatores relatados durante o atendimento",
+  "en": "Factors reported during the consultation",
+  "es": "Factores referidos durante la consulta"
+ },
+ {
+  "pt": "Perguntas que faltam na anamnese",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Preparação e intraoperatório, marcados pela fala",
+  "en": "Preparation and intraoperative, marked by speech",
+  "es": "Preparación e intraoperatorio, marcados por la voz"
+ },
+ {
+  "pt": "Anamnese estruturada ao final",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Evolução com narrativa, sinais vitais e medicamentos em tabela",
+  "en": "Progress note with narrative, vital signs and a medication table",
+  "es": "Evolución con narrativa, signos vitales y tabla de medicamentos"
+ },
+ {
+  "pt": "Relato operatório no modelo da instituição",
+  "en": "Operative report in the institution's template",
+  "es": "Informe operatorio en el modelo de la institución"
+ },
+ {
+  "pt": "Confere se o relatório tem o que precisa antes de enviar",
+  "en": "Checks the report has what it needs before sending",
+  "es": "Comprueba que el informe tenga lo necesario antes de enviar"
+ },
+ {
+  "pt": "G P A, idade gestacional e intercorrências",
+  "en": "G P A, gestational age and complications",
+  "es": "G P A, edad gestacional e intercurrencias"
+ },
+ {
+  "pt": "Gerado sob demanda a partir do atendimento",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Sugere os exames pedidos e liga cada um ao catálogo de Exames",
+  "en": "Suggests the requested exams and links each one to the Exams catalog",
+  "es": "Sugiere los exámenes solicitados y vincula cada uno al catálogo de Exámenes"
+ },
+ {
+  "pt": "Sugere os diagnósticos e liga cada um ao catálogo de CIDs",
+  "en": "Suggests the diagnoses and links each one to the ICD catalog",
+  "es": "Sugiere los diagnósticos y vincula cada uno al catálogo de CIE"
+ },
+ {
+  "pt": "Canvas do fluxo",
+  "en": "Flow canvas",
+  "es": "Lienzo del flujo"
+ },
+ {
+  "pt": "Etapa Relatório clínico, Prompt, início",
+  "en": "Step Relatório clínico, Prompt, start",
+  "es": "Paso Relatório clínico, Prompt, inicio"
+ },
+ {
+  "pt": "Remover Relatório clínico",
+  "en": "Remove Clinical report",
+  "es": "Quitar Informe clínico"
+ },
+ {
+  "pt": "Fontes que a Lya recebe neste passo",
+  "en": "Sources the Lya receives in this step",
+  "es": "Fuentes que recibe la Lya en este paso"
+ },
+ {
+  "pt": "Etapa Pedido de exames, Prompt, resultado final",
+  "en": "Step Pedido de exames, Prompt, final result",
+  "es": "Paso Pedido de exames, Prompt, resultado final"
+ },
+ {
+  "pt": "Remover Pedido de exames",
+  "en": "Remove Exam request",
+  "es": "Quitar Pedido de exámenes"
+ },
+ {
+  "pt": "Etapa Diagnósticos (CID-10), Prompt, resultado final",
+  "en": "Step Diagnósticos (CID-10), Prompt, final result",
+  "es": "Paso Diagnósticos (CID-10), Prompt, resultado final"
+ },
+ {
+  "pt": "Remover Diagnósticos (CID-10)",
+  "en": "Remove Diagnoses (ICD-10)",
+  "es": "Quitar Diagnósticos (CIE-10)"
+ },
+ {
+  "pt": "Detalhes do fluxo",
+  "en": "Flow details",
+  "es": "Detalles del flujo"
+ },
+ {
+  "pt": "Nome, destino e status do fluxo",
+  "en": "Flow name, destination and status",
+  "es": "Nombre, destino y estado del flujo"
+ },
+ {
+  "pt": "Nome do fluxo",
+  "en": "Flow name",
+  "es": "Nombre del flujo"
+ },
+ {
+  "pt": "Destino",
+  "en": "Destination",
+  "es": "Destino"
+ },
+ {
+  "pt": "Onde o resultado final aparece no atendimento",
+  "en": "Where the final result appears in the consultation",
+  "es": "Dónde aparece el resultado final en la consulta"
+ },
+ {
+  "pt": "Status",
+  "en": "Status",
+  "es": "Estado"
+ },
+ {
+  "pt": "Só fluxos válidos são publicados.",
+  "en": "Only valid flows are published.",
+  "es": "Solo se publican flujos válidos."
+ },
+ {
+  "pt": "Descrição",
+  "en": "Description",
+  "es": "Descripción"
+ },
+ {
+  "pt": "Lê o relatório e devolve a solicitação de exames e os diagnósticos ligados aos catálogos da organização.",
+  "en": "",
+  "es": ""
+ },
+ {
+  "pt": "Usado em",
+  "en": "Used in",
+  "es": "Usado en"
+ },
+ {
+  "pt": "Agentes que têm este fluxo na estrutura do atendimento",
+  "en": "Agents that have this flow in their consultation structure",
+  "es": "Agentes que tienen este flujo en la estructura de la consulta"
+ },
+ {
+  "pt": "Cardiologia",
+  "en": "Cardiology",
+  "es": "Cardiología"
+ },
+ {
+  "pt": "Quem anexa o fluxo é o agente: Estrutura do atendimento → Inserir → Fluxo.",
+  "en": "The agent attaches the flow: Consultation structure → Insert → Flow.",
+  "es": "El agente adjunta el flujo: Estructura de la consulta → Insertar → Flujo."
+ },
+ {
+  "pt": "Excluir este documento?",
+  "en": "Delete this document?",
+  "es": "¿Eliminar este documento?"
+ },
+ {
+  "pt": "A Lya deixa de citá-lo no chat e nos Prompts que o usam. A exclusão fica na Auditoria.",
+  "en": "Lya stops citing it in the chat and in Prompts that use it. The deletion is recorded in the Audit log.",
+  "es": "Lya deja de citarlo en el chat y en los Prompts que lo usan. La eliminación queda en Auditoría."
+ },
+ {
+  "pt": "Excluir",
+  "en": "Delete",
+  "es": "Eliminar"
+ }
+]

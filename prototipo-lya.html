@@ -2994,7 +2994,7 @@ const C_GEN=["Juntando a transcrição completa","Conferindo fatos críticos: do
 /* Lista de atendimentos: na Home segue a escolha da pessoa (S.wkList); na tela de atendimento ao vivo abre recolhida, para dar espaço à conversa (S.wkListC) */
 /* Atendimento encerrado visto pelo Histórico, por Pacientes (Último atendimento) ou pelo Início: a lista de atendimentos abre recolhida (S.wkListH); a pessoa pode abrir e a escolha vale até sair da tela */
 function wkListOff(){return S.route==="atendimento"?S.wkListC!==true:(S.route==="relatorio"&&S.c&&S.c.hist)?S.wkListH!==true:S.wkList===false}
-function newConsult(phase){S.atSide=null;if(phase==="live")S.wkListC=false;S.chatMsgs=[];S.cite=null;S.citeRefs=null;useCase(isB2C()?"derm":"rcu");S.c={phase,t:phase==="live"?0:C_END,tab:phase==="live"?"apps":"nota",speed:1,res:{},gen:0,panel:true,ins:{},showEmpty:false,closed:phase!=="live",ev:phase==="live"?[[0,"Atendimento iniciado · Jabra Speak"]]:[]};if(phase==="live"&&S.teleCfg){S.c.tele=S.teleCfg;S.c.ev.push([0,"Telemedicina · áudio da aba compartilhado ("+S.teleCfg.plat+")"]);S.teleCfg=null}if(phase==="live"&&S.cirNext){const x=S.cirNext;S.cirNext=null;useCase("cir");S.c.cir=x.cir;S.c.ag=x.ag;S.c.ev.push([0,`Fluxo cirúrgico · ${x.cir.aviso} · ${x.cir.proc.length} procedimento(s) · equipe confirmada`])}if(phase==="live"&&S.ptSel&&S.ptSel[0]!==PT.nome)PT=Object.assign({},PT,{nome:S.ptSel[0],ini:S.ptSel[0].split(" ").map(w=>w[0]).join("").slice(0,2),idade:S.ptSel[1]});if(phase==="live"&&S.questNext){const qn=S.questNext;S.questNext=null;if(S.prep.pk==="reg"&&S.prep.pkName===qn.pnome){const T=QT[qn.tpl];let k=0;S.c.quest={tpl:qn.tpl,nome:T.nome,pnome:qn.pnome,items:T.q.map((q,i)=>({q:q[0],tipo:q[1],i})).filter(x=>!qn.off[qn.tpl+x.i]).map(x=>{const up=x.tipo==="Upload de imagem";return {q:x.q,up,a:up?"":QANS(x.q,qn),at:up?1e9:8+6*k++}})};S.c.ev.push([0,"Questionário · "+T.nome+" · "+S.c.quest.items.length+" perguntas no check-list"])}}}
+function newConsult(phase){S.atSide=null;S.calcOpen=null;if(phase==="live")S.wkListC=false;S.chatMsgs=[];S.cite=null;S.citeRefs=null;useCase(isB2C()?"derm":"rcu");S.c={phase,t:phase==="live"?0:C_END,tab:phase==="live"?"apps":"nota",speed:1,res:{},gen:0,panel:true,ins:{},showEmpty:false,closed:phase!=="live",ev:phase==="live"?[[0,"Atendimento iniciado · Jabra Speak"]]:[]};if(phase==="live"&&S.teleCfg){S.c.tele=S.teleCfg;S.c.ev.push([0,"Telemedicina · áudio da aba compartilhado ("+S.teleCfg.plat+")"]);S.teleCfg=null}if(phase==="live"&&S.cirNext){const x=S.cirNext;S.cirNext=null;useCase("cir");S.c.cir=x.cir;S.c.ag=x.ag;S.c.ev.push([0,`Fluxo cirúrgico · ${x.cir.aviso} · ${x.cir.proc.length} procedimento(s) · equipe confirmada`])}if(phase==="live"&&S.ptSel&&S.ptSel[0]!==PT.nome)PT=Object.assign({},PT,{nome:S.ptSel[0],ini:S.ptSel[0].split(" ").map(w=>w[0]).join("").slice(0,2),idade:S.ptSel[1]});if(phase==="live"&&S.questNext){const qn=S.questNext;S.questNext=null;if(S.prep.pk==="reg"&&S.prep.pkName===qn.pnome){const T=QT[qn.tpl];let k=0;S.c.quest={tpl:qn.tpl,nome:T.nome,pnome:qn.pnome,items:T.q.map((q,i)=>({q:q[0],tipo:q[1],i})).filter(x=>!qn.off[qn.tpl+x.i]).map(x=>{const up=x.tipo==="Upload de imagem";return {q:x.q,up,a:up?"":QANS(x.q,qn),at:up?1e9:8+6*k++}})};S.c.ev.push([0,"Questionário · "+T.nome+" · "+S.c.quest.items.length+" perguntas no check-list"])}}}
 const cLog=(t)=>{if(S.c)S.c.ev.push([S.c.t,t])};
 const mmss=t=>String(Math.floor(t/60)).padStart(2,"0")+":"+String(Math.floor(t%60)).padStart(2,"0");
 const capd=()=>!isB2C()||S.c.t>=PT.cap||S.c.phase!=="live";
@@ -3308,7 +3308,11 @@ const pts=(x,d)=>[fmt(x,Number.isInteger(x)?0:d||1),x===1?"ponto":"pontos"];
 const sc=(x,cortes,resto)=>[...pts(x),faixa(x,cortes,resto)];
 const soma=(v,keys)=>keys.reduce((a,k)=>a+(+v[k]||0),0);
 
-function calcPre(){const wh=ptWH(),age=numBR(PT.idade),o={};
+/* no Início não há atendimento: a calculadora funciona avulsa, sem dados do paciente e sem ir para o relatório */
+const calcHome=()=>S.route==="inicio";
+const calcCtx=()=>calcHome()?(S.hc=S.hc||{cv:{}}):S.c;
+const calcAg=()=>calcHome()?(S.prep.as||PT.asst):PT.asst;
+function calcPre(){if(calcHome())return {};const wh=ptWH(),age=numBR(PT.idade),o={};
   if(age>=0)o.age={v:String(age),src:"Cadastro"};
   if(PT.sexo)o.sex={v:PT.sexo==="F"?"0":"1",src:"Cadastro"};
   if(wh.w>0)o.w={v:String(wh.w).replace(".",","),src:"Cadastro"};
@@ -3462,16 +3466,16 @@ const CALC_CASO={
     run:v=>sc(soma(v,["f","s","g"]),[[1,"Remissão."],[4,"Atividade leve."],[7,"Atividade moderada."]],"Atividade grave.")}}};
 
 function calcDefs(){
-  const L={},ass=PT.asst,act=CALC_CAT.filter(c=>{const g=calcCfg(c.id);return g.on&&(g.all||g.ass.includes(ass))});
+  const L={},ass=calcAg(),act=CALC_CAT.filter(c=>{const g=calcCfg(c.id);return g.on&&(g.all||g.ass.includes(ass))});
   const add=(k,n,d)=>{L[k]={...d,n,f:d.f,run:d.run.bind(d)}};
   if(act.some(c=>c.id==="bmi"))add("imc","IMC",CALC_F.bmi);
   if(act.some(c=>c.id==="bsa"))add("bsa","Superfície corporal (BSA)",CALC_F.bsa);
   act.filter(c=>c.id!=="bmi"&&c.id!=="bsa"&&CALC_F[c.id]).forEach(c=>add(c.id,c.t,CALC_F[c.id]));
-  Object.entries(CALC_CASO[CS===CASES.derm?"derm":"rcu"]).forEach(([k,d])=>add(k,d.n,d));
+  Object.entries(calcHome()?{}:CALC_CASO[CS===CASES.derm?"derm":"rcu"]).forEach(([k,d])=>add(k,d.n,d));
   return L;
 }
 function calcVals(k,d){
-  const u=(S.c.cv&&S.c.cv[k])||{},P=calcPre(),raw={},v={},src={};
+  const u=(calcCtx().cv&&calcCtx().cv[k])||{},P=calcPre(),raw={},v={},src={};
   d.f.forEach(f=>{const p=!f.pre?null:typeof f.pre==="string"?P[f.pre]:typeof f.pre==="function"?f.pre(P):f.pre,mine=f.k in u,r=mine?u[f.k]:p?p.v:f.t==="c"?false:"";
     raw[f.k]=r;src[f.k]=p?(mine&&String(r)!==String(p.v)?["line","Editado"]:["navy",p.src]):null;
     v[f.k]=f.t==="n"?(r===""?NaN:numBR(r)):f.t==="s"?(r===""?undefined:f.o[+r][1]):f.t==="d"?(r?new Date(r+"T00:00:00"):null):f.t==="x"?String(r):!!r});
@@ -3480,7 +3484,7 @@ function calcVals(k,d){
 const calcMiss=(f,v)=>!f.opt&&f.t!=="c"&&(f.t==="n"?isNaN(v[f.k]):f.t==="s"?v[f.k]===undefined:!v[f.k]);
 const calcVis=(d,v)=>d.f.filter(f=>!f.when||f.when(v));
 function calcEval(k,d){
-  const {v}=calcVals(k,d),vis=calcVis(d,v),miss=vis.filter(f=>calcMiss(f,v)),touched=!!(S.c.cv&&S.c.cv[k]);
+  const {v}=calcVals(k,d),vis=calcVis(d,v),miss=vis.filter(f=>calcMiss(f,v)),touched=!!(calcCtx().cv&&calcCtx().cv[k]);
   if(miss.length)return {miss};
   if(!touched&&vis.every(f=>f.t==="c"||f.opt))return {idle:1,chk:vis.some(f=>f.t==="c")};
   const r=d.run(v,vis.reduce((a,f)=>a+(f.t==="c"&&v[f.k]?f.p:0),0));
@@ -3488,13 +3492,13 @@ function calcEval(k,d){
   if(!r||/NaN|Infinity|∞|Invalid/.test(r[0]))return {msg:"Confira os valores informados."};
   return {r,txt:d.txt?d.txt(v,r):`${d.n}: ${r[0]}${r[1]?" "+r[1]:""} · ${r[2]}`};
 }
-function calcStatus(k,d){if(S.c.calcs&&S.c.calcs[k])return ["ins","No relatório"];if(calcEval(k,d).r)return ["ok","Pronta"];const {src}=calcVals(k,d);return Object.values(src).some(Boolean)||(S.c.cv&&S.c.cv[k])?["warn","Dados parciais"]:["line","Aguardando"]}
+function calcStatus(k,d){if(calcCtx().calcs&&calcCtx().calcs[k])return ["ins","No relatório"];if(calcEval(k,d).r)return ["ok","Pronta"];const {src}=calcVals(k,d);return Object.values(src).some(Boolean)||(calcCtx().cv&&calcCtx().cv[k])?["warn","Dados parciais"]:["line","Aguardando"]}
 function calcList(){
-  const D=calcDefs(),q=(S.c.calcQ||"").toLowerCase();
+  const D=calcDefs(),q=(calcCtx().calcQ||"").toLowerCase();
   const rows=Object.keys(D).filter(k=>D[k].n.toLowerCase().includes(q));
-  return `<div class="calc"><label class="search" style="max-width:none">${ic("search","i s")}<input id="calc-q" aria-label="Buscar calculadora" placeholder="Buscar calculadora" value="${S.c.calcQ||""}"></label>
+  return `<div class="calc"><label class="search" style="max-width:none">${ic("search","i s")}<input id="calc-q" aria-label="Buscar calculadora" placeholder="Buscar calculadora" value="${calcCtx().calcQ||""}"></label>
    <div class="calc-l">${rows.map(k=>{const st=calcStatus(k,D[k]);return `<button class="calc-r" data-act="calc-open" data-val="${k}"><span>${D[k].n}</span><span class="chip ${st[0]}" data-cst="${k}">${st[1]}</span></button>`}).join("")||'<p class="hint">Nenhuma calculadora encontrada.</p>'}</div>
-   <p class="small muted">Ativas para o agente ${PT.asst}. Peso e altura vêm do cadastro; o resultado entra no relatório como apoio.${can("sa_list")?' <a href="#calculadoras" data-go="calculadoras">Configurar calculadoras</a>':""}</p></div>`;
+   <p class="small muted">Ativas para o agente ${calcAg()}. ${calcHome()?"Sem paciente: preencha os valores à mão.":"Peso e altura vêm do cadastro; o resultado entra no relatório como apoio."}${can("sa_list")?' <a href="#calculadoras" data-go="calculadoras">Configurar calculadoras</a>':""}</p></div>`;
 }
 function calcTab(){
   const D=calcDefs(),k=S.calcOpen&&D[S.calcOpen]?S.calcOpen:null;
@@ -3502,16 +3506,16 @@ function calcTab(){
   if(k){const h=calcDrawer().replace(/^<div class="scrim"[^>]*><\/div><div class="drawer"[^>]*>/,"").replace(/<\/div>$/,"");det=`<div class="ct-det">${h}</div>`}
   return `<div class="ctab-calc">${calcList()}${det}</div>`;
 }
-const calcRefresh=()=>{if(atSideK()==="calc")atSideRefresh();else if(S.c&&S.c.tab==="calc")refreshConsult(["main"]);else sideFit()};
+const calcRefresh=()=>{if(wkSideCalc()){const el=document.getElementById("at-sp-b");if(el)el.innerHTML=calcTab();else render()}else if(atSideK()==="calc")atSideRefresh();else if(S.c&&S.c.tab==="calc")refreshConsult(["main"]);else sideFit()};
 function calcFoot(k,d){
-  const e=calcEval(k,d),ins=S.c.calcs&&S.c.calcs[k];
+  const e=calcEval(k,d),ins=calcCtx().calcs&&calcCtx().calcs[k];
   let box;
   if(e.r)box=`<div class="big">${e.r[0]}<small>${e.r[1]}</small></div><span class="small muted">${e.r[2]}</span>`;
   else if(e.miss){const n=e.miss.map(f=>f.l);box=`<span class="small muted">Para calcular, preencha: ${n.slice(0,3).join(", ")}${n.length>3?` e mais ${n.length-3}`:""}.</span>`}
   else if(e.idle)box=e.chk?`<span class="small muted">Marque o que o paciente tem.</span><button class="btn g sm" data-act="calc-none">Nenhum item se aplica</button>`:`<span class="small muted">Preencha os valores para calcular.</span>`;
   else box=`<span class="small muted">${e.msg}</span>`;
   return `<div class="calc-res">${box}</div>
-   <div class="calc-acts"><button class="btn p" data-act="calc-ins" ${e.r&&ins!==e.txt?"":"disabled"}>${ins?(ins===e.txt?"Incluído no relatório":"Atualizar no relatório"):"Adicionar ao relatório"}</button>${S.c.cv&&S.c.cv[k]?'<button class="calc-clear" data-act="calc-clear">Limpar o que digitei</button>':""}</div>`;
+   <div class="calc-acts">${calcHome()?'<span class="small muted">Cálculo avulso, sem paciente.</span>':`<button class="btn p" data-act="calc-ins" ${e.r&&ins!==e.txt?"":"disabled"}>${ins?(ins===e.txt?"Incluído no relatório":"Atualizar no relatório"):"Adicionar ao relatório"}</button>`}${calcCtx().cv&&calcCtx().cv[k]?'<button class="calc-clear" data-act="calc-clear">Limpar o que digitei</button>':""}</div>`;
 }
 const calcChip=c=>c?`<span class="chip ${c[0]}">${c[1]}</span>`:"";
 function calcField(f,raw,src){
@@ -3525,9 +3529,9 @@ function calcDrawer(){
   const k=S.calcOpen,D=calcDefs(),d=D[k];if(!d)return "";
   const {raw,v,src}=calcVals(k,d),vis=calcVis(d,v);
   return `<div class="scrim" data-act="calc-x"></div><div class="drawer" role="dialog" aria-label="${d.n}"><div class="dh"><h3>${d.n}</h3><button class="iconbtn" data-act="calc-x" aria-label="Fechar">${ic("x")}</button></div>
-   <div class="db calc-d" data-vis="${vis.map(f=>f.k).join()}"><p class="small muted">${d.intro||"Preencha ou corrija os dados. O que já se sabe vem preenchido."}</p>
+   <div class="db calc-d" data-vis="${vis.map(f=>f.k).join()}"><p class="small muted">${d.intro||(calcHome()?"Preencha os dados.":"Preencha ou corrija os dados. O que já se sabe vem preenchido.")}</p>
     <div class="calc-g">${vis.map(f=>calcField(f,raw[f.k],src[f.k])).join("")}</div>
-    <p class="hint">O resultado entra no relatório como apoio. Interpretação e conduta continuam sendo do médico.${vis.some(f=>f.t==="c")?" Item não marcado conta como ausente.":""}</p>
+    <p class="hint">${calcHome()?"O resultado é um apoio.":"O resultado entra no relatório como apoio."} Interpretação e conduta continuam sendo do médico.${vis.some(f=>f.t==="c")?" Item não marcado conta como ausente.":""}</p>
     <div class="calc-foot">${calcFoot(k,d)}</div></div></div>`;
 }
 /* atualiza só o resultado enquanto o médico digita, sem redesenhar o formulário */
@@ -3544,8 +3548,8 @@ function calcLive(){
 document.addEventListener("input",e=>{
   if(e.target.id==="c-notes"){S.c.notes=e.target.value;return}
   if(e.target.id==="cfg-q"){S.cfgQ=e.target.value;const l=document.getElementById("cfg-list");if(l)l.innerHTML=calcCfgList(S.cfgQ.toLowerCase(),S.cfgSec||"",S.cfgSt||"todas");return}
-  if(e.target.id==="calc-q"){S.c.calcQ=e.target.value;document.querySelectorAll(".calc-l").forEach(l=>{const tmp=document.createElement("div");tmp.innerHTML=calcList();l.replaceWith(tmp.querySelector(".calc-l"))});return}
-  if(e.target.dataset.cf){const k=S.calcOpen,f=e.target;S.c.cv=S.c.cv||{};(S.c.cv[k]=S.c.cv[k]||{})[f.dataset.cf]=f.type==="checkbox"?f.checked:f.value;calcLive();return}});
+  if(e.target.id==="calc-q"){calcCtx().calcQ=e.target.value;document.querySelectorAll(".calc-l").forEach(l=>{const tmp=document.createElement("div");tmp.innerHTML=calcList();l.replaceWith(tmp.querySelector(".calc-l"))});return}
+  if(e.target.dataset.cf){const k=S.calcOpen,f=e.target;calcCtx().cv=calcCtx().cv||{};(calcCtx().cv[k]=calcCtx().cv[k]||{})[f.dataset.cf]=f.type==="checkbox"?f.checked:f.value;calcLive();return}});
 
 V.anterior=()=>{
   if(!S.c)newConsult("live");const P=CS.prev;
@@ -7350,11 +7354,11 @@ case"pd-notif":S.notifRead=v==="1";render();break;
    case"rn-tab":{const r=rnOf(S.c);r.tab.s=v==="s";r.chg.tab=1;refreshConsult(["main"]);break}
    case"tb-goto":{S.drawer=null;renderOverlay();const el=document.querySelector('[data-tb="'+v+'"]');if(el)el.scrollIntoView({block:"center"});break}
    case"c-stab":S.c.sideTab=v;refreshConsult(["side"]);break;
-   case"calc-open":S.c.pOpen=null;S.logOpen=false;S.calcOpen=v;calcRefresh();break;
+   case"calc-open":if(S.c)S.c.pOpen=null;S.logOpen=false;S.calcOpen=v;calcRefresh();break;
    case"calc-x":S.calcOpen=null;calcRefresh();break;
    case"calc-ins":{const k=S.calcOpen,d=calcDefs()[k],e=calcEval(k,d);if(!e.r)break;S.c.calcs=S.c.calcs||{};S.c.calcs[k]=e.txt;S.c.calcSec=S.c.calcSec||{};S.c.calcSec[k]=CALC_CAT.some(x=>x.id===(k==="imc"?"bmi":k))?calcCfg(k==="imc"?"bmi":k).rep:"Exame físico";sideFit();refreshConsult(["side","main"]);calcRefresh();toast(d.n+" adicionado ao relatório");break}
-   case"calc-none":S.c.cv=S.c.cv||{};S.c.cv[S.calcOpen]=S.c.cv[S.calcOpen]||{};calcRefresh();break;
-   case"calc-clear":delete S.c.cv[S.calcOpen];calcRefresh();break;
+   case"calc-none":{const x=calcCtx();x.cv=x.cv||{};x.cv[S.calcOpen]=x.cv[S.calcOpen]||{}}calcRefresh();break;
+   case"calc-clear":delete calcCtx().cv[S.calcOpen];calcRefresh();break;
    case"cfg-open":S.cfgOpen=v;renderOverlay();break;
    case"cfg-x":S.cfgOpen=null;renderOverlay();break;
    case"cfg-save":S.cfgOpen=null;renderOverlay();render();toast("Calculadora salva. Alteração registrada na auditoria.");break;
@@ -7408,7 +7412,8 @@ case"pd-notif":S.notifRead=v==="1";render();break;
    case"c-tab":if(e.target.closest("[data-act=c-undoc]"))break;if((v==="calc"||v==="ult")&&wkOn()){S.atSide=v;render();break}S.c.tab=v;refreshConsult(["tabs","main"]);break;
    case"at-side":S.atSide=S.atSide===v?null:v;S.calcOpen=null;S.wkInfo=true;render();break;
    case"wk-chatopen":chatOpenSide();break;
-   case"at-side-x":S.atSide=null;S.calcOpen=null;S.wkInfo=true;render();break;
+   case"home-calc":S.wkSide="calc";S.calcOpen=null;S.wkInfo=true;render();break;
+   case"at-side-x":if(S.wkSide==="calc")S.wkSide=null;S.atSide=null;S.calcOpen=null;S.wkInfo=true;render();break;
    case"pdoc":{const id=(S.editProfile||"gestor"),L=S.profDocs[id]=S.profDocs[id]||[];const ix=L.indexOf(v);ix<0?L.push(v):L.splice(ix,1);render();toast(docName(v)+(ix<0?" liberado":" bloqueado")+" para "+prof(id).name);break}
    case"c-undoc":S.c.docs=S.c.docs.filter(x=>x!==v);if(S.c.tab===v)S.c.tab="nota";refreshConsult(["tabs","main"]);break;
    case"c-docmenu":{const r=a.getBoundingClientRect();S.docMenu={x:Math.min(r.left,innerWidth-270),y:r.bottom+6};renderOverlay();break}
@@ -7553,7 +7558,7 @@ case"pd-notif":S.notifRead=v==="1";render();break;
    case"ver-mode":S.verMode=v;render();break;
    case"home-ask":{chatAsk(v,"home-in");homeChatGo();break}
    case"wk-list":if(S.route==="atendimento")S.wkListC=wkListOff();else if(S.route==="relatorio"&&S.c&&S.c.hist)S.wkListH=wkListOff();else S.wkList=wkListOff();render();break;
-   case"wk-info":if(atSideK()){S.atSide=null;S.wkInfo=true}else if(S.wkSide==="chat"){S.wkSide=null;S.wkInfo=true}else S.wkInfo=(S.wkInfo===false);render();break;
+   case"wk-info":if(atSideK()){S.atSide=null;S.wkInfo=true}else if(S.wkSide){S.wkSide=null;S.calcOpen=null;S.wkInfo=true}else S.wkInfo=(S.wkInfo===false);render();break;
    case"wk-chat-x":S.wkSide=null;S.atSide=null;S.wkInfo=true;render();break;
    case"wk-chatmin":S.chatMin=!S.chatMin;refreshConsult(["side"]);break;
    case"hp-start":hpStart();break;
@@ -7832,7 +7837,7 @@ function wkInfoBody(){
      <div class="wk-r"><span class="wk-l">${ic("lang","i s")}Idioma</span>${langBtn("info")}</div>
      ${wkRow("clock","Data","Hoje, às "+hhmm())}</section>`;
     const tools=[];
-    if(can("sa_list")&&!S.offCalc)tools.push(wkTool("hpulse","Calculadoras",'data-go="calculadoras"'));
+    if(calcOn(S.prep.as||PT.asst))tools.push(wkTool("hpulse","Calculadoras",'data-act="home-calc"'));
     if(can("at_exam")&&anexOnP())tools.push(`<label class="wk-tl" tabindex="0" title="PDF ou imagem. A Lya lê e organiza em Dados Clínicos." onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.querySelector('input').click()}">${ic("clip","i s")}<span>${files.length?"Anexos · "+files.length:"Anexar arquivo"}</span><input type="file" id="prep-file" accept=".pdf,image/*" multiple hidden></label>${files.length?`<div class="wk-files">${files.map((f,k)=>`<span class="wk-file" title="${f.n}">${ic("file","i s")}<b>${f.n}</b><button data-act="prep-unfile" data-val="${k}" aria-label="Remover ${f.n}">${ic("x","i s")}</button></span>`).join("")}</div>`:""}`);
     if(tools.length)h+=`<section class="wk-card" aria-label="Ferramentas"><h3>Ferramentas</h3>${tools.join("")}</section>`;
     if(typeof newsCard==="function"){const n=newsCard();if(n)h+=`<div class="wk-news">${n}</div>`}
@@ -7860,6 +7865,7 @@ function wkInfoBody(){
 function wkAlign(){const d=document.getElementById("home-dock");if(d)d.style.marginTop=""}
 addEventListener("resize",()=>{try{wkAlign()}catch(_){}});
 const wkSideChat=()=>S.wkSide==="chat"&&S.route==="inicio"&&wkOn();
+const wkSideCalc=()=>S.wkSide==="calc"&&S.route==="inicio"&&wkOn()&&!S.offCalc;
 function homeChatGo(){
   if(wkOn()&&S.route==="inicio"){S.wkSide="chat";render();const b=document.getElementById("ch-body");if(b)b.scrollTop=b.scrollHeight;setTimeout(()=>{const i=document.getElementById("chat-in");if(i)i.focus()},40)}
   else{S.chatOpen=false;S.tab.chatv="conv";go("chat")}
@@ -7885,6 +7891,8 @@ function atSideRefresh(){const k=atSideK(),b=document.getElementById("at-sp-b");
 function wkInfoHtml(){
   {const k=atSideK();if(k==="chat")return wkChatPanel();if(k)return atToolPanel(k)}
   if(wkSideChat())return wkChatPanel();
+  if(wkSideCalc())return atToolPanel("calc");
+  if(S.wkSide==="calc"){S.wkSide=null;S.calcOpen=null}
   if(S.wkInfo===false)return "";
   const h=wkInfoBody();
   return `<aside class="wk-info ${S.route==="inicio"?"idlei":""}" id="wk-info" aria-label="Atendimento e ferramentas"><div id="wk-info-b" class="wk-info-b">${h}</div></aside>`;
@@ -7892,7 +7900,7 @@ function wkInfoHtml(){
 function wkHome(){
   const parts=homePrep(S.emptyDay?"vazio":"",true),p=S.prep,tele=p.mod==="Telemedicina",showTop=false,none=ptNone();
   const files=parts.files;
-  return `<div class="consult2 wk ${wkListOff()?"nolist":""} ${S.wkInfo===false&&!wkSideChat()?"noinfo":""} ${wkSideChat()?"wkchat":""}">${wkListHtml()}
+  return `<div class="consult2 wk ${wkListOff()?"nolist":""} ${S.wkInfo===false&&!wkSideChat()&&!wkSideCalc()?"noinfo":""} ${wkSideChat()||wkSideCalc()?"wkchat":""}">${wkListHtml()}
    <section class="wk-main idle"><div class="wk-top">${wkTg("l")}<span class="sp" style="flex:1"></span>${wkTg("i")}</div>
     <div class="wk-home" id="c-main">
      <div class="wk-hello"><h1>Bom dia, Dra. Helena</h1><span class="muted small">Segunda-feira, 26 de outubro</span></div>

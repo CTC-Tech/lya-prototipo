@@ -2852,7 +2852,7 @@ const AGENTS=[["Centro cirúrgico",["Ortopedia · Cirurgia"]],["Especialidades",
 const agNorm=x=>x.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 function agList(q){const n=agNorm(q||"");let out="",tot=0;AGENTS.forEach(([g,l])=>{if(g==="Centro cirúrgico"&&(isB2C()||MEDICO))return;const f=l.filter(x=>agNorm(x).includes(n)&&!(MEDICO&&/cirurg/.test(agNorm(x))));if(!f.length)return;tot+=f.length;out+=`<div class="ag-g">${g}</div>`+f.map(x=>`<button type="button" role="option" class="ag-o ${S.prep.as===x?"on":""}" aria-selected="${S.prep.as===x}" data-act="ag-pick" data-val="${x}">${x}${S.prep.as===x?ic("check","i s"):""}</button>`).join("")});return out||`<p class="ag-none">Nenhum agente com “${q}”.</p>`}
 /* Conexão com a internet: boa, instável ou sem conexão. Na prática vem do navegador (latência, perda de pacotes e queda do envio de áudio). */
-const NET={good:["Boa",4,"ok","Conexão com a internet: boa"],mid:["Instável",2,"warn","Conexão instável. A transcrição pode atrasar."],bad:["Sem conexão",1,"bad","Sem conexão. A transcrição está parada até a internet voltar."]};
+const NET={good:["Boa",4,"ok","Conexão com a internet: boa"],mid:["Instável",2,"warn","Conexão instável. A transcrição pode atrasar."],bad:["Sem conexão",1,"bad","Sem conexão. Aguardando a internet voltar."]};
 const netK=()=>NET[S.net]?S.net:"good";
 const netVal=()=>{const n=NET[netK()];return `<span class="net-v ${n[2]}" title="${n[3]}"><span class="sig ${n[2]}" aria-hidden="true">${[1,2,3,4,5].map(i=>`<i class="${i<=n[1]?"":"off"}"></i>`).join("")}</span>${n[0]}</span>`};
 const netAlert=()=>"";/* sem faixa de mensagem: só o indicador de conexão e a cor da cápsula */

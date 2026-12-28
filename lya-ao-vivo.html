@@ -2940,7 +2940,7 @@ POST /v1/uso/checar
       <div class="s-head"><span class="s-num">21</span><h2>Calculadoras clínicas</h2></div>
       <div class="prose">
         <p><b>Objetivo:</b> o médico calcula escores, fórmulas e conversões sem sair do atendimento, com o que a Lya já sabe preenchido, e leva o resultado ao relatório com um clique.</p>
-        <p><b>Cálculos prontos:</b> <a href="https://ctc-tech.github.io/lya-prototipo/calculadoras/" target="_blank" rel="noopener">especificação das 74 calculadoras e 4 escalas</a> (campos, pontos, código de cada conta e um teste para cada uma) e o arquivo <a href="https://ctc-tech.github.io/lya-prototipo/calculadoras/calculadoras-lya.js" target="_blank" rel="noopener">calculadoras-lya.js</a>. <b>Antes de usar com paciente, um médico precisa validar.</b></p>
+        <p><b>Cálculos prontos:</b> <a href="https://ctc-tech.github.io/lya-prototipo/calculadoras/" target="_blank" rel="noopener">especificação das 74 calculadoras e 4 escalas</a> (campos, pontos, código de cada conta e um teste para cada uma) e o arquivo <a href="https://ctc-tech.github.io/lya-prototipo/calculadoras/calculadoras-lya.js" target="_blank" rel="noopener">calculadoras-lya.js</a>. Dadas como ok pela Erika em 28/12/2026. <b>Antes de liberar no produto, rodar o teste de cada conta e conferir os pontos do fim desta seção.</b></p>
       </div>
       <h3>Como construir</h3>
       <div class="scroll-x"><table class="metrics"><thead><tr><th>Ponto</th><th>Orientação</th></tr></thead><tbody>
@@ -2986,7 +2986,7 @@ POST /v1/uso/checar
 <tr><td>GRACE</td><td>Parada e marcadores aparecem duas vezes</td><td>Uma vez</td></tr>
 <tr><td>Unidades</td><td>Misturadas; no cálcio corrigido os campos não batem com a fórmula</td><td>mg/dL e g/dL</td></tr>
 </tbody></table></div>
-      <h3>Para o médico validar</h3>
+      <h3>Pontos a conferir ao construir</h3>
       <div class="prose">
         <ul>
           <li><b>Framingham:</b> o protótipo calcula risco cardiovascular geral (D’Agostino, 2008), com a referência dessa versão (acertada em 28/12/2026); a Heidi usa hoje só doença coronária (ATP III).</li>

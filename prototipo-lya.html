@@ -4977,19 +4977,19 @@ const TC_ORG_CID=[["HA-01","Paciente em protocolo de sepse (código interno)"],[
 TC_ORG_CID.forEach(r=>TC_CID.push({cod:r[0],desc:r[1],sub:[],org:true,ativo:true}));TC_CID.forEach(c=>{if(c.ativo===undefined)c.ativo=true});
 [["Painel de admissão Aurora","90001"],["Rotina pré-operatória Aurora","90002"]].forEach(r=>TC_EX.push({id:Math.max(...TC_EX.map(y=>y.id))+1,nome:r[0],cod:r[1],lab:true,ativo:true,uso:0,org:true}));
 [["sig","PA","Pronto atendimento","Geral","pri"],["sig","UTI-A","Unidade de terapia intensiva adulto","Geral","sigla"],["abr","ATB","Antibiótico","Geral","pri"],["abr","interc.","Interconsulta","Geral","ext"]].forEach(r=>SGL[r[0]].push({id:Math.max(...SGL[r[0]].map(y=>y.id))+1,termo:r[1],sig:r[2],area:r[3],modo:r[4],ativo:true,org:true}));
-const lyaAdm=()=>S.role==="admin";
+
 const tcAll=k=>k==="ex"?TC_EX:k==="cid"?TC_CID:SGL[k];
 const tcKey=(k,x)=>k==="ex"?String(x.cod).trim():k==="cid"?exNorm(x.cod).trim():exNorm(x.termo).trim()+"|"+x.area;
 const tcSub=(k,x)=>!x.org&&x.ativo&&tcAll(k).some(y=>y.org&&y.ativo&&tcKey(k,y)===tcKey(k,x));
 const tcUse=k=>tcAll(k).filter(x=>x.ativo&&!tcSub(k,x));
-const tcLock=x=>!!x&&!x.org&&!lyaAdm();
+const tcLock=x=>!!x&&!x.org; /* o Padrão Lya é mantido fora daqui, na Lya Admin */
 const tcOrig=x=>x.org?`<span class="chip navy">Da organização</span>`:`<span class="chip line">Padrão Lya</span>`;
 const tcSt=(k,x)=>tcSub(k,x)?`<span class="chip warn" title="Um item da organização vale no lugar deste">Substituído</span>`:uStIc(x.ativo?"Ativo":"Inativo");
 const tcOrOk=(f,x)=>!f.or||(f.or==="org")===!!x.org;
 const tcOrSel=(attr,v)=>flSel(attr,"or","Origem",[["","Todas as origens"],["lya","Padrão Lya"],["org","Da organização"]],v);
 const tcChip=`<span class="chip lil">Proposta · precisa do back</span>`;
 const tcImpBtn=k=>`<button class="btn g" data-act="imp-open" data-val="${k}">${ic("upload","i s")}Importar</button>`;
-const tcNote=x=>x&&!x.org?`<p class="hint" style="margin:0">${lyaAdm()?"Item do Padrão Lya: o que você mudar aqui vale para todas as organizações.":"Item do Padrão Lya, mantido pela Lya. A sua organização escolhe se usa. Para mudar o conteúdo, crie um item com o mesmo código ou termo: ele vale no lugar deste."}</p>`:"";
+const tcNote=x=>x&&!x.org?`<p class="hint" style="margin:0">Item do Padrão Lya, mantido pela Lya. A sua organização escolhe se usa. Para mudar o conteúdo, crie um item com o mesmo código ou termo: ele vale no lugar deste.</p>`:"";
 
 /* CID: código interno da organização, ou ligar e desligar um do padrão */
 function cidDlg(){const X=S.cdd;if(!X)return "";const d=X.d,it=X.key&&TC_CID.find(c=>c.cod===X.key),lock=tcLock(it),e=X.err?cidErr(X):{},F=(id,l,p,h)=>dlgFl("data-cd","cd",d,e,id,l,p,h,lock?"disabled":"");
@@ -5027,36 +5027,34 @@ function impRead(txt,file){const X=S.imp,C=TC_IMP[X.k],R=csvRows(txt),H=(R[0]||[
  const miss=C.cols.slice(0,2).filter(c=>!H.includes(c));
  X.file=file;X.txt=txt;
  if(miss.length||R.length<2){X.bad=miss.length?"Não achei a coluna "+miss.join(" e ")+" na primeira linha.":"O arquivo não tem linhas para importar.";X.res=null;return}
- X.bad="";const lya=X.dest==="lya",seen=new Set(),all=tcAll(X.k);
+ X.bad="";const seen=new Set(),all=tcAll(X.k);
  X.res=R.slice(1).map((r,i)=>{const g=n=>{const j=H.indexOf(n);return j<0?"":r[j]||""},{o,err}=C.read(g),L={n:i+2,o,label:C.name(o)};
   if(err)return Object.assign(L,{a:"erro",msg:err});
   const key=tcKey(X.k,o);if(seen.has(key))return Object.assign(L,{a:"erro",msg:"Repetido no arquivo"});seen.add(key);
-  const hit=org=>all.find(y=>!!y.org===org&&tcKey(X.k,y)===key),mine=lya?null:hit(true),base=hit(false);
+  const hit=org=>all.find(y=>!!y.org===org&&tcKey(X.k,y)===key),mine=hit(true),base=hit(false);
   const changed=(t,keys)=>keys.some(f=>o[f]!==null&&o[f]!==undefined&&t[f]!==o[f]);
-  const t=lya?base:mine;
-  if(t)return Object.assign(L,{a:!C.same(t,o)||changed(t,C.client)?"upd":"same",t});
-  if(!lya&&base){if(C.same(base,o))return Object.assign(L,{a:changed(base,C.client)?"upd":"same",t:base,only:C.client});
+  if(mine)return Object.assign(L,{a:!C.same(mine,o)||changed(mine,C.client)?"upd":"same",t:mine});
+  if(base){if(C.same(base,o))return Object.assign(L,{a:changed(base,C.client)?"upd":"same",t:base,only:C.client});
    if(C.locked)return Object.assign(L,{a:"erro",msg:C.locked});return Object.assign(L,{a:"sub"})}
   return Object.assign(L,{a:"new"})})}
 function impApply(){const X=S.imp,C=TC_IMP[X.k],all=tcAll(X.k),n={new:0,upd:0,sub:0};
  X.res.forEach(L=>{if(!(L.a in n))return;n[L.a]++;const val={};Object.entries(L.o).forEach(([k,v])=>{if(v!==null&&v!==undefined&&(!L.only||L.only.includes(k)))val[k]=v});
-  if(L.a==="upd")Object.assign(L.t,val);else{const x=Object.assign({},C.neu,val,{org:X.dest!=="lya"});if(X.k!=="cid")x.id=Math.max(0,...all.map(y=>y.id))+1;all.push(x)}});
+  if(L.a==="upd")Object.assign(L.t,val);else{const x=Object.assign({},C.neu,val,{org:true});if(X.k!=="cid")x.id=Math.max(0,...all.map(y=>y.id))+1;all.push(x)}});
  return n}
 /* No link do claude.ai a página só entrega arquivo pela capacidade "downloads"; fora dele, link comum. */
 function impSave(name,rows){const data=csvTxt(rows);if(window.claude&&window.claude.use){window.claude.use("downloads").then(d=>{if(!d){toast("Neste link não dá para baixar o arquivo");return}d.save({filename:name,data}).catch(e=>{if(!e||e.code!=="declined")toast("Não foi possível salvar o arquivo")})});return}
  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:"text/csv;charset=utf-8"}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 const IMP_A={new:["ok","Novo"],upd:["navy","Atualiza"],sub:["teal","Vale no lugar do Padrão Lya"],same:["line","Sem mudança"],erro:["red","Fica de fora"]};
-function impDlg(){const X=S.imp;if(!X)return "";const C=TC_IMP[X.k],dest=X.dest==="lya"?"Padrão Lya (todas as organizações)":"Minha organização";
+function impDlg(){const X=S.imp;if(!X)return "";const C=TC_IMP[X.k];
  const top=(t,p)=>`<div class="scrim" data-act="close"></div><div class="dlg dx-w" role="dialog" aria-modal="true" aria-labelledby="im-t"><h3 id="im-t">${t}</h3><p class="small muted" style="margin:0">${p}</p>`;
  if(!X.res)return top("Importar "+C.pl,`Soma ao que já existe e atualiza o que tiver o mesmo ${C.chave}. Nada é apagado.`)+`
-  ${lyaAdm()?`<div class="field"><label for="im-dest">Onde gravar</label><select id="im-dest" class="input" data-impd="1"><option value="org" ${X.dest==="org"?"selected":""}>Minha organização</option><option value="lya" ${X.dest==="lya"?"selected":""}>Padrão Lya (todas as organizações)</option></select></div>`:""}
   <label class="dropz" id="im-dz" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.querySelector('input').click()}">${ic("upload")}<b>Escolher a planilha</b><span class="small muted">Arraste ou clique · CSV (no Excel: Salvar como CSV)</span><input type="file" data-impfile="1" accept=".csv,.txt,text/csv" hidden></label>
   ${X.bad?`<p class="hint" role="alert" style="margin:0;color:var(--danger)">${cxEsc(X.bad)}</p>`:""}
   <span class="hint">Colunas: <span class="mono">${C.cols.join("; ")}</span></span>
   <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn g sm" data-act="imp-tpl">${ic("download","i s")}Baixar modelo</button><button class="btn g sm" data-act="imp-cur">${ic("download","i s")}Baixar a lista atual</button><button class="btn g sm" data-act="imp-sample">Testar com um exemplo</button></div>
   <div class="dlg-a"><button class="btn g" data-act="close">Cancelar</button></div></div>`;
  const c=a=>X.res.filter(L=>L.a===a).length,go=c("new")+c("upd")+c("sub"),ord={erro:0,sub:1,new:2,upd:3,same:4},L=[...X.res].sort((a,b)=>ord[a.a]-ord[b.a]||a.n-b.n);
- return top("Conferir antes de importar",`${cxEsc(X.file)} · gravar em ${dest}`)+`
+ return top("Conferir antes de importar",`${cxEsc(X.file)} · gravar na sua organização`)+`
   <div style="display:flex;gap:6px;flex-wrap:wrap">${Object.entries(IMP_A).filter(([a])=>c(a)).map(([a,v])=>`<span class="chip ${v[0]}">${c(a)} · ${v[1]}</span>`).join("")}</div>
   <div class="tw"><table class="t" style="table-layout:fixed;width:100%;min-width:0"><thead><tr><th style="width:52px">Linha</th><th>Item</th><th style="width:232px">O que acontece</th></tr></thead><tbody>${L.slice(0,6).map(l=>`<tr><td class="mono small">${l.n}</td><td class="small" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${cxEsc(l.label)}">${cxEsc(l.label)}</td><td><span class="chip ${IMP_A[l.a][0]}">${l.a==="erro"?l.msg:IMP_A[l.a][1]}</span></td></tr>`).join("")}</tbody></table></div>
   ${L.length>6?`<span class="hint">e mais ${L.length-6} linhas</span>`:""}
@@ -5064,7 +5062,6 @@ function impDlg(){const X=S.imp;if(!X)return "";const C=TC_IMP[X.k],dest=X.dest=
 function impFile(f){if(!f||!S.imp)return;const r=new FileReader();r.onload=()=>{let t;try{t=new TextDecoder("utf-8",{fatal:true}).decode(r.result)}catch(e){t=new TextDecoder("windows-1252").decode(r.result)}impRead(t,f.name);renderOverlay()};r.readAsArrayBuffer(f)}
 document.addEventListener("change",e=>{const d=e.target&&e.target.dataset;if(!d)return;
  if(d.impfile){impFile(e.target.files[0]);return}
- if(d.impd&&S.imp){S.imp.dest=e.target.value;return}
  if(d.cidf){S.cidf=S.cidf||{};S.cidf[d.cidf]=e.target.value;render()}});
 document.addEventListener("dragover",e=>{if(e.target.closest&&e.target.closest("#im-dz"))e.preventDefault()});
 document.addEventListener("drop",e=>{if(e.target.closest&&e.target.closest("#im-dz")){e.preventDefault();impFile(e.dataTransfer.files[0])}});
@@ -7156,7 +7153,7 @@ document.addEventListener("click",e=>{
     const o={grp:d.grp.trim(),cod:d.cod.trim(),nome:d.nome.trim(),ags:d.ags,ativo:d.ativo};if(X.id)Object.assign(MAPS.find(y=>y.id===X.id),o);else MAPS.push(Object.assign({id:Math.max(0,...MAPS.map(y=>y.id))+1},o));S.mpd=null;S.drawer=null;renderOverlay();render();toast(X.id?"Mapeamento atualizado":"Mapeamento criado",{type:"ok"});break}
    case"map-del":dxOpen({kind:"conf",t:"Excluir este mapeamento?",d:"O código “"+S.mpd.d.cod+"” deixa de ser reconhecido na integração e não dá para desfazer. Se quiser só pausar, deixe inativo.",ok:"Excluir",danger:1,act:"map-del-ok",cancel:"Cancelar"});break;
    case"map-del-ok":{const i=MAPS.findIndex(y=>y.id===S.mpd.id);if(i>=0)MAPS.splice(i,1);S.mpd=null;S.drawer=null;renderOverlay();render();toast("Mapeamento excluído");break}
-   case"imp-open":{S.imp={k:v,dest:"org",res:null,file:"",bad:""};S.drawer="imp";renderOverlay();break}
+   case"imp-open":{S.imp={k:v,res:null,file:"",bad:""};S.drawer="imp";renderOverlay();break}
    case"imp-sample":{impRead(IMP_EX[S.imp.k],"exemplo.csv");renderOverlay();break}
    case"imp-back":{S.imp.res=null;S.imp.bad="";renderOverlay();break}
    case"imp-tpl":{const C=TC_IMP[S.imp.k];impSave("modelo-"+C.pl+".csv",[C.cols,csvRows(IMP_EX[S.imp.k])[1]]);break}

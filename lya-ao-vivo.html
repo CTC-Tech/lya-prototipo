@@ -453,6 +453,7 @@ pre.jr-code{margin:0;padding:14px 16px;border-radius:12px;background:#0F1B2D;col
       <li><a href="#roadmap">Roadmap</a></li>
       <li><a href="#metricas">Métricas e decisões</a></li>
       <li><a href="#dev">Para o desenvolvedor</a></li>
+      <li><a href="#calc">Calculadoras</a></li>
       <li><a href="#adendo-ps">Adendo: jornada do PS</a></li>
     </ol>
   </nav>
@@ -2894,6 +2895,68 @@ POST /v1/uso/checar
         <tr><td><b>Teste com médicos</b> pelo link de teste (<span class="mono">?medico=1</span>), com o atendimento da linha normal</td><td>Erika</td><td><span class="tag med">A fazer</span></td></tr>
         <tr><td><b>Protótipo, guia e jornada no ar</b>, com a versão mais recente publicada</td><td>Erika e Claude</td><td><span class="tag ok">Pronto</span></td></tr>
       </tbody></table></div>
+    </section>
+
+    <section class="s" id="calc">
+      <div class="s-head"><span class="s-num">21</span><h2>Calculadoras clínicas</h2></div>
+      <div class="prose">
+        <p><b>Objetivo:</b> o médico calcula escores, fórmulas e conversões sem sair do atendimento, com o que a Lya já sabe preenchido, e leva o resultado ao relatório com um clique.</p>
+        <p><b>Cálculos prontos:</b> <a href="https://ctc-tech.github.io/lya-prototipo/calculadoras/" target="_blank" rel="noopener">especificação das 74 calculadoras e 4 escalas</a> (campos, pontos, código de cada conta e um teste para cada uma) e o arquivo <a href="https://ctc-tech.github.io/lya-prototipo/calculadoras/calculadoras-lya.js" target="_blank" rel="noopener">calculadoras-lya.js</a>. <b>Antes de usar com paciente, um médico precisa validar.</b></p>
+      </div>
+      <h3>Como construir</h3>
+      <div class="scroll-x"><table class="metrics"><thead><tr><th>Ponto</th><th>Orientação</th></tr></thead><tbody>
+<tr><td><b>Onde aparece</b></td><td>Painel no atendimento, cartão Ferramentas e Início (avulsa, sem dados de paciente e sem ir para o relatório). A organização liga e escolhe os agentes na tela Calculadoras.</td></tr>
+<tr><td><b>Quem faz a conta</b></td><td>O front, por código. A Lya (modelo) nunca calcula: sem custo de modelo e sem espera.</td></tr>
+<tr><td><b>Estrutura</b></td><td>Cada calculadora é um dado: chave, lista de campos e uma função. Uma tela só, montada a partir dos campos (número, escolha única, marcar, data, texto).</td></tr>
+<tr><td><b>Preenchimento</b></td><td>Idade, sexo, peso e altura vêm do cadastro, com selo de origem, sempre editável (“Editado” quando mudar). Tudo pode ser digitado à mão.</td></tr>
+<tr><td><b>Resultado</b></td><td>Aparece ao digitar. Faltando campo, dizer qual. Valor, unidade e leitura; vai ao relatório só quando o médico clica.</td></tr>
+<tr><td><b>Unidades</b></td><td>mg/dL, g/dL, mEq/L. Dado em outra unidade é convertido antes, nunca presumido.</td></tr>
+<tr><td><b>Rastro</b></td><td>Gravar valores usados, resultado, versão da calculadora, quem e quando.</td></tr>
+</tbody></table></div>
+      <h3>O que precisa do back</h3>
+      <div class="scroll-x"><table class="metrics"><thead><tr><th>Item</th><th>Back</th></tr></thead><tbody>
+<tr><td>Calcular, mostrar e preencher à mão</td><td>Não</td></tr>
+<tr><td>Trazer idade, sexo, peso e altura</td><td>Confirmar se o front já recebe</td></tr>
+<tr><td>Ligar por organização e agente; guardar resultado e auditoria</td><td>Sim</td></tr>
+<tr><td>Puxar exames de Dados Clínicos (conferindo unidade e data)</td><td>Sim · segunda fase</td></tr>
+<tr><td>Captar valores da fala, com confirmação</td><td>Sim, usa modelo · segunda fase</td></tr>
+</tbody></table></div>
+      <h3>As 74, por especialidade</h3>
+      <div class="scroll-x"><table class="metrics"><thead><tr><th>Especialidade</th><th>Qtd.</th><th>Calculadoras</th></tr></thead><tbody>
+<tr><td><b>Cardiologia</b></td><td>13</td><td>DASI, ASCVD Risk, CHA₂DS₂-VASc, Framingham Risk, GRACE ACS, HAS-BLED, HEART Score, RCRI, QTc, QTc (Framingham), QTc (Fridericia), QTc (Hodges), QTc (Rautaharju)</td></tr>
+<tr><td><b>Renal e eletrólitos</b></td><td>15</td><td>Albumin-Corrected Anion Gap, Albumin-Corrected Delta Gap, Albumin-Corrected Delta Ratio, Anion Gap, Corrected Calcium, Creatinine Clearance, Delta Gap, Delta Ratio, eGFR (CKD-EPI), FENa, LDL (Friedewald), MDRD GFR, Serum Osmolality, Sodium Correction, Free Water Deficit</td></tr>
+<tr><td><b>Terapia intensiva</b></td><td>7</td><td>APACHE II, Charlson Comorbidity, Glasgow Coma Scale, Glasgow-Blatchford, NIHSS, SIRS Criteria, SOFA</td></tr>
+<tr><td><b>Saúde mental</b></td><td>2</td><td>GAD-7, PHQ-9</td></tr>
+<tr><td><b>Hematologia</b></td><td>5</td><td>Caprini Score, Padua Prediction, Wells (DVT), Wells (PE), PERC Rule</td></tr>
+<tr><td><b>Respiratório e infecção</b></td><td>4</td><td>Centor Score, CURB-65, FeverPAIN, PSI/PORT Score</td></tr>
+<tr><td><b>Fígado</b></td><td>3</td><td>Child-Pugh, MELD-Na, FIB-4</td></tr>
+<tr><td><b>Metabólico</b></td><td>1</td><td>HOMA-IR</td></tr>
+<tr><td><b>Obstetrícia</b></td><td>2</td><td>Estimated Due Date, Gestational Age</td></tr>
+<tr><td><b>Pediatria</b></td><td>3</td><td>APGAR, PECARN, Maintenance Fluids</td></tr>
+<tr><td><b>Perioperatório e anestesia</b></td><td>1</td><td>STOP-BANG</td></tr>
+<tr><td><b>Dose de medicamentos</b></td><td>3</td><td>MME, Paracetamol Dose, Steroid Conversion</td></tr>
+<tr><td><b>Medidas e conversões</b></td><td>14</td><td>Adjusted Body Weight, IMC, BSA, Ideal Body Weight, MAP, Concentration Convert, Height Convert, Mass Convert, mEq Convert, Mole Convert, Pressure Convert, Temperature Convert, Volume Convert, Weight Convert</td></tr>
+<tr><td><b>Outros</b></td><td>1</td><td>Business Math</td></tr>
+</tbody></table></div>
+      <h3>Não copiar da Heidi (conferido em 28/12/2026)</h3>
+      <div class="scroll-x"><table class="metrics"><thead><tr><th>Onde</th><th>Na Heidi</th><th>Na Lya</th></tr></thead><tbody>
+<tr><td>Paracetamol e 9 conversores</td><td>Só a fórmula, sem campos</td><td>Campos e resultado</td></tr>
+<tr><td>APGAR</td><td>Caixas de marcar com “-2”</td><td>Cinco escolhas de 0 a 2</td></tr>
+<tr><td>Charlson</td><td>1 ponto em doença hepática grave, diabetes com complicação, tumor e metástase</td><td>Pesos originais: 3, 2, 2 e 6</td></tr>
+<tr><td>HAS-BLED</td><td>Álcool e remédio somam 1 juntos</td><td>1 ponto cada</td></tr>
+<tr><td>GRACE</td><td>Parada e marcadores aparecem duas vezes</td><td>Uma vez</td></tr>
+<tr><td>Unidades</td><td>Misturadas; no cálcio corrigido os campos não batem com a fórmula</td><td>mg/dL e g/dL</td></tr>
+</tbody></table></div>
+      <h3>Para o médico validar</h3>
+      <div class="prose">
+        <ul>
+          <li><b>Framingham:</b> o protótipo calcula risco cardiovascular geral (D’Agostino, 2008), mas cita Wilson, 1998, e a Heidi usa hoje só doença coronária (ATP III). Escolher uma.</li>
+          <li><b>SOFA:</b> usa a SOFA-2 (2025); trocar a referência de 1996 e conferir o caso de ECMO respiratória.</li>
+          <li><b>Cortes e textos de leitura</b> de todas, em especial HOMA-IR, ânion gap e doses de paracetamol.</li>
+          <li><b>Morfina equivalente</b> não inclui fentanil transdérmico. No <b>PSI</b>, exame não preenchido conta como normal.</li>
+          <li><b>Idade gestacional:</b> usar a data do dia (o protótipo fixa uma). <b>Business Math</b> não é clínica: sugestão, deixar fora.</li>
+        </ul>
+      </div>
     </section>
 
     <section class="s" id="adendo-ps">

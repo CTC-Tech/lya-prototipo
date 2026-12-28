@@ -1619,9 +1619,54 @@ pre.jr-code{margin:0;padding:14px 16px;border-radius:12px;background:#0F1B2D;col
           <tr><td>Abas “Requisições” com “Taxa de sucesso 99,4%” e números fixos</td><td>Os números vêm do período escolhido.</td><td>Os indicadores agora são calculados a partir da lista do período.</td></tr>
         </tbody></table></div>
 <h3>O que fica como proposta</h3><div class="scroll-x"><table class="metrics"><thead><tr><th>O que é proposta</th><th>Na Lya atual</th><th>No protótipo</th></tr></thead><tbody>
-          <tr><td>Aba “Agrupamento dos dados”</td><td>Não existe na Lya atual.</td><td>Mantida, com a etiqueta “Proposta”. Depende do back (reconhecer e agrupar os campos que o cliente envia).</td></tr>
+          <tr><td>Aba “Agrupamento dos dados”</td><td>Não existe na Lya atual.</td><td>Mantida, com a etiqueta “Proposta”. Depende do back (reconhecer e agrupar os campos que o cliente envia). <a href="#agrupamento">Ver o detalhamento</a>.</td></tr>
         </tbody></table></div>
 <div class="jr-spec"><div class="box"><h4>A confirmar com o back</h4><ul><li>Como a janela Gargalos / Tempos mostra os dados quando há tráfego: montei uma tabela por endpoint com requisições, tempo médio e o mais lento, mas na Lya atual só vi a tela vazia.</li><li>Se os indicadores contam só o período ou também método e status escolhidos (no protótipo contam o período).</li><li>Os textos dos “i” de Motor de integração e Banco do hospital não foram lidos; no protótipo o Motor aparece como “Operacional” e o Banco como “Sem dados”.</li></ul></div></div>
+      <div class="jr-h" id="agrupamento"><h3>21 · Integração: Agrupamento dos dados</h3><span class="jr-tag" style="background:var(--warn-tint,#fff4dc);color:#8a5a00">Para o Rafael · proposta, não existe na Lya atual</span></div>
+      <div class="prose"><p><b>O que é.</b> Uma tela de configuração, em <b>Integração › Agrupamento dos dados</b>, que diz em qual grupo da aba <b>Dados Clínicos</b> entra cada campo enviado pelo sistema do hospital. O médico não usa esta tela: ela é para a implantação e a TI do cliente.</p>
+      <p><b>Objetivo.</b> Cada hospital manda os dados com nomes e formatos próprios. Com o agrupamento: (1) o médico vê Dados Clínicos sempre organizado do mesmo jeito; (2) o relatório pode receber só os grupos de que precisa, já organizados, em vez de tudo o que chegou; (3) um cliente novo é configurado sem programar; (4) nada se perde, porque o que não é reconhecido aparece em “Outros dados recebidos”.</p></div>
+      <div class="scroll-x"><table class="metrics"><thead><tr><th>Na tela</th><th>O que significa</th></tr></thead><tbody>
+          <tr><td><b>Ficha do paciente</b></td><td>6 grupos: Alergias e alertas, Triagem e sinais vitais, Diagnósticos e problemas, Medicações em uso, Exames, Atendimentos anteriores.</td></tr>
+          <tr><td><b>Dados cirúrgicos</b></td><td>5 grupos: Procedimentos, Equipe, Aviso cirúrgico, Materiais e OPME, Anestesia.</td></tr>
+          <tr><td><b>Formato</b></td><td>Como o grupo é desenhado em Dados Clínicos (lista, tabela, chave e valor, linha do tempo). É fixo da Lya, o cliente não muda.</td></tr>
+          <tr><td><b>Campos esperados · Exemplo de campo</b></td><td>O que o grupo aceita e um exemplo do nome que costuma vir do sistema do hospital. Os nomes do protótipo são inventados.</td></tr>
+          <tr><td><b>Neste cliente</b></td><td>“Recebendo” se chegou algum item do grupo (sugestão: nos últimos 7 dias); senão “Sem dados”.</td></tr>
+          <tr><td><b>Outros dados recebidos</b></td><td>Campos que chegaram sem grupo, cada um com um seletor “Mapear para”. No protótipo o seletor é só demonstração: não salva.</td></tr>
+        </tbody></table></div>
+      <h3>Como funciona</h3>
+      <div class="prose"><ol>
+        <li>A integração traz o dado do paciente do sistema do hospital.</li>
+        <li>O back procura o nome do campo na tabela de mapeamento daquele cliente.</li>
+        <li>Achou: converte para o padrão do grupo (data, unidade, código). Não achou: guarda em “Outros”, com o nome e o valor originais.</li>
+        <li>Dados Clínicos e o relatório leem os dados já agrupados. Grupo vazio não aparece.</li>
+        <li>Quando alguém mapeia um campo de “Outros”, vale a partir do próximo recebimento.</li>
+      </ol></div>
+      <div class="jr-spec">
+        <div class="box"><h4>Como construir: back</h4><ul>
+          <li><b>Grupos fixos no código:</b> os 11 grupos, cada um com seu formato e seus campos padrão.</li>
+          <li><b>Tabela de mapeamento:</b> <span class="mono">cliente, sistema, campo_origem, grupo, campo_lya, conversao, ativo, alterado_por, alterado_em</span>. Um <b>padrão da Lya</b> já vem preenchido e o cliente sobrepõe.</li>
+          <li><b>Campos não reconhecidos:</b> <span class="mono">cliente, campo_origem, tipo, primeira_vez, ultima_vez, quantidade</span>.</li>
+          <li><b>API sugerida:</b> <span class="mono">GET /integracao/agrupamento</span>, <span class="mono">GET /integracao/campos-nao-reconhecidos</span>, <span class="mono">PUT /integracao/campos/{campo}</span> e <span class="mono">GET /atendimentos/{id}/dados-clinicos</span>, que devolve área, grupo, itens e <span class="mono">origem</span> (contrato já descrito em “03 · Dados Clínicos: etiqueta de origem”).</li>
+          <li><b>Sem modelo de linguagem para agrupar:</b> a tabela é mais barata, dá sempre o mesmo resultado e pode ser auditada.</li>
+        </ul></div>
+        <div class="box"><h4>Como construir: front e regras</h4><ul>
+          <li><b>Tela:</b> três partes (Ficha, Cirúrgicos, Outros), tabela por grupo e o seletor “Mapear para” salvando na hora.</li>
+          <li><b>Sugestão, ainda não está no protótipo:</b> clicar no grupo lista os campos do cliente ligados a ele, para corrigir um mapeamento errado.</li>
+          <li><b>Permissões:</b> ver com <span class="mono">int_view</span>; mapear com <span class="mono">int_map</span>. Toda mudança entra na auditoria.</li>
+          <li><b>Privacidade (LGPD):</b> o exemplo de um campo pode ser dado de paciente. Mostrar o tipo ou um valor mascarado; o valor real só com permissão e registro de acesso.</li>
+          <li><b>Estados:</b> carregando, nada recebido ainda, erro ao salvar. Organização sem integração não vê a tela.</li>
+          <li><b>Não confundir com Mapeamentos,</b> a aba ao lado, que liga o código de um documento aos agentes.</li>
+        </ul></div>
+      </div>
+      <h3>Viabilidade</h3>
+      <div class="prose"><p><b>É viável.</b> A parte do front é pequena e o trabalho maior é no back. O que decide o esforço é o formato em que cada hospital entrega os dados hoje, e isso <b>ainda não foi confirmado</b>. A avaliação abaixo é uma estimativa a partir da tela, sem acesso ao código do back.</p></div>
+      <div class="scroll-x"><table class="metrics"><thead><tr><th>Fase</th><th>Entrega</th><th>Tamanho</th><th>Risco</th></tr></thead><tbody>
+          <tr><td><b>0 · Levantar</b></td><td>Pegar de um cliente real a lista de campos que chegam, sem dados de paciente.</td><td>Pequeno</td><td>Sem isso não dá para prometer as próximas.</td></tr>
+          <tr><td><b>1 · Agrupar</b></td><td>Tabela de mapeamento preenchida pela implantação, “Outros dados recebidos” e Dados Clínicos lendo os grupos. Tela só de consulta.</td><td>Médio</td><td>Campo em texto livre (triagem inteira num texto só) não se separa por mapeamento: fica como texto.</td></tr>
+          <tr><td><b>2 · Configurar na tela</b></td><td>“Mapear para” salvando e padrão da Lya aproveitado em cliente novo.</td><td>Pequeno a médio</td><td>Nome de campo que muda no hospital volta para “Outros”: avisar a TI.</td></tr>
+          <tr><td><b>3 · Padronizar</b></td><td>Unificar nomes e unidades de exames e sugerir o grupo de campos novos, com confirmação de uma pessoa.</td><td>Grande</td><td>É a parte mais difícil: cada laboratório chama o mesmo exame de um jeito.</td></tr>
+        </tbody></table></div>
+      <div class="callout" style="margin-top:12px"><h4>Rafael, o que precisamos confirmar</h4><p class="small">1) O que chega hoje de cada cliente, e em que formato: campos com nome, resultado de consulta ao banco ou texto? 2) Os nomes são fixos por cliente? 3) O motor de integração já tem um de-para que possa ser usado? 4) Onde esses dados ficam guardados, e por quanto tempo? 5) Faz sentido começar por um cliente só, com as fases 0 e 1?</p></div>
       <div class="jr-h"><h3>22 · Suporte</h3><span class="jr-tag" style="background:var(--navy-tint);color:var(--navy)">Mapeada na Lya em 22/11/2026</span></div>
       <div class="prose"><p>Mapeado em <span class="mono">app.lyahealth.com.br/suporte</span>, só leitura. Abri a janela de novo chamado e o painel de um chamado existente apenas para ler; não enviei nada, não respondi e não excluí.</p></div>
       <h3>O que a Lya atual faz</h3><div class="scroll-x"><table class="metrics"><thead><tr><th>Tela · estado</th><th>O que existe na Lya atual</th><th>Ação</th><th>Resultado</th></tr></thead><tbody>
@@ -2516,15 +2561,18 @@ POST /v1/uso/checar
           <li><b>Registro:</b> criar, publicar e retirar um aviso entram na auditoria, com quem fez e quando.</li>
         </ul></div>
       </div>
-      <div class="prose"><p><b>Onde ver no protótipo:</b> no botão <b>Controles do protótipo</b>, o item <b>Faixa de aviso</b> alterna entre Nenhum, Deploy, Atualizando, Pagamento pendente, Acesso suspenso, Uso 90%, Esgotado e Renovação. Em <b>Lya Admin › Avisos</b> (só o perfil Administrador produto) ficam os interruptores dos avisos automáticos e o formulário do aviso da plataforma, com prévia. Para os médicos, o aviso aparece sem botão quando só o gestor pode agir.</p></div>
-      <div class="jr-spec"><div class="box"><h4>Para o Rafael construir: Lya Admin › Avisos (decidido em 28/12/2026)</h4><ul>
+      <div class="prose"><p><b>Onde ver no protótipo:</b> no botão <b>Controles do protótipo</b>, o item <b>Faixa de aviso</b> alterna entre Nenhum, Deploy, Atualizando, Pagamento pendente, Acesso suspenso, Uso 90%, Esgotado e Renovação. A configuração dos avisos <b>não está no protótipo</b>: ela fica na <b>Lya Admin</b>, que é outra plataforma (desenho abaixo). Para os médicos, o aviso aparece sem botão quando só o gestor pode agir.</p></div>
+      <div class="jr-spec"><div class="box"><h4>Para o Rafael construir na Lya Admin, outra plataforma (decidido em 28/12/2026)</h4><ul>
           <li><b>A organização não configura mais avisos.</b> A aba Avisos sai de Configurações, que fica com Dados da organização, Configurações gerais e Documento.</li>
-          <li><b>Menu:</b> grupo novo <b>Lya Admin</b> com o item <b>Avisos</b>, só para a equipe do produto (perfil Administrador produto). O back nega o acesso aos demais, não basta esconder o menu, e não é uma permissão que a organização possa dar em Perfis.</li>
-          <li><b>Abas:</b> Avisos automáticos (liga e desliga os cinco avisos da conta e escolhe 70, 80 ou 90% de uso; salva na hora), Aviso da plataforma (formulário) e Prévia e regras (prévia, publicar, atualizar e retirar).</li>
+          <li><b>Onde:</b> uma página <b>Avisos</b> na <b>Lya Admin</b>, usada só pela equipe do produto. Ela não faz parte do produto da Lya nem do protótipo: no produto fica apenas a faixa que o usuário vê.</li>
+          <li><b>Abas:</b> Avisos automáticos (liga e desliga os cinco avisos da conta e escolhe 70, 80 ou 90% de uso; salva na hora), Aviso da plataforma (formulário) e Prévia e regras (prévia, salvar rascunho, publicar, atualizar e retirar).</li>
           <li><b>Vale para todas as organizações:</b> a configuração é uma só. “Só gestores” no público significa os gestores de qualquer organização.</li>
           <li><b>Precisa do back (sugestão de contrato):</b> <span class="mono">GET/PUT /admin/avisos/automaticos</span> e <span class="mono">POST/DELETE /admin/avisos/plataforma</span>. O app de cada usuário só lê <span class="mono">GET /avisos-ativos</span>.</li>
-          <li><b>Onde ver:</b> no protótipo, como Administrador produto, menu Lya Admin › Avisos.</li>
+          <li><b>Desenho:</b> as três imagens abaixo. O texto do topo e as cores podem seguir o padrão da Lya Admin.</li>
         </ul></div></div>
+      <figure style="margin:14px 0 0"><img src="assets/avisos-automaticos.png" alt="Avisos automáticos" style="display:block;max-width:100%;height:auto;border-radius:12px"><figcaption class="small muted" style="margin-top:6px">Avisos automáticos</figcaption></figure>
+      <figure style="margin:14px 0 0"><img src="assets/avisos-plataforma.png" alt="Aviso da plataforma" style="display:block;max-width:100%;height:auto;border-radius:12px"><figcaption class="small muted" style="margin-top:6px">Aviso da plataforma</figcaption></figure>
+      <figure style="margin:14px 0 0"><img src="assets/avisos-previa.png" alt="Prévia e regras" style="display:block;max-width:100%;height:auto;border-radius:12px"><figcaption class="small muted" style="margin-top:6px">Prévia e regras</figcaption></figure>
       <div class="callout" style="margin-top:12px"><h4>Perguntas em aberto</h4><p class="small">1) Para clientes institucionais, que cobram por contrato e não por cartão, o botão de pagamento leva a quê? 2) Em quantos dias de atraso a cobrança passa de “pendente” para “acesso suspenso”?</p></div>
 
       <h3>Navegação pelo teclado (TAB)</h3>

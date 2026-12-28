@@ -2696,9 +2696,9 @@ const prof=id=>PROFILES.find(p=>p.id===id)||(id==="b2c"?B2CP:undefined);
 const isB2C=()=>S.role==="b2c";
 // "cfg": Configurações só para quem administra a organização, gestão, TI ou consultório B2C
 const CLIN=["at_criar","at_org","at_veras","at_ant"];
-const has=(p,id)=>id==="lyadm"?p.id==="admin":id==="clin"?CLIN.some(x=>p.perms.includes(x)):id==="cfg"?(p.id==="b2c"||["org_edit","at_org","int_view"].some(x=>p.perms.includes(x))):p.perms.includes(id);
+const has=(p,id)=>id==="clin"?CLIN.some(x=>p.perms.includes(x)):id==="cfg"?(p.id==="b2c"||["org_edit","at_org","int_view"].some(x=>p.perms.includes(x))):p.perms.includes(id);
 const can=id=>has(prof(S.role),id);
-const permLabel=id=>id==="lyadm"?"Equipe do produto (Lya Admin)":id==="clin"?"Ver atendimentos e pacientes":id==="cfg"?"Configurações da organização":(PERMS.find(p=>p.id===id)||{}).label||id;
+const permLabel=id=>id==="clin"?"Ver atendimentos e pacientes":id==="cfg"?"Configurações da organização":(PERMS.find(p=>p.id===id)||{}).label||id;
 const N=()=>"";
 
 /* ---------- rotas ---------- */
@@ -2708,11 +2708,10 @@ const NAV=[
  ["Clínico",[["inicio","Iniciar atendimento","mic","at_criar"],["pacientes","Pacientes","user","clin"],["historico","Histórico","doc","clin"],["chat","Fale com a Lya","msg","at_chat",1]]],
  ["Inteligência",[["smartapps","Prompts","apps","sa_list"],["assistentes","Agentes","layers","as_list"],["fluxos","Fluxos","link","fx_list"],["calculadoras","Calculadoras","hpulse","sa_list"],["conhecimento","Base de conhecimento","file","sa_list",1],["tabelas","Tabelas clínicas","flask","ex_list"],["cirurgia","Cirurgia","scalpel","cp_list"]]],
  ["Governança",[["usuarios","Usuários","users","us_list"],["perfis","Perfis e permissões","shield","us_perm"],["grupos","Grupos","users","gr_list"],["governanca","Mapa de acesso","grid","aud_view",1],["auditoria","Auditoria","logs","aud_view",1],["configuracoes","Configurações","sliders","cfg"]]],
- ["Operação",[["relatorios","Relatórios","chart","rel_view"],["integracao","Integração","plug","int_view"]]],
- ["Lya Admin",[["lyaavisos","Avisos","alert","lyadm"]]]
+ ["Operação",[["relatorios","Relatórios","chart","rel_view"],["integracao","Integração","plug","int_view"]]]
 ];
-const GUARD={lyaavisos:"lyadm",cadastro:"at_criar",inicio:"at_criar",pacientes:"clin",paciente:"clin",historico:"clin",anterior:"clin",questionario:"at_criar",planos:null,versoes:"clin",preparar:"at_criar",chat:"at_chat",conhecimento:"sa_list",atendimento:"at_criar",relatorio:"clin",smartapps:"sa_list","smartapp-novo":"sa_criar",smartapp:"sa_ver",assistentes:"as_list",assistente:"as_ver",fluxos:"fx_list",fluxo:"fx_ver",usuarios:"us_list",usuario:"us_list","usuario-novo":"us_criar","perfil-novo":"us_perm","grupo-novo":"gr_criar",perfis:"us_perm",perfil:"us_perm",grupos:"gr_list",grupo:"gr_ver",governanca:"aud_view",auditoria:"aud_view",relatorios:"rel_view",integracao:"int_view",cirurgia:"cp_list",tabelas:"ex_list",suporte:"sup_list",configuracoes:"cfg",calculadoras:"sa_list"};
-const TITLES={lyaavisos:"Avisos da Lya",tabelas:"Tabelas clínicas",fluxos:"Fluxos",fluxo:"Fluxo","perfil-novo":"Adicionar novo perfil","grupo-novo":"Adicionar novo grupo",perfil:"Edição de perfil",grupo:"Editar grupo","usuario-novo":"Adicionar novo usuário",usuario:"Editar usuário",login:"Entrar",versoes:"Versões dos documentos",conta:"Minha conta",cadastro:"Novo paciente",questionario:"Questionário do paciente",planos:"Planos",preparar:"Preparar atendimento",chat:"Fale com a Lya",conhecimento:"Base de conhecimento",inicio:"Iniciar atendimento",atendimento:"Atendimento",relatorio:"Relatório clínico",historico:"Histórico",pacientes:"Pacientes",paciente:"Paciente",smartapps:"Prompts","smartapp-novo":"Novo Prompt",smartapp:"Editar Prompt",assistentes:"Agentes",assistente:"Agente",usuarios:"Usuários",usuario:"Usuário",perfis:"Perfis e permissões",perfil:"Perfil",grupos:"Grupos",grupo:"Grupo",governanca:"Mapa de acesso",auditoria:"Auditoria",relatorios:"Relatórios",integracao:"Integração",cirurgia:"Cirurgia",configuracoes:"Configurações",suporte:"Suporte",ajuda:"Ajuda"};
+const GUARD={cadastro:"at_criar",inicio:"at_criar",pacientes:"clin",paciente:"clin",historico:"clin",anterior:"clin",questionario:"at_criar",planos:null,versoes:"clin",preparar:"at_criar",chat:"at_chat",conhecimento:"sa_list",atendimento:"at_criar",relatorio:"clin",smartapps:"sa_list","smartapp-novo":"sa_criar",smartapp:"sa_ver",assistentes:"as_list",assistente:"as_ver",fluxos:"fx_list",fluxo:"fx_ver",usuarios:"us_list",usuario:"us_list","usuario-novo":"us_criar","perfil-novo":"us_perm","grupo-novo":"gr_criar",perfis:"us_perm",perfil:"us_perm",grupos:"gr_list",grupo:"gr_ver",governanca:"aud_view",auditoria:"aud_view",relatorios:"rel_view",integracao:"int_view",cirurgia:"cp_list",tabelas:"ex_list",suporte:"sup_list",configuracoes:"cfg",calculadoras:"sa_list"};
+const TITLES={tabelas:"Tabelas clínicas",fluxos:"Fluxos",fluxo:"Fluxo","perfil-novo":"Adicionar novo perfil","grupo-novo":"Adicionar novo grupo",perfil:"Edição de perfil",grupo:"Editar grupo","usuario-novo":"Adicionar novo usuário",usuario:"Editar usuário",login:"Entrar",versoes:"Versões dos documentos",conta:"Minha conta",cadastro:"Novo paciente",questionario:"Questionário do paciente",planos:"Planos",preparar:"Preparar atendimento",chat:"Fale com a Lya",conhecimento:"Base de conhecimento",inicio:"Iniciar atendimento",atendimento:"Atendimento",relatorio:"Relatório clínico",historico:"Histórico",pacientes:"Pacientes",paciente:"Paciente",smartapps:"Prompts","smartapp-novo":"Novo Prompt",smartapp:"Editar Prompt",assistentes:"Agentes",assistente:"Agente",usuarios:"Usuários",usuario:"Usuário",perfis:"Perfis e permissões",perfil:"Perfil",grupos:"Grupos",grupo:"Grupo",governanca:"Mapa de acesso",auditoria:"Auditoria",relatorios:"Relatórios",integracao:"Integração",cirurgia:"Cirurgia",configuracoes:"Configurações",suporte:"Suporte",ajuda:"Ajuda"};
 
 /* Regra padrão: ao salvar, a tela de edição fecha e volta para onde a pessoa estava (a lista), com o aviso de confirmação */
 function saveBack(def){go(S.from&&S.from!=="login"?S.from:(def||"inicio"))}
@@ -2734,7 +2733,7 @@ function toast(t,o){o=o||{};const msg=String(t==null?"":t);let title=msg,detail=
  const ms=type==="err"?12000:Math.max(type==="warn"?6500:4500,(title+detail).length*65);toast._t=setTimeout(()=>{S.toast=null;renderOverlay()},ms)}
 
 /* ---------- shell ---------- */
-const SEC_IC={"Lya Admin":"gauge","Clínico":"steth","Inteligência":"spark","Governança":"shield","Operação":"chart"};
+const SEC_IC={"Clínico":"steth","Inteligência":"spark","Governança":"shield","Operação":"chart"};
 /* Clínico não é tópico recolhível: as telas do dia a dia (iniciar atendimento, pacientes, histórico, Fale com a Lya) são ícones diretos no topo do menu */
 const NAV_FLAT=["Clínico"];
 const navOn=r=>S.route===r||(r!=="inicio"&&r!=="relatorios"&&S.route.startsWith(r.replace(/s$/,"")))||(r==="historico"&&S.route==="relatorio")||(r==="pacientes"&&["cadastro","questionario"].includes(S.route));
@@ -5942,30 +5941,7 @@ function barInner(){const B=barS(),L=barNotices();if(!L.length)return "";const i
 function barHidden(){return !!S.login||document.documentElement.classList.contains("painel")||S.route==="atendimento"||S.route==="relatorio"||S.route==="login"}
 function renderBar(){const el=document.getElementById("sysbar");if(!el)return;el.innerHTML=barHidden()?"":barInner();document.documentElement.style.setProperty("--sysbar-h",(getComputedStyle(el).position==="sticky"?el.offsetHeight||0:0)+"px")}
 addEventListener("resize",()=>{try{renderBar()}catch(e){}});
-function updateBarPrev(){const M=barS().man,p=document.getElementById("bar-prev"),c=document.getElementById("bar-cnt");if(p)p.innerHTML=barItem(manNotice(),0,1);if(c)c.textContent=(M.msg||"").length+" / 140"}
-/* Lya Admin › Avisos: vale para todas as organizações; o administrador da organização não configura */
-const LYA_AV=[["auto","Avisos automáticos",[0]],["plat","Aviso da plataforma",[1]],["prev","Prévia e regras",[2,3]]];
-V.lyaavisos=()=>{const cur=LYA_AV.find(x=>x[0]===S.lyaAv)||LYA_AV[0],parts=avisosView().split('<section class="uw-s">').filter(Boolean).map(x=>'<section class="uw-s">'+x);
- return `<div class="uw-wrap">`+ph("Avisos da Lya","Valem para todas as organizações. Só a equipe do produto vê esta tela.","")+`<div class="tabs co-tabs" role="tablist">${LYA_AV.map(x=>`<button role="tab" class="${x===cur?"on":""}" aria-selected="${x===cur}" data-act="lyaav-tab" data-val="${x[0]}">${x[1]}</button>`).join("")}</div><div role="tabpanel">${cur[2].map(i=>parts[i]||"").join("")}</div></div>`};
-function avisosView(){const B=barS(),M=B.man,wr=can("lyadm"),dis=wr?"":"disabled";
- const seg=(f,cur,ops)=>`<div class="seg" role="group">${ops.map(o=>`<button class="${cur===o[0]?"on":""}" data-act="bar-set" data-f="${f}" data-val="${o[0]}" aria-pressed="${cur===o[0]}" ${dis}>${o[1]}</button>`).join("")}</div>`;
- const auto=BAR_AUTO.map(r=>`<div class="src"><div class="tx"><b>${r[1]}</b><small>${r[2]} Quem vê: ${r[3]}.</small></div><span class="chip ${r[4]==="crit"?"danger":r[4]==="warn"?"warn":"line"}">${BAR_LV[r[4]]}</span>${sw(B.auto[r[0]],"bar-auto",`data-val="${r[0]}"`,!wr)}</div>`).join("");
- const ed=edSec("Avisos automáticos da conta","Aparecem sozinhos na faixa fixa do topo, acima do cabeçalho, além das notificações (sino). Desligue o que não deve aparecer para as organizações.",auto+`<div class="field" style="margin-top:12px;max-width:320px"><label for="bar-lim">Avisar uso a partir de</label><select id="bar-lim" class="input" data-bar="lim" ${dis}>${["70","80","90"].map(x=>`<option value="${x}" ${B.lim===x?"selected":""}>${x}% da franquia ou do plano</option>`).join("")}</select></div>`)
-  +edSec("Aviso da plataforma","Deploy, manutenção ou novidade, publicado pela equipe do produto para todas as organizações.",
-   `<div class="uw-g"><div class="field"><span class="lbl" title="Escolher o tipo preenche uma mensagem pronta, que você pode editar.">Tipo</span>${seg("tipo",M.tipo,[["deploy","Deploy"],["manut","Manutenção"],["nov","Novidade"],["outro","Outro"]])}</div>
-    <div class="field"><span class="lbl" title="Informativo é azul, Atenção é âmbar e Crítico é vermelho. Use Crítico só quando a pessoa precisa agir agora.">Nível</span>${seg("lvl",M.lvl,[["info","Informativo"],["warn","Atenção"],["crit","Crítico"]])}</div>
-    <div class="field sp2"><label for="bar-msg">Mensagem</label><input id="bar-msg" class="input" data-bar="msg" maxlength="140" value="${(M.msg||"").replace(/"/g,"&quot;")}" ${dis}><span class="hint" id="bar-cnt">${(M.msg||"").length} / 140</span></div>
-    <div class="field"><label for="bar-btn">Texto do botão</label><input id="bar-btn" class="input" data-bar="btn" maxlength="24" value="${(M.btn||"").replace(/"/g,"&quot;")}" ${dis}></div>
-    <div class="field"><label for="bar-dest">O botão abre</label><select id="bar-dest" class="input" data-bar="dest" ${dis}>${BAR_DEST.map(o=>`<option value="${o[0]}" ${M.dest===o[0]?"selected":""}>${o[1]}</option>`).join("")}</select></div>
-    <div class="field"><label for="bar-ini">Mostrar de</label><input id="bar-ini" class="input" type="datetime-local" data-bar="ini" value="${M.ini}" ${dis}><span class="hint">Em branco: no ar assim que publicar.</span></div>
-    <div class="field"><label for="bar-fim">Até</label><input id="bar-fim" class="input" type="datetime-local" data-bar="fim" value="${M.fim}" ${dis}><span class="hint">Em branco: até retirar do ar.</span></div>
-    <div class="field"><label for="bar-aud">Quem vê</label><select id="bar-aud" class="input" data-bar="aud" ${dis}><option value="todos" ${M.aud==="todos"?"selected":""}>Todos os usuários</option><option value="gestores" ${M.aud==="gestores"?"selected":""}>Só gestores</option></select></div>
-    <div class="src"><div class="tx"><b>Pode ser fechado</b><small>Quem fecha não vê de novo, a menos que o aviso mude. Desligue para avisos que não podem passar despercebidos.</small></div>${sw(M.x,"bar-xtog","",!wr)}</div></div>`)
-  +edSec("Prévia","Como a faixa aparece no topo de cada tela",`<div class="bar-prev" id="bar-prev" inert>${barItem(manNotice(),0,1)}</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center">${M.pub?`<span class="chip ok">${ic("check","i s")}No ar${M.at?" desde "+M.at:""}</span><button class="btn p" data-act="bar-pub" ${dis}>Atualizar aviso</button><button class="btn g" data-act="bar-off" ${dis}>Retirar do ar</button>`:`<button class="btn p" data-act="bar-pub" ${dis}>Publicar aviso</button><button class="btn g" data-act="bar-draft" ${dis}>Salvar rascunho</button><span class="small muted">Rascunho: ainda não aparece para ninguém.</span>`}</div>`)
-  +edSec("Regras","Valem para todos os avisos",`<ul class="small" style="margin:0;padding-left:18px;display:grid;gap:4px"><li>Uma faixa por vez, a mais grave primeiro; “1 de N” mostra as outras.</li><li>Não aparece dentro do atendimento nem no painel lateral, para não tirar o foco do médico.</li><li>Não substitui as notificações (sino): a faixa é para o que vale para a organização inteira.</li></ul>`);
- return ed}
-document.addEventListener("input",e=>{const k=e.target&&e.target.dataset&&e.target.dataset.bar;if(!k)return;const B=barS();if(k==="lim")B.lim=e.target.value;else B.man[k]=e.target.value;updateBarPrev();if(k==="lim"||k==="aud"||k==="dest")return});
-document.addEventListener("change",e=>{const k=e.target&&e.target.dataset&&e.target.dataset.bar;if(!k)return;const B=barS();if(k==="lim")B.lim=e.target.value;else B.man[k]=e.target.value;updateBarPrev();renderBar()});
+/* A configuração dos avisos fica na Lya Admin (outra plataforma); aqui só existe a faixa que o usuário vê. */
 
 /* Controles do protótipo: simulam quem usa, o cenário da tela atual e a aparência.
    Não fazem parte da Lya; servem para quem constrói ver cada estado que a plataforma precisa ter. */
@@ -6012,7 +5988,7 @@ function protoDock(){
    ${sec("quem","Quem está usando",
      f("Ver como",`<select data-act="viewas" aria-label="Ver como">${VIEWAS.map(v=>`<option value="${v}" ${v===S.role?"selected":""}>${prof(v).name}</option>`).join("")}</select>`,b2c?"Médico particular: é o cliente e controla o plano.":"Hospital: o perfil define menu, permissões e telas.")
      +(b2c?f("Plano",seg("pd-plan",S.b2cPlan||"free",[["free","Gratuito"],["pro","Unlimited"]])):"")
-     +f("Função agente",seg("pd-fn",fnOn()?"1":"0",[["1","Habilitada"],["0","Não configurada"]]),"Só existe e só é cobrada nas organizações que a configuram. Sem ela, some de Prompts, do editor e dos agentes.")+f("Uso do plano",seg("pd-use",S.useLvl||"ok",[["ok","Normal"],["near","Perto do limite"],["out","Esgotado"]]),"Mostra os avisos e as travas de uso.")+f("Faixa de aviso",seg("pd-bar",(barS().scen==="nenhum"&&S.tipOn&&S.route==="inicio")?"prim":barS().scen,[["nenhum","Nenhum"],["prim","Primeira visita"],["deploy","Deploy"],["agora","Atualizando"],["pag","Pagamento pendente"],["susp","Acesso suspenso"],["uso","Uso 90%"],["esg","Esgotado"],["ren","Renovação"]]),"Faixa fixa no topo do app, acima do cabeçalho. O aviso da plataforma é publicado pela equipe do produto em Lya Admin › Avisos.")+(can("as_edit")&&!can("sa_rt")?f("Contrato",seg("pd-ctr",S.contractRT===false?"0":"1",[["1","Tempo real habilitado"],["0","Sem tempo real"]]),"O administrador da organização só usa Prompts e Funções agente de tempo real se o contrato habilitar."):""),true)}
+     +f("Função agente",seg("pd-fn",fnOn()?"1":"0",[["1","Habilitada"],["0","Não configurada"]]),"Só existe e só é cobrada nas organizações que a configuram. Sem ela, some de Prompts, do editor e dos agentes.")+f("Uso do plano",seg("pd-use",S.useLvl||"ok",[["ok","Normal"],["near","Perto do limite"],["out","Esgotado"]]),"Mostra os avisos e as travas de uso.")+f("Faixa de aviso",seg("pd-bar",(barS().scen==="nenhum"&&S.tipOn&&S.route==="inicio")?"prim":barS().scen,[["nenhum","Nenhum"],["prim","Primeira visita"],["deploy","Deploy"],["agora","Atualizando"],["pag","Pagamento pendente"],["susp","Acesso suspenso"],["uso","Uso 90%"],["esg","Esgotado"],["ren","Renovação"]]),"Faixa fixa no topo do app, acima do cabeçalho. O aviso da plataforma é publicado pela equipe do produto na Lya Admin (outra plataforma).")+(can("as_edit")&&!can("sa_rt")?f("Contrato",seg("pd-ctr",S.contractRT===false?"0":"1",[["1","Tempo real habilitado"],["0","Sem tempo real"]]),"O administrador da organização só usa Prompts e Funções agente de tempo real se o contrato habilitar."):""),true)}
    ${lim?sec("lim","Limites do chat",lim,true):""}
    ${sec("csat","Pesquisa de satisfação (CSAT geral)",f("Mostrar a pesquisa",`<button class="btn g sm" data-act="pd-csat">Abrir agora</button>`,"Aparece de tempos em tempos, fora do atendimento. Nota 1 ou 2 pede justificativa de pelo menos 25 caracteres para liberar o envio. Nota 3 a 5 envia direto. Isso é diferente das estrelas do relatório, que são opcionais."),false)}
    ${sec("cen",`Cenário · ${TITLES[S.route]||"esta tela"}`,cen,true)}
@@ -7140,7 +7116,6 @@ document.addEventListener("click",e=>{
    case"aud-clear":S.aud={t:"",a:"",open:{}};S.fq=S.fq||{};S.fq.aud="";render();break;
    case"rt-per":{const hoje=new Date(2026,9,26),f=x=>x.toISOString().slice(0,10),d=new Date(hoje);if(v==="7")d.setDate(d.getDate()-6);else if(v==="30")d.setDate(d.getDate()-29);else if(v==="mes")d.setDate(1);S.rtf={de:f(d),ate:f(hoje),p:v};render();break}
    case"rt-sort":{const [id,c]=v.split("|"),o=(S.rts=S.rts||{})[id]||{c:-1,d:1};S.rts[id]=o.c===+c?{c:+c,d:-o.d}:{c:+c,d:1};render();break}
-   case"lyaav-tab":S.lyaAv=v;render();break;
    case"co-tab":S.co.tab=v;render();break;
    case"co-sub":S.co.sub=S.co.sub||{};S.co.sub[S.co.tab]=v;render();break;
    case"co-tg":{S.co.d[v]=!S.co.d[v];render();break}
@@ -7307,12 +7282,6 @@ document.addEventListener("click",e=>{
    case"pd-bar":{const B=barS();if(v==="prim"){B.scen="nenhum";S.tipOn=true}else{B.scen=v;if(v==="nenhum")S.tipOn=false}B.dis={};B.i=0;render();break}
    case"bar-x":{const B=barS();B.dis[v]=1;B.i=0;if(v==="prim")S.tipOn=false;renderBar();break}
    case"bar-next":{barS().i++;renderBar();break}
-   case"bar-auto":{const B=barS();B.auto[v]=!B.auto[v];render();toast("Salvo · Vale para todas as organizações");break}
-   case"bar-set":{const M=barS().man,f=a.dataset.f;M[f]=v;if(f==="tipo"){M.msg=BAR_TYPES[v][1];M.lvl=BAR_TYPES[v][2]}render();break}
-   case"bar-xtog":{const M=barS().man;M.x=!M.x;render();break}
-   case"bar-pub":{const B=barS(),M=B.man;if(!M.msg.trim()){toast("Atenção · Escreva a mensagem do aviso antes de publicar");break}M.pub=true;M.at=new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});B.dis={};B.i=0;render();toast("Aviso no ar · Aparece na faixa do topo para quem for do público escolhido");break}
-   case"bar-off":{barS().man.pub=false;render();toast("Aviso retirado do ar");break}
-   case"bar-draft":toast("Rascunho salvo · Ainda não aparece para os usuários");break;
    case"pd-plan":S.b2cPlan=v;S.useExtra={};render();break;
    case"go-uso":S.tab.cfg="uso";go("configuracoes");break;
    case"pd-mic":S.micOff=v==="1";render();break;

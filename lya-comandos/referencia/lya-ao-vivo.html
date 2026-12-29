@@ -13,7 +13,7 @@
   --shadow:0 1px 2px rgba(13,27,42,.06),0 10px 28px rgba(0,70,148,.08);
   --f-sans:"Geist",ui-sans-serif,system-ui,"Segoe UI",Roboto,sans-serif;
   --f-mono:"Geist Mono",ui-monospace,"SFMono-Regular",Consolas,monospace;
-  --heidi-bg:#FBF6EF; --heidi-ink:#2B0A18; --heidi-acc:#F7EE7C;
+  --conc-a-bg:#FBF6EF; --conc-a-ink:#2B0A18; --conc-a-acc:#F7EE7C;
   --tele-bg:#F3F1E8; --tele-ink:#0F4D33; --tele-acc:#1A1A16;
   --voa-bg:#FFFFFF; --voa-ink:#111111; --voa-acc:#7A3EE0;
   --lya-old:#1E5EFF;
@@ -107,8 +107,8 @@ section.s{margin-bottom:88px}
 .comp-hero{padding:22px 20px 18px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
 .comp-hero .name{font-weight:600;font-size:13px;letter-spacing:.02em;display:flex;justify-content:space-between;gap:8px}
 .comp-hero .claim{font-family:Georgia,"Times New Roman",serif;font-size:26px;line-height:1.1;letter-spacing:-.01em}
-.c-heidi{background:var(--heidi-bg);color:var(--heidi-ink)}
-.c-heidi .claim em{font-style:italic}
+.c-conc-a{background:var(--conc-a-bg);color:var(--conc-a-ink)}
+.c-conc-a .claim em{font-style:italic}
 .c-tele{background:var(--tele-bg);color:var(--tele-ink)}
 .c-voa{background:var(--voa-bg);color:var(--voa-ink);border-bottom:1px solid #ECECEC}
 .c-voa .claim span{color:var(--voa-acc)}
@@ -469,7 +469,7 @@ pre.jr-code{margin:0;padding:14px 16px;border-radius:12px;background:#0F1B2D;col
       <p class="lede">Um redesign do site e do produto que coloca no centro o que só a Lya faz: mostrar o atendimento sendo entendido enquanto ela acontece, no nível de detalhe que cada médico e cada hospital configura.</p>
       <div class="meta">
         <span><b>Escopo</b> site lyahealth.com.br e tela de atendimento</span>
-        <span><b>Benchmarks</b> Heidi, Telepatia, Voa</span>
+        <span><b>Benchmarks</b> Concorrente A, Telepatia, Voa</span>
         <span><b>Coleta</b> sites públicos e áreas logadas de Lya, Voa e Telepatia em 26/10/2026</span>
         <span><b>Protótipo</b> <a href="https://claude.ai/artifact/LJdk2XHdSbZD8nmqcvrj92" target="_blank" rel="noopener">Lya Protótipo</a> · atualizado com atendimento real</span>
       </div>
@@ -988,11 +988,11 @@ pre.jr-code{margin:0;padding:14px 16px;border-radius:12px;background:#0F1B2D;col
           <tr><td><b>Resposta</b></td><td>Texto curto, chips de fonte em cada afirmação, alerta de segurança destacado, Referências recolhidas.</td><td>14px</td><td>Cada afirmação clínica precisa de fonte; sem fonte, a Lya diz que não encontrou resposta segura.</td></tr>
         </tbody></table></div>
       <div class="prose"><p><b>Escala de letra do produto (usar em toda tela nova).</b> Título de página 24px · texto corrido 14px · tabelas e listas 13px · botões e chips 12px · rótulos de grupo 11,5px · aviso legal 11px. Em telas de conversa o campo de digitação pode chegar a 14,5px, nunca 16px. <b>Ajuste de 18/12:</b> o Fale com a Lya estava de 1 a 3px acima dessa escala (título 28px, campo 16px, cartões 15px) e foi reduzido para ela.</p></div>
-      <div class="prose"><p>Mapeamos o chat “Tele” da Telepatia e o Evidence do Heidi nas contas logadas em 29/10/2026. A Lya combina o melhor dos dois e acrescenta o que só ela tem: <b>citar o próprio atendimento</b> (trecho da conversa com a hora) e o prontuário do paciente, além de protocolos da instituição e literatura.</p></div>
+      <div class="prose"><p>Mapeamos o chat “Tele” da Telepatia e o chat com fontes do Concorrente A nas contas logadas em 29/10/2026. A Lya combina o melhor dos dois e acrescenta o que só ela tem: <b>citar o próprio atendimento</b> (trecho da conversa com a hora) e o prontuário do paciente, além de protocolos da instituição e literatura.</p></div>
       <div class="scroll-x"><table class="metrics">
-        <thead><tr><th></th><th>Telepatia (Tele)</th><th>Heidi (Evidence)</th><th>Lya (decisão)</th></tr></thead>
+        <thead><tr><th></th><th>Telepatia (Tele)</th><th>Concorrente A</th><th>Lya (decisão)</th></tr></thead>
         <tbody>
-          <tr><td><b>Onde fica</b></td><td>Painel ao lado da consulta, sempre aberto.</td><td>Área própria (Evidence) com histórico de conversas; também dentro da sessão.</td><td>Painel lateral no atendimento; <b>tela cheia</b> nas demais telas. Pergunta feita em Iniciar atendimento abre a tela Fale com a Lya.</td></tr>
+          <tr><td><b>Onde fica</b></td><td>Painel ao lado da consulta, sempre aberto.</td><td>Área própria com histórico de conversas; também dentro da sessão.</td><td>Painel lateral no atendimento; <b>tela cheia</b> nas demais telas. Pergunta feita em Iniciar atendimento abre a tela Fale com a Lya.</td></tr>
           <tr><td><b>Citação no texto</b></td><td>Número sobrescrito ao fim da frase, que rola até a referência.</td><td>Chip com o nome da fonte ao fim de cada afirmação, com “+N” quando há mais de uma.</td><td>Chip com <b>ícone do tipo</b> e nome curto (ex.: “Protocolo DII”, “Transcrição 00:18 +1”).</td></tr>
           <tr><td><b>Ao clicar na citação</b></td><td>Vai para a lista de referências.</td><td>Janela com a fonte, o <b>trecho exato</b>, certeza da evidência, nível e impacto, paginação “1 de 2”, ações (abrir, salvar, útil/não útil).</td><td>Janela com tipo, título, <b>trecho exato</b>, força da evidência ou versão do protocolo, selos, paginação e ações: Abrir fonte, <b>Ir ao trecho</b> (transcrição), útil/não útil.</td></tr>
           <tr><td><b>Lista de fontes</b></td><td>“Referências · 1 fonte”, recolhível, com autor, título, revista, ano e link.</td><td>“N sources found · View sources” no topo e “References · N cited” no fim, com selos: Reliable, Global/In region, tipo, IF, especialidade.</td><td>Topo: “N fontes consultadas”. Fim: “Referências · N citadas”, recolhível, com tipo, título, versão ou força e selos.</td></tr>
@@ -1959,13 +1959,13 @@ POST /v1/uso/checar
       </div>
       <div class="comp-grid">
         <article class="comp">
-          <div class="comp-hero c-heidi">
-            <div class="name"><span>Heidi · heidihealth.com</span><span class="swatches"><i class="sw" style="background:#FBF6EF"></i><i class="sw" style="background:#2B0A18"></i><i class="sw" style="background:#F7EE7C"></i></span></div>
-            <div class="claim"><em>Relief</em> in every visit</div>
+          <div class="comp-hero c-conc-a">
+            <div class="name"><span>Concorrente A</span><span class="swatches"><i class="sw" style="background:#FBF6EF"></i><i class="sw" style="background:#2B0A18"></i><i class="sw" style="background:#F7EE7C"></i></span></div>
+            <div class="claim">Plataforma completa para o clínico</div>
           </div>
           <div class="comp-body"><dl>
-            <div><dt>Posicionamento</dt><dd>“AI Care Partner”: plataforma completa para o clínico e para a instituição. Global, foco em escala (contador de atendimentos da semana no hero).</dd></div>
-            <div><dt>Produto visível</dt><dd>Scribe, Dictate, Evidence (perguntas com fontes), “Remote” com microfone de lapela para rounds, tarefas pós-atendimento (cartas, códigos, CDI, follow-up), integrações com prontuários.</dd></div>
+            <div><dt>Posicionamento</dt><dd>Plataforma completa para o clínico e para a instituição. Global, foco em escala (contador de atendimentos da semana no hero).</dd></div>
+            <div><dt>Produto visível</dt><dd>Escriba, ditado, perguntas com fontes, microfone de lapela para rounds, tarefas pós-atendimento (cartas, códigos, CDI, follow-up), integrações com prontuários.</dd></div>
             <div><dt>Linguagem visual</dt><dd>Creme quente, berinjela escura, amarelo-manteiga nos CTAs, display em serifa com itálico, fotografia desfocada. Hero é uma caixa de chat com atalhos (Look up, Research, Treat, Explain).</dd></div>
             <div><dt>O que levar</dt><dd>Chat como ponto de entrada; ações rápidas como chips; página por produto com uma promessa por tela.</dd></div>
           </dl></div>
@@ -2015,19 +2015,19 @@ POST /v1/uso/checar
     <!-- 04 -->
     <section class="s" id="matriz">
       <div class="s-head"><span class="s-num">07</span><h2>Matriz de recursos</h2></div>
-      <div class="prose"><p>Lya, Voa e Telepatia foram avaliadas por dentro, com contas logadas (Voa em trial, Telepatia em plano pessoal). A Heidi foi avaliada só pelo site público; onde ele não deixa claro, a célula fica marcada como não verificada em vez de presumida.</p></div>
+      <div class="prose"><p>Lya, Voa e Telepatia foram avaliadas por dentro, com contas logadas (Voa em trial, Telepatia em plano pessoal). O Concorrente A foi avaliado só pelo site público; onde ele não deixa claro, a célula fica marcada como não verificada em vez de presumida.</p></div>
       <div class="scroll-x">
         <table class="matrix">
-          <thead><tr><th>Recurso</th><th class="lya">Lya</th><th>Heidi</th><th>Telepatia</th><th>Voa</th></tr></thead>
+          <thead><tr><th>Recurso</th><th class="lya">Lya</th><th>Concorrente A</th><th>Telepatia</th><th>Voa</th></tr></thead>
           <tbody>
             <tr><th>Transcrição em tempo real</th>
               <td class="lya"><div class="cell"><i class="dot f"></i><small>Captura e transcrição ao vivo</small></div></td>
-              <td><div class="cell"><i class="dot f"></i><small>Scribe e Dictate</small></div></td>
+              <td><div class="cell"><i class="dot f"></i><small>Escriba e ditado</small></div></td>
               <td><div class="cell"><i class="dot f"></i><small>“Transcrevendo ao vivo”</small></div></td>
               <td><div class="cell"><i class="dot f"></i><small>Transcrição PT-BR, até 3h</small></div></td></tr>
             <tr><th>Insights exibidos durante o atendimento</th>
               <td class="lya"><div class="cell"><i class="dot f"></i><small>Prompts de tempo real como cards (hoje começam recolhidos)</small></div></td>
-              <td><div class="cell"><i class="dot h"></i><small>Foco na nota; Evidence sob demanda</small></div></td>
+              <td><div class="cell"><i class="dot h"></i><small>Foco na nota; perguntas com fontes sob demanda</small></div></td>
               <td><div class="cell"><i class="dot h"></i><small>Só o chat Tele ao lado; a nota sai no fim</small></div></td>
               <td><div class="cell"><i class="dot h"></i><small>Só cronômetro e transcrição; documentos gerados ao finalizar</small></div></td></tr>
             <tr><th>Módulos criados pelo cliente (prompt, fonte, formato)</th>
@@ -2037,7 +2037,7 @@ POST /v1/uso/checar
               <td><div class="cell"><i class="dot h"></i><small>~50 modelos por especialidade e prompts salvos</small></div></td></tr>
             <tr class="gap"><th>Chat com IA clínica</th>
               <td class="lya"><div class="cell"><i class="dot n"></i><small>Gap (o botão flutuante é chat de suporte)</small></div></td>
-              <td><div class="cell"><i class="dot f"></i><small>“Ask Heidi anything” no hero</small></div></td>
+              <td><div class="cell"><i class="dot f"></i><small>Caixa de chat no hero</small></div></td>
               <td><div class="cell"><i class="dot f"></i><small>Tele ao lado do atendimento; edita a nota e tira dúvidas</small></div></td>
               <td><div class="cell"><i class="dot f"></i><small>Charcot: tela própria e janela flutuante, esforço e voz</small></div></td></tr>
             <tr class="gap"><th>Upload e leitura de exames</th>
@@ -2047,7 +2047,7 @@ POST /v1/uso/checar
               <td><div class="cell"><i class="dot h"></i><small>Arquivos na ficha e anexo no chat; sem extração de valores visível</small></div></td></tr>
             <tr><th>Apoio à decisão com fonte citada</th>
               <td class="lya"><div class="cell"><i class="dot h"></i><small>Hipóteses e perguntas; fonte não exibida</small></div></td>
-              <td><div class="cell"><i class="dot f"></i><small>Evidence</small></div></td>
+              <td><div class="cell"><i class="dot f"></i><small>Perguntas com fontes</small></div></td>
               <td><div class="cell"><i class="dot f"></i><small>CDSS com fonte, aceitar ou rejeitar</small></div></td>
               <td><div class="cell"><i class="dot f"></i><small>Síntese com referências</small></div></td></tr>
             <tr><th>Integração com prontuário</th>
@@ -2165,7 +2165,7 @@ POST /v1/uso/checar
       <div class="s-head"><span class="s-num">10</span><h2>O que aprendemos</h2></div>
       <div class="learn">
         <div><h4>Todos ficaram parecidos</h4><p>Creme, serifa, fotografia quente. A categoria escolheu “acolhimento” como linguagem e ficou indistinguível.</p><p class="so"><b>Para a Lya:</b> diferenciar pela precisão. Visual de instrumento clínico, frio e legível, com o tempo real como único elemento vivo da tela.</p></div>
-        <div><h4>O chat virou a porta de entrada</h4><p>O hero da Heidi é uma caixa de chat; a Voa nomeou o agente (Charcot); a Telepatia mostra o assistente já na tela de login.</p><p class="so"><b>Para a Lya:</b> o nome já é uma persona. “Fale com a Lya” dispensa criar outro personagem e reforça a marca.</p></div>
+        <div><h4>O chat virou a porta de entrada</h4><p>O hero do Concorrente A é uma caixa de chat; a Voa nomeou o agente (Charcot); a Telepatia mostra o assistente já na tela de login.</p><p class="so"><b>Para a Lya:</b> o nome já é uma persona. “Fale com a Lya” dispensa criar outro personagem e reforça a marca.</p></div>
         <div><h4>O chat deles começa vazio</h4><p>Nos três, o agente responde perguntas; o contexto do atendimento entra quando o médico pede ou depois da transcrição.</p><p class="so"><b>Para a Lya:</b> chat que já sabe o que foi dito há 30 segundos, com citação do trecho da transcrição e do exame. Isso é coerente com o diferencial ao vivo.</p></div>
         <div><h4>Exame é contexto, não arquivo</h4><p>A Voa trata exames como algo que o agente consulta. Ninguém mostra o exame virando dado estruturado na tela do atendimento.</p><p class="so"><b>Para a Lya:</b> upload que extrai analitos, compara com referência e histórico e acende os Prompts afetados.</p></div>
         <div><h4>Confiança é seção obrigatória</h4><p>CFM 2.454/2026, LGPD e “não treinamos modelos com seus dados” aparecem acima da dobra do rodapé em Voa e Telepatia.</p><p class="so"><b>Para a Lya:</b> seção de segurança com a credencial CTC (30 anos em missão crítica) e nota técnica sobre a resolução.</p></div>
@@ -2977,8 +2977,8 @@ POST /v1/uso/checar
 <tr><td><b>Medidas e conversões</b></td><td>14</td><td>Adjusted Body Weight, IMC, BSA, Ideal Body Weight, MAP, Concentration Convert, Height Convert, Mass Convert, mEq Convert, Mole Convert, Pressure Convert, Temperature Convert, Volume Convert, Weight Convert</td></tr>
 <tr><td><b>Outros</b></td><td>1</td><td>Business Math</td></tr>
 </tbody></table></div>
-      <h3>Não copiar da Heidi (conferido em 28/12/2026)</h3>
-      <div class="scroll-x"><table class="metrics"><thead><tr><th>Onde</th><th>Na Heidi</th><th>Na Lya</th></tr></thead><tbody>
+      <h3>Não copiar de outro produto (conferido em 28/12/2026)</h3>
+      <div class="scroll-x"><table class="metrics"><thead><tr><th>Onde</th><th>Em outro produto</th><th>Na Lya</th></tr></thead><tbody>
 <tr><td>Paracetamol e 9 conversores</td><td>Só a fórmula, sem campos</td><td>Campos e resultado</td></tr>
 <tr><td>APGAR</td><td>Caixas de marcar com “-2”</td><td>Cinco escolhas de 0 a 2</td></tr>
 <tr><td>Charlson</td><td>1 ponto em doença hepática grave, diabetes com complicação, tumor e metástase</td><td>Pesos originais: 3, 2, 2 e 6</td></tr>
@@ -2989,7 +2989,7 @@ POST /v1/uso/checar
       <h3>Pontos a conferir ao construir</h3>
       <div class="prose">
         <ul>
-          <li><b>Framingham:</b> o protótipo calcula risco cardiovascular geral (D’Agostino, 2008), com a referência dessa versão (acertada em 28/12/2026); a Heidi usa hoje só doença coronária (ATP III).</li>
+          <li><b>Framingham:</b> o protótipo calcula risco cardiovascular geral (D’Agostino, 2008), com a referência dessa versão (acertada em 28/12/2026); outro produto usa hoje só doença coronária (ATP III).</li>
           <li><b>SOFA:</b> usa a SOFA-2 (2025), com a referência dessa versão (acertada em 28/12/2026); conferir o caso de ECMO respiratória.</li>
           <li><b>Cortes e textos de leitura</b> de todas, em especial HOMA-IR, ânion gap e doses de paracetamol.</li>
           <li><b>Morfina equivalente</b> não inclui fentanil transdérmico. No <b>PSI</b>, exame não preenchido conta como normal.</li>
@@ -3155,8 +3155,8 @@ POST /v1/uso/checar
     </section>
 
     <footer class="end">
-      <span>Fontes: lyahealth.com.br (Home, Produto, Preços) e app.lyahealth.com.br (organização de testes), heidihealth.com (Home, Scribe), telepatia.ai (Home, Médicos) e scribe.telepatia.ai (conta pessoal), voa.health (Home, Preços) e app.voa.health (conta trial), código deste repositório e o design system “Lya Health Design System”. Coleta em 26/10/2026.</span>
-      <span>A Heidi foi vista só pelo site público. Recursos de planos pagos ou institucionais de Voa e Telepatia podem não ter aparecido nas contas usadas. Um atendimento simulado foi feito na conta B2C de teste em 26/10. O protótipo também se inspirou num protótipo visual interno da Lya (canvas “Lya · Design de Produto”). Nomes de pacientes e profissionais nos mockups são fictícios.</span>
+      <span>Fontes: lyahealth.com.br (Home, Produto, Preços) e app.lyahealth.com.br (organização de testes), site público do Concorrente A, telepatia.ai (Home, Médicos) e scribe.telepatia.ai (conta pessoal), voa.health (Home, Preços) e app.voa.health (conta trial), código deste repositório e o design system “Lya Health Design System”. Coleta em 26/10/2026.</span>
+      <span>O Concorrente A foi visto só pelo site público. Recursos de planos pagos ou institucionais de Voa e Telepatia podem não ter aparecido nas contas usadas. Um atendimento simulado foi feito na conta B2C de teste em 26/10. O protótipo também se inspirou num protótipo visual interno da Lya (canvas “Lya · Design de Produto”). Nomes de pacientes e profissionais nos mockups são fictícios.</span>
     </footer>
   </main>
 </div>
